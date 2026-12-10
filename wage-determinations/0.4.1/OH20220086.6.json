@@ -215,14 +215,14 @@
           "fixed": "35.83",
           "percentage": "0.06",
           "holidays": [
+            "New Year's Day",
             "Memorial Day",
             "Independence Day",
-            "New Year's Day",
-            "Day After Thanksgiving",
             "Labor Day",
-            "Christmas Day",
             "Veterans Day",
-            "Thanksgiving Day"
+            "Thanksgiving Day",
+            "Day After Thanksgiving",
+            "Christmas Day"
           ]
         }
       }
@@ -253,14 +253,14 @@
           "fixed": "35.83",
           "percentage": "0.08",
           "holidays": [
+            "New Year's Day",
             "Memorial Day",
             "Independence Day",
-            "New Year's Day",
-            "Day After Thanksgiving",
             "Labor Day",
-            "Christmas Day",
             "Veterans Day",
-            "Thanksgiving Day"
+            "Thanksgiving Day",
+            "Day After Thanksgiving",
+            "Christmas Day"
           ]
         }
       }

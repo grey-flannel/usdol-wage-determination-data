@@ -10,7 +10,10 @@ import cachier
 import httpx
 import orjson
 
-from usdol_wage_determination_model import WageDetermination
+from usdol_wage_determination_model import Holiday, WageDetermination
+
+
+HOLIDAY_ORDER = {h.value: i for i, h in enumerate(Holiday)}
 
 
 decision_numbers_parameter = sys.argv[1]
@@ -638,9 +641,19 @@ def create_wage_determinations(decision_number, modification_number, active, sta
     return wage_determinations
 
 
+def serialize_wage_determination(wage_determination):
+    serialized_wage_determination = orjson.loads(wage_determination.model_dump_json())
+    # The model stores holidays as a set, so sort them into calendar order for stable output
+    holidays = (serialized_wage_determination.get('wage') or {}).get('fringe', {}).get('holidays')
+    if holidays:
+        holidays.sort(key=HOLIDAY_ORDER.__getitem__)
+    return serialized_wage_determination
+
+
 def serialize_wage_determinations(wage_determinations):
-    serialized_wage_determinations = [orjson.loads(w.model_dump_json()) for w in wage_determinations]
-    deserialized_wage_determinations = [WageDetermination(**w) for w in serialized_wage_determinations]
+    serialized_wage_determinations = [serialize_wage_determination(w) for w in wage_determinations]
+    for serialized_wage_determination in serialized_wage_determinations:
+        WageDetermination(**serialized_wage_determination)  # Confirm the output round-trips through the model
     return serialized_wage_determinations
 
 
