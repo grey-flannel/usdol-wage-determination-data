@@ -637,16 +637,40 @@ def find_closing_parenthesis(text, start):
     return len(text) - 1
 
 
-def get_detail_span(text, end):
-    """Span of a parenthetical right after a county, which describes part of that county (its towns, say)."""
+def get_detail_span(text, end, counties=()):
+    """Span of a parenthetical right after a county, which describes part of that county (its towns, say).
+
+    When the text leaves a parenthesis open, a detail that runs on past a semicolon into another of the counties
+    ('BRISTOL (PORTION WITHIN 35 MILE RADIUS FROM BOSTON CITY HALL; MIDDLESEX (EXCEPT ...); NORFOLK') was never
+    closed, and ends with the semicolon, so it is cut off and gives no area.
+    """
     detail = re.match(r'\s*(?:(?:COUNTY|PARISH|CO\.)?[.:,]?|COUNTIES|PARISHES)\s*\(', text[end:])
     if not detail:
         return None
     closing = find_closing_parenthesis(text, end + detail.end() - 1)
     # A parenthetical that ends in 'COUNTIES' is a list of more counties, not a detail of this one
     inside = text[end + detail.end():closing if text[closing] == ')' else len(text)]
-    is_county_list = re.search(r'(?<![A-Z])(?:COUNTIES|PARISHES)[\s.:]*$', inside)
-    return None if is_county_list else (end, closing + 1)
+    if re.search(r'(?<![A-Z])(?:COUNTIES|PARISHES)[\s.:]*$', inside):
+        return None
+    if counties and text.count('(') > text.count(')'):
+        unclosed = find_unclosed_detail_end(text, end + detail.end(), closing, counties)
+        if unclosed is not None:
+            return end, unclosed + 1
+    return end, closing + 1
+
+
+def find_unclosed_detail_end(text, start, closing, counties):
+    """Where a detail running from start to closing meets a semicolon at its own level followed by a county name
+    and the punctuation of a list item, or None."""
+    depth = 0
+    for position in range(start, closing):
+        depth += {'(': 1, ')': -1}.get(text[position], 0)
+        if depth == 0 and text[position] == ';':
+            for county in counties:
+                if re.match(r'\s*' + county_pattern(county) + r'(?:\s+' + COUNTY_WORD + r')?\s*(?:[;,()]|$)',
+                            text[position + 1:]):
+                    return position
+    return None
 
 
 def find_enclosing_end(text, start):
@@ -725,7 +749,7 @@ def find_county_mentions(text, counties):
             continue
         mentions.append((county, start, end))
         masked_until = end
-        detail_span = get_detail_span(text, end)
+        detail_span = get_detail_span(text, end, counties)
         if detail_span:
             masked_spans.append(detail_span)
             masked_until = detail_span[1]
@@ -931,7 +955,7 @@ def get_county_areas(classification, counties, included):
     for county, _, end in find_county_mentions(text, counties):
         if county not in included:
             continue
-        span = get_detail_span(text, end)
+        span = get_detail_span(text, end, counties)
         detail = None
         if span and classification[span[1] - 1] == ')':
             inside = classification[span[0]:span[1] - 1]

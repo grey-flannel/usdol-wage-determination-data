@@ -435,6 +435,10 @@ Four more scripts support bulk work and exploration:
   that county's `location.area`, as written. A county named twice with different
   details, or once with and once without, gets no area, and nor does a detail cut off at
   the end of the row, `(CITY AND COUNTY)` or one that says what the county includes.
+  A detail the source never closes ends at a semicolon followed by another of the
+  decision's counties (`BRISTOL (PORTION WITHIN 35 MILE RADIUS FROM BOSTON CITY HALL;
+  MIDDLESEX (...); NORFOLK; ... SUFFOLK)`), so the counties after it stay in the row's scope;
+  such a detail counts as cut off and gives no area.
 - The header's limits on the whole decision (`Navajo Indian Reservation Only`, `Excludes
   elevated storage tanks`, `Heavy Construction (Does not include work on or pertaining to
   the Mississippi or Missouri Rivers ...)`) go to `restrictions`, as written, with

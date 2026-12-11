@@ -151,6 +151,16 @@ def test_job_words_next_to_a_county_list_are_not_misspelled_counties():
                                                                'Waukesha'}
 
 
+def test_unclosed_county_detail_does_not_swallow_the_counties_after_it():
+    # 'BRISTOL (PORTION WITHIN 35 MILE RADIUS FROM BOSTON CITY HALL; MIDDLESEX (EXCEPT ...); NORFOLK; PLYMOUTH (...);
+    # SUFFOLK)' never closes Bristol's parenthesis
+    records = build('MA20260001.2')
+    assert {r.location.county for r in records} == {'Bristol', 'Middlesex', 'Norfolk', 'Suffolk'}
+    areas = {r.location.county: r.location.area for r in records}
+    assert areas['Bristol'] is None and areas['Norfolk'] is None
+    assert areas['Middlesex'].startswith('EXCEPT ASHBY, TOWNSEND')
+
+
 def test_parishes_named_in_a_boundary_description_are_not_scope():
     # '...MEETING POINT OF THE BOUNDARIES OF THE PARISHES OF AVOYELLES, EVANGELINE AND RAPIDES...'
     assert 'Rapides' not in scoped_counties('LA20260006.3', 'IRONWORKER (ASCENSION')
