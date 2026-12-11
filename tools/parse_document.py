@@ -1423,8 +1423,8 @@ LEGACY_VACATION_STATES_WITHOUT_FOOTNOTE = ('NH',)
 
 
 def add_legacy_footnotes(job_wage, footnotes):
-    """Read the holidays and any vacation contribution on every hour worked from the footnotes of a row whose fringe
-    refers to one, as for a flat-layout row.
+    """Read the holidays, any vacation contribution on every hour worked and any unconditional addition to the
+    fringe from the footnotes of a row whose fringe refers to one, as for a flat-layout row.
 
     The footnote text goes in the notes whatever is read from it. Some blocks mark a fringe '+a+b' with no footnote
     text at all, as the flat layout then prints them.
@@ -1436,6 +1436,9 @@ def add_legacy_footnotes(job_wage, footnotes):
     percentage = get_vacation_percentage(footnotes)
     if percentage and 'percentage' not in fringe:
         fringe['percentage'] = percentage
+    addition = get_fringe_addition(footnotes)
+    if addition:
+        fringe['fixed'] = str(decimal.Decimal(fringe['fixed']) + decimal.Decimal(addition))
 
 
 def apply_legacy_special_cases(state, job_wage, vacation_footnote, footnotes=None, holiday_footnote=True,
@@ -1609,8 +1612,9 @@ def process_legacy_classification_lines(state, rate_identifier, survey_date, cla
         wage, letters = get_legacy_wage(wage_text)
         job_wage = JobWage(rate_identifier, survey_date, job, wage, correction)
         set_legacy_scope(job_wage, row_text, *scope)
-        job_wages.extend(apply_legacy_special_cases(state, job_wage, vacation_footnote,
-                                                    footnotes if letters else None,
+        # A footnote adding money to every hour, like Nevada's savings account, applies without a letter
+        row_footnotes = footnotes if letters or footnotes and get_fringe_addition(footnotes) else None
+        job_wages.extend(apply_legacy_special_cases(state, job_wage, vacation_footnote, row_footnotes,
                                                     bool(re.search(r'HOLIDAY', footnotes or '', re.IGNORECASE)),
                                                     letters))
         num_rows += 1

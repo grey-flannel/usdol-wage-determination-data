@@ -997,3 +997,25 @@ BRICKLAYER
     finisher = next(row for row in rows if row.job['classification'] == 'BRICKLAYER (TERRAZZO FINISHER)')
     assert finisher.wage['fringe']['fixed'] == '13.15'
     assert finisher.notes == "Corrected source typo: fringe written '1315' read as '13.15'."
+
+
+def test_savings_account_footnote_without_a_letter_goes_into_the_fringe():
+    # NV20260002.0: 26.62 plus the $4.22 savings account, as the flat-layout modifications fold it into each row
+    rows = parse_rows('NV', 'Clark, Lincoln and Nye', '''
+ LABO0872-010 10/01/2024
+
+                                  Rates          Fringes
+
+LABORER  
+     Bullgang, Mucker, Trackman..$ 43.90            26.62
+     Miner-Tunnel Hardrock.......$ 44.15            26.62
+     Shaft, Raise, Stope Miner...$ 45.15            26.62
+
+Zone Pay: Mercury, Forward Areas & NTTR $5.00
+
+  FOOT NOTE:  Savings Account of $4.22 should be added to the
+  base rate
+
+''')
+    assert [row.wage['fringe']['fixed'] for row in rows] == ['30.84', '30.84', '30.84']
+    assert 'SAVINGS ACCOUNT OF $4.22' in rows[0].notes.upper()
