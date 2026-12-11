@@ -3,8 +3,8 @@
 Usage: refresh.py [DATASET] [--max-fetch N] [--offline-index INDEX_JSON]
 
 DATASET defaults to data/dataset. --offline-index reads the active index from a saved file (a JSON list of search
-results, as survey-active.py writes) and fetches nothing. Exits 0 when the run completes, whatever the documents
-did; nonzero only when the run itself breaks.
+results, as each online run saves to DATASET/index.json) and fetches nothing. Exits 0 when the run completes,
+whatever the documents did; nonzero only when the run itself breaks.
 """
 
 import argparse
@@ -251,6 +251,8 @@ def refresh(dataset_path, sam_client=None, index=None, max_fetch=None, now=None,
     if index is None:
         index = sam_client.get_active_index()
         log(f'Indexed {len(index)} active decisions')
+        dataset_path.mkdir(parents=True, exist_ok=True)
+        (dataset_path / 'index.json').write_bytes(orjson.dumps(index))
     index = {entry['fullReferenceNumber'].upper(): entry for entry in index}
 
     document_keys = list_documents(dataset_path)

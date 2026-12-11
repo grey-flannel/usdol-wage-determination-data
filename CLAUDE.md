@@ -23,7 +23,7 @@ uv run tools/write-to-csv.py <in.json> <out.csv>
 tools/copy-wage-determinations.bash    # promotes verified records into wage-determinations/<model-version>/ and their documents into tests/documents/
 ```
 
-Less-used helpers: `get-index.py` (pulls the full SAM.gov search index into `data/index.json`, ~76 MB), `download-documents.py` (bulk-downloads raw documents listed in the index), `check-wage-determination.py` (prints parsed rows and opens the source doc in Sublime for manual review), `get-records.py` and `get-summaries.py` (ad-hoc exploration), `survey-active.py` (`download` fetches the latest modification of every active decision; `parse` runs the parser over them all, writes the records under `data/wage-determinations/` and a per-document outcome to `data/survey/results.jsonl`).
+Less-used helpers: `get-index.py` (pulls the full SAM.gov search index into `data/index.json`, ~76 MB), `download-documents.py` (bulk-downloads raw documents listed in the index), `check-wage-determination.py` (prints parsed rows and opens the source doc in Sublime for manual review), `get-records.py` and `get-summaries.py` (ad-hoc exploration).
 
 ## Refresh pipeline
 

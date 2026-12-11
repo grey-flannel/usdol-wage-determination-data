@@ -48,7 +48,7 @@ Note that every script must be run from the repository root, because paths such 
 ```bash
 uv run tools/refresh.py                       # data/dataset/
 uv run tools/refresh.py some/dir --max-fetch 500
-uv run tools/refresh.py --offline-index data/survey/index.json   # saved index, fetches nothing
+uv run tools/refresh.py --offline-index data/dataset/index.json   # index saved by the last online run, fetches nothing
 ```
 
 A first run on an empty directory fetches about 11,000 documents, which takes about an hour.
@@ -62,6 +62,8 @@ The data set directory holds:
   outcome (`parsed`, `failed` with the error, or `missing`), the source SHA-256, publication
   date, `active`, end date, record count, a SHA-256 of its records, the check flags and the
   verification status. Also the run time, model version and parser commit.
+- `index.json`: the active index as SAM.gov last returned it, which `--offline-index` can
+  read back.
 - `records/<STATE>.jsonl.gz`: the records, one JSON object per line, each valid against the
   model, in decision and modification order. Unchanged data gives byte-identical files.
 - `records/<STATE>.parquet`: the same rows flattened into the columns `write-to-csv.py`
@@ -205,7 +207,7 @@ Check the code with:
 uv run ruff check tools/ tests/
 ```
 
-Five more scripts support bulk work and exploration:
+Four more scripts support bulk work and exploration:
 
 - `get-index.py` downloads the full SAM.gov search index to `data/index.json` (about
   76 MB) and takes no arguments.
@@ -215,12 +217,6 @@ Five more scripts support bulk work and exploration:
   `uv run tools/download-documents.py TX20220249,AZ20240039`.
 - `get-records.py` and `get-summaries.py` are ad-hoc exploration scripts with hard-coded
   inputs.
-- `survey-active.py` measures the parser against every active decision on SAM.gov.
-  `uv run tools/survey-active.py download` fetches the active index and the latest
-  modification of each decision (about 4,200 requests, throttled).
-  `uv run tools/survey-active.py parse` then parses them all, writes the records to
-  `data/wage-determinations/` and one outcome per document to
-  `data/survey/results.jsonl`.
 
 ## Document Layouts
 
