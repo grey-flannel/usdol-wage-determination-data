@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Scrapes USDOL Davis-Bacon prevailing wage determination documents from SAM.gov, parses the fixed-width text into structured records, and publishes verified records as JSON. The record shape is defined by the separate `usdol-wage-determination-model` package (Pydantic `WageDetermination`), pinned in `pyproject.toml`. The model lives in [grey-flannel/usdol-wage-determination-model](https://github.com/grey-flannel/usdol-wage-determination-model); change it there, not here.
+Scrapes USDOL Davis-Bacon prevailing wage determination documents from SAM.gov, parses the fixed-width text into structured records, and publishes them: a scheduled workflow publishes every modification of every active decision as a GitHub release, and hand-verified records are kept in `wage-determinations/` as a regression baseline. The record shape is defined by the separate `usdol-wage-determination-model` package (Pydantic `WageDetermination`), pinned in `pyproject.toml`. The model lives in [grey-flannel/usdol-wage-determination-model](https://github.com/grey-flannel/usdol-wage-determination-model); change it there, not here.
 
 ## Commands
 
@@ -14,6 +14,8 @@ All tools are standalone scripts run from the repo root (paths like `data/...` a
 uv sync
 uv run ruff check tools/ tests/
 uv run pytest                          # regenerates every record in the newest published folder offline and compares byte for byte; run after any parser change
+uv run tools/refresh.py                # brings data/dataset/ up to date with SAM.gov; --offline-index FILE fetches nothing
+uv run tools/file_issues.py data/dataset/failures.json --dry-run
 uv run tools/create-wage-determinations.py TX20220249,TX20230249   # comma list or a file of decision numbers
 uv run tools/validate-record.py <file.json>
 uv run tools/write-json-schema.py      # regenerates schema/wage-determination.json from the model
@@ -23,7 +25,17 @@ tools/copy-wage-determinations.bash    # promotes verified records into wage-det
 
 Less-used helpers: `get-index.py` (pulls the full SAM.gov search index into `data/index.json`, ~76 MB), `download-documents.py` (bulk-downloads raw documents listed in the index), `check-wage-determination.py` (prints parsed rows and opens the source doc in Sublime for manual review), `get-records.py` and `get-summaries.py` (ad-hoc exploration), `survey-active.py` (`download` fetches the latest modification of every active decision; `parse` runs the parser over them all, writes the records under `data/wage-determinations/` and a per-document outcome to `data/survey/results.jsonl`).
 
-## Data flow
+## Refresh pipeline
+
+`tools/refresh.py` is the automated path; `.github/workflows/refresh.yml` runs it daily, restoring the data set from the latest `data-*` release, publishing a new release when `changes.json` shows a change, and running `file_issues.py`. README.md's Refresh Pipeline section describes the data set layout, checks and workflow.
+
+- All SAM.gov access goes through `SamClient` in `tools/sam_client.py`, which takes an `httpx.Client`. `tests/test_refresh.py` drives `refresh()` end to end through an `httpx.MockTransport` serving real documents from `tests/documents/`; keep new pipeline tests at that level.
+- Pure logic lives in `tools/dataset.py` (end dates, structural checks, county normalization, change detection) and `tools/file_issues.py` (issue grouping and dedup); `refresh.py` does the I/O.
+- Every run reparses every document, so a parser change shows up in the next release's `changes.md` under records changed. Run `refresh.py --offline-index` over a seeded data set to see what a parser change moves across the corpus.
+- The structural checks were tuned against the 4,234 latest modifications (17 flagged). A check that flags a large share of the corpus has stopped meaning anything; tighten it rather than accept the noise.
+- `create-wage-determinations.py` is the manual path for the hand-verified set and shares `next_year_decision_number` with the pipeline.
+
+## Data flow (manual path)
 
 1. **Fetch.** `create-wage-determinations.py` walks modification numbers 0, 1, 2... for each decision number, hitting `https://sam.gov/api/prod/wdol/v1/wd/{decision}/{mod}` (cached on disk via `cachier`) and stopping at the first missing one. Raw text is saved to `data/documents/{STATE}/{decision}.{mod}.txt`. If SAM.gov has no copy, it falls back to the local file, which is how the handmade documents work.
 2. **Parse.** `tools/parse_document.py` holds all document parsing and has no I/O. Header regexes pull out the publication date, counties and construction types. `get_job_wages` returns `JobWage` rows and picks the parser by layout (`is_flat_layout`): legacy documents are split on rate identifiers and parsed line by line, with indented lines treated as subclassifications; flat documents (2026-05-18 on) have one long classification per rate, which is split into classification, footnote `notes`, holidays, and county and construction-type scope. The effective end date comes from the publication date of the next modification, or of the next year's mod 0.

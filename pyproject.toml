@@ -8,6 +8,7 @@ dependencies = [
     "httpx>=0.28.1",
     "jsonschema>=4.24.0",
     "orjson>=3.10.18",
+    "pyarrow>=26.0.1",
     "us>=3.2.0",
     "usdol-wage-determination-model>=0.6.0",
 ]

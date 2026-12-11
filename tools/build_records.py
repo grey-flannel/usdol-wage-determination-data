@@ -14,6 +14,33 @@ from parse_document import get_publication_date
 USPS_STATE_CODES = {'CM': 'MP'}  # Northern Mariana Islands
 
 
+# Flattened record columns, in the order of the model's model_dump_tuple
+FIELD_NAMES = (
+    'decision_number',
+    'modification_number',
+    'publication_date',
+    'effective.start_date',
+    'effective.end_date',
+    'active',
+    'construction_type',
+    'location.state',
+    'location.county',
+    'location.zone.center.latitude',
+    'location.zone.center.longitude',
+    'location.zone.radius_min',
+    'location.zone.radius_max',
+    'survey_date',
+    'job.classification',
+    'job.subclassification',
+    'wage.currency',
+    'wage.rate',
+    'wage.fringe.fixed',
+    'wage.fringe.percentage',
+    'wage.fringe.holidays',
+    'notes',
+)
+
+
 def create_wage_determinations(decision_number, modification_number, active, document, end_date=None):
     state = decision_number[0:2]
     publication_date = get_publication_date(document)

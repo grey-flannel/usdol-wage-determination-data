@@ -1,0 +1,250 @@
+"""The refresh pipeline, end to end over real documents, with SAM.gov faked at the HTTP boundary."""
+
+import gzip
+import re
+from pathlib import Path
+
+import httpx
+import orjson
+import pyarrow.parquet
+import pytest
+
+from usdol_wage_determination_model import WageDetermination
+
+from file_issues import get_issues, plan_actions
+from parse_document import get_construction_types, get_counties
+from refresh import refresh
+from sam_client import SamClient, SamError
+
+
+documents_path = Path(__file__).parent / 'documents'
+
+
+def read_document(key):
+    return (documents_path / f'{key}.txt').read_text()
+
+
+NM_MOD_1 = read_document('NM20260044.1')
+# An earlier modification of the same decision: the real document with an earlier publication date
+NM_MOD_0 = NM_MOD_1.replace('NM20260044 05/18/2026', 'NM20260044 01/05/2026')
+NY_MOD_2 = read_document('NY20260002.2')
+TX_2022_MOD_1 = read_document('TX20220249.1')
+TX_2023_MOD_0 = read_document('TX20230249.0')
+
+
+def index_entry(decision_number, revision_number, document, drop_county=None):
+    """A search result as SAM.gov's active index gives it, describing the document's header."""
+    counties = [c for c in get_counties(decision_number[:2], document) if c != drop_county]
+    return {
+        'fullReferenceNumber': decision_number,
+        'revisionNumber': revision_number,
+        'modifiedDate': '2026-05-18T00:00:00-04:00',
+        'constructionTypes': [t.capitalize() for t in get_construction_types(document)],
+        'location': {'state': {'code': decision_number[:2], 'counties': [{'value': c} for c in counties]}},
+    }
+
+
+class FakeSam:
+    """Serves an index and documents the way SAM.gov's API does, and records what was asked for."""
+
+    def __init__(self, index, documents):
+        self.index = index
+        self.documents = documents
+        self.requests = []
+
+    def handle(self, request):
+        self.requests.append(request.url.path)
+        if request.url.path == '/api/prod/sgs/v1/search':
+            page = int(request.url.params['page'])
+            # Like SAM.gov, the empty page past the end reports a total of 0
+            results = self.index if page == 0 else []
+            return httpx.Response(200, json={'_embedded': {'results': results},
+                                             'page': {'totalElements': len(results)}})
+        match = re.fullmatch(r'/api/prod/wdol/v1/wd/([A-Z0-9]+)/([0-9]+)', request.url.path)
+        document = self.documents.get(f'{match[1]}.{match[2]}') if match else None
+        if document is None:
+            return httpx.Response(404)
+        return httpx.Response(200, json={'document': document, 'active': True})
+
+    def client(self):
+        return SamClient(httpx.Client(transport=httpx.MockTransport(self.handle)), interval=0, sleep=lambda _: None)
+
+    def document_requests(self):
+        return [path.removeprefix('/api/prod/wdol/v1/wd/') for path in self.requests if '/wd/' in path]
+
+
+def run(dataset_path, fake):
+    return refresh(dataset_path, fake.client(), log=lambda _: None)
+
+
+def read_records(dataset_path, state):
+    with gzip.open(dataset_path / 'records' / f'{state}.jsonl.gz') as records_file:
+        return [orjson.loads(line) for line in records_file]
+
+
+def read_json(path):
+    return orjson.loads(path.read_bytes())
+
+
+def record_files(dataset_path):
+    return {path.name: path.read_bytes() for path in sorted((dataset_path / 'records').iterdir())}
+
+
+@pytest.fixture
+def fake():
+    return FakeSam(
+        [index_entry('NM20260044', 1, NM_MOD_1), index_entry('NY20260002', 2, NY_MOD_2)],
+        {'NM20260044.0': NM_MOD_0, 'NM20260044.1': NM_MOD_1, 'NY20260002.2': NY_MOD_2},
+    )
+
+
+def test_first_run_fetches_everything_and_writes_valid_records(tmp_path, fake):
+    manifest = run(tmp_path, fake)
+    assert sorted(fake.document_requests()) == ['NM20260044/0', 'NM20260044/1', 'NY20260002/0',
+                                                'NY20260002/1', 'NY20260002/2']
+    assert (tmp_path / 'documents' / 'NY' / 'NY20260002.2.txt').read_text(newline='') == NY_MOD_2
+    for state in ('NM', 'NY'):
+        records = read_records(tmp_path, state)
+        for record in records:
+            WageDetermination(**record)
+        assert len(pyarrow.parquet.read_table(tmp_path / 'records' / f'{state}.parquet')) == len(records)
+        for key, entry in manifest['documents'].items():
+            if entry['state'] == state and entry['outcome'] == 'parsed':
+                count = sum(1 for r in records if f'{r["decision_number"]}.{r["modification_number"]}' == key)
+                assert count == entry['record_count'] > 0
+    assert read_json(tmp_path / 'manifest.json') == manifest
+    documents = manifest['documents']
+    assert documents['NY20260002.0']['outcome'] == documents['NY20260002.1']['outcome'] == 'missing'
+    assert documents['NY20260002.2']['verification'] == 'checked'
+    assert documents['NM20260044.0']['end_date'] == '2026-05-18'
+    assert {r['active'] for r in read_records(tmp_path, 'NM') if r['modification_number'] == 1} == {True}
+    changes = read_json(tmp_path / 'changes.json')
+    assert changes['changed']
+    assert changes['decisions_added'] == ['NM20260044', 'NY20260002']
+    assert changes['modifications_added'] == ['NM20260044.0', 'NM20260044.1', 'NY20260002.2']
+
+
+def test_second_run_with_nothing_new_changes_nothing(tmp_path, fake):
+    run(tmp_path, fake)
+    first = record_files(tmp_path)
+    fake.requests.clear()
+    run(tmp_path, fake)
+    # Only the index; modifications SAM.gov didn't have aren't asked for again unless they're the latest
+    assert fake.document_requests() == []
+    assert record_files(tmp_path) == first
+    assert not read_json(tmp_path / 'changes.json')['changed']
+    assert 'No changes.' in (tmp_path / 'changes.md').read_text()
+
+
+def test_new_modification_supersedes_the_previous_one(tmp_path):
+    fake = FakeSam([index_entry('NM20260044', 0, NM_MOD_0)], {'NM20260044.0': NM_MOD_0})
+    run(tmp_path, fake)
+    assert {(r['active'], r['effective']['end_date']) for r in read_records(tmp_path, 'NM')} == {(True, '9999-12-31')}
+    fake.index = [index_entry('NM20260044', 1, NM_MOD_1)]
+    fake.documents['NM20260044.1'] = NM_MOD_1
+    fake.requests.clear()
+    manifest = run(tmp_path, fake)
+    assert fake.document_requests() == ['NM20260044/1']
+    records = read_records(tmp_path, 'NM')
+    assert {(r['active'], r['effective']['end_date']) for r in records if r['modification_number'] == 0} == \
+        {(False, '2026-05-18')}
+    assert {r['active'] for r in records if r['modification_number'] == 1} == {True}
+    assert manifest['documents']['NM20260044.0']['active'] is False
+    changes = read_json(tmp_path / 'changes.json')
+    assert changes['modifications_added'] == ['NM20260044.1']
+    assert changes['records_superseded'] == ['NM20260044.0']
+    assert changes['records_changed'] == []
+    assert '## Modifications added (1)' in (tmp_path / 'changes.md').read_text()
+
+
+def test_a_document_that_fails_to_parse_is_recorded_and_the_run_completes(tmp_path, fake):
+    # The header with no rate blocks: a real document cut short
+    fake.documents['NM20260044.1'] = NM_MOD_1[:NM_MOD_1.index('Modification Number')]
+    manifest = run(tmp_path, fake)
+    entry = manifest['documents']['NM20260044.1']
+    assert entry['outcome'] == 'failed'
+    assert entry['error']['type'] == 'ValueError'
+    assert manifest['documents']['NY20260002.2']['outcome'] == 'parsed'
+    assert {r['modification_number'] for r in read_records(tmp_path, 'NM')} == {0}
+    failures = read_json(tmp_path / 'failures.json')
+    assert [(f['key'], f['outcome']) for f in failures['documents']] == [('NM20260044.1', 'failed')]
+    assert failures['newly_failed'] == ['NM20260044.1']
+
+
+def test_a_decision_that_leaves_the_index_stays_as_inactive(tmp_path):
+    fake = FakeSam([index_entry('TX20220249', 1, TX_2022_MOD_1), index_entry('TX20230249', 0, TX_2023_MOD_0)],
+                   {'TX20220249.1': TX_2022_MOD_1, 'TX20230249.0': TX_2023_MOD_0})
+    run(tmp_path, fake)
+    fake.index = [index_entry('TX20230249', 0, TX_2023_MOD_0)]
+    manifest = run(tmp_path, fake)
+    assert manifest['decisions']['TX20220249']['active'] is False
+    entry = manifest['documents']['TX20220249.1']
+    assert (entry['outcome'], entry['active']) == ('parsed', False)
+    # The last modification of a decision that left the index ends when next year's decision is published
+    assert entry['end_date'] == '2023-01-06'
+    records = [r for r in read_records(tmp_path, 'TX') if r['decision_number'] == 'TX20220249']
+    assert records and {(r['active'], r['effective']['end_date']) for r in records} == {(False, '2023-01-06')}
+    assert read_json(tmp_path / 'changes.json')['decisions_deactivated'] == ['TX20220249']
+
+
+def test_header_counties_that_differ_from_the_index_flag_the_document(tmp_path, fake):
+    fake.index[1] = index_entry('NY20260002', 2, NY_MOD_2, drop_county='Albany')
+    manifest = run(tmp_path, fake)
+    entry = manifest['documents']['NY20260002.2']
+    assert entry['verification'] == 'flagged'
+    assert entry['flags'] == [{'check': 'index-counties', 'only_in_document': ['ALBANY'], 'only_in_index': []}]
+    assert manifest['documents']['NM20260044.1']['verification'] == 'checked'
+    failures = read_json(tmp_path / 'failures.json')
+    assert [(f['key'], f['outcome']) for f in failures['documents']] == [('NY20260002.2', 'flagged')]
+
+
+def failure(key, message='Unrecognized rate: X'):
+    decision_number, modification_number = key.split('.')
+    return {'key': key, 'decision_number': decision_number, 'modification_number': int(modification_number),
+            'state': key[:2], 'outcome': 'failed', 'publication_date': '2026-05-18', 'active': True,
+            'source_url': f'https://sam.gov/api/prod/wdol/v1/wd/{decision_number}/{modification_number}',
+            'document': f'documents/{key[:2]}/{key}.txt', 'error': {'type': 'ValueError', 'message': message}}
+
+
+def test_issues_group_by_decision_and_error_and_do_not_duplicate_open_ones():
+    failures = {'newly_failed': ['IN20260003.3'], 'documents': [
+        failure('IN20260003.2'), failure('IN20260003.3'), failure('WY20260003.1', 'Other'),
+        {**failure('NY20260002.2'), 'outcome': 'flagged', 'flags': [{'check': 'index-counties'}]},
+    ]}
+    issues = get_issues(failures, threshold=25)
+    assert [issue['title'] for issue in issues] == ['IN20260003 fails to parse: ValueError: Unrecognized rate: X',
+                                                    'WY20260003 fails to parse: ValueError: Other']
+    assert '`IN20260003.2`' in issues[0]['body'] and '`IN20260003.3`' in issues[0]['body']
+    assert [action for action, _, _ in plan_actions(issues, [])] == ['create', 'create']
+    # The same issue already open, as GitHub returns it: nothing to do
+    open_issues = [{'number': 7, 'title': issues[0]['title'], 'body': issues[0]['body'].replace('\n', '\r\n')}]
+    assert [(action, number) for action, number, _ in plan_actions(issues, open_issues)] == [('create', None)]
+    # A new modification failing the same way updates the open issue instead of filing another
+    failures['documents'].append(failure('IN20260003.4'))
+    assert [(action, number) for action, number, _ in plan_actions(get_issues(failures, 25), open_issues)] == \
+        [('update', 7), ('create', None)]
+
+
+def test_many_new_failures_file_one_format_changed_issue():
+    keys = [f'CA2026{n:04}.1' for n in range(30)]
+    issues = get_issues({'newly_failed': keys, 'documents': [failure(key) for key in keys]}, threshold=25)
+    assert len(issues) == 1
+    assert issues[0]['title'] == 'Document format changed? 30 documents newly fail to parse'
+
+
+def test_server_errors_are_retried_and_an_unreachable_index_stops_the_run(tmp_path, fake):
+    handle = fake.handle
+    attempts = []
+
+    def flaky(request):
+        attempts.append(request.url.path)
+        return httpx.Response(503) if len(attempts) % 2 else handle(request)
+
+    client = SamClient(httpx.Client(transport=httpx.MockTransport(flaky)), interval=0, sleep=lambda _: None)
+    manifest = refresh(tmp_path, client, log=lambda _: None)
+    assert manifest['documents']['NY20260002.2']['outcome'] == 'parsed'
+    down = SamClient(httpx.Client(transport=httpx.MockTransport(lambda _: httpx.Response(503))), interval=0,
+                     sleep=lambda _: None)
+    with pytest.raises(SamError):
+        refresh(tmp_path / 'down', down, log=lambda _: None)
+    assert not (tmp_path / 'down' / 'manifest.json').exists()

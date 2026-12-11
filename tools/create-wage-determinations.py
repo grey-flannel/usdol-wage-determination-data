@@ -6,6 +6,7 @@ import cachier
 import httpx
 
 from build_records import create_wage_determinations, dump_wage_determination_records, serialize_wage_determinations
+from dataset import next_year_decision_number
 from parse_document import get_publication_date
 
 
@@ -75,9 +76,7 @@ def get_superseding_record(decision_number, modification_number):
     superseding_record = get_wage_determination_record(decision_number, modification_number + 1)
     if superseding_record:
         return superseding_record
-    next_year = int(decision_number[2:6]) + 1
-    next_decision_number = f'{decision_number[0:2]}{next_year}{decision_number[6:]}'
-    superseding_record = get_wage_determination_record(next_decision_number, 0)
+    superseding_record = get_wage_determination_record(next_year_decision_number(decision_number), 0)
     return superseding_record
 
 

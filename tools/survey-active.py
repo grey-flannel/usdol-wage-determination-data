@@ -6,7 +6,6 @@ Usage: survey-active.py download | parse
 import collections
 import os
 import sys
-import time
 
 import httpx
 import orjson
@@ -14,39 +13,14 @@ import orjson
 from build_records import create_wage_determinations, dump_wage_determination_records
 from build_records import serialize_wage_determinations
 from parse_document import is_flat_layout
+from sam_client import SamClient, SamError
 
 
 survey_path = os.path.join('data', 'survey')
 index_filename = os.path.join(survey_path, 'index.json')
 results_filename = os.path.join(survey_path, 'results.jsonl')
-request_interval = 0.25
 
-http_client = httpx.Client(timeout=60.0)
-
-
-def get_json(url, params=None):
-    for attempt in range(6):
-        try:
-            response = http_client.get(url, params=params)
-            if response.status_code == 200:
-                return response.json()
-            print(f'HTTP {response.status_code} from {url}')
-        except (httpx.HTTPError, ValueError) as error:
-            print(f'ERROR from {url}: {error}')
-        time.sleep(10.0 * 2 ** attempt)
-    return None
-
-
-def get_active_index():
-    records = []
-    params = {'index': 'dbra', 'is_active': 'true', 'page': 0, 'size': 1000, 'sort': 'title'}
-    while True:
-        body = get_json('https://sam.gov/api/prod/sgs/v1/search', params)
-        page = (body or {}).get('_embedded', {}).get('results', [])
-        if not page:
-            return records
-        records.extend(page)
-        params['page'] += 1
+sam_client = SamClient(httpx.Client(timeout=60.0))
 
 
 def get_document_filename(record):
@@ -57,7 +31,7 @@ def get_document_filename(record):
 
 def download():
     os.makedirs(survey_path, exist_ok=True)
-    records = get_active_index()
+    records = sam_client.get_active_index()
     with open(index_filename, 'wb') as index_file:
         index_file.write(orjson.dumps(records))
     print(f'Indexed {len(records)} active decisions')
@@ -67,17 +41,20 @@ def download():
         if os.path.isfile(document_filename):
             continue
         decision_number = record['fullReferenceNumber'].upper()
-        body = get_json(f'https://sam.gov/api/prod/wdol/v1/wd/{decision_number}/{record["revisionNumber"]}')
-        if not body or not body.get('document'):
+        try:
+            document = sam_client.get_document(decision_number, record['revisionNumber'])
+        except SamError as error:
+            print(f'ERROR {error}')
+            document = None
+        if document is None:
             print(f'MISSING {decision_number}.{record["revisionNumber"]}')
             missing += 1
             continue
         os.makedirs(os.path.dirname(document_filename), exist_ok=True)
         with open(document_filename, 'w') as document_file:
-            document_file.write(body['document'])
+            document_file.write(document)
         if count % 100 == 0:
             print(f'Downloaded {count} of {len(records)}')
-        time.sleep(request_interval)
     print(f'Done, {missing} documents missing')
 
 

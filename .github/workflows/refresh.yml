@@ -1,0 +1,64 @@
+name: refresh
+
+on:
+  schedule:
+    - cron: '17 9 * * *'  # daily; GitHub disables schedules in a repository with no activity for 60 days
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+# Each run builds on the release the last one published, so two must never overlap
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DATASET: data/dataset
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2  # setup-uv publishes no floating major tag
+      - run: uv sync --locked
+
+      - name: Restore the data set from the latest data release
+        run: |
+          mkdir -p "$DATASET"
+          tag=$(gh release list --exclude-drafts --limit 1000 --json tagName,createdAt \
+            --jq '[.[] | select(.tagName | startswith("data-"))] | sort_by(.createdAt) | last | .tagName // empty')
+          if [ -z "$tag" ]; then
+            echo "No data release yet, so this run fetches everything"
+            exit 0
+          fi
+          echo "Restoring from $tag"
+          gh release download "$tag" --pattern manifest.json --pattern documents.tar.gz --dir "$DATASET"
+          tar -xzf "$DATASET/documents.tar.gz" -C "$DATASET"
+          rm "$DATASET/documents.tar.gz"
+
+      - name: Refresh
+        run: uv run tools/refresh.py "$DATASET"
+
+      - name: Publish a release if anything changed
+        run: |
+          if [ "$(jq .changed "$DATASET/changes.json")" != true ]; then
+            echo "Nothing changed, so no release"
+            exit 0
+          fi
+          tag="data-$(date -u +%F)"
+          count=1
+          while gh release view "$tag" > /dev/null 2>&1; do
+            count=$((count + 1))
+            tag="data-$(date -u +%F)-$count"
+          done
+          tar -czf documents.tar.gz -C "$DATASET" documents
+          gh release create "$tag" --title "$tag" --target "$GITHUB_SHA" --notes-file "$DATASET/changes.md" \
+            "$DATASET/manifest.json" "$DATASET/changes.json" "$DATASET/failures.json" documents.tar.gz \
+            "$DATASET"/records/*
+
+      - name: File or update issues for documents that fail to parse
+        run: uv run tools/file_issues.py "$DATASET/failures.json"

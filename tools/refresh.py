@@ -1,0 +1,350 @@
+"""Bring a data set directory up to date with SAM.gov: fetch new modifications, parse everything, check, write.
+
+Usage: refresh.py [DATASET] [--max-fetch N] [--offline-index INDEX_JSON]
+
+DATASET defaults to data/dataset. --offline-index reads the active index from a saved file (a JSON list of search
+results, as survey-active.py writes) and fetches nothing. Exits 0 when the run completes, whatever the documents
+did; nonzero only when the run itself breaks.
+"""
+
+import argparse
+import datetime
+import decimal
+import gzip
+import hashlib
+import importlib.metadata
+import pathlib
+import subprocess  # noqa: S404 - only to read the parser's git commit
+import sys
+
+import httpx
+import orjson
+import pyarrow
+import pyarrow.parquet
+
+from build_records import FIELD_NAMES, create_wage_determinations, serialize_wage_determinations
+from dataset import check_document, compare_manifests, describe_changes, document_key, get_end_dates
+from dataset import split_document_key
+from parse_document import get_publication_date
+from sam_client import DOCUMENT_URL, SamClient, SamError
+
+
+DEFAULT_DATASET = pathlib.Path('data', 'dataset')
+# Give up fetching for this run after this many documents in a row fail every retry: SAM.gov is down
+MAX_CONSECUTIVE_FETCH_ERRORS = 5
+
+PARQUET_TYPES = {
+    'modification_number': pyarrow.int32(),
+    'publication_date': pyarrow.date32(),
+    'effective.start_date': pyarrow.date32(),
+    'effective.end_date': pyarrow.date32(),
+    'active': pyarrow.bool_(),
+    'location.zone.center.latitude': pyarrow.float64(),
+    'location.zone.center.longitude': pyarrow.float64(),
+    'location.zone.radius_min': pyarrow.float64(),
+    'location.zone.radius_max': pyarrow.float64(),
+    'survey_date': pyarrow.date32(),
+    # Precision and scale follow the model's max_digits and decimal_places
+    'wage.rate': pyarrow.decimal128(6, 3),
+    'wage.fringe.fixed': pyarrow.decimal128(7, 4),
+    'wage.fringe.percentage': pyarrow.decimal128(4, 3),
+    'wage.fringe.holidays': pyarrow.list_(pyarrow.string()),
+}
+PARQUET_SCHEMA = pyarrow.schema([(name.replace('.', '_'), PARQUET_TYPES.get(name, pyarrow.string()))
+                                 for name in FIELD_NAMES])
+
+
+def sha256(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def get_parser_commit():
+    tools_path = pathlib.Path(__file__).parent
+    try:
+        result = subprocess.run(['git', '-C', str(tools_path), 'describe', '--always', '--dirty', '--abbrev=40'],  # noqa: S603, S607
+                                capture_output=True, text=True, check=True)
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return result.stdout.strip()
+
+
+def read_json(path, default):
+    try:
+        return orjson.loads(path.read_bytes())
+    except FileNotFoundError:
+        return default
+
+
+def write_json(path, value):
+    path.write_bytes(orjson.dumps(value, option=orjson.OPT_INDENT_2 | orjson.OPT_SORT_KEYS) + b'\n')
+
+
+def document_path(dataset_path, key):
+    return dataset_path / 'documents' / key[:2] / f'{key}.txt'
+
+
+def list_documents(dataset_path):
+    return {path.stem for path in (dataset_path / 'documents').glob('*/*.txt')}
+
+
+def get_decisions(previous_decisions, index, document_keys):
+    """Every decision the data set knows of, with what the index last said about it."""
+    decisions = {number: {**entry, 'active': False} for number, entry in previous_decisions.items()}
+    for key in document_keys:
+        decision_number, modification_number = split_document_key(key)
+        entry = decisions.setdefault(decision_number, {'active': False, 'revision_number': modification_number})
+        entry['revision_number'] = max(entry['revision_number'], modification_number)
+    for index_entry in index.values():
+        decisions[index_entry['fullReferenceNumber'].upper()] = {
+            'active': True,
+            'revision_number': index_entry['revisionNumber'],
+            'modified_date': index_entry.get('modifiedDate'),
+            'construction_types': index_entry.get('constructionTypes', []),
+            'counties': [county['value'] for county in index_entry['location']['state'].get('counties', [])],
+        }
+    return dict(sorted(decisions.items()))
+
+
+def get_wanted_documents(decisions, document_keys, previous_documents):
+    """Documents to fetch: every modification of every active decision not already held, latest first.
+
+    A modification SAM.gov said it doesn't have is asked for again only while it's the latest one, in case the
+    index got ahead of the document.
+    """
+    wanted = []
+    for decision_number, entry in decisions.items():
+        if not entry['active']:
+            continue
+        for modification_number in range(entry['revision_number'] + 1):
+            key = document_key(decision_number, modification_number)
+            if key in document_keys:
+                continue
+            latest = modification_number == entry['revision_number']
+            if not latest and previous_documents.get(key, {}).get('outcome') == 'missing':
+                continue
+            wanted.append((not latest, key))
+    return [key for _, key in sorted(wanted)]
+
+
+def fetch_documents(dataset_path, sam_client, wanted, log):
+    """Fetch what's wanted, write each document, and return the keys SAM.gov doesn't have and the fetch errors."""
+    missing, errors = [], []
+    consecutive_errors = 0
+    for count, key in enumerate(wanted, start=1):
+        decision_number, modification_number = split_document_key(key)
+        try:
+            document = sam_client.get_document(decision_number, modification_number)
+        except SamError as error:
+            log(f'Fetch failed for {key}: {error}')
+            errors.append(key)
+            consecutive_errors += 1
+            if consecutive_errors >= MAX_CONSECUTIVE_FETCH_ERRORS:
+                log(f'Stopping fetches after {consecutive_errors} failures in a row')
+                break
+            continue
+        consecutive_errors = 0
+        if document is None:
+            missing.append(key)
+            continue
+        path = document_path(dataset_path, key)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with open(path, 'w', newline='') as document_file:  # Keep the text exactly as served
+            document_file.write(document)
+        if count % 100 == 0:
+            log(f'Fetched {count} of {len(wanted)}')
+    return missing, errors
+
+
+def get_field(record, name):
+    value = record
+    for part in name.split('.'):
+        if value is None:
+            return None
+        value = value.get(part)
+    return value
+
+
+def to_parquet_value(name, value):
+    if value is None:
+        return None
+    column_type = PARQUET_TYPES.get(name)
+    if column_type == pyarrow.date32():
+        return datetime.date.fromisoformat(value)
+    if isinstance(column_type, pyarrow.Decimal128Type):
+        return decimal.Decimal(value)
+    return value
+
+
+def write_records(records_path, state, records):
+    """Write one state's records as gzipped JSON Lines (canonical) and Parquet (flattened, for analysis)."""
+    lines = b''.join(orjson.dumps(record) + b'\n' for record in records)
+    with open(records_path / f'{state}.jsonl.gz', 'wb') as records_file:
+        # A fixed mtime and no file name keep unchanged data byte-identical from run to run
+        with gzip.GzipFile(filename='', mode='wb', fileobj=records_file, mtime=0) as gzip_file:
+            gzip_file.write(lines)
+    columns = {name.replace('.', '_'): [to_parquet_value(name, get_field(record, name)) for record in records]
+               for name in FIELD_NAMES}
+    table = pyarrow.Table.from_pydict(columns, schema=PARQUET_SCHEMA)
+    pyarrow.parquet.write_table(table, records_path / f'{state}.parquet', compression='zstd')
+
+
+def parse_document_entry(key, text, active, end_date, index_entry):
+    """Parse one document into its records and manifest entry."""
+    decision_number, modification_number = split_document_key(key)
+    entry = {'decision_number': decision_number, 'modification_number': modification_number, 'state': key[:2],
+             'source_sha256': sha256(text.encode()), 'active': active, 'end_date': end_date}
+    try:
+        entry['publication_date'] = get_publication_date(text)
+    except (TypeError, ValueError):
+        entry['publication_date'] = None
+    try:
+        records = serialize_wage_determinations(
+            create_wage_determinations(decision_number, modification_number, active, text, end_date))
+    except Exception as error:  # noqa: BLE001 - any parse error is an outcome to record, not a crash
+        entry.update(outcome='failed', error={'type': type(error).__name__, 'message': str(error)[:1000]},
+                     record_count=0, records_sha256=None, flags=[], verification=None)
+        return entry, []
+    flags = check_document(key[:2], text, records, index_entry)
+    entry.update(outcome='parsed', error=None, record_count=len(records),
+                 records_sha256=sha256(b''.join(orjson.dumps(record) + b'\n' for record in records)),
+                 flags=flags, verification='flagged' if flags else 'checked')
+    return entry, records
+
+
+def read_document(dataset_path, key):
+    # Universal newlines, as the other tools read documents, so records match theirs
+    with open(document_path(dataset_path, key)) as document_file:
+        return document_file.read()
+
+
+def get_failures(documents, changes, generated):
+    failures = []
+    for key, entry in documents.items():
+        if entry['outcome'] == 'parsed' and not entry['flags']:
+            continue
+        if entry['outcome'] == 'missing':
+            continue
+        failure = {'key': key, 'decision_number': entry['decision_number'],
+                   'modification_number': entry['modification_number'], 'state': entry['state'],
+                   'outcome': 'failed' if entry['outcome'] == 'failed' else 'flagged',
+                   'publication_date': entry['publication_date'], 'active': entry['active'],
+                   'source_url': DOCUMENT_URL.format(decision_number=entry['decision_number'],
+                                                     modification_number=entry['modification_number']),
+                   'document': f'documents/{entry["state"]}/{key}.txt'}
+        if entry['outcome'] == 'failed':
+            failure['error'] = entry['error']
+        else:
+            failure['flags'] = entry['flags']
+        failures.append(failure)
+    return {'generated': generated, 'newly_failed': changes['newly_failed'], 'documents': failures}
+
+
+def refresh(dataset_path, sam_client=None, index=None, max_fetch=None, now=None, log=print):
+    """Run the pipeline over a data set directory and return the new manifest.
+
+    Pass a SamClient to fetch the index and documents, or an index (list of search results) to work offline.
+    """
+    dataset_path = pathlib.Path(dataset_path)
+    generated = (now or datetime.datetime.now(datetime.UTC)).isoformat(timespec='seconds')
+    previous = read_json(dataset_path / 'manifest.json', {})
+    previous_documents = previous.get('documents', {})
+    if index is None:
+        index = sam_client.get_active_index()
+        log(f'Indexed {len(index)} active decisions')
+    index = {entry['fullReferenceNumber'].upper(): entry for entry in index}
+
+    document_keys = list_documents(dataset_path)
+    decisions = get_decisions(previous.get('decisions', {}), index, document_keys)
+    wanted = get_wanted_documents(decisions, document_keys, previous_documents)
+    missing, fetch_errors = [], []
+    if sam_client is not None and wanted:
+        to_fetch = wanted if max_fetch is None else wanted[:max_fetch]
+        log(f'Fetching {len(to_fetch)} of {len(wanted)} documents not yet held')
+        missing, fetch_errors = fetch_documents(dataset_path, sam_client, to_fetch, log)
+        document_keys = list_documents(dataset_path)
+    not_fetched = len(wanted) - len(document_keys.intersection(wanted)) - len(missing)
+
+    publication_dates = {}
+    for key in document_keys:
+        try:
+            publication_dates[split_document_key(key)] = get_publication_date(read_document(dataset_path, key))
+        except (TypeError, ValueError):
+            pass
+    active_decisions = {number for number, entry in decisions.items() if entry['active']}
+    end_dates = get_end_dates(publication_dates, active_decisions)
+
+    documents = {}
+    records_path = dataset_path / 'records'
+    records_path.mkdir(parents=True, exist_ok=True)
+    keys_by_state, states_written = {}, set()
+    for key in document_keys:
+        keys_by_state.setdefault(key[:2], []).append(key)
+    for state, keys in sorted(keys_by_state.items()):
+        state_records = []
+        for key in sorted(keys, key=split_document_key):
+            decision_number, modification_number = split_document_key(key)
+            latest = decisions[decision_number]['active'] and \
+                modification_number == decisions[decision_number]['revision_number']
+            entry, records = parse_document_entry(key, read_document(dataset_path, key), latest,
+                                                  end_dates.get((decision_number, modification_number)),
+                                                  index.get(decision_number) if latest else None)
+            documents[key] = entry
+            state_records.extend(records)
+        if state_records:
+            write_records(records_path, state, state_records)
+            states_written.add(state)
+    for path in records_path.iterdir():
+        if path.name.split('.')[0] not in states_written:
+            path.unlink()
+
+    # A modification SAM.gov lacks stays recorded as missing until it turns up
+    for key in missing + [k for k, e in previous_documents.items() if e['outcome'] == 'missing']:
+        if key not in documents:
+            decision_number, modification_number = split_document_key(key)
+            documents[key] = {'decision_number': decision_number, 'modification_number': modification_number,
+                              'state': key[:2], 'outcome': 'missing'}
+
+    manifest = {
+        'generated': generated,
+        'model_version': importlib.metadata.version('usdol-wage-determination-model'),
+        'parser_commit': get_parser_commit(),
+        'decisions': decisions,
+        'documents': dict(sorted(documents.items(), key=lambda item: split_document_key(item[0]))),
+    }
+    changes = compare_manifests(previous, manifest)
+    write_json(dataset_path / 'manifest.json', manifest)
+    write_json(dataset_path / 'changes.json', {'generated': generated, 'changed': any(changes.values()),
+                                               'fetch_errors': fetch_errors, **changes})
+    (dataset_path / 'changes.md').write_text(describe_changes(changes, generated))
+    write_json(dataset_path / 'failures.json', get_failures(manifest['documents'], changes, generated))
+
+    outcomes = [entry['outcome'] for entry in documents.values()]
+    flagged = sum(1 for entry in documents.values() if entry.get('verification') == 'flagged')
+    log(f'{outcomes.count("parsed")} parsed ({flagged} flagged), {outcomes.count("failed")} failed, '
+        f'{outcomes.count("missing")} missing on SAM.gov, {not_fetched} not fetched, {len(fetch_errors)} fetch errors; '
+        f'{sum(entry.get("record_count", 0) for entry in documents.values())} records')
+    return manifest
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    parser.add_argument('dataset', nargs='?', default=DEFAULT_DATASET, type=pathlib.Path)
+    parser.add_argument('--max-fetch', type=int, help='fetch at most this many documents this run')
+    parser.add_argument('--offline-index', type=pathlib.Path,
+                        help='read the active index from this file, fetch nothing')
+    arguments = parser.parse_args()
+    arguments.dataset.mkdir(parents=True, exist_ok=True)
+    try:
+        if arguments.offline_index:
+            refresh(arguments.dataset, index=orjson.loads(arguments.offline_index.read_bytes()))
+        else:
+            with httpx.Client(timeout=60.0) as http_client:
+                refresh(arguments.dataset, SamClient(http_client), max_fetch=arguments.max_fetch)
+    except (SamError, OSError) as error:
+        print(f'Refresh failed: {error}', file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

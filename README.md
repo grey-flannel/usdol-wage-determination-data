@@ -5,7 +5,9 @@ Davis-Bacon prevailing wage determination records. The tools scrape determinatio
 documents from [SAM.gov](https://sam.gov), parse the fixed-width text, and write one
 JSON record per construction type, county and job, shaped by the
 [usdol-wage-determination-model](https://github.com/grey-flannel/usdol-wage-determination-model)
-package. Only a hand-picked set of decisions is published so far.
+package. A daily job publishes every modification of every active decision as a GitHub
+release (see Refresh Pipeline), and a hand-checked set of decisions is kept in the
+repository as a regression baseline.
 
 ## Prerequisites
 
@@ -22,7 +24,89 @@ uv sync
 Note that every script must be run from the repository root, because paths such as
 `data/documents` are relative to the current directory.
 
-## Pipeline
+## Refresh Pipeline
+
+`tools/refresh.py` keeps a data set directory in step with SAM.gov. Each run:
+
+1. Loads the previous `manifest.json` and documents from the directory, if any.
+2. Fetches the index of active decisions from the SAM.gov search API. If the index can't
+   be fetched in full, the run stops with a nonzero exit code.
+3. Fetches every modification, 0 through the latest, of every active decision that isn't
+   already held, latest modifications first, at about four requests a second with retries.
+   A modification SAM.gov doesn't have is recorded as missing and only asked for again
+   while it is the latest one.
+4. Parses every document held, not just new ones, so a parser fix reaches the whole data
+   set. `active` is true only for the latest modification of a decision still in the
+   index. A modification's effective end date is the publication date of the next
+   modification held; for the last modification of a decision that has left the index it
+   is the publication date of modification 0 of next year's decision, if held. Decisions
+   that leave the index stay in the data set as inactive.
+5. Runs structural checks on each parsed document (see below) and writes the outputs. A
+   document that fails to parse is recorded and the run carries on; the exit code is 0
+   unless the run itself broke.
+
+```bash
+uv run tools/refresh.py                       # data/dataset/
+uv run tools/refresh.py some/dir --max-fetch 500
+uv run tools/refresh.py --offline-index data/survey/index.json   # saved index, fetches nothing
+```
+
+A first run on an empty directory fetches about 11,000 documents, which takes about an hour.
+Parsing the 4,234 latest modifications takes about 35 seconds.
+
+The data set directory holds:
+
+- `documents/<STATE>/<decision>.<mod>.txt`: the source text of every modification, as
+  SAM.gov served it, kept as provenance.
+- `manifest.json`: per decision, what the index last said about it; per modification, the
+  outcome (`parsed`, `failed` with the error, or `missing`), the source SHA-256, publication
+  date, `active`, end date, record count, a SHA-256 of its records, the check flags and the
+  verification status. Also the run time, model version and parser commit.
+- `records/<STATE>.jsonl.gz`: the records, one JSON object per line, each valid against the
+  model, in decision and modification order. Unchanged data gives byte-identical files.
+- `records/<STATE>.parquet`: the same rows flattened into the columns `write-to-csv.py`
+  uses (dots become underscores), with dates, decimals and the holiday list typed.
+- `changes.json` and `changes.md`: what this run changed against the previous manifest:
+  decisions added or gone from the index, modifications added or missing, documents whose
+  records changed with the parser or model, documents whose `active` flag or end date
+  changed, and documents that newly fail, parse, or are flagged or cleared.
+- `failures.json`: every document that fails or is flagged, with the error or flags and its
+  source URL.
+
+A parsed document with no flags is `checked`; with any, `flagged`. Records are published
+either way, and the status is only in the manifest. The checks are:
+
+- `index-counties` and `index-construction-types`: the header's counties (compared without
+  case, periods or `Saint` spelled out, and with the index's `*` independent cities named
+  as the parser names them) and construction types match the index. Only the latest
+  modification is compared, since the index describes only that one.
+- `classification-rate-text`: no classification holds the text of a rate line (a dotted
+  leader, or a rate followed by a fringe), which would mean a row swallowed the next. Other
+  dollar amounts are expected: premium schedules without a heading stay in the
+  classification, and some classifications name contract values.
+- `classification-length`: no classification is longer than 3,000 characters.
+- `county-without-records` and `construction-type-without-records`: every header county
+  (other than one a header line excludes outright) and construction type has a record.
+
+`.github/workflows/refresh.yml` runs the refresh daily and on demand. It restores the data
+set from the manifest and `documents.tar.gz` of the latest release tagged `data-*`, runs
+`refresh.py`, and when `changes.json` shows a change publishes a release tagged
+`data-YYYY-MM-DD` (with `-2`, `-3` and so on for further runs that day) holding the record
+files, the manifest, `changes.json`, `failures.json` and the documents archive, with
+`changes.md` as the notes. It then runs `file_issues.py`, which files or updates one issue
+labelled `parse-failure` per decision and error, matched to open issues by a hidden marker
+so none is duplicated. More than 25 newly failing documents in one run get a single "format
+changed" issue instead. Flagged documents get no issues. Preview what it would do with:
+
+```bash
+uv run tools/file_issues.py data/dataset/failures.json --dry-run
+```
+
+The workflow uses only the built-in `GITHUB_TOKEN`. GitHub disables scheduled workflows in
+a repository with no activity for 60 days; re-enable it from the Actions tab if that
+happens.
+
+## Manual Pipeline
 
 1. Fetch: `create-wage-determinations.py` takes decision numbers and walks modification
    numbers 0, 1, 2 and so on, requesting each from the SAM.gov API until one is missing.

@@ -5,35 +5,11 @@ import orjson
 
 from usdol_wage_determination_model import WageDetermination
 
+from build_records import FIELD_NAMES
+
 
 input_filename = sys.argv[1]
 output_filename = sys.argv[2]
-
-
-field_names = (
-    'decision_number',
-    'modification_number',
-    'publication_date',
-    'effective.start_date',
-    'effective.end_date',
-    'active',
-    'construction_type',
-    'location.state',
-    'location.county',
-    'location.zone.center.latitude',
-    'location.zone.center.longitude',
-    'location.zone.radius_min',
-    'location.zone.radius_max',
-    'survey_date',
-    'job.classification',
-    'job.subclassification',
-    'wage.currency',
-    'wage.rate',
-    'wage.fringe.fixed',
-    'wage.fringe.percentage',
-    'wage.fringe.holidays',
-    'notes',
-)
 
 
 with open(input_filename) as input_file:
@@ -46,7 +22,7 @@ wage_determination_rows = [w.model_dump_tuple() for w in wage_determinations]
 
 with open(output_filename, 'w') as output_file:
     writer = csv.writer(output_file)
-    writer.writerow(field_names)
+    writer.writerow(FIELD_NAMES)
     writer.writerows(wage_determination_rows)
 
 
