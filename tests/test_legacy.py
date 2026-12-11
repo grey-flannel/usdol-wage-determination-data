@@ -873,3 +873,96 @@ CONSTRUCTION)
         ('Orange', 'Town of Tuxedo', '47.44'),
         ('Ulster', None, '46.45'),
     ]
+
+
+# Holidays
+
+
+def test_inaugural_day_is_inauguration_day():
+    # DC20260001.2
+    rows = parse_rows('DC', 'District of Columbia', '''
+ ENGI0077-001 05/01/2025
+
+                                  Rates          Fringes
+
+Power equipment operators:   
+(HEAVY AND HIGHWAY   
+CONSTRUCTION)  
+     GROUP 1.....................$ 45.76          13.27+a
+     GROUP 2.....................$ 43.44          13.27+a
+     GROUP 3.....................$ 40.73          13.27+a
+     GROUP 4.....................$ 36.31          13.27+a
+     GROUP 5.....................$ 31.09          13.27+a
+     GROUP 6.....................$ 28.39          13.27+a
+     GROUP 7.....................$ 47.18          13.27+a
+
+POWER EQUIPMENT OPERATORS CLASSIFICATIONS 
+
+  GROUP 1: Tower Cranes and Cranes 100 ton and over.
+
+  GROUP 2: 35 ton cranes & above, derricks, concrete boom pump,
+  drill rigs (+50,000 lbs torque), mole, mechanic.
+
+  GROUP 3: Cranes, hoists, drill rigs (under 50,000 lbs
+  torque), tie back machines, paving mixers, tunnel shovels,
+  batch plants, shields, tunnel mining machines, draglines,
+  mucking machines, graders in tunnels, pile driving engines,
+  welder, horizontal directional drill operator, Tug boats.
+
+  GROUP 4: Front end loaders, boom trucks, backhoes,
+  excavators, gradalls, power driven wheel scoops & scrapers,
+  blade graders, motor graders, bulldozers, trenching
+  machines,  ballast regulator,hoe ram, locomotive (standard,
+  narrow gauge, tuggers).
+
+  GROUP 5: Boilers (skelton), asphalt  spreaders, bullfloat
+  finishing machines, concrete finishing machines, concrete
+  spreaders,concrete mixer, concrete pump, well points,
+  hydraulic pumps, elevators, freeze uniits, tunnel motorman
+  or dinky operator, conveyors,  grout pump, fireman, ultra
+  high pressure water jet cutting tool system
+  operator/mechanic, horizontal directional drill locator,
+  skid steers (fine grading), High lifts (lull type lifts).
+
+  GROUP 6: Fork lifts, ditch witch, bobcat, skid steer, space
+  heaters, sweepers, assistant engineers, oilers, service
+  unit equipment, roller.
+
+GROUP 7: Master mechanic.
+
+  a. PAID HOLIDAYS: New Years Day, Inaugural Day, Decoration
+  Day, Independence Day, Labor Day, Martin Luther King's
+  Birthday, Veterans' Day, Thanksgiving Day, Friday after
+  Thanksgiving and Christmas Day.
+
+''')
+    assert rows[0].wage['fringe']['holidays'] == ["New Year's Day", 'Martin Luther King Jr. Day', 'Inauguration Day',
+                                                  'Memorial Day', 'Independence Day', 'Labor Day', 'Veterans Day',
+                                                  'Thanksgiving Day', 'Day After Thanksgiving', 'Christmas Day']
+
+
+def test_victory_day():
+    # RI20260002.1
+    rows = parse_rows('RI', 'Bristol, Kent, Providence and Washington', '''
+ ENGI0057-004 12/01/2021
+
+                                  Rates          Fringes
+
+Power Equipment Operator  
+     Grader and Roller...........$ 39.90          28.25+a
+     Paver.......................$ 40.82          28.25+a
+
+  a. FOOTNOTES: Any employee who works 3 days in the week in
+  which a holiday falls shall be paid for the holiday.
+
+  a. PAID HOLIDAYS: New Year's Day, President's Day, Memorial
+  Day, July Fourth, Victory Day, Labor Day, Columbus Day,
+  Veterans Day, Thanksgiving Day & Christmas Day.
+
+Hazmat work: $2.00 per hour additional.
+Tunnel/Shaft work: $5.00 per hour additional.
+
+''')
+    assert rows[0].wage['fringe']['holidays'] == ["New Year's Day", "Washington's Birthday", 'Memorial Day',
+                                                  'Independence Day', 'Victory Day', 'Labor Day', 'Columbus Day',
+                                                  'Veterans Day', 'Thanksgiving Day', 'Christmas Day']

@@ -455,7 +455,7 @@ HOLIDAYS IS CHANGED BY LAW..........................$ 38.00                  26.
 
 
 def test_comma_possessive_holiday():
-    # MA20260008.2, the end of a crane premium list. PATRIOT'S DAY has no model value, so it is only in the notes.
+    # MA20260008.2, the end of a crane premium list
     rows = parse_rows('MA', 'Suffolk', '''
  ENGI0004-009 06/01/2025
                                                      Rates                  Fringes
@@ -468,10 +468,83 @@ CHRISTMAS DAY.......................................$ 57.83                  33.
 ----------------------------------------------------------------
 ''')
     assert rows[0].job['classification'] == '+11.29 OVER 350 FT. +13.14'
-    assert "PATRIOT'S DAY" in rows[0].notes
-    assert rows[0].wage['fringe']['holidays'] == ["New Year's Day", "Washington's Birthday", 'Memorial Day',
-                                                  'Independence Day', 'Labor Day', 'Columbus Day', 'Veterans Day',
-                                                  'Thanksgiving Day', 'Christmas Day']
+    assert rows[0].wage['fringe']['holidays'] == ["New Year's Day", "Washington's Birthday", "Patriots' Day",
+                                                  'Memorial Day', 'Independence Day', 'Labor Day', 'Columbus Day',
+                                                  'Veterans Day', 'Thanksgiving Day', 'Christmas Day']
+
+
+def test_floating_day_is_a_floating_holiday():
+    # OH20260001.1
+    rows = parse_rows('OH', 'Adams', '''
+ PAIN0639-001 05/01/2011
+                                                     Rates                  Fringes
+SIGN PAINTER & ERECTOR   FOOTNOTES: A. 7 PAID 
+HOLIDAYS: NEW YEAR'S DAY; MEMORIAL DAY; JULY 4TH; 
+LABOR DAY; THANKSGIVING DAY; CHRISTMAS DAY & 1 
+FLOATING DAY    B. VACATION PAY: AFTER 1 YEAR'S 
+SERVICE - 5 DAYS' PAID VACATION; AFTER 2, BUT LESS 
+THAN 10 YEARS' SERVICE - 10 DAYS' PAID VACATION; 
+AFTER 10, BUT LESS THAN 20 YEARS' SERVICE - 15 
+DAYS' PAID VACATION; AFTER 20 YEARS' SERVICE - 20 
+DAYS' PAID VACATION   C. FUNERAL LEAVE UP TO 3 DAYS 
+MAXIMUM PAID LEAVE FOR DEATH OF MOTHER, FATHER, 
+BROTHER, SISTER, SPOUSE, CHILD, MOTHER-IN-LAW, 
+FATHER-IN-LAW, GRANDPARENT AND INLAW PROVIDED 
+EMPLOYEE ATTENDS FUNERAL............................$ 20.61                  3.50
+----------------------------------------------------------------
+''')
+    assert rows[0].wage['fringe']['holidays'] == ["New Year's Day", 'Memorial Day', 'Independence Day', 'Labor Day',
+                                                  'Thanksgiving Day', 'Christmas Day', 'Floating Holiday']
+
+
+def test_employees_birthday_and_personal_days_are_holidays():
+    # KS20260006.1. The model holds a set of holidays, so '2 PERSONAL DAYS' is one Personal Day and the count stays in
+    # the notes.
+    rows = parse_rows('KS', 'Johnson and Wyandotte', '''
+ TEAM0541-008 03/25/2000
+                                                     Rates                  Fringes
+TRAFFIC CONTROL SERVICE DRIVER    A. PAID HOLIDAYS: 
+NEW YEAR'S DAY, DECORATION DAY, JULY 4TH, LABOR 
+DAY, THANKSGIVING DAY, CHRISTMAS DAY, EMPLOYEE'S 
+BIRTHDAY AND 2 PERSONAL DAYS........................$ 14.15                  2.44
+----------------------------------------------------------------
+''')
+    assert rows[0].wage['fringe']['holidays'] == ["New Year's Day", 'Memorial Day', 'Independence Day', 'Labor Day',
+                                                  'Thanksgiving Day', 'Christmas Day', 'Personal Day',
+                                                  "Employee's Birthday"]
+    assert '2 PERSONAL DAYS' in rows[0].notes
+
+
+def test_personal_holidays_earned_over_the_year_are_not_recorded():
+    # PA20260004.8
+    rows = parse_rows('PA', 'Bucks', '''
+ TEAM0107-002 05/01/2025
+                                                     Rates                  Fringes
+TRUCK DRIVER: GROUP 1 STAKE BODY TRUCK (SINGLE 
+AXLE, DUMPSTER)  FOOTNOTE:     A. PAID HOLIDAYS:  
+MEMORIAL DAY, INDEPENDENCE DAY, LABOR DAY, 
+THANKSGIVING DAY AND FIVE PERSONAL HOLIDAYS 
+PROVIDED EMPLOYEE WORKS AT LEAST ONE DAY IN THE 
+THREE WORK DAYS BEFORE AND AT LEAST ONE DAY IN THE 
+THREE WORK DAYS AFTER THE SAID HOLIDAY.  EMLOYEE 
+EARNS A PERSONAL HOLIDAY EVERY TWO MONTHS, PROVIDED 
+EMPLOYEE HAS WORKED TWENTY-SIX DAY IN EACH 
+CONSECUTIVE TWO MONTH PERIOD, UP TO A MAXIMUM OF 
+FIVE PER CALENDAR YEAR.  AFTER 130 WORK DAYS THE 
+EMPLOYEE IS ENTITLED TO ALL FIVE PERSONAL HOLIDAYS. 
+ B. PAID VACATION:  EMPLOYEE WILL EARN ONE VACATION 
+DAY FOR EVERY TWO MONTHS, PROVIDED EMPLOYEE HAS 
+WORKED TWENTY-SIX DAY IN EACH CONSECUTIVE TWO MONTH 
+PERIOD, UP TO A MAXIMUM OF FIVE VACATION DAYS PER 
+CALENDAR YEAR.  AFTER 130 WORKDAYS THE EMPLOYEE IS 
+ENTITLED TO ALL FIVE DAYS OF VACATION.  EMPLOYEES 
+WITH 5 YEARS OF SENIORITY, EARN AN ADDITIONAL WEEK 
+OF VACATION, ACCRUED IN THE SAME WAY.  C. LOW BED 
+TRAILERS SHALL BE PAID $0.50 HIGHER THAN THE HOURLY 
+RATE FOR GROUP 2....................................$ 37.42                  23.32
+----------------------------------------------------------------
+''')
+    assert rows[0].wage['fringe']['holidays'] == ['Memorial Day', 'Independence Day', 'Labor Day', 'Thanksgiving Day']
 
 
 def test_holidays_offered_as_alternatives_and_half_days_are_not_recorded():

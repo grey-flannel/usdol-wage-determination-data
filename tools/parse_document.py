@@ -345,12 +345,15 @@ ELEVATOR_HOLIDAYS = [
 HOLIDAY_PATTERNS = {
     'New Year\'s Day': r'NEW YEAR[S\']*(?: DAY|(?![S\'])(?! EVE))',
     'Martin Luther King Jr. Day': r'MARTIN LUTHER|M\. ?L\. ?KING|MLK',
+    'Inauguration Day': r'INAUGURA(?:L|TION) DAY',
     'Lincoln\'s Birthday': r'LINCOLN\'?S BIRTHDAY',
     'Washington\'s Birthday': r'PRESIDENT\'?S?\'? (?:DAY|BIRTHDAY)|WASHINGTON\'?S BIRTHDAY',
     'Good Friday': r'GOOD FRIDAY',
+    'Patriots\' Day': r'PATRIOTS? DAY',
     'Memorial Day': r'MEMORIAL DAY|DECORATION DAY',
     'Juneteenth National Independence Day': r'JUNETEENTH',
     'Independence Day': r'(?<!JUNETEENTH NATIONAL )INDEPENDENCE DAY|(?:FOURTH|4TH) OF J?ULY|JULY (?:THE )?(?:4|FOURTH)',
+    'Victory Day': r'VICTORY DAY|V-?J DAY',
     'Labor Day': r'LA(?:BO|OB)R DAY',
     'Columbus Day': r'COLUMBUS DAY',
     'Election Day': r'ELECTION DAY',
@@ -361,11 +364,16 @@ HOLIDAY_PATTERNS = {
     'Christmas Eve': r'(?<!BEFORE )CHRISTMAS EVE|DAY (?:BEFORE|PRIOR TO) CHRISTMAS(?! EVE)',
     'Christmas Day': r'(?<!AFTER )(?<!BEFORE )(?<!PRIOR TO )CHRISTMAS(?! EVE)',
     'New Year\'s Eve': r'NEW YEAR\'?S\'? EVE',
+    'Floating Holiday': r'FLOATING (?:HOLI)?DAY',
+    # 'EMPLOYEE'S BIRTHDAY AND 2 PERSONAL DAYS': the model holds a set of holidays, so the count stays in the notes. The
+    # 'FIVE PERSONAL HOLIDAYS' an employee earns over the year aren't a certain day off and aren't matched.
+    'Personal Day': r'PERSONAL DAYS?',
+    'Employee\'s Birthday': r'EMPLOYEES? BIRTHDAY',
 }
 
 # Words of holiday names, to correct misspellings like VETERN'S DAY and THANKISGIVING before matching
 HOLIDAY_WORDS = ('BIRTHDAY', 'CHRISTMAS', 'COLUMBUS', 'INDEPENDENCE', 'JUNETEENTH', 'LINCOLNS', 'MEMORIAL',
-                 'PRESIDENTS', 'THANKSGIVING', 'VETERANS', 'WASHINGTONS')
+                 'PATRIOTS', 'PRESIDENTS', 'THANKSGIVING', 'VETERANS', 'WASHINGTONS')
 
 ANY_HOLIDAY = '(?:' + '|'.join(HOLIDAY_PATTERNS.values()) + ')'
 LIST_ITEM_MARKER = r'(?<![A-Z.])[A-Z]\.(?![A-Z]\.)\s*'
