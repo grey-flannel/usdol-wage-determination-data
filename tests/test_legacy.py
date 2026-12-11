@@ -10,15 +10,20 @@ from build_records import create_wage_determinations
 from parse_document import get_construction_types, get_counties, get_job_wages
 
 
-def legacy_document(state, counties, blocks):
+def legacy_document(state, counties, blocks, construction_types='Building'):
     header = (f'"General Decision Number: {state}20260001 01/02/2026\n\nState: Somewhere\n\n'
-              f'Construction Types: Building\n\nCounties: {counties} Counties in Somewhere.\n\n'
+              f'Construction Types: {construction_types}\n\nCounties: {counties} Counties in Somewhere.\n\n'
               'Modification Number     Publication Date\n          0             01/02/2026\n\n')
     return header + blocks.strip('\n') + '\n\n' + '=' * 64 + '\n'
 
 
-def parse_rows(state, counties, blocks):
-    return get_job_wages(state, legacy_document(state, counties, blocks))
+def parse_rows(state, counties, blocks, construction_types='Building'):
+    return get_job_wages(state, legacy_document(state, counties, blocks, construction_types))
+
+
+def scopes(rows):
+    return [(row.job['classification'], row.counties and sorted(row.counties),
+             row.construction_types and sorted(row.construction_types)) for row in rows]
 
 
 def fringes(rows):
@@ -419,7 +424,263 @@ FOOTNOTES:
     assert [row.job['classification'] for row in rows] == ['ELEVATOR MECHANIC (6 months to 5 years)',
                                                            'ELEVATOR MECHANIC (5 years or more)']
     assert [row.wage['fringe']['percentage'] for row in rows] == ['0.06', '0.08']
-    assert [row.notes for row in rows] == [None, None]
+    assert all(row.notes.startswith('FOOTNOTES: a) Employer contributes 8%') for row in rows)
+
+
+def test_holiday_table_needs_a_holiday_footnote():
+    # VA20260002.0: the VA plumber holidays come from union blocks' footnotes, and this survey block has none
+    rows = parse_rows('VA', 'Alleghany', '''
+  SUVA2013-012 01/11/2016
+
+                                  Rates          Fringes
+
+CARPENTER........................$ 15.60             0.00
+  
+LABORER:  Common or General......$ 13.20             2.00
+  
+OPERATOR:    
+Backhoe/Excavator/Trackhoe.......$ 14.11             0.00
+  
+PLUMBER..........................$ 21.74             5.45
+  
+ROOFER...........................$ 15.56             3.06
+  
+SHEET METAL WORKER, Includes   
+HVAC Duct Installation...........$ 16.88             2.30
+  
+TRUCK DRIVER:  Dump Truck........$ 11.25             0.57
+----------------------------------------------------------------
+''')
+    assert [row.wage['fringe'] for row in rows if row.job['classification'].startswith(('PLUMBER', 'SHEET METAL'))] == [
+        {'fixed': '5.45'}, {'fixed': '2.30'}]
+
+
+# Scope
+
+
+def test_block_header_names_the_counties():
+    # MI20260009.0, where the block after a county's own block covers the rest
+    rows = parse_rows('MI', 'Antrim, Benzie, Charlevoix, Emmet, Kalkaska, Leelanau, Manistee, Missaukee and Wexford',
+                      '''
+ ENGI0325-015 06/01/2025
+
+MANISTEE COUNTY
+
+                                  Rates          Fringes
+
+OPERATOR:  Power Equipment  
+     Backhoe/Excavator; Loader; 
+     Roller......................$ 44.00            25.25
+
+  PAID HOLIDAYS: New Year's Day, Memorial Day, Fourth of July,
+  Labor Day, Thanksgiving Day and Christmas Day.
+
+----------------------------------------------------------------
+ ENGI0325-027 06/01/2025
+
+REMAINING COUNTIES
+
+                                  Rates          Fringes
+
+OPERATOR:  Power Equipment  
+     Backhoe/Excavator; Loader; 
+     Roller......................$ 44.00            25.25
+
+  PAID HOLIDAYS: New Year's Day, Memorial Day, Fourth of July,
+  Labor Day, Thanksgiving Day and Christmas Day.
+
+----------------------------------------------------------------
+''')
+    assert [sorted(row.counties) for row in rows] == [
+        ['Manistee'],
+        ['Antrim', 'Benzie', 'Charlevoix', 'Emmet', 'Kalkaska', 'Leelanau', 'Missaukee', 'Wexford']]
+
+
+def test_rate_lines_name_the_counties_and_cement_mason_is_not_mason_county():
+    # WA20260085.0
+    rows = parse_rows('WA', 'Grays Harbor, Island, Jefferson, Mason and San Juan', '''
+ SHEE0066-038 06/01/2025
+
+                                  Rates          Fringes
+
+SHEET METAL WORKER (Including   
+HVAC Duct and Metal Roof   
+Installation)  
+     Grays Harbor, Jefferson, 
+     and Mason Counties..........$ 52.40            32.72
+     Island and San Juan 
+     Counties....................$ 52.84            31.16
+----------------------------------------------------------------
+  SUWA2011-005 06/27/2014
+
+                                  Rates          Fringes
+
+CARPENTER........................$ 20.96             0.00
+  
+CEMENT MASON/CONCRETE FINISHER...$ 27.83             0.00
+----------------------------------------------------------------
+''')
+    assert [row.counties and sorted(row.counties) for row in rows] == [
+        ['Grays Harbor', 'Jefferson', 'Mason'], ['Island', 'San Juan'], None, None]
+
+
+def test_area_rows_take_their_area_definition():
+    # CA20260018.3, with one county the block doesn't name
+    rows = parse_rows('CA', 'Alameda, Contra Costa, Fresno, Monterey, San Benito, San Francisco, San Mateo, Santa '
+                      'Clara and Santa Cruz', '''
+* SHEE0104-001 07/01/2025
+
+AREA 1: ALAMEDA, CONTRA COSTA, SAN FRANCISCO, SAN MATEO, SANTA
+CLARA
+
+AREA 2: MONTEREY & SAN BENITO
+
+AREA 3: SANTA CRUZ
+
+
+                                  Rates          Fringes
+
+SHEET METAL WORKER  
+     AREA 1:
+      Mechanical Contracts 
+      under $200,000.............$ 55.92            45.29
+      All Other Work.............$ 64.06            46.83
+     AREA 2......................$ 58.52            38.67
+     AREA 3......................$ 55.16            34.18
+----------------------------------------------------------------
+''')
+    area_1 = ['Alameda', 'Contra Costa', 'San Francisco', 'San Mateo', 'Santa Clara']
+    assert [sorted(row.counties) for row in rows] == [area_1, area_1, ['Monterey', 'San Benito'], ['Santa Cruz']]
+
+
+def test_heading_over_rows_gives_their_construction_types():
+    # NY20260007.0, cut off before the block's notes
+    rows = parse_rows('NY', 'Dutchess, Orange, Sullivan and Ulster', '''
+ ENGI0825-007 07/01/2025
+
+ORANGE, ULSTER AND SULLIVAN COUNTIES
+
+                                  Rates          Fringes
+
+Power Equipment Operator  
+     BUILDING, HEAVY & HIGHWAY
+      GROUP 1....................$ 61.72            37.50
+      GROUP 2....................$ 60.13            37.50
+----------------------------------------------------------------
+''', 'Building, Heavy and Highway')
+    assert scopes(rows) == [
+        ('Power Equipment Operator (BUILDING, HEAVY & HIGHWAY GROUP 1)', ['Orange', 'Sullivan', 'Ulster'],
+         ['building', 'heavy', 'highway']),
+        ('Power Equipment Operator (BUILDING, HEAVY & HIGHWAY GROUP 2)', ['Orange', 'Sullivan', 'Ulster'],
+         ['building', 'heavy', 'highway'])]
+
+
+def test_row_at_the_margin_after_indented_rows_starts_a_new_classification():
+    # GA20220313.0
+    rows = parse_rows('GA', 'Barrow', '''
+ PLUM0072-003 08/01/2021
+
+                                  Rates          Fringes
+
+PIPEFITTER  
+     (Excluding HVAC Pipe and 
+     Unit Installation)..........$ 33.68            16.11
+     (HVAC Pipe Installation 
+     Only).......................$ 31.68            16.11
+     (HVAC Unit Installation 
+     Only).......................$ 31.68            16.11
+PLUMBER..........................$ 33.68            16.11
+----------------------------------------------------------------
+''')
+    assert [row.job['classification'] for row in rows] == [
+        'PIPEFITTER (Excluding HVAC Pipe and Unit Installation)', 'PIPEFITTER (HVAC Pipe Installation Only)',
+        'PIPEFITTER (HVAC Unit Installation Only)', 'PLUMBER']
+
+
+def test_row_at_the_margin_after_group_definitions_starts_a_new_classification():
+    # CA20260005.0, an excerpt of a survey block whose zone differentials sit between two classifications
+    rows = parse_rows('CA', 'Del Norte, Lake and Mendocino', '''
+*  SUCA1986-001 06/01/1986
+
+                                  Rates          Fringes
+
+Line Construction  
+     LAKE AND MENDICINO 
+     COUNTIES:
+      Cable splicer..............$ 25.14          3%+4.74
+      Ground person..............$ 18.28          3%+4.74
+  ZONE DIFFERENTIAL:       
+  Add to Zone 1 Base rate:         ZONE 2 - $2.40         
+  ZONE 3 - $3.15         
+  ZONE 4 - $3.90         
+  ZONE 5 - $5.15
+  
+Marble and terrazzo setter.......$ 21.09             4.13
+----------------------------------------------------------------
+''')
+    assert [(row.job['classification'], row.counties and sorted(row.counties)) for row in rows] == [
+        ('Line Construction (LAKE AND MENDICINO COUNTIES: Cable splicer)', ['Lake', 'Mendocino']),
+        ('Line Construction (LAKE AND MENDICINO COUNTIES: Ground person)', ['Lake', 'Mendocino']),
+        ('Marble and terrazzo setter', None)]
+
+
+def test_construction_types_given_county_by_county_are_left_to_the_header():
+    # NY20260004.0, whose header limits building to Broome County
+    document = '''"General Decision Number: NY20260004 01/02/2026
+
+Superseded General Decision Number: NY20250004
+
+State: New York
+
+Construction Types: Building, Heavy and Highway
+
+Counties: Broome and Chenango Counties in New York.
+
+BUILDING CONSTRUCTION PROJECTS FOR BROOME COUNTY ONLY (does not
+include single family homes and apartments up to and including
+4 stories, HEAVY AND HIGHWAY CONSTRUCTION PROJECTS
+
+
+Modification Number     Publication Date
+          0             01/02/2026
+
+ BOIL0197-004 01/01/2025
+
+BROOME (Building, Heavy, and Highway) and CHENANGO (Heavy and
+Highway)
+
+
+                                  Rates          Fringes
+
+BOILERMAKER......................$ 43.34            27.66
+----------------------------------------------------------------
+
+''' + '=' * 64 + '\n'
+    records = create_wage_determinations('NY20260004', 0, False, document)
+    assert sorted((record.location.county, record.construction_type.value) for record in records) == [
+        ('Broome', 'building'), ('Broome', 'heavy'), ('Broome', 'highway'), ('Chenango', 'heavy'),
+        ('Chenango', 'highway')]
+
+
+def test_counties_placed_by_meridian_keep_every_county():
+    # WA20260001.0, where the header goes on to counties it doesn't name
+    rows = parse_rows('WA', 'Adams, Pacific and Wahkiakum', '''
+* CARP0360-006 09/15/2025
+
+PACIFIC COUNTY
+PORTION OF PACIFIC COUNTY NORTH OF A STRAIGHT LINE MADE BY
+EXTENDING THE NORTH BOUNDARY LINE OF WAHKIAKUM COUNTY WEST TO
+THE PACIFIC OCEAN COUNTIES OR PARTS OF COUNTIES EAST OF THE
+120TH MERIDIAN
+
+
+                                  Rates          Fringes
+
+Carpenters:  
+     Bridge Carpenter............$ 65.58            19.13
+----------------------------------------------------------------
+''')
+    assert [row.counties for row in rows] == [None]
 
 
 # Records

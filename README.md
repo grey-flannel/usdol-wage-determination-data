@@ -280,6 +280,19 @@ Check the code with:
 uv run ruff check tools/ tests/
 ```
 
+Check a legacy parser change against the flat-layout successors of the same decisions.
+A legacy modification's rate blocks mostly reappear unchanged (same identifier and survey
+date) in the next flat modification, so the counties and construction types each block
+and row covers should agree. The script reads the documents of a data set (by default
+`data/dataset/documents`), prints counts of agreeing blocks and rows and of each kind of
+disagreement, and with `--details` writes every disagreement to a JSON file. SAM.gov's
+flat conversion has defects of its own (cut-off rows, dropped header paragraphs), so read
+the source before blaming either side:
+
+```bash
+uv run tools/compare-flat-successors.py --details disagreements.json
+```
+
 Four more scripts support bulk work and exploration:
 
 - `get-index.py` downloads the full SAM.gov search index to `data/index.json` (about
@@ -294,9 +307,20 @@ Four more scripts support bulk work and exploration:
 ## Document Layouts
 
 - Legacy layout, through early 2026: footnotes, zone differentials and group definitions
-  sit in their own paragraphs under each rate block, and every rate goes to every county
-  and construction type in the document, since the county paragraphs that scope a block
-  aren't read.
+  sit in their own paragraphs under each rate block.
+  - A row's scope is read from its own text and the paragraph between the block's
+    identifier and its rates, as if the paragraph were folded into the row the way the flat
+    layout folds it, with the same county and construction type rules (below). Indented
+    lines over a group of rows (`BUILDING CONSTRUCTION:` over `GROUP 1`) count for each
+    row under them, and a row back at the margin starts a new classification. A row that
+    names one area (`AREA 2`) takes that area's definition from the paragraph or the
+    footnotes when it is defined once and names a county of the document. Construction
+    types given county by county (`BROOME (Building, Heavy, and Highway) and CHENANGO
+    (Heavy and Highway)`) are left to the header, whose `BUILDING CONSTRUCTION PROJECTS FOR
+    BROOME COUNTY ONLY` takes building out of the other counties. Counties placed by
+    where they lie (`COUNTIES OR PARTS OF COUNTIES EAST OF THE 120TH MERIDIAN`) keep the
+    row in every county. Anything else unclear leaves the row in every county and
+    construction type of the document.
   - A fringe is a `+` list of amounts and percentages of the rate, in either order and
     with or without a dollar sign (`9.75+13.25%`, `21.25%+$8.50`, `.80+8 1/2%`). Amounts
     are added up, as are percentages. A weekly fringe (`838.45/WK`) fails the document,
@@ -309,7 +333,10 @@ Four more scripts support bulk work and exploration:
     the notes.
   - The footnotes in the published decisions (elevator vacation splits and holidays,
     zone pay, Virginia and Missouri holidays) are hard-coded by state in
-    `parse_document.py`, and those rows keep that reading instead of the notes.
+    `parse_document.py`. Those rows keep that reading of the holidays and vacation split,
+    and carry the footnote text in `notes` like any other row. The Virginia and Missouri
+    holidays apply only to a block with a holiday footnote, since survey blocks for the
+    same crafts have none.
 - Flat layout, from the 2026-05-18 modifications on: everything about a rate is folded
   into the classification text ahead of it, in upper case. The parser takes it apart:
   - Footnote text moves to the record's `notes`, from the first footnote, holiday,
@@ -334,12 +361,12 @@ Four more scripts support bulk work and exploration:
     WORK`) stay in `notes` only.
   - Counties (or Louisiana parishes) named in the classification limit the records to
     those counties, as do `EXCLUDING ... COUNTY`, `REMAINING COUNTIES` and `ALL AREAS OF
-    THE STATE NOT LISTED`. Misspelled county names are matched when they sit in a list
-    of counties, and so is a county name cut off at the end of a row. County names used
+    THE STATE NOT LISTED`. Misspelled county names, including swapped letters (`TOULMNE`)
+    and `ST. CLARE` for St Clair, are matched when they sit in a list of counties, and so is a county name cut off at the end of a row. County names used
     as landmarks (`THE EL PASO/PUEBLO COUNTY LINE`, a boundary description in
     parentheses) or as part of a place name (`THE CITIES OF ... FORT MADISON`, `THE
     STATE OF IOWA`) don't limit anything, and nor do names inside job text (`JACKSON OR
-    ANY OTHER SIMILAR TAMP`, `BARBER-GREENE`), zone pay schedules, an item-level limit in
+    ANY OTHER SIMILAR TAMP`, `BARBER-GREENE`, `CEMENT MASON`, `MASON TENDER`), zone pay schedules, an item-level limit in
     a job list (`ASPHALT RAKER (ONLY IN MONMOUTH COUNTY);`) or an excluded kind of work
     (`DOES NOT INCLUDE BUILDING CONSTRUCTION IN MERCER COUNTY`). `ST. LOUIS (CITY AND
     COUNTY)` names both St Louis and St Louis City. `REMAINING COUNTIES` means the
@@ -375,7 +402,8 @@ Four more scripts support bulk work and exploration:
 - AZ20240039 modifications 6 and 7 and CO20230022.3 are not on SAM.gov. Handmade copies
   are committed under `data/documents/` and used when SAM.gov has no document.
 - Flat-layout documents no longer define their numbered areas (`TILE LAYER AREA 2`), so
-  a rate that names only an area is written for every county in the document.
+  a rate that names only an area is written for every county in the document. The legacy
+  modification of the same decision, which still has the definitions, is narrower.
 - Flat-layout documents cut off some long classifications mid-word, and fold percentage
   fringes into the dollar amount.
 - Legacy-layout statewide decisions (`Counties: New York Statewide.`) list no counties

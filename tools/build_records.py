@@ -41,6 +41,15 @@ FIELD_NAMES = (
 )
 
 
+def covers_scope(job_wage, construction_type, county, excluded_scopes):
+    """Whether a row applies to a construction type and county of its document."""
+    if job_wage.construction_types is not None and construction_type not in job_wage.construction_types:
+        return False
+    if job_wage.counties is not None and county not in job_wage.counties:
+        return False
+    return (construction_type, county) not in excluded_scopes
+
+
 def create_wage_determinations(decision_number, modification_number, active, document, end_date=None):
     state = decision_number[0:2]
     publication_date = get_publication_date(document)
@@ -60,11 +69,7 @@ def create_wage_determinations(decision_number, modification_number, active, doc
     }
     wage_determinations = []
     for construction_type, county, job_wage in itertools.product(construction_types, counties, job_wages):
-        if job_wage.construction_types is not None and construction_type not in job_wage.construction_types:
-            continue
-        if job_wage.counties is not None and county not in job_wage.counties:
-            continue
-        if (construction_type, county) in excluded_scopes:
+        if not covers_scope(job_wage, construction_type, county, excluded_scopes):
             continue
         wage_determination = {
             **common,
