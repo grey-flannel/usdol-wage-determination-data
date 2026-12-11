@@ -1,0 +1,64 @@
+"""The tabular exports, CSV and Parquet, take their columns from the model's model_dump_tuple."""
+
+import csv
+import datetime
+import decimal
+import gzip
+import shutil
+import subprocess  # noqa: S404 - runs the CSV script as a user would
+import sys
+from pathlib import Path
+
+import orjson
+import pyarrow.parquet
+
+from usdol_wage_determination_model import TUPLE_COLUMNS, WageDetermination
+
+from refresh import refresh
+
+
+repo_path = Path(__file__).parent.parent
+documents_path = Path(__file__).parent / 'documents'
+
+
+def test_csv_header_and_rows_follow_the_model(tmp_path):
+    published = max((repo_path / 'wage-determinations').iterdir(), key=lambda p: [int(n) for n in p.name.split('.')])
+    input_path = published / 'NY20260002.2.json'
+    output_path = tmp_path / 'records.csv'
+    subprocess.run([sys.executable, repo_path / 'tools' / 'write-to-csv.py', input_path, output_path],  # noqa: S603
+                   check=True, capture_output=True, cwd=repo_path)
+    with open(output_path, newline='') as output_file:
+        rows = list(csv.reader(output_file))
+    records = orjson.loads(input_path.read_bytes())['NY20260002.2']
+    assert tuple(rows[0]) == TUPLE_COLUMNS
+    assert [tuple(row) for row in rows[1:]] == [WageDetermination(**record).model_dump_tuple() for record in records]
+
+
+def same_value(parquet_value, tuple_value):
+    """Whether a typed Parquet value says what the model's string column says."""
+    if parquet_value is None:
+        return tuple_value == ''
+    if isinstance(parquet_value, decimal.Decimal):
+        return parquet_value == decimal.Decimal(tuple_value)
+    if isinstance(parquet_value, datetime.date):
+        return parquet_value.isoformat() == tuple_value
+    if isinstance(parquet_value, list):  # Holidays, which the tuple sorts by name
+        return str(sorted(parquet_value)) == tuple_value
+    return str(parquet_value) == tuple_value
+
+
+def test_parquet_columns_follow_the_model_and_agree_with_it(tmp_path):
+    for key in ('NY20260002.2', 'VA20240162.1'):
+        (tmp_path / 'documents' / key[:2]).mkdir(parents=True, exist_ok=True)
+        shutil.copy(documents_path / f'{key}.txt', tmp_path / 'documents' / key[:2] / f'{key}.txt')
+    refresh(tmp_path, index=[], log=lambda _: None)
+    for state in ('NY', 'VA'):
+        table = pyarrow.parquet.read_table(tmp_path / 'records' / f'{state}.parquet')
+        assert table.column_names == [name.replace('.', '_') for name in TUPLE_COLUMNS]
+        with gzip.open(tmp_path / 'records' / f'{state}.jsonl.gz') as records_file:
+            records = [WageDetermination(**orjson.loads(line)) for line in records_file]
+        rows = table.to_pylist()
+        assert len(rows) == len(records)
+        for row, record in zip(rows, records):
+            for (name, parquet_value), tuple_value in zip(row.items(), record.model_dump_tuple(), strict=True):
+                assert same_value(parquet_value, tuple_value), (name, parquet_value, tuple_value)

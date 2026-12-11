@@ -68,7 +68,7 @@ Less-used helpers: `get-index.py` (pulls the full SAM.gov search index into `dat
 - Footnote markers like `+a+b` on a rate line are unreliable: the same footnote can appear under a line with no marker. Trigger special cases on the footnote text in the rate block (as `has_vacation_footnote` does), not on the markers.
 - `tests/test_published_records.py` rebuilds each record file in the newest `wage-determinations/` folder from `tests/documents/{decision}.{mod}.txt`, taking `active` and the effective end date from the published record, since both come from SAM.gov. The superseding-document lookup that finds the end date is not covered. CI (`.github/workflows/test.yml`) runs ruff and pytest on every push and pull request.
 - A document that fails to parse is logged and skipped, so read the console output.
-- `write-to-csv.py` hard-codes a header that has to match the column order of the model's `model_dump_tuple`. When the model is upgraded, check both, and rerun `write-json-schema.py`.
+- CSV (`write-to-csv.py`) and Parquet (`refresh.py`'s `PARQUET_SCHEMA`) take their columns from the model's `TUPLE_COLUMNS`; Parquet types the non-string ones in `PARQUET_TYPES` and derives the periodic totals in `get_field`, and `tests/test_exports.py` checks both against `model_dump_tuple`. When the model adds a column that isn't a string, add its type; rerun `write-json-schema.py` after any model upgrade.
 - `data/decision-numbers.txt` and `data/project-data.csv` list the target decisions.
 
 ## To-dos and known gaps

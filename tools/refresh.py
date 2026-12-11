@@ -22,7 +22,9 @@ import orjson
 import pyarrow
 import pyarrow.parquet
 
-from build_records import FIELD_NAMES, create_wage_determinations, serialize_wage_determinations
+from usdol_wage_determination_model import TUPLE_COLUMNS
+
+from build_records import create_wage_determinations, serialize_wage_determinations
 from dataset import check_document, compare_manifests, describe_changes, document_key, get_end_dates
 from dataset import get_index_county_names, split_document_key
 from parse_document import get_counties, get_publication_date, is_flat_layout
@@ -47,11 +49,16 @@ PARQUET_TYPES = {
     # Precision and scale follow the model's max_digits and decimal_places
     'wage.rate': pyarrow.decimal128(6, 3),
     'wage.fringe.fixed': pyarrow.decimal128(7, 4),
-    'wage.fringe.percentage': pyarrow.decimal128(4, 3),
+    'wage.fringe.percentage': pyarrow.decimal128(5, 4),
+    # Totals of amounts of up to nine digits each, so a few more digits
+    'wage.fringe.periodic.day': pyarrow.decimal128(12, 4),
+    'wage.fringe.periodic.week': pyarrow.decimal128(12, 4),
+    'wage.fringe.periodic.month': pyarrow.decimal128(12, 4),
     'wage.fringe.holidays': pyarrow.list_(pyarrow.string()),
 }
+# Every other column, including minimum_wages as a JSON array, is a string, as in the model's model_dump_tuple
 PARQUET_SCHEMA = pyarrow.schema([(name.replace('.', '_'), PARQUET_TYPES.get(name, pyarrow.string()))
-                                 for name in FIELD_NAMES])
+                                 for name in TUPLE_COLUMNS])
 
 
 def sha256(data):
@@ -156,11 +163,21 @@ def fetch_documents(dataset_path, sam_client, wanted, log):
 
 
 def get_field(record, name):
+    """A column's value from a serialized record, as model_dump_tuple derives it but left as JSON types."""
+    if name.startswith('wage.fringe.periodic.'):
+        period = name.rsplit('.', 1)[1]
+        amounts = [decimal.Decimal(p['amount']) for p in get_field(record, 'wage.fringe.periodic') or ()
+                   if p['period'] == period]
+        return sum(amounts, decimal.Decimal(0)) if amounts else None
     value = record
     for part in name.split('.'):
         if value is None:
             return None
         value = value.get(part)
+    if name == 'minimum_wages' and value is not None:
+        return orjson.dumps(value).decode()
+    if name == 'wage.unit' and value is None and record.get('wage'):
+        return 'hour'  # Left out of the JSON when it is the default
     return value
 
 
@@ -183,7 +200,7 @@ def write_records(records_path, state, records):
         with gzip.GzipFile(filename='', mode='wb', fileobj=records_file, mtime=0) as gzip_file:
             gzip_file.write(lines)
     columns = {name.replace('.', '_'): [to_parquet_value(name, get_field(record, name)) for record in records]
-               for name in FIELD_NAMES}
+               for name in TUPLE_COLUMNS}
     table = pyarrow.Table.from_pydict(columns, schema=PARQUET_SCHEMA)
     pyarrow.parquet.write_table(table, records_path / f'{state}.parquet', compression='zstd')
 

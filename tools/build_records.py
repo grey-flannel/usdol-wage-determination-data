@@ -14,33 +14,6 @@ from parse_document import get_publication_date
 USPS_STATE_CODES = {'CM': 'MP'}  # Northern Mariana Islands
 
 
-# Flattened record columns, in the order of the model's model_dump_tuple
-FIELD_NAMES = (
-    'decision_number',
-    'modification_number',
-    'publication_date',
-    'effective.start_date',
-    'effective.end_date',
-    'active',
-    'construction_type',
-    'location.state',
-    'location.county',
-    'location.zone.center.latitude',
-    'location.zone.center.longitude',
-    'location.zone.radius_min',
-    'location.zone.radius_max',
-    'survey_date',
-    'job.classification',
-    'job.subclassification',
-    'wage.currency',
-    'wage.rate',
-    'wage.fringe.fixed',
-    'wage.fringe.percentage',
-    'wage.fringe.holidays',
-    'notes',
-)
-
-
 def covers_scope(job_wage, construction_type, county, excluded_scopes):
     """Whether a row applies to a construction type and county of its document."""
     if job_wage.construction_types is not None and construction_type not in job_wage.construction_types:

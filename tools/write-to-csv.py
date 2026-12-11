@@ -3,9 +3,7 @@ import sys
 
 import orjson
 
-from usdol_wage_determination_model import WageDetermination
-
-from build_records import FIELD_NAMES
+from usdol_wage_determination_model import TUPLE_COLUMNS, WageDetermination
 
 
 input_filename = sys.argv[1]
@@ -22,7 +20,7 @@ wage_determination_rows = [w.model_dump_tuple() for w in wage_determinations]
 
 with open(output_filename, 'w') as output_file:
     writer = csv.writer(output_file)
-    writer.writerow(FIELD_NAMES)
+    writer.writerow(TUPLE_COLUMNS)
     writer.writerows(wage_determination_rows)
 
 

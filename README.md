@@ -74,8 +74,9 @@ The data set directory holds:
   read back.
 - `records/<STATE>.jsonl.gz`: the records, one JSON object per line, each valid against the
   model, in decision and modification order. Unchanged data gives byte-identical files.
-- `records/<STATE>.parquet`: the same rows flattened into the columns `write-to-csv.py`
-  uses (dots become underscores), with dates, decimals and the holiday list typed.
+- `records/<STATE>.parquet`: the same rows flattened into the model's `TUPLE_COLUMNS`, as
+  `write-to-csv.py` writes them (dots become underscores), with dates, decimals, the
+  periodic fringe totals and the holiday list typed. `minimum_wages` is a JSON array.
 - `changes.json` and `changes.md`: what this run changed against the previous manifest:
   decisions added or gone from the index, modifications added or missing, documents whose
   records changed with the parser or model, documents whose `active` flag or end date
@@ -269,14 +270,14 @@ source document into `tests/documents/`, where the tests need it, so commit thos
 tools/copy-wage-determinations.bash
 ```
 
-Export a record file as CSV, where the columns follow the model's `model_dump_tuple`:
+Export a record file as CSV. The header is the model's `TUPLE_COLUMNS` and each row its
+`model_dump_tuple`:
 
 ```bash
 uv run tools/write-to-csv.py wage-determinations/0.6.0/TX20220249.1.json TX20220249.1.csv
 ```
 
-Regenerate the JSON Schema after upgrading the model. Update the column list in
-`write-to-csv.py` at the same time, since it must match the model's column order:
+Regenerate the JSON Schema after upgrading the model:
 
 ```bash
 uv run tools/write-json-schema.py
