@@ -1,10 +1,134 @@
 # USDOL Wage Determination Data
 
-Tools and data files for producing and manipulating USDOL prevailing wage determination records
+This repository contains tools and data files for producing and manipulating USDOL
+Davis-Bacon prevailing wage determination records. The tools scrape determination
+documents from [SAM.gov](https://sam.gov), parse the fixed-width text, and write one
+JSON record per construction type, county and job, shaped by the
+[usdol-wage-determination-model](https://github.com/grey-flannel/usdol-wage-determination-model)
+package. Only a hand-picked set of decisions is published so far.
 
+## Prerequisites
+
+- [uv](https://docs.astral.sh/uv/) - package management and script execution
+- [Sublime Text](https://www.sublimetext.com/) - only for `check-wage-determination.py`,
+  which opens documents with the `subl` command
+
+Install dependencies with:
+
+```bash
+uv sync
+```
+
+Note that every script must be run from the repository root, because paths such as
+`data/documents` are relative to the current directory.
+
+## Pipeline
+
+1. Fetch: `create-wage-determinations.py` takes decision numbers and walks modification
+   numbers 0, 1, 2 and so on, requesting each from the SAM.gov API until one is missing.
+   Responses are cached on disk by [cachier](https://github.com/python-cachier/cachier).
+   If SAM.gov has no copy, the script falls back to a local file in `data/documents/`.
+2. Save: the raw text of each document goes to
+   `data/documents/<STATE>/<decision>.<mod>.txt`.
+3. Parse: the script reads the publication date, counties and construction types from
+   the header, then splits the rate blocks into job classifications and wages. The
+   effective end date comes from the publication date of the next modification.
+4. Expand: each document becomes the cross product of construction types, counties and
+   jobs, one record per combination, validated against the model.
+5. Write: records land in `data/wage-determinations/<STATE>/<decision>.<mod>.json`, as
+   an object keyed by `<decision>.<mod>` whose value is the list of records.
+6. Review: compare the parsed rows with the source document by hand
+   (`check-wage-determination.py`).
+7. Publish: copy the verified files into `wage-determinations/<model-version>/`
+   (`copy-wage-determinations.bash`).
+
+A document that fails to parse is logged and skipped, so read the console output.
+
+## Output
+
+- `data/` is gitignored scratch space: the SAM.gov index, downloaded documents and
+  working JSON. The exception is the handmade documents listed under Data Issues.
+- `wage-determinations/<model-version>/` is the published deliverable, one JSON file per
+  verified decision and modification. The folder name is the version of the model
+  package that produced it. Older version folders are deliberately kept, so a parser
+  change that breaks something shows up when you diff the new folder against an old one.
+- `schema/wage-determination.json` is the JSON Schema (draft 2020-12) for a single
+  record, generated from the model.
+
+## Usage
+
+Create records for one or more decision numbers, as a comma-separated list or a file
+with one decision number per line:
+
+```bash
+uv run tools/create-wage-determinations.py TX20220249,TX20230249
+uv run tools/create-wage-determinations.py data/decision-numbers.txt
+```
+
+Print the parsed rows for each modification and open the source document in Sublime
+Text, again taking either a list or a file:
+
+```bash
+uv run tools/check-wage-determination.py TX20220249
+```
+
+Validate a record file against the model, which prints `Validated` or the error:
+
+```bash
+uv run tools/validate-record.py data/wage-determinations/TX/TX20220249.1.json
+```
+
+Promote verified records to the published folder. This script has no arguments: it
+names the folder after the installed model version and copies a hard-coded list of
+files, so edit the list to publish more decisions:
+
+```bash
+tools/copy-wage-determinations.bash
+```
+
+Export a record file as CSV, where the columns follow the model's `model_dump_tuple`:
+
+```bash
+uv run tools/write-to-csv.py wage-determinations/0.5.0/TX20220249.1.json TX20220249.1.csv
+```
+
+Regenerate the JSON Schema after upgrading the model. Update the column list in
+`write-to-csv.py` at the same time, since it must match the model's column order:
+
+```bash
+uv run tools/write-json-schema.py
+```
+
+Check the code with:
+
+```bash
+uv run ruff check tools/
+```
+
+Four more scripts support bulk work and exploration:
+
+- `get-index.py` downloads the full SAM.gov search index to `data/index.json` (about
+  76 MB) and takes no arguments.
+- `download-documents.py` bulk-downloads the raw documents listed in the index into
+  `data/documents/`, skipping files that already exist. It takes an optional
+  comma-separated list of decision numbers, for example
+  `uv run tools/download-documents.py TX20220249,AZ20240039`.
+- `get-records.py` and `get-summaries.py` are ad-hoc exploration scripts with hard-coded
+  inputs.
+
+## Data Issues
+
+- AZ20240039 modifications 6 and 7 and CO20230022.3 are not on SAM.gov. Handmade copies
+  are committed under `data/documents/` and used when SAM.gov has no document.
 
 ## References
 
-*  https://github.com/grey-flannel/usdol-wage-determination-model
-*  https://www.dol.gov/agencies/whd/government-contracts/construction/faq
-*  https://www.dol.gov/agencies/whd/forms/wh347
+- [usdol-wage-determination-model](https://github.com/grey-flannel/usdol-wage-determination-model)
+- [Davis-Bacon and Related Acts FAQ](https://www.dol.gov/agencies/whd/government-contracts/construction/faq)
+- [Form WH-347](https://www.dol.gov/agencies/whd/forms/wh347)
+- [Open issues](https://github.com/grey-flannel/usdol-wage-determination-data/issues)
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE.md) file
+for details.
