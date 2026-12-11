@@ -481,6 +481,9 @@ FLAT_RATE_IDENTIFIER_LINE = re.compile(r'^\s*([A-Z]{4}[A-Z0-9-]{4,10})\s+([0-9]{
 # truncated 'Employee...', which is kept as a note
 FLAT_RATE_LINE = re.compile(r'^(.*?)\.*\s*\$\s*([0-9]+\.[0-9]+)\s+'
                             r'(?:([A-Za-z][A-Za-z .\']*?)\s{2,})?([0-9]+\.[0-9]+)\s*$')
+# A blank fringe column means no fringe, as in the legacy layout. The dotted leader is required, since footnote
+# text can end a line with a dollar amount.
+FLAT_RATE_ONLY_LINE = re.compile(r'^(.*?)\.{3,}\s*\$\s*([0-9]+\.[0-9]+)()()\s*$')
 
 # Suffixes for the two rows an elevator vacation footnote produces, matching each state's footnote wording
 VACATION_SUFFIXES = {
@@ -602,7 +605,7 @@ def get_flat_job_wages(state, document):
     text_lines = []
     for line in body.splitlines():
         identifier_match = FLAT_RATE_IDENTIFIER_LINE.match(line)
-        rate_match = FLAT_RATE_LINE.match(line)
+        rate_match = FLAT_RATE_LINE.match(line) or FLAT_RATE_ONLY_LINE.match(line)
         if identifier_match:
             rate_identifier = normalize_rate_identifier(identifier_match[1])
             survey_date = to_iso_date(identifier_match[2])
@@ -616,7 +619,7 @@ def get_flat_job_wages(state, document):
         elif rate_match:
             text = clean_flat_text(text_lines + [rate_match[1]])
             job_wages.extend(get_flat_row_job_wages(state, counties, construction_types, rate_identifier, survey_date,
-                                                    text, rate_match[2], rate_match[4], rate_match[3]))
+                                                    text, rate_match[2], rate_match[4] or '0.00', rate_match[3]))
             text_lines = []
         elif re.search(r'\.{3,}\s*\$', line):
             raise ValueError(f'Unrecognized rate: {line}')

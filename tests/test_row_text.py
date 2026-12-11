@@ -334,17 +334,27 @@ ROOFER..............................................$ 46.93  DOUGLAS         24.
     ]
 
 
-@pytest.mark.parametrize('rate_line', [
-    # FL20260004.2: no fringe at all
-    'TRAFFIC CONTROL: FLAGGER............................$ 13.80                      ',
-    # IN20260003.3: a fringe of 1,315.00 on a $23.38 rate
-    'VIGO COUNTIES)......................................$ 23.38                  1,315.00',
-])
-def test_rate_lines_the_model_cannot_hold_fail_loudly(rate_line):
-    with pytest.raises(ValueError, match='Unrecognized rate'):
-        parse_rows('FL', 'Duval', f'''
- SUFL2022-002 06/27/2024
+def test_blank_fringe_column_is_no_fringe():
+    # NV20260094.2: the first row has no fringe, the next an explicit one
+    rows = parse_rows('NV', 'Clark', '''
+ SANV2025-001 10/01/2025
                                                      Rates                  Fringes
-{rate_line}
+Boilermaker: Journeyman.............................$ 79.07                      
+Bricklayer: Journeyman..............................$ 45.94                  18.44
+----------------------------------------------------------------
+''')
+    assert [(row.job['classification'], row.wage) for row in rows] == [
+        ('Boilermaker: Journeyman', {'rate': '79.07', 'fringe': {'fixed': '0.00'}}),
+        ('Bricklayer: Journeyman', {'rate': '45.94', 'fringe': {'fixed': '18.44'}}),
+    ]
+
+
+def test_rate_line_the_model_cannot_hold_fails_loudly():
+    # IN20260003.3: a fringe of 1,315.00 on a $23.38 rate
+    with pytest.raises(ValueError, match='Unrecognized rate'):
+        parse_rows('IN', 'Vigo', '''
+ SUIN2022-002 06/27/2024
+                                                     Rates                  Fringes
+VIGO COUNTIES)......................................$ 23.38                  1,315.00
 ----------------------------------------------------------------
 ''')
