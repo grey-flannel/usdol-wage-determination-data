@@ -400,6 +400,7 @@ NOTES_MARKER = '|'.join((
     r'(?<![A-Z])(?:HOURLY|HAZARDOUS WASTE|HAZMAT) PREMIUMS?(?: FOR BOOM LENGTHS?)?\s*(?:\([^()]*\)\s*)?'
     r'(?::|-(?= )|(?=\$)|(?= (?:THE )?FOLLOWING ))',
     r'(?<![A-Z])(?:CRANE )?PREMIUMS?\s*(?:\([^()]*\)\s*)?:',
+    r'(?<![A-Z])BOOMS? AND/OR LEADS\s*\(\s*HOURLY PREMIUMS?\s*\)\s*:',
     r'(?<![A-Z])(?:ZONE|AREA) DEFINITIONS?(?![A-Z])',
     r'(?<![A-Z])HAZARDOUS WASTE REMOVAL WORK\s*:',
     r'(?<![A-Z])AREA DESCRIPTIONS?(?![A-Z])',
@@ -1166,9 +1167,45 @@ def clean_flat_text(lines):
     return collapse_whitespace(text)
 
 
+def find_notes_marker(text):
+    """The first notes marker that isn't a note inside a job list, like '... LAWN MOWERS (NOTE: THE OPERATION OF
+    SIT-DOWN TYPE ... GROUP 2); GUYWIRING, STAKING, ...', where the list goes on after the note: the note's
+    parenthetical, or its first clause if the source never closes it, is followed by a semicolon and more than notes."""
+    position = 0
+    while match := re.compile(NOTES_MARKER, re.IGNORECASE).search(text, position):
+        opening = re.search(r'\(\s*$', text[:match.start()])
+        if not opening or not re.match(INLINE_NOTE, text[match.start():], re.IGNORECASE):
+            return match
+        end = find_closing_parenthesis(text, opening.start())
+        if text[end] != ')':
+            end = find_list_end(text, match.end())  # The first semicolon outside the note's own parentheses
+        rest = re.match(r'\s*;(.*)', text[end + 1 if text[end] == ')' else end:])
+        if not rest or not rest[1].strip() or re.match(r'\s*\(?\s*(?:' + NOTES_MARKER + ')', rest[1], re.IGNORECASE):
+            return match
+        position = len(text) - len(rest[1])
+    return None
+
+
+INLINE_NOTE = r'(?:GENERAL )?NOTES?\s*:'
+
+
+def get_holiday_condition_start(text, start):
+    """Where a sentence qualifying the holidays starts, when it opens the parenthetical that the notes marker at start
+    sits in: '(ANY EMPLOYEE WHO WORKS THREE DAYS IN THE WEEK IN WHICH A HOLIDAY FALLS SHALL BE PAID FOR THE HOLIDAY.
+    PAID HOLIDAYS: ...)'."""
+    opening = get_enclosing_parenthetical(text, start)
+    if opening is None:
+        return None
+    sentence = text[opening[0] + 1:start]
+    if '(' in sentence or not re.search(r'(?<![A-Z])HOLIDAYS?(?![A-Z])', sentence, re.IGNORECASE) or \
+            not re.search(r'\.\s*$', sentence):
+        return None
+    return opening[0]
+
+
 def split_notes(text, counties):
     """Split a flat-layout row into its classification and its footnote text."""
-    match = re.search(NOTES_MARKER, text, re.IGNORECASE)
+    match = find_notes_marker(text)
     if not match:
         return text, None
     start = match.start()
@@ -1178,6 +1215,9 @@ def split_notes(text, counties):
         is_open = text.count('(', 0, label.start()) > text.count(')', 0, label.start())
         if not (label[0].rstrip().endswith(')') and is_open):
             start = label.start()
+    condition_start = get_holiday_condition_start(text, start)
+    if condition_start is not None:
+        start = condition_start
     classification = text[:start].strip()
     notes = text[start:].strip()
     # A county list after the footnote, like '(EL DORADO COUNTY (EAST OF ...); LASSEN COUNTY)', is the row's scope

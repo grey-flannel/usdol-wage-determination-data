@@ -360,13 +360,18 @@ Four more scripts support bulk work and exploration:
   into the classification text ahead of it, in upper case. The parser takes it apart:
   - Footnote text moves to the record's `notes`, from the first footnote, holiday,
     vacation, premium pay or zone pay heading on (`FOOTNOTE A -`, `A. PAID HOLIDAYS:`,
-    `HOLIDAY PAY:`, `ZONE PAY:`, `CRANE PREMIUMS:`, `DEPTH PAY (SURFACE DIVING):` and the
-    like), together with the list letter in front of it. A colon or semicolon left on the
-    end of the classification is dropped. The paid holidays it names go to `wage.fringe.holidays`, allowing for common
-    misspellings such as `VETERN'S DAY`, and a heading closed by a semicolon (`FOOTNOTE; PAID
-    HOLIDAY; ELECTION DAY`). The list never overstates what is certainly
-    paid: part days (`THE AFTERNOON OF THE DAY BEFORE CHRISTMAS`) and holidays offered as a
-    choice (`VETERAN'S DAY (OR THE DAY AFTER THANKSGIVING ...)`) are left out, and where a
+    `HOLIDAY PAY:`, `ZONE PAY:`, `CRANE PREMIUMS:`, `DEPTH PAY (SURFACE DIVING):`, `BOOMS
+    AND/OR LEADS (HOURLY PREMIUMS):` and the like), together with the list letter in front
+    of it. A `(NOTE: ...)` inside a job list that goes on after it (`LAWN MOWERS (NOTE:
+    ... GROUP 2); GUYWIRING, STAKING, ...`) stays in the classification, and a sentence
+    about the holidays that opens the parenthetical ahead of `PAID HOLIDAYS:` (`(ANY
+    EMPLOYEE WHO WORKS THREE DAYS IN THE WEEK IN WHICH A HOLIDAY FALLS ...`) goes to the
+    notes with it. A colon or semicolon left on the end of the classification is dropped.
+    The paid holidays it names go to `wage.fringe.holidays`, allowing for common
+    misspellings such as `VETERN'S DAY`, and a heading closed by a semicolon (`FOOTNOTE;
+    PAID HOLIDAY; ELECTION DAY`). The list never overstates what is certainly paid: part
+    days (`THE AFTERNOON OF THE DAY BEFORE CHRISTMAS`) and holidays offered as a choice
+    (`VETERAN'S DAY (OR THE DAY AFTER THANKSGIVING ...)`) are left out, and where a
     footnote gives two alternative lists only the holidays in both are kept. Premium
     schedules without a heading stay in the classification.
   - A footnote giving a 6%/8% vacation credit split at 5 years of service produces two
