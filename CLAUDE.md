@@ -28,7 +28,7 @@ Less-used helpers: `get-index.py` (pulls the full SAM.gov search index into `dat
 2. **Parse.** Header regexes pull out the publication date, counties and construction types. Rate blocks are split on rate identifiers (`ELEC0300-001`, `SUAZ2022-001`) and parsed line by line, with indented lines treated as subclassifications. The effective end date comes from the publication date of the next modification, or of the next year's mod 0.
 3. **Expand.** Output is the cross product of construction types × counties × job wages, one model record per combination, validated by `WageDetermination`.
 4. **Write.** `data/wage-determinations/{STATE}/{decision}.{mod}.json`, keyed by `"{decision}.{mod}"`.
-5. **Publish.** Records that have been checked by hand against the source are copied into `wage-determinations/<model-version>/`, which is the deliverable. A new directory is made when the model version changes (0.4.0, 0.4.1).
+5. **Publish.** Records that have been checked by hand against the source are copied into `wage-determinations/<model-version>/`, which is the deliverable. `copy-wage-determinations.bash` takes the folder name from the installed model version. Older version folders are kept.
 
 ## Parser conventions
 
