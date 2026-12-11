@@ -69,11 +69,16 @@ The data set directory holds:
 - `manifest.json`: per decision, what the index last said about it; per modification, the
   outcome (`parsed`, `failed` with the error, or `missing`), the source SHA-256, publication
   date, `active`, end date, record count, a SHA-256 of its records, the check flags and the
-  verification status. Also the run time, model version and parser commit.
+  verification level. Also the run time, model version and parser commit. The records hash
+  leaves out each record's `verification` and `provenance`, so it moves only when what the
+  parser read from the document does, not with the parser commit or the checks' verdict.
 - `index.json`: the active index as SAM.gov last returned it, which `--offline-index` can
   read back.
 - `records/<STATE>.jsonl.gz`: the records, one JSON object per line, each valid against the
-  model, in decision and modification order. Unchanged data gives byte-identical files.
+  model, in decision and modification order. Unchanged data parsed by the same commit gives
+  byte-identical files. Each record carries its document's `verification` level and its
+  `provenance`: the source document's SHA-256, its SAM.gov URL and the parser commit as
+  `parser_version`.
 - `records/<STATE>.parquet`: the same rows flattened into the model's `TUPLE_COLUMNS`, as
   `write-to-csv.py` writes them (dots become underscores), with dates, decimals, the
   periodic fringe totals and the holiday list typed. `minimum_wages` is a JSON array.
@@ -84,8 +89,10 @@ The data set directory holds:
 - `failures.json`: every document that fails or is flagged, with the error or flags and its
   source URL.
 
-A parsed document with no flags is `checked`; with any, `flagged`. Records are published
-either way, and the status is only in the manifest. The checks are:
+A parsed document with no flags is `validated`; with any, it stays `parsed`, the model's
+lowest verification level. Records are published either way, each carrying the level as
+`verification`. The records in `wage-determinations/` carry neither `verification` nor
+`provenance`, since a commit hash there would change on every commit. The checks are:
 
 - `index-counties` and `index-construction-types`: the header's counties (compared without
   case, periods or `Saint` spelled out, and with the index's `*` independent cities named

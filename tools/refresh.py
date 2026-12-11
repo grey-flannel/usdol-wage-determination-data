@@ -22,7 +22,7 @@ import orjson
 import pyarrow
 import pyarrow.parquet
 
-from usdol_wage_determination_model import TUPLE_COLUMNS
+from usdol_wage_determination_model import TUPLE_COLUMNS, WageDetermination
 
 from build_records import create_wage_determinations, serialize_wage_determinations
 from dataset import check_document, compare_manifests, describe_changes, document_key, get_end_dates
@@ -205,8 +205,17 @@ def write_records(records_path, state, records):
     pyarrow.parquet.write_table(table, records_path / f'{state}.parquet', compression='zstd')
 
 
-def parse_document_entry(key, text, active, end_date, index_entry, fallback_counties=None):
-    """Parse one document into its records and manifest entry."""
+def hash_records(records):
+    return sha256(b''.join(orjson.dumps(record) + b'\n' for record in records))
+
+
+def parse_document_entry(key, text, active, end_date, index_entry, fallback_counties=None, parser_version=None):
+    """Parse one document into its records and manifest entry.
+
+    Every record gets the document's verification level, validated when it passes the structural checks and parsed
+    when they flag it, and its provenance. The entry's records hash leaves out both, so it changes only when what the
+    parser read from the document does, not with the parser's commit or the checks' verdict, which the flags record.
+    """
     decision_number, modification_number = split_document_key(key)
     entry = {'decision_number': decision_number, 'modification_number': modification_number, 'state': key[:2],
              'source_sha256': sha256(text.encode()), 'active': active, 'end_date': end_date}
@@ -223,10 +232,16 @@ def parse_document_entry(key, text, active, end_date, index_entry, fallback_coun
                      record_count=0, records_sha256=None, flags=[], verification=None)
         return entry, []
     flags = check_document(key[:2], text, records, index_entry, fallback_counties)
-    entry.update(outcome='parsed', error=None, record_count=len(records),
-                 records_sha256=sha256(b''.join(orjson.dumps(record) + b'\n' for record in records)),
-                 flags=flags, verification='flagged' if flags else 'checked')
-    return entry, records
+    verification = 'parsed' if flags else 'validated'
+    entry.update(outcome='parsed', error=None, record_count=len(records), records_sha256=hash_records(records),
+                 flags=flags, verification=verification)
+    provenance = {'source_sha256': entry['source_sha256'],
+                  'source_url': DOCUMENT_URL.format(decision_number=decision_number,
+                                                    modification_number=modification_number)}
+    if parser_version:
+        provenance['parser_version'] = parser_version
+    WageDetermination(**records[0], verification=verification, provenance=provenance)  # The same on every record
+    return entry, [{**record, 'verification': verification, 'provenance': provenance} for record in records]
 
 
 def get_fallback_counties(dataset_path, key, text, documents, decision_entry):
@@ -282,6 +297,7 @@ def refresh(dataset_path, sam_client=None, index=None, max_fetch=None, now=None,
     """
     dataset_path = pathlib.Path(dataset_path)
     generated = (now or datetime.datetime.now(datetime.UTC)).isoformat(timespec='seconds')
+    parser_commit = get_parser_commit()
     previous = read_json(dataset_path / 'manifest.json', {})
     previous_documents = previous.get('documents', {})
     if index is None:
@@ -328,7 +344,7 @@ def refresh(dataset_path, sam_client=None, index=None, max_fetch=None, now=None,
             fallback_counties = get_fallback_counties(dataset_path, key, text, documents, decisions[decision_number])
             documents[key], state_records[key] = parse_document_entry(
                 key, text, latest, end_dates.get((decision_number, modification_number)),
-                index.get(decision_number) if latest else None, fallback_counties)
+                index.get(decision_number) if latest else None, fallback_counties, parser_commit)
         state_records = [record for key in sorted(keys, key=split_document_key) for record in state_records[key]]
         if state_records:
             write_records(records_path, state, state_records)
@@ -347,7 +363,7 @@ def refresh(dataset_path, sam_client=None, index=None, max_fetch=None, now=None,
     manifest = {
         'generated': generated,
         'model_version': importlib.metadata.version('usdol-wage-determination-model'),
-        'parser_commit': get_parser_commit(),
+        'parser_commit': parser_commit,
         'decisions': decisions,
         'documents': dict(sorted(documents.items(), key=lambda item: split_document_key(item[0]))),
     }
@@ -359,7 +375,7 @@ def refresh(dataset_path, sam_client=None, index=None, max_fetch=None, now=None,
     write_json(dataset_path / 'failures.json', get_failures(manifest['documents'], changes, generated))
 
     outcomes = [entry['outcome'] for entry in documents.values()]
-    flagged = sum(1 for entry in documents.values() if entry.get('verification') == 'flagged')
+    flagged = sum(1 for entry in documents.values() if entry.get('flags'))
     log(f'{outcomes.count("parsed")} parsed ({flagged} flagged), {outcomes.count("failed")} failed, '
         f'{outcomes.count("missing")} missing on SAM.gov, {not_fetched} not fetched, {len(fetch_errors)} fetch errors; '
         f'{sum(entry.get("record_count", 0) for entry in documents.values())} records')

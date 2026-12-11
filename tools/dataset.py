@@ -186,7 +186,7 @@ CHANGE_KINDS = {
     'newly_failed': 'Documents that newly fail to parse',
     'newly_parsed': 'Documents that newly parse',
     'newly_flagged': 'Documents newly flagged',
-    'newly_checked': 'Documents no longer flagged',
+    'newly_validated': 'Documents no longer flagged',
 }
 
 
@@ -218,10 +218,11 @@ def compare_manifests(previous, current):
                 changes['records_superseded'].append(key)
             else:
                 changes['records_changed'].append(key)
-        if entry['verification'] == 'flagged' and before.get('verification') != 'flagged':
+        # By the flags rather than the verification level, whose names changed with model 0.7.0
+        if entry['outcome'] == 'parsed' and entry['flags'] and not before.get('flags'):
             changes['newly_flagged'].append(key)
-        elif entry['verification'] == 'checked' and before.get('verification') == 'flagged':
-            changes['newly_checked'].append(key)
+        elif entry['outcome'] == 'parsed' and not entry['flags'] and before.get('flags'):
+            changes['newly_validated'].append(key)
     # A new document that fails is a new failure too, so the issue filer sees it
     changes['newly_failed'] += [key for key in changes['modifications_added']
                                 if current_documents[key]['outcome'] == 'failed']

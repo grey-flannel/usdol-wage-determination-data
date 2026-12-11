@@ -13,7 +13,7 @@ from usdol_wage_determination_model import WageDetermination
 
 from file_issues import get_issues, plan_actions
 from parse_document import get_construction_types, get_counties
-from refresh import refresh
+from refresh import parse_document_entry, refresh
 from sam_client import SamClient, SamError
 
 
@@ -119,7 +119,7 @@ def test_first_run_fetches_everything_and_writes_valid_records(tmp_path, fake):
     assert read_json(tmp_path / 'manifest.json') == manifest
     documents = manifest['documents']
     assert documents['NY20260002.0']['outcome'] == documents['NY20260002.1']['outcome'] == 'missing'
-    assert documents['NY20260002.2']['verification'] == 'checked'
+    assert documents['NY20260002.2']['verification'] == 'validated'
     assert documents['NM20260044.0']['end_date'] == '2026-05-18'
     assert {r['active'] for r in read_records(tmp_path, 'NM') if r['modification_number'] == 1} == {True}
     changes = read_json(tmp_path / 'changes.json')
@@ -220,11 +220,47 @@ def test_header_counties_that_differ_from_the_index_flag_the_document(tmp_path, 
     fake.index[1] = index_entry('NY20260002', 2, NY_MOD_2, drop_county='Albany')
     manifest = run(tmp_path, fake)
     entry = manifest['documents']['NY20260002.2']
-    assert entry['verification'] == 'flagged'
+    assert entry['verification'] == 'parsed'
     assert entry['flags'] == [{'check': 'index-counties', 'only_in_document': ['ALBANY'], 'only_in_index': []}]
-    assert manifest['documents']['NM20260044.1']['verification'] == 'checked'
+    assert {r['verification'] for r in read_records(tmp_path, 'NY')} == {'parsed'}
+    assert manifest['documents']['NM20260044.1']['verification'] == 'validated'
     failures = read_json(tmp_path / 'failures.json')
     assert [(f['key'], f['outcome']) for f in failures['documents']] == [('NY20260002.2', 'flagged')]
+    # Put the county back in the index, and the document is validated again; its records hash doesn't move
+    fake.index[1] = index_entry('NY20260002', 2, NY_MOD_2)
+    manifest = run(tmp_path, fake)
+    assert manifest['documents']['NY20260002.2']['verification'] == 'validated'
+    assert {r['verification'] for r in read_records(tmp_path, 'NY')} == {'validated'}
+    changes = read_json(tmp_path / 'changes.json')
+    assert (changes['newly_validated'], changes['newly_flagged'], changes['records_changed']) == \
+        (['NY20260002.2'], [], [])
+
+
+def test_records_carry_their_verification_and_provenance(tmp_path, fake):
+    manifest = run(tmp_path, fake)
+    entry = manifest['documents']['NM20260044.1']
+    records = [r for r in read_records(tmp_path, 'NM') if r['modification_number'] == 1]
+    assert {r['verification'] for r in records} == {'validated'}
+    provenance = {'source_sha256': entry['source_sha256'],
+                  'source_url': 'https://sam.gov/api/prod/wdol/v1/wd/NM20260044/1',
+                  'parser_version': manifest['parser_commit']}
+    assert manifest['parser_commit'] and all(r['provenance'] == provenance for r in records)
+    # The records are written as the model writes them
+    for record in records:
+        assert orjson.loads(WageDetermination(**record).model_dump_json()) == record
+
+
+def test_the_records_hash_does_not_change_with_the_parser_version():
+    first, first_records = parse_document_entry('NM20260044.1', NM_MOD_1, True, None, None, parser_version='a' * 40)
+    second, second_records = parse_document_entry('NM20260044.1', NM_MOD_1, True, None, None,
+                                                  parser_version='b' * 40)
+    assert first['records_sha256'] == second['records_sha256']
+    assert first_records != second_records
+    assert [{**r, 'provenance': None} for r in first_records] == [{**r, 'provenance': None} for r in second_records]
+    # The hash still moves when the records do
+    changed, _ = parse_document_entry('NM20260044.1', NM_MOD_1.replace('$ 36.66', '$ 36.67'), True, None, None,
+                                      parser_version='a' * 40)
+    assert changed['records_sha256'] != first['records_sha256']
 
 
 def failure(key, message='Unrecognized rate: X'):
