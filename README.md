@@ -98,6 +98,7 @@ either way, and the status is only in the manifest. The checks are:
 - `classification-length`: no classification is longer than 3,000 characters.
 - `county-without-records` and `construction-type-without-records`: every header county
   (other than one a header line excludes outright) and construction type has a record.
+- `county-fips`: every county with records has a Census FIPS code (see Document Layouts).
 
 `.github/workflows/refresh.yml` runs the refresh daily and on demand. It restores the data
 set from the manifest and `documents.tar.gz` of the latest release tagged `data-*`, runs
@@ -274,7 +275,7 @@ Export a record file as CSV. The header is the model's `TUPLE_COLUMNS` and each 
 `model_dump_tuple`:
 
 ```bash
-uv run tools/write-to-csv.py wage-determinations/0.6.0/TX20220249.1.json TX20220249.1.csv
+uv run tools/write-to-csv.py wage-determinations/0.7.0/TX20220249.1.json TX20220249.1.csv
 ```
 
 Regenerate the JSON Schema after upgrading the model:
@@ -398,7 +399,10 @@ Four more scripts support bulk work and exploration:
     (excluding Amador County only)` and `Except Scott County` take construction types
     or whole counties out.
   - An independent city marked `*` in the header county list (in either layout) loses the asterisk, or is
-    named `Roanoke City` when a county of the same name is also listed. A county list
+    named `Roanoke City` when a county of the same name is also listed. The record's
+    `location.county_fips` tells the two apart either way: a name with the asterisk gets the
+    Census code of the independent city (`Henrico and Richmond*` gives Richmond city, 51760,
+    not Richmond County, 51159). A county list
     with something that can't be a county name, or the same county twice, fails the
     document.
 - Decision numbers start with SAM.gov's state code, which is the USPS code except for
@@ -424,6 +428,17 @@ Four more scripts support bulk work and exploration:
 - Flat-layout documents drop the dollar amount of a legacy `21.25%+$8.50` fringe, and
   print 0.00 for a legacy fringe SAM.gov couldn't read (`30..93`, `l.70`,
   `838.45/WK`), so the legacy modification is the better source for those rates.
+- County FIPS codes come from the Census Bureau's 2020 national county file
+  (`tools/county_fips.py`, rewritten with `uv run tools/write-county-fips.py`), matched by
+  name with case, spacing, punctuation, accents and the Census suffix ignored, plus a few
+  renames and misspellings (`Wade Hampton`, `Northwest Artic`, `Peninsula & Lake`,
+  `Luqillo`, `Washington, D.C.`). Names with no single code are left without one and the
+  document is flagged: Alaska's `Valdez-Cordova`, `Wrangell-Petersburg`,
+  `Skagway-Yakutat-Angoon` and `Prince Of Wales-Outer Ketchika`, since split; Virginia's
+  `Bedford City`, `Clifton Forge` and `South Boston`, no longer independent cities;
+  `Yellowstone National Park` in Montana, since merged into its neighbors; the Northern
+  Mariana Islands' statewide `Mariana`; and Virginia's `James*` and `Charles*`, SAM.gov's
+  misreading of James City and Charles City Counties as independent cities.
 - The scope rules are heuristics over free text. Check new decisions against the source
   before publishing them.
 

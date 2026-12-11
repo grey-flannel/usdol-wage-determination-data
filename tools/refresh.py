@@ -26,8 +26,8 @@ from usdol_wage_determination_model import TUPLE_COLUMNS
 
 from build_records import create_wage_determinations, serialize_wage_determinations
 from dataset import check_document, compare_manifests, describe_changes, document_key, get_end_dates
-from dataset import get_index_county_names, split_document_key
-from parse_document import get_counties, get_publication_date, is_flat_layout
+from dataset import split_document_key
+from parse_document import get_counties, get_publication_date, is_flat_layout, read_header_county_list
 from sam_client import DOCUMENT_URL, SamClient, SamError
 
 
@@ -231,8 +231,8 @@ def parse_document_entry(key, text, active, end_date, index_entry, fallback_coun
 
 def get_fallback_counties(dataset_path, key, text, documents, decision_entry):
     """Counties for a legacy document whose header names none, as a statewide decision's doesn't: the header
-    counties of the decision's latest flat-layout modification that parsed, or else the SAM.gov index's. None for any
-    other document."""
+    county list of the decision's latest flat-layout modification that parsed, or else the SAM.gov index's, as written,
+    with an asterisk on each independent city. None for any other document."""
     if is_flat_layout(text) or get_counties(key[:2], text):
         return None
     decision_number, modification_number = split_document_key(key)
@@ -241,10 +241,10 @@ def get_fallback_counties(dataset_path, key, text, documents, decision_entry):
                    key=split_document_key, reverse=True)
     for later_key in later:
         later_text = read_document(dataset_path, later_key)
-        counties = is_flat_layout(later_text) and get_counties(key[:2], later_text)
+        counties = is_flat_layout(later_text) and read_header_county_list(later_text)
         if counties:
             return counties
-    return get_index_county_names(decision_entry.get('counties', [])) or None
+    return decision_entry.get('counties') or None
 
 
 def read_document(dataset_path, key):

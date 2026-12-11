@@ -88,25 +88,38 @@ def is_statewide(document):
     return re.search(r'^Count(?:y|ies): [^\n]*\bStatewide\b', document, re.MULTILINE) is not None
 
 
-def get_counties(state, document):
+def read_header_county_list(document):
+    """The header's county list as written, with SAM.gov's asterisk on each independent city."""
     if is_flat_layout(document):
         match = re.search(r'^Count(?:y|ies): [^\n]*Count(?:y|ies) of\s*\n(.+?)\n\s*\n', document,
                           re.MULTILINE | re.DOTALL)
-        if not match:
-            return []
-        return check_counties(name_independent_cities(split_text_list(collapse_whitespace(match[1]))))
+        return split_text_list(collapse_whitespace(match[1])) if match else []
     # A legacy statewide decision names no counties
     if is_statewide(document):
         return []
     match = re.search(r'Count(?:y|ies): (.+?) Count(?:y|ies) in', collapse_whitespace(document))
-    if not match:
-        return []
-    counties = [LEGACY_COUNTY_NAMES.get((state, name), name)
-                for name in name_independent_cities(split_text_list(match[1]))]
-    # Prince William County decisions cover the independent cities inside it, which only some of them list
-    if state == 'VA' and 'Prince William' in counties:
-        counties.extend(name for name in ('Manassas', 'Manassas Park') if name not in counties)
-    return check_counties(counties)
+    return split_text_list(match[1]) if match else []
+
+
+def get_header_counties(state, document):
+    """The header's counties, and the names among them that SAM.gov marks as independent cities."""
+    names = read_header_county_list(document)
+    counties = name_independent_cities(names)
+    if not is_flat_layout(document):
+        counties = [LEGACY_COUNTY_NAMES.get((state, name), name) for name in counties]
+        # Prince William County decisions cover the independent cities inside it, which only some of them list
+        if state == 'VA' and 'Prince William' in counties:
+            counties.extend(name for name in ('Manassas', 'Manassas Park') if name not in counties)
+    return check_counties(counties), get_independent_cities(names, counties)
+
+
+def get_independent_cities(names, counties):
+    """The counties, named as name_independent_cities names them, whose names as written carry an asterisk."""
+    return {county for name, county in zip(names, counties) if name.endswith('*')}
+
+
+def get_counties(state, document):
+    return get_header_counties(state, document)[0]
 
 
 def get_construction_types(document):

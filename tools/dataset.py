@@ -1,8 +1,11 @@
-"""Data set logic for the refresh pipeline: end dates, structural checks and run-to-run changes. No I/O."""
+"""Data set logic for the refresh pipeline: end dates, county FIPS codes, structural checks and run-to-run changes.
+No I/O."""
 
 import re
+import unicodedata
 
-from parse_document import get_construction_types, get_counties, get_excluded_scopes
+from county_fips import CENSUS_COUNTIES
+from parse_document import get_construction_types, get_counties, get_excluded_scopes, name_independent_cities
 
 
 # Classifications in the active corpus run to 1,028 characters at the 99th percentile, 2,059 at the 99.9th and 4,117
@@ -52,7 +55,23 @@ def get_end_dates(publication_dates, active_decisions):
     return end_dates
 
 
-# Structural checks
+# County FIPS codes
+
+
+# Census class code of an independent city: Virginia's, Baltimore, St. Louis and Carson City
+INDEPENDENT_CITY_CLASS = 'C7'
+CENSUS_NAME_SUFFIX = re.compile(r' (?:County|Parish|Borough|Census Area|Municipality|City and Borough|Municipio|'
+                                r'District|Island|city)$')
+# Document county names no normalization turns into the Census name, by state. Areas that have since been split
+# (Alaska's Valdez-Cordova, Wrangell-Petersburg, Skagway-Yakutat-Angoon, Prince of Wales-Outer Ketchikan) have no
+# code of their own in the table and are left without one rather than given a part's.
+COUNTY_ALIASES = {
+    ('AK', 'Northwest Artic'): 'Northwest Arctic Borough',  # Misspelled
+    ('AK', 'Peninsula & Lake'): 'Lake and Peninsula Borough',
+    ('AK', 'Wade Hampton'): 'Kusilvak Census Area',  # Renamed in 2015, same area
+    ('DC', 'Washington, D.C.'): 'District of Columbia',
+    ('PR', 'Luqillo'): 'Luquillo Municipio',  # Misspelled
+}
 
 
 def normalize_county(name):
@@ -60,14 +79,47 @@ def normalize_county(name):
     return re.sub(r'^SAINTE? ', lambda m: 'STE ' if m[0].startswith('SAINTE') else 'ST ', name)
 
 
-def get_index_county_names(names):
-    """The index's county names, with independent cities named the way get_counties names them."""
-    return [f'{name[:-1]} City' if name.endswith('*') and name[:-1] in names else name.rstrip('*') for name in names]
+def county_key(name):
+    """A county name reduced to its letters, so 'De Kalb' meets 'DeKalb', "Bayamo'n" 'Bayamón' and 'Saint Clair'
+    'St. Clair'."""
+    name = unicodedata.normalize('NFKD', name).encode('ascii', 'ignore').decode()
+    return re.sub(r'[^A-Z]', '', normalize_county(name))
+
+
+def index_census_counties(census_counties):
+    """Codes by (state, independent city, key), each Census name keyed with and without its suffix. A key that two
+    entries of the same kind share would be a guess, so it maps to None."""
+    codes = {}
+    for state, entries in census_counties.items():
+        for code, name, class_code in entries:
+            for key in {county_key(name), county_key(CENSUS_NAME_SUFFIX.sub('', name))}:
+                index_key = (state, class_code == INDEPENDENT_CITY_CLASS, key)
+                codes[index_key] = code if codes.get(index_key, code) == code else None
+    return codes
+
+
+CENSUS_CODES = index_census_counties(CENSUS_COUNTIES)
+
+
+def get_county_fips(state, county, independent_city=False):
+    """The Census FIPS code of a document's county name, or None when there is no single match.
+
+    state is the USPS code. An independent city, which SAM.gov marks with an asterisk, matches only a Census
+    independent city, so Virginia's Richmond city and Richmond County keep apart. Any other name matches a county
+    first and an independent city only if no county has the name, as with 'Roanoke City' or 'Alexandria'.
+    """
+    key = county_key(COUNTY_ALIASES.get((state, county), county))
+    if independent_city:
+        return CENSUS_CODES.get((state, True, key))
+    return CENSUS_CODES.get((state, False, key)) or CENSUS_CODES.get((state, True, key))
+
+
+# Structural checks
 
 
 def get_index_counties(index_entry):
     names = [county['value'] for county in index_entry['location']['state'].get('counties', [])]
-    return {normalize_county(name) for name in get_index_county_names(names)}
+    return {normalize_county(name) for name in name_independent_cities(names)}
 
 
 def get_index_construction_types(index_entry):
@@ -82,7 +134,7 @@ def check_document(state, document, records, index_entry=None, fallback_counties
     with when its header names none.
     """
     flags = []
-    counties = get_counties(state, document) or list(fallback_counties or [])
+    counties = get_counties(state, document) or name_independent_cities(list(fallback_counties or []))
     construction_types = get_construction_types(document)
     if index_entry is not None:
         header_counties = {normalize_county(county) for county in counties}
@@ -110,6 +162,10 @@ def check_document(state, document, records, index_entry=None, fallback_counties
     uncovered_counties = [c for c in counties if c not in covered_counties and c not in wholly_excluded]
     if uncovered_counties:
         flags.append({'check': 'county-without-records', 'counties': uncovered_counties})
+    # A county name the Census table has no single code for
+    without_fips = {record['location']['county'] for record in records if 'county_fips' not in record['location']}
+    if without_fips:
+        flags.append({'check': 'county-fips', 'counties': [c for c in counties if c in without_fips]})
     covered_construction_types = {record['construction_type'] for record in records}
     uncovered_construction_types = [t for t in construction_types if t not in covered_construction_types]
     if uncovered_construction_types:

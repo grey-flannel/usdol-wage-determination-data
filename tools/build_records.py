@@ -6,8 +6,9 @@ import orjson
 
 from usdol_wage_determination_model import WageDetermination
 
-from parse_document import get_construction_types, get_counties, get_excluded_scopes, get_job_wages
-from parse_document import get_publication_date
+from dataset import get_county_fips
+from parse_document import get_construction_types, get_excluded_scopes, get_header_counties, get_independent_cities
+from parse_document import get_job_wages, get_publication_date, name_independent_cities
 
 
 # Decision number prefixes that aren't the USPS code of their state or territory
@@ -26,10 +27,20 @@ def covers_scope(job_wage, construction_type, county, excluded_scopes):
 def create_wage_determinations(decision_number, modification_number, active, document, end_date=None,
                                fallback_counties=None):
     """The document's records. fallback_counties stands in for the header's county list when it names none, as a
-    legacy statewide decision's doesn't."""
+    legacy statewide decision's doesn't, written as a header writes it, with an asterisk on each independent city."""
     state = decision_number[0:2]
     publication_date = get_publication_date(document)
-    counties = get_counties(state, document) or list(fallback_counties or [])
+    counties, independent_cities = get_header_counties(state, document)
+    if not counties and fallback_counties:
+        counties = name_independent_cities(list(fallback_counties))
+        independent_cities = get_independent_cities(list(fallback_counties), counties)
+    usps_state = USPS_STATE_CODES.get(state, state)
+    locations = {}
+    for county in counties:
+        locations[county] = {'state': usps_state, 'county': county}
+        county_fips = get_county_fips(usps_state, county, county in independent_cities)
+        if county_fips is not None:
+            locations[county]['county_fips'] = county_fips
     construction_types = get_construction_types(document)
     excluded_scopes = get_excluded_scopes(document, counties)
     job_wages = get_job_wages(state, document, counties)
@@ -50,7 +61,7 @@ def create_wage_determinations(decision_number, modification_number, active, doc
         wage_determination = {
             **common,
             'construction_type': construction_type,
-            'location': {'state': USPS_STATE_CODES.get(state, state), 'county': county},
+            'location': locations[county],
             'rate_identifier': job_wage.rate_identifier,
             'survey_date': job_wage.survey_date,
             'job': job_wage.job,

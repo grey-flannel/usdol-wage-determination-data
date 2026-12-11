@@ -1,0 +1,581 @@
+{
+  "NM20260044.1": [
+    {
+      "decision_number": "NM20260044",
+      "modification_number": 1,
+      "publication_date": "2026-05-18",
+      "effective": {
+        "start_date": "2026-05-18",
+        "end_date": "9999-12-31"
+      },
+      "active": true,
+      "construction_type": "building",
+      "location": {
+        "state": "NM",
+        "county": "Bernalillo",
+        "county_fips": "35001"
+      },
+      "rate_identifier": "ASBE0076-008",
+      "survey_date": "2024-01-01",
+      "job": {
+        "classification": "ASBESTOS WORKER/HEAT & FROST INSULATOR"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "36.66",
+        "fringe": {
+          "fixed": "11.83"
+        }
+      }
+    },
+    {
+      "decision_number": "NM20260044",
+      "modification_number": 1,
+      "publication_date": "2026-05-18",
+      "effective": {
+        "start_date": "2026-05-18",
+        "end_date": "9999-12-31"
+      },
+      "active": true,
+      "construction_type": "building",
+      "location": {
+        "state": "NM",
+        "county": "Bernalillo",
+        "county_fips": "35001"
+      },
+      "rate_identifier": "CARP1505-001",
+      "survey_date": "2018-06-01",
+      "job": {
+        "classification": "CARPENTER (INCLUDES DRYWALL FINISHING/TAPING, DRYWALL HANGING, AND METAL STUD INSTALLATION (EXCLUDES FORM WORK))"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "24.08",
+        "fringe": {
+          "fixed": "10.79"
+        }
+      }
+    },
+    {
+      "decision_number": "NM20260044",
+      "modification_number": 1,
+      "publication_date": "2026-05-18",
+      "effective": {
+        "start_date": "2026-05-18",
+        "end_date": "9999-12-31"
+      },
+      "active": true,
+      "construction_type": "building",
+      "location": {
+        "state": "NM",
+        "county": "Bernalillo",
+        "county_fips": "35001"
+      },
+      "rate_identifier": "ELEC0611-022",
+      "survey_date": "2025-01-01",
+      "job": {
+        "classification": "ELECTRICIAN"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "40.30",
+        "fringe": {
+          "fixed": "13.41"
+        }
+      }
+    },
+    {
+      "decision_number": "NM20260044",
+      "modification_number": 1,
+      "publication_date": "2026-05-18",
+      "effective": {
+        "start_date": "2026-05-18",
+        "end_date": "9999-12-31"
+      },
+      "active": true,
+      "construction_type": "building",
+      "location": {
+        "state": "NM",
+        "county": "Bernalillo",
+        "county_fips": "35001"
+      },
+      "rate_identifier": "ELEV0131-002",
+      "survey_date": "2025-01-01",
+      "job": {
+        "classification": "ELEVATOR MECHANIC (Less than 5 years)"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "53.35",
+        "fringe": {
+          "fixed": "38.44",
+          "percentage": "0.06",
+          "holidays": [
+            "New Year's Day",
+            "Memorial Day",
+            "Independence Day",
+            "Labor Day",
+            "Veterans Day",
+            "Thanksgiving Day",
+            "Day After Thanksgiving",
+            "Christmas Day"
+          ]
+        }
+      },
+      "notes": "PAID HOLIDAYS: A. NEW YEAR'S DAY, MEMORIAL DAY, INDEPENDENCE DAY, LABOR DAY, VETERAN'S DAY, THANKSGIVING DAY, THE FRIDAY AFTER THANKSGIVING, AND CHRISTMAS DAY. B. EMPLOYER CONTRIBUTES 8% OF REGULAR HOURLY RATE TO VACATION PAY CREDIT FOR EMPLOYEE WHO HAS WORKED IN BUSINESS MORE THAN 5 YEARS; 6% FOR LESS THAN 5 YEARS' SERVICE"
+    },
+    {
+      "decision_number": "NM20260044",
+      "modification_number": 1,
+      "publication_date": "2026-05-18",
+      "effective": {
+        "start_date": "2026-05-18",
+        "end_date": "9999-12-31"
+      },
+      "active": true,
+      "construction_type": "building",
+      "location": {
+        "state": "NM",
+        "county": "Bernalillo",
+        "county_fips": "35001"
+      },
+      "rate_identifier": "ELEV0131-002",
+      "survey_date": "2025-01-01",
+      "job": {
+        "classification": "ELEVATOR MECHANIC (More than 5 years)"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "53.35",
+        "fringe": {
+          "fixed": "38.44",
+          "percentage": "0.08",
+          "holidays": [
+            "New Year's Day",
+            "Memorial Day",
+            "Independence Day",
+            "Labor Day",
+            "Veterans Day",
+            "Thanksgiving Day",
+            "Day After Thanksgiving",
+            "Christmas Day"
+          ]
+        }
+      },
+      "notes": "PAID HOLIDAYS: A. NEW YEAR'S DAY, MEMORIAL DAY, INDEPENDENCE DAY, LABOR DAY, VETERAN'S DAY, THANKSGIVING DAY, THE FRIDAY AFTER THANKSGIVING, AND CHRISTMAS DAY. B. EMPLOYER CONTRIBUTES 8% OF REGULAR HOURLY RATE TO VACATION PAY CREDIT FOR EMPLOYEE WHO HAS WORKED IN BUSINESS MORE THAN 5 YEARS; 6% FOR LESS THAN 5 YEARS' SERVICE"
+    },
+    {
+      "decision_number": "NM20260044",
+      "modification_number": 1,
+      "publication_date": "2026-05-18",
+      "effective": {
+        "start_date": "2026-05-18",
+        "end_date": "9999-12-31"
+      },
+      "active": true,
+      "construction_type": "building",
+      "location": {
+        "state": "NM",
+        "county": "Bernalillo",
+        "county_fips": "35001"
+      },
+      "rate_identifier": "IRON0495-002",
+      "survey_date": "2023-01-01",
+      "job": {
+        "classification": "IRONWORKER, STRUCTURAL"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "28.05",
+        "fringe": {
+          "fixed": "18.11"
+        }
+      }
+    },
+    {
+      "decision_number": "NM20260044",
+      "modification_number": 1,
+      "publication_date": "2026-05-18",
+      "effective": {
+        "start_date": "2026-05-18",
+        "end_date": "9999-12-31"
+      },
+      "active": true,
+      "construction_type": "building",
+      "location": {
+        "state": "NM",
+        "county": "Bernalillo",
+        "county_fips": "35001"
+      },
+      "rate_identifier": "LABO0016-002",
+      "survey_date": "2024-06-01",
+      "job": {
+        "classification": "LABORER: MASON TENDER - CEMENT/CONCRETE"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "23.69",
+        "fringe": {
+          "fixed": "7.89"
+        }
+      }
+    },
+    {
+      "decision_number": "NM20260044",
+      "modification_number": 1,
+      "publication_date": "2026-05-18",
+      "effective": {
+        "start_date": "2026-05-18",
+        "end_date": "9999-12-31"
+      },
+      "active": true,
+      "construction_type": "building",
+      "location": {
+        "state": "NM",
+        "county": "Bernalillo",
+        "county_fips": "35001"
+      },
+      "rate_identifier": "PLAS0254-001",
+      "survey_date": "2024-01-01",
+      "job": {
+        "classification": "PLASTERER"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "24.31",
+        "fringe": {
+          "fixed": "11.19"
+        }
+      }
+    },
+    {
+      "decision_number": "NM20260044",
+      "modification_number": 1,
+      "publication_date": "2026-05-18",
+      "effective": {
+        "start_date": "2026-05-18",
+        "end_date": "9999-12-31"
+      },
+      "active": true,
+      "construction_type": "building",
+      "location": {
+        "state": "NM",
+        "county": "Bernalillo",
+        "county_fips": "35001"
+      },
+      "rate_identifier": "PLUM0412-014",
+      "survey_date": "2025-01-02",
+      "job": {
+        "classification": "PLUMBER (INCLUDES HVAC PIPE INSTALLATION)"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "43.07",
+        "fringe": {
+          "fixed": "16.60"
+        }
+      }
+    },
+    {
+      "decision_number": "NM20260044",
+      "modification_number": 1,
+      "publication_date": "2026-05-18",
+      "effective": {
+        "start_date": "2026-05-18",
+        "end_date": "9999-12-31"
+      },
+      "active": true,
+      "construction_type": "building",
+      "location": {
+        "state": "NM",
+        "county": "Bernalillo",
+        "county_fips": "35001"
+      },
+      "rate_identifier": "PLUM0412-014",
+      "survey_date": "2025-01-02",
+      "job": {
+        "classification": "PIPEFITTER"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "43.07",
+        "fringe": {
+          "fixed": "16.60"
+        }
+      }
+    },
+    {
+      "decision_number": "NM20260044",
+      "modification_number": 1,
+      "publication_date": "2026-05-18",
+      "effective": {
+        "start_date": "2026-05-18",
+        "end_date": "9999-12-31"
+      },
+      "active": true,
+      "construction_type": "building",
+      "location": {
+        "state": "NM",
+        "county": "Bernalillo",
+        "county_fips": "35001"
+      },
+      "rate_identifier": "SFNM0669-001",
+      "survey_date": "2025-04-01",
+      "job": {
+        "classification": "SPRINKLER FITTER (FIRE SPRINKLERS)"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "39.94",
+        "fringe": {
+          "fixed": "25.48"
+        }
+      }
+    },
+    {
+      "decision_number": "NM20260044",
+      "modification_number": 1,
+      "publication_date": "2026-05-18",
+      "effective": {
+        "start_date": "2026-05-18",
+        "end_date": "9999-12-31"
+      },
+      "active": true,
+      "construction_type": "building",
+      "location": {
+        "state": "NM",
+        "county": "Bernalillo",
+        "county_fips": "35001"
+      },
+      "rate_identifier": "SHEE0049-004",
+      "survey_date": "2024-01-01",
+      "job": {
+        "classification": "SHEET METAL WORKER (INCLUDING HVAC DUCT AND UNIT INSTALLATION)"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "37.50",
+        "fringe": {
+          "fixed": "18.51"
+        }
+      }
+    },
+    {
+      "decision_number": "NM20260044",
+      "modification_number": 1,
+      "publication_date": "2026-05-18",
+      "effective": {
+        "start_date": "2026-05-18",
+        "end_date": "9999-12-31"
+      },
+      "active": true,
+      "construction_type": "building",
+      "location": {
+        "state": "NM",
+        "county": "Bernalillo",
+        "county_fips": "35001"
+      },
+      "rate_identifier": "SUNM2016-001",
+      "survey_date": "2018-09-26",
+      "job": {
+        "classification": "PAINTER: SPRAY"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "16.51",
+        "fringe": {
+          "fixed": "2.14"
+        }
+      }
+    },
+    {
+      "decision_number": "NM20260044",
+      "modification_number": 1,
+      "publication_date": "2026-05-18",
+      "effective": {
+        "start_date": "2026-05-18",
+        "end_date": "9999-12-31"
+      },
+      "active": true,
+      "construction_type": "building",
+      "location": {
+        "state": "NM",
+        "county": "Bernalillo",
+        "county_fips": "35001"
+      },
+      "rate_identifier": "SUNM2016-001",
+      "survey_date": "2018-09-26",
+      "job": {
+        "classification": "PAINTER (BRUSH AND ROLLER)"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "16.51",
+        "fringe": {
+          "fixed": "2.14"
+        }
+      }
+    },
+    {
+      "decision_number": "NM20260044",
+      "modification_number": 1,
+      "publication_date": "2026-05-18",
+      "effective": {
+        "start_date": "2026-05-18",
+        "end_date": "9999-12-31"
+      },
+      "active": true,
+      "construction_type": "building",
+      "location": {
+        "state": "NM",
+        "county": "Bernalillo",
+        "county_fips": "35001"
+      },
+      "rate_identifier": "SUNM2016-001",
+      "survey_date": "2018-09-26",
+      "job": {
+        "classification": "OPERATOR: BACKHOE/EXCAVATOR/TRACKHOE"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "25.97",
+        "fringe": {
+          "fixed": "5.15"
+        }
+      }
+    },
+    {
+      "decision_number": "NM20260044",
+      "modification_number": 1,
+      "publication_date": "2026-05-18",
+      "effective": {
+        "start_date": "2026-05-18",
+        "end_date": "9999-12-31"
+      },
+      "active": true,
+      "construction_type": "building",
+      "location": {
+        "state": "NM",
+        "county": "Bernalillo",
+        "county_fips": "35001"
+      },
+      "rate_identifier": "SUNM2016-001",
+      "survey_date": "2018-09-26",
+      "job": {
+        "classification": "LABORER: COMMON OR GENERAL"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "15.70",
+        "fringe": {
+          "fixed": "4.86"
+        }
+      }
+    },
+    {
+      "decision_number": "NM20260044",
+      "modification_number": 1,
+      "publication_date": "2026-05-18",
+      "effective": {
+        "start_date": "2026-05-18",
+        "end_date": "9999-12-31"
+      },
+      "active": true,
+      "construction_type": "building",
+      "location": {
+        "state": "NM",
+        "county": "Bernalillo",
+        "county_fips": "35001"
+      },
+      "rate_identifier": "SUNM2016-001",
+      "survey_date": "2018-09-26",
+      "job": {
+        "classification": "GLAZIER"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "20.15",
+        "fringe": {
+          "fixed": "3.48"
+        }
+      }
+    },
+    {
+      "decision_number": "NM20260044",
+      "modification_number": 1,
+      "publication_date": "2026-05-18",
+      "effective": {
+        "start_date": "2026-05-18",
+        "end_date": "9999-12-31"
+      },
+      "active": true,
+      "construction_type": "building",
+      "location": {
+        "state": "NM",
+        "county": "Bernalillo",
+        "county_fips": "35001"
+      },
+      "rate_identifier": "SUNM2016-001",
+      "survey_date": "2018-09-26",
+      "job": {
+        "classification": "CEMENT MASON/CONCRETE FINISHER"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "18.59",
+        "fringe": {
+          "fixed": "7.45"
+        }
+      }
+    },
+    {
+      "decision_number": "NM20260044",
+      "modification_number": 1,
+      "publication_date": "2026-05-18",
+      "effective": {
+        "start_date": "2026-05-18",
+        "end_date": "9999-12-31"
+      },
+      "active": true,
+      "construction_type": "building",
+      "location": {
+        "state": "NM",
+        "county": "Bernalillo",
+        "county_fips": "35001"
+      },
+      "rate_identifier": "SUNM2016-001",
+      "survey_date": "2018-09-26",
+      "job": {
+        "classification": "CARPENTER (FORM WORK ONLY)"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "20.41",
+        "fringe": {
+          "fixed": "6.25"
+        }
+      }
+    },
+    {
+      "decision_number": "NM20260044",
+      "modification_number": 1,
+      "publication_date": "2026-05-18",
+      "effective": {
+        "start_date": "2026-05-18",
+        "end_date": "9999-12-31"
+      },
+      "active": true,
+      "construction_type": "building",
+      "location": {
+        "state": "NM",
+        "county": "Bernalillo",
+        "county_fips": "35001"
+      },
+      "rate_identifier": "",
+      "survey_date": "2026-05-18",
+      "job": {
+        "classification": "WELDER"
+      }
+    }
+  ]
+}
