@@ -753,6 +753,10 @@ def get_reference_spans(text):
                    r'\s+(?:LINES?|BOUNDAR(?:Y|IES)|BORDERS?)(?![A-Z])')
     for match in re.finditer(county_line, text):
         spans.append(match.span())
+    # 'THE NORTH BOUNDARY LINE OF WAHKIAKUM COUNTY'
+    for match in re.finditer(r'(?<![A-Z])(?:BOUNDARY|BORDER)(?:\s+LINE)?\s+OF\s+(?:THE\s+)?' + name + r'\s+' +
+                             COUNTY_WORD + r'(?![A-Z])', text):
+        spans.append(match.span())
     return spans
 
 
@@ -1819,10 +1823,6 @@ def names_construction_types_by_county(text, counties):
                for _, _, end in find_county_mentions(text, counties) if (span := get_detail_span(text, end)))
 
 
-# Counties given by where they lie rather than by name: 'COUNTIES OR PARTS OF COUNTIES EAST OF THE 120TH MERIDIAN'
-LEGACY_UNNAMED_COUNTIES = r'PARTS\s+OF\s+COUNTIES\s+(?:EAST|WEST|NORTH|SOUTH)\s+OF'
-
-
 def narrow_legacy_scope(job_wage, row_text, header, counties, own_counties, own_remaining):
     """Scope a legacy row whose own text names counties, as 'LABORER (Jefferson County)' does under the block header
     'Jefferson and Washington Counties'. The row's own list stands in for the header's, which may be written for the
@@ -1891,8 +1891,6 @@ def set_legacy_scope(job_wage, row_text, scope):
         narrow_legacy_scope(job_wage, row_text, header, counties, own_counties, own_remaining)
     set_legacy_area_scope(job_wage, row_text, scope)
     add_legacy_place_areas(job_wage, text, counties)
-    if re.search(LEGACY_UNNAMED_COUNTIES, text.upper()):
-        job_wage.counties = job_wage.areas = None
     # Construction types given county by county are left to the header lines that exclude them
     if not names_construction_types_by_county(text.upper(), counties):
         job_wage.construction_types = get_construction_type_scope(text, scope.construction_types)
@@ -2019,6 +2017,29 @@ def get_legacy_job_wages(state, document, counties=None):
     return job_wages
 
 
+def get_job_name(classification):
+    """The letters of a classification up to its first qualifier: 'PILEDRIVER' for 'PILEDRIVER (CLARK, ...)'."""
+    return re.sub(r'[^A-Z]', '', re.split(r'[(:]', classification.upper(), maxsplit=1)[0])
+
+
+def apply_job_limited_counties(job_wages):
+    """Take a county whose detail limits it to one of the document's jobs ('LEWIS (PILEDRIVER ONLY)' in a millwright
+    block) out of the rows for other jobs, and give it no area in the rows for that job."""
+    jobs = {get_job_name(job_wage.job['classification']) for job_wage in job_wages} - {''}
+    for job_wage in job_wages:
+        for county, area in list((job_wage.areas or {}).items()):
+            limit = re.fullmatch(r'([A-Z][A-Z /&-]*?)S?\s+ONLY', area.upper())
+            job = limit and re.sub(r'[^A-Z]', '', limit[1])
+            if not job or job not in jobs:
+                continue
+            job_wage.areas = {c: a for c, a in job_wage.areas.items() if c != county} or None
+            # The row's own job, leaving out the limit itself, which a flat-layout classification holds
+            detail = r'\(\s*' + r'\s*'.join(map(re.escape, area.upper().split())) + r'\s*\)'
+            own = re.sub(r'[^A-Z]', '', re.sub(detail, '', job_wage.job['classification'].upper()))
+            if job not in own and len(job_wage.counties) > 1:
+                job_wage.counties = job_wage.counties - {county}
+
+
 def get_job_wages(state, document, counties=None):
     """Parse every rate row in the document, then add the welder row if the document has the welder note.
 
@@ -2030,6 +2051,7 @@ def get_job_wages(state, document, counties=None):
         job_wages = get_flat_job_wages(state, document)
     else:
         job_wages = get_legacy_job_wages(state, document, counties)
+    apply_job_limited_counties(job_wages)
     if welders_present(document) and not any(w.job['classification'].upper() == 'WELDER' for w in job_wages):
         job_wages.append(get_welder_job_wage(document))
     return job_wages

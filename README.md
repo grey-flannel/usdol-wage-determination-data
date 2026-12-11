@@ -354,9 +354,9 @@ Four more scripts support bulk work and exploration:
     places in another state (`Brooke and Hancock Counties in West Virginia` in an Ohio
     decision) are left out. A county named only as the home of some places (`the Townships
     of Warren & Mt. Pleasant and the Village of Dillonvale in JEFFERSON COUNTY`) gets those
-    places as its `location.area`. Counties placed by
-    where they lie (`COUNTIES OR PARTS OF COUNTIES EAST OF THE 120TH MERIDIAN`) keep the
-    row in every county. Anything else unclear leaves the row in every county and
+    places as its `location.area`. A list of counties stands even when the paragraph goes
+    on to counties placed only by where they lie (`COUNTIES OR PARTS OF COUNTIES EAST OF
+    THE 120TH MERIDIAN`). Anything else unclear leaves the row in every county and
     construction type of the document.
   - A fringe is a `+` list of amounts and percentages of the rate, in either order and
     with or without a dollar sign (`9.75+13.25%`, `21.25%+$8.50`, `.80+8 1/2%`). Amounts
@@ -432,7 +432,8 @@ Four more scripts support bulk work and exploration:
     county list (`PAINTERS: BRUSH (JEFFERSON, ...` in a decision with Rusk) don't count. County names used
     as landmarks (`THE EL PASO/PUEBLO COUNTY LINE`, a boundary description in
     parentheses) or as part of a place name (`THE CITIES OF ... FORT MADISON`, `THE
-    TOWNSHIPS OF WARREN & MT. PLEASANT`, `THE ISLANDS OF LAKE ERIE`, `THE STATE OF IOWA`) don't limit anything, and nor do names inside job text (`JACKSON OR
+    TOWNSHIPS OF WARREN & MT. PLEASANT`, `THE ISLANDS OF LAKE ERIE`, `THE STATE OF IOWA`, `THE
+    NORTH BOUNDARY LINE OF WAHKIAKUM COUNTY`) don't limit anything, and nor do names inside job text (`JACKSON OR
     ANY OTHER SIMILAR TAMP`, `BARBER-GREENE`, `CEMENT MASON`, `MASON TENDER`), zone pay schedules, an item-level limit in
     a job list (`ASPHALT RAKER (ONLY IN MONMOUTH COUNTY);`, or on the last item at the end of
     the row) or an excluded kind of work

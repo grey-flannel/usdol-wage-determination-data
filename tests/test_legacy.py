@@ -1313,9 +1313,39 @@ BOILERMAKER......................$ 43.34            27.66
         ('Chenango', 'highway')]
 
 
-def test_counties_placed_by_meridian_keep_every_county():
-    # WA20260001.0, where the header goes on to counties it doesn't name
-    rows = parse_rows('WA', 'Adams, Pacific and Wahkiakum', '''
+def test_explicit_county_list_stands_beside_counties_placed_by_meridian():
+    # WA20260001.1: the meridian phrase is carried over from another block, the county named only in a boundary
+    # description is no scope, and Lewis is in the millwright block only for piledrivers, who have no row in it
+    rows = parse_rows('WA', 'Adams, Clallam, Clark, Cowlitz, Grays Harbor, Island, Jefferson, King, Kitsap, Lewis, '
+                      'Mason, Pacific, Pierce, San Juan, Skagit, Skamania, Snohomish, Thurston, Wahkiakum and Whatcom',
+                      '''
+ CARP0096-007 06/01/2025
+
+SOUTHWEST WASHINGTON:  CLARK, COWLITZ, LEWIS (Piledriver only),
+PACIFIC (South of a straight line made by extending the north
+boundary line of Wahkiakum County west to Willapa Bay to the
+Pacific Ocean), SKAMANIA, and WAHKIAKUM Counties.
+
+
+                                  Rates          Fringes
+
+MILLWRIGHT.......................$ 59.35            22.38
+----------------------------------------------------------------
+* CARP0196-006 06/01/2025
+
+CLALLAM, GRAYS HARBOR, ISLAND, JEFFERSON, KING, KITSAP, LEWIS,
+MASON, *PACIFIC, PIERCE, SAN JUAN, SKAGIT, SNOHOMISH, THURSTON
+AND WHATCOM COUNTIES
+* PORTION OF PACIFIC COUNTY NORTH OF A STRAIGHT LINE MADE BY
+EXTENDING THE NORTH BOUNDARY LINE OF WAHKIAKUM COUNTY WEST TO
+THE PACIFIC OCEAN COUNTIES OR PARTS OF COUNTIES EAST OF THE
+120TH MERIDIAN
+
+
+                                  Rates          Fringes
+
+Piledriver.......................$ 65.53            19.13
+----------------------------------------------------------------
 * CARP0360-006 09/15/2025
 
 PACIFIC COUNTY
@@ -1331,7 +1361,12 @@ Carpenters:
      Bridge Carpenter............$ 65.58            19.13
 ----------------------------------------------------------------
 ''')
-    assert [row.counties for row in rows] == [None]
+    assert [sorted(row.counties) for row in rows] == [
+        ['Clark', 'Cowlitz', 'Pacific', 'Skamania', 'Wahkiakum'],
+        ['Clallam', 'Grays Harbor', 'Island', 'Jefferson', 'King', 'Kitsap', 'Lewis', 'Mason', 'Pacific', 'Pierce',
+         'San Juan', 'Skagit', 'Snohomish', 'Thurston', 'Whatcom'],
+        ['Pacific']]
+    assert 'Lewis' not in rows[0].areas
 
 
 # Records
