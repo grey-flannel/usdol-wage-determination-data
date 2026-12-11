@@ -135,6 +135,22 @@ def test_misspelled_parish_in_a_list_is_matched():
     assert 'Vermilion' in scoped_counties('LA20260006.3', 'CARPENTER (ACADIA')
 
 
+def test_misspelled_county_with_another_first_letter_or_two_edits_in_a_list_is_matched():
+    # 'LA SALLE, MARSHALL (EXCEPT THE SOUTHWESTERN PART), AND PUTNMAN COUNTIES'
+    assert row('IL20260013.3', 'IRONWORKER').counties == {'La Salle', 'Marshall', 'Putnam'}
+    # 'GUERNSEY, HOCKING, KNOX, KICKING, MORGAN'
+    assert 'Licking' in row('OH20260001.6', 'BRICKLAYER').counties
+    # '(SANALIC COUNTY)'
+    assert row('MI20260008.4', 'LABORER: COMMON').counties == {'Sanilac'}
+
+
+def test_job_words_next_to_a_county_list_are_not_misspelled_counties():
+    # 'PAINTERS: BRUSH (JEFFERSON, MILWAUKEE, ...' in a decision with Rusk County
+    assert 'Rusk' in get_counties('WI', read('WI20260010.1'))
+    assert row('WI20260010.1', 'PAINTERS: BRUSH').counties == {'Jefferson', 'Milwaukee', 'Ozaukee', 'Washington',
+                                                               'Waukesha'}
+
+
 def test_parishes_named_in_a_boundary_description_are_not_scope():
     # '...MEETING POINT OF THE BOUNDARIES OF THE PARISHES OF AVOYELLES, EVANGELINE AND RAPIDES...'
     assert 'Rapides' not in scoped_counties('LA20260006.3', 'IRONWORKER (ASCENSION')

@@ -761,11 +761,50 @@ def find_county_mentions(text, counties):
         beside_county = any(is_exact[i] for i in (index - 1, index + 1) if 0 <= i < len(items))
         if name == item and not beside_county:
             continue
-        for county in counties:
-            if county not in mentioned and is_misspelling(name, county):
-                mentions.append((county, start, start + len(name)))
-                break
+        county = next((county for county in counties if county not in mentioned and is_misspelling(name, county)),
+                      None)
+        if county is None and is_county_list_item(text, items, is_exact, index, name != item):
+            county = get_list_misspelling(name, counties, mentioned)
+        if county is not None:
+            mentions.append((county, start, start + len(name)))
     return sorted(mentions, key=lambda m: m[1])
+
+
+# Separators between the items of a county list
+LIST_SEPARATOR = r'\s*(?:[,;&]\s*)*(?:AND\s+)?'
+ANY_STATE_COUNTY = frozenset(county.upper() for state_counties in STATE_COUNTIES.values() for county in state_counties)
+
+
+def is_county_list_item(text, items, is_exact, index, has_county_word):
+    """Whether an item sits in a county list for certain: joined to a correctly spelled county by list separators
+    alone ('KNOX, KICKING, MORGAN'), the last item of a list that ends in 'COUNTIES' ('..., AND PUTNMAN COUNTIES'),
+    or an item of its own followed by 'COUNTY' ('(SANALIC COUNTY)')."""
+    start, end, item = items[index]
+    if index > 0 and is_exact[index - 1] and re.fullmatch(LIST_SEPARATOR, text[items[index - 1][1]:start]):
+        return True
+    if (index + 1 < len(items) and is_exact[index + 1] and not has_county_word and
+            re.fullmatch(LIST_SEPARATOR, text[end:items[index + 1][0]]) and ',' in text[end:items[index + 1][0]]):
+        return True
+    if not has_county_word:
+        return False
+    # A plural needs a list before it, since 'BOTH COUNTIES' or 'THESE COUNTIES' alone names none
+    before = r'(?:[,;&]|(?<![A-Z])AND)\s*$' if re.search(r'(?:IES|ES)$', item) else r'(?:^|[(,;:&]|(?<![A-Z])AND)\s*$'
+    return re.search(before, text[:start]) is not None
+
+
+def get_list_misspelling(name, counties, mentioned):
+    """The county a list item misspells beyond what is_misspelling allows, such as 'KICKING' for Licking, 'YANDOT' for
+    Wyandot or 'PUTNMAN' for Putnam: the one county of the document closest to it, within one edit for a name of four
+    letters and two for a longer one. A name that is a county of any state is that county, not a misspelling."""
+    name = re.sub(r'\.\s*', ' ', name)
+    if len(name) < 4 or name in ANY_STATE_COUNTY or not counties:
+        return None
+    distances = sorted((edit_distance(name, county.upper()), county) for county in counties)
+    best_distance, best = distances[0]
+    allowed = 1 if len(name) <= 4 or len(best) <= 4 else 2
+    if best_distance > allowed or len(distances) > 1 and distances[1][0] == best_distance or best in mentioned:
+        return None
+    return best
 
 
 EXCLUSION = r'(?<![A-Z])(?:EXCLUD(?:ING|ES?)|EXCEPT(?:ING)?|DOES NOT INCLUDE|NOT INCLUDING)(?![A-Z])'

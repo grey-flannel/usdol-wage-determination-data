@@ -391,7 +391,13 @@ Four more scripts support bulk work and exploration:
   - Counties (or Louisiana parishes) named in the classification limit the records to
     those counties, as do `EXCLUDING ... COUNTY`, `REMAINING COUNTIES` and `ALL AREAS OF
     THE STATE NOT LISTED`. Misspelled county names, including swapped letters (`TOULMNE`)
-    and `ST. CLARE` for St Clair, are matched when they sit in a list of counties, and so is a county name cut off at the end of a row. County names used
+    and `ST. CLARE` for St Clair, are matched when they sit in a list of counties, and so is a
+    county name cut off at the end of a row. A worse misspelling (`KICKING` for Licking,
+    `YANDOT` for Wyandot, `PUTNMAN` for Putnam) is matched when the list leaves no doubt: it
+    is joined to a county by list punctuation alone, or ends a list in `COUNTIES`, or stands
+    alone before `COUNTY`; it names no county of any state; and one decision county is closer
+    to it than any other, within two edits (one for a four-letter name). Job words beside a
+    county list (`PAINTERS: BRUSH (JEFFERSON, ...` in a decision with Rusk) don't count. County names used
     as landmarks (`THE EL PASO/PUEBLO COUNTY LINE`, a boundary description in
     parentheses) or as part of a place name (`THE CITIES OF ... FORT MADISON`, `THE
     STATE OF IOWA`) don't limit anything, and nor do names inside job text (`JACKSON OR
