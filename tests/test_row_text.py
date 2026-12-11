@@ -653,6 +653,89 @@ ACCOUNT OF $4.22 SHOULD BE ADDED TO THE BASE RATE)..$ 46.69                  27.
                              'SHOULD BE ADDED TO THE BASE RATE)')
 
 
+def test_footnote_amounts_per_week_and_day_are_periodic_fringes():
+    # MI20260101.1, IN20260002.3 and IL20260016.3
+    rows = parse_rows('MI', 'Kent', '''
+ TEAM0247-001 06/01/2025
+                                                     Rates                  Fringes
+TRUCK DRIVER: GROUP 3   LOWBOY     PAID HOLIDAYS: 
+NEW YEAR'S DAY, MEMORIAL DAY, INDEPENDENCE DAY, 
+LABOR DAY, THANKSGIVING DAY AND CHRISTMAS DAY.  IF 
+ANY OF THE ABOVE HOLIDAYS FALL ON A SUNDAY, THE 
+FOLLOWING MONDAY SHALL BE CONSIDERED THE HOLIDAY 
+AND, IF WORK IS PERFORMED, THE RATE SHALL BE DOUBLE 
+TIME.        FOOTNOTE:   A. $456.70 PER WEEK, PLUS 
+$67.10 PER DAY......................................$ 31.28                  0.70
+----------------------------------------------------------------
+''') + parse_rows('IN', 'Fulton', '''
+ TEAM0364-002 06/01/2025
+                                                     Rates                  Fringes
+TRUCK DRIVER: GROUP 1PICK-UP TRUCKS  (FULTON 
+COUNTY)   FOOTNOTE:  A. FRINGE BENEFITS: $422.50 
+PER WEEK  B.  HOLIDAYS:  NEW YEAR'S DAY, MEMORIAL 
+DAY, FOURTH OF JULY, LABOR DAY, THANKSGIVING DAY 
+AND CHRISTMAS DAY...................................$ 33.75                  0.00
+----------------------------------------------------------------
+''') + parse_rows('IL', 'Crawford', '''
+ TEAM0135-009 05/01/2025
+                                                     Rates                  Fringes
+TRUCK DRIVER, GROUP 1: DRIVERS ON 2 AXLE 
+TRUCKSHAULING LESS THAN 9 TON  (CRAWFORD, 
+EDWARDS, LAWRENCE, RICHLAND, AND WABASH COUNTIES)   
+FOOTNOTE:  A. $46.20  PER DAY.......................$ 38.55                  16.11
+----------------------------------------------------------------
+''')
+    assert [row.wage['fringe']['periodic'] for row in rows] == [
+        [{'amount': '456.70', 'period': 'week'}, {'amount': '67.10', 'period': 'day'}],
+        [{'amount': '422.50', 'period': 'week'}],
+        [{'amount': '46.20', 'period': 'day'}],
+    ]
+    assert [row.wage['fringe']['fixed'] for row in rows] == ['0.70', '0.00', '16.11']
+    assert rows[0].notes.endswith('FOOTNOTE: A. $456.70 PER WEEK, PLUS $67.10 PER DAY')
+
+
+def test_amounts_per_day_for_some_work_or_capped_are_not_periodic_fringes():
+    # ID20260036.1 (zone pay), CA20260018.5 (sewer work) and NY20260017.2 (an hourly premium with a cap)
+    rows = parse_rows('ID', 'Ada', '''
+ ENGI0302-040 01/01/2025
+                                                     Rates                  Fringes
+POWER EQUIPMENT OPERATOR: GROUP 8  BULLDOZER, 
+SCRAPER (OVER 80 YDS TO 100 YDS)     ZONE PAY:  
+ZONE 1  0 - 30 MILES:  FREE  ZONE 2  30 - 60 MILES: 
+ $30.00/PER DAY  ZONE 3  MORE THAN 60 MILES:  
+$35.00/PER DAY.  IF A PROJECT IS LOCATED IN MORE 
+THAN ONE ZONE THE LOWER ZONE RATE SHALL APPLY  
+ZONES SHALL BE MEASURED FROM THE THE FOLLOWING U.S. 
+POST OFFICES:   BOISE: 304 N. 8TH STREET  TWIN 
+FALLS: 253 2ND AVE. WEST  POCATELLO: CLARK STREET  
+IDAHO FALLS: 875 NORTH CAPITAL AVE.  BOOM PAY:  ALL 
+CRANES AND CONCRETE PUMP BOOM TRUCKS        100 FT 
+TO 150 FT      $.15 OVER SCALE        150 FT TO 200 
+FT      $.30 OVER SCALE        OVER 200 FT          
+ $.45 OVER SCALE....................................$ 37.58                  16.10
+----------------------------------------------------------------
+''') + parse_rows('CA', 'San Francisco and San Mateo', '''
+ LABO0261-011 07/01/2023
+                                                     Rates                  Fringes
+MASON TENDER, BRICK   SAN FRANCISCO AND SAN MATEO 
+COUNTIES    FOOTNOTES: UNDERGROUND WORK SUCH AS 
+SEWERS, MANHOLES, CATCH BASINS, SEWER PIPES, 
+TELEPHONE CONDUITS, TUNNELS AND CUT TRENCHES: $5.00 
+PER DAY ADDITIONAL. WORK IN LIVE SEWAGE: $2.50 PER 
+DAY ADDITIONAL......................................$ 37.05                  27.45
+----------------------------------------------------------------
+''') + parse_rows('NY', 'Albany', '''
+ ELEC0003-003 04/17/2025
+                                                     Rates                  Fringes
+ELECTRICIAN (TELEDATA TECHNICIAN)   A. $2.00 PER 
+HOUR NOT TO EXCEED $14.00 PER DAY...................$ 58.75                  60.50
+----------------------------------------------------------------
+''')
+    assert [row.wage['fringe']['fixed'] for row in rows] == ['16.10', '27.45', '60.50']
+    assert not any('periodic' in row.wage['fringe'] for row in rows)
+    assert all('PER DAY' in row.notes for row in rows)
+
+
 def test_premium_added_to_the_base_rate_for_some_work_stays_in_the_notes():
     # NY20260008.3
     rows = parse_rows('NY', 'Cattaraugus, Chautauqua and Erie', '''

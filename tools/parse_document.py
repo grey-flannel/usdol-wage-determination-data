@@ -373,6 +373,64 @@ def get_fringe_addition(text):
     return amounts.pop() if len(amounts) == 1 else None
 
 
+# A fringe paid by the day, week or month, stated for the row with no condition: 'A. $456.70 PER WEEK, PLUS $67.10 PER
+# DAY', 'A: $36.40 PER DAY & 450.00 PER WEEK', 'A. FRINGE BENEFITS: $422.50 PER WEEK', 'HEALTH AND WELFARE: $448.80 PER
+# WEEK PENSION: $562.80 PER WEEK', 'A. EMPLOYER CONTRIBUTES $2026.49 PER MONTH PER WORKER FOR HEALTH AND WELFARE'.
+# The amount has to open a footnote item, after its letter, a footnote heading or the name of the benefit, or follow
+# another such amount; one inside a sentence ('SEWER CLEANERS SHALL RECEIVE $4.00 PER DAY', 'MANHOLE WORK: $2.00 PER DAY
+# ADDITIONAL', 'ZONE 2 30 - 60 MILES: $30.00/PER DAY', 'NOT TO EXCEED $14.00 PER DAY') or followed by a condition
+# ('$4.00 PER DAY ON RECENTLY ACTIVE ... SEWERS') is pay for some work or some days, not a fringe, and stays in notes.
+PERIODIC_BENEFIT = (r'(?:FRINGE BENEFITS|HEALTH\s*(?:AND|&)\s*WELFARE(?:\s+CONTRIBUTION\s+IS)?|PENSI?ON|'
+                    r'EMPLOYER\s+CONTRIBUTES)')
+PERIODIC_LABEL = r'(?<![A-Z0-9])\(?[A-Z]\s*[.:]\s*'
+# The start of an item: the start of the text or a sentence, a footnote heading, or a list letter, which is captured
+PERIODIC_LEAD = (r'(?:(?:^|(?<=[.;(])|(?<![A-Z])(?:FOOTE?\s*NOTES?|INCLUDE|REQUIRED)\s*:)\s*\.?\s*|(?=' +
+                 PERIODIC_LABEL + r'))(?:(?<![A-Z0-9])\(?(?P<label>[A-Z])\s*[.:]\s*)?')
+PERIODIC_AMOUNT = (r'\$\s*(?P<amount>[0-9][0-9,]*(?:\.[0-9]+)?)\s*(?:(?:HEALTH\s*(?:AND|&)\s*WELFARE|PENSION)\s+)?'
+                   r'(?:PER\s+(?P<period>DAY|WEEK|MONTH)|DAILY)(?![A-Z])')
+PERIODIC_TAIL = r'(?:\s+(?:PER\s+(?:EMPLOYEE|WORKER)\s+FOR\s+[A-Z& ]+?|PENSION|IN\s+ADDITIONAL\s+FRINGE\s+BENEFITS))?'
+# What may follow the amount: the end of the item, another amount, or a new item; not a word that limits it
+PERIODIC_END = (r'(?=\s*(?:$|[.;,)]|PLUS\b|&|AND\b|' + PERIODIC_LABEL + '|' + PERIODIC_BENEFIT + r'|PAID\s+HOLIDAYS|'
+                r'(?!(?:FOR|ON|IN|WHEN|IF|ADDITIONAL|ABOVE|OVER|WHILE|PROVIDED|NOT|OR|TO|AFTER|ONLY|DURING|WORKED|'
+                r'EXCEPT|AT|PER|UP)\b)[A-Z]))')
+PERIODIC_ITEM = re.compile(
+    PERIODIC_LEAD + r'(?:' + PERIODIC_BENEFIT + r'\s*:?\s*)?(?:[0-9]{1,2}/[0-9]{1,2}/[0-9]{4}\s*-\s*)?' +
+    PERIODIC_AMOUNT + PERIODIC_TAIL + PERIODIC_END +
+    # A benefit heading with a colon opens an item wherever it is, as in 'AN ADDITIONAL $1.50 PER HOUR HEALTH AND
+    # WELFARE: $448.80 PER WEEK'
+    '|(?<![A-Z])' + PERIODIC_BENEFIT + r'\s*:\s*' + PERIODIC_AMOUNT.replace('?P<', '?P<h_') + PERIODIC_TAIL +
+    PERIODIC_END)
+# Another amount joined to the one before it: ', PLUS $67.10 PER DAY', '& 450.00 PER WEEK', ', $562.80 PENSION PER WEEK'
+PERIODIC_NEXT = re.compile(r'\s*(?:,\s*PLUS|PLUS|,|&|AND|;|\.)\s*(?:' + PERIODIC_BENEFIT + r'\s*:?\s*)?' +
+                           PERIODIC_AMOUNT.replace(r'\$\s*', r'\$?\s*', 1) + PERIODIC_TAIL + PERIODIC_END)
+
+
+def get_periodic_fringes(text, letters=None):
+    """Fringe amounts the footnote states per day, week or month for every row it belongs to, in source order, as
+    model PeriodicAmount dicts, or None. letters are the footnote letters a legacy fringe refers to, in lower case:
+    an amount under another letter belongs to other rows of the block."""
+    text = collapse_whitespace(text).upper()
+    amounts = []
+    position = 0
+    while (match := PERIODIC_ITEM.search(text, position)) is not None:
+        item = [match]
+        while (following := PERIODIC_NEXT.match(text, item[-1].end())) is not None:
+            item.append(following)
+        position = item[-1].end()
+        # An amount without a letter of its own is under the last letter before it, if any, as 'HEALTH AND WELFARE:
+        # $445.00 PER WEEK' is under 'a.' in IL20260009.0
+        labels = [match['label']] if match['label'] else re.findall(r'(?:^|[\s(])([A-Z])\s*[.:]\s',
+                                                                    text[:match.start()])
+        if letters is not None and labels and labels[-1].lower() not in letters:
+            continue
+        for part in item:
+            groups = part.groupdict()
+            amount = groups.get('amount') or groups.get('h_amount')
+            period = groups.get('period') or groups.get('h_period') or 'DAY'  # DAILY
+            amounts.append({'amount': amount.replace(',', ''), 'period': period.lower()})
+    return amounts or None
+
+
 # County and construction type scope
 
 
@@ -922,6 +980,9 @@ def get_flat_row_job_wages(state, counties, construction_types, rate_identifier,
     addition = get_fringe_addition(notes) if notes else None
     if addition:
         wage['fringe']['fixed'] = str(decimal.Decimal(fringe) + decimal.Decimal(addition))
+    periodic = get_periodic_fringes(notes) if notes else None
+    if periodic:
+        wage['fringe']['periodic'] = periodic
     row_counties, remaining_counties = get_county_scope(classification, counties)
     if (row_counties is None and not remaining_counties and
             names_only_other_counties(classification, counties, STATE_COUNTIES.get(state, ()))):
@@ -1017,21 +1078,23 @@ LEGACY_FOOTNOTE_TERM = r'[A-Za-z](?:&[A-Za-z])*'
 
 
 def parse_legacy_fringe(fringe_string):
-    """Read a legacy fringe, a '+' list of amounts, percentages of the rate and footnote letters, in any order.
+    """Read a legacy fringe, a '+' list of amounts, percentages of the rate, weekly amounts and footnote letters, in any
+    order.
 
-    Returns the fringe and whether it refers to a footnote. Amounts are added up, as are percentages, so
-    '15.725+10.10' is 25.825 and '3%+12%+1/2%+8.60' is 15.5% plus 8.60.
+    Returns the fringe and the footnote letters it refers to, in lower case. Amounts are added up, as are
+    percentages, so '15.725+10.10' is 25.825 and '3%+12%+1/2%+8.60' is 15.5% plus 8.60. A weekly amount like
+    '838.45/WK' is a periodic amount.
     """
-    fixed, percentage, refers_to_footnote = [], [], False
+    fixed, percentage, periodic, letters = [], [], [], set()
     for term in fringe_string.split('+'):
         if match := re.fullmatch(LEGACY_FIXED_TERM, term):
             fixed.append(match[1])
         elif match := re.fullmatch(LEGACY_PERCENTAGE_TERM, term):
             percentage.append(decimal.Decimal(match[1]))
         elif re.fullmatch(LEGACY_FOOTNOTE_TERM, term):
-            refers_to_footnote = True
-        elif re.fullmatch(r'[0-9.]+/WK', term):
-            raise ValueError(f'Weekly fringe, which the record model cannot hold: {fringe_string}')
+            letters.update(term.lower().split('&'))
+        elif match := re.fullmatch(r'([0-9]*\.?[0-9]+)/WK', term):
+            periodic.append({'amount': match[1], 'period': 'week'})
         else:
             raise ValueError(f'Unrecognized fringe: {fringe_string}')
     fringe = {}
@@ -1043,7 +1106,9 @@ def parse_legacy_fringe(fringe_string):
         fringe['fixed'] = '0.0'
     if percentage:
         fringe['percentage'] = f'{float(sum(percentage)) / 100.0:0.03f}'
-    return fringe, refers_to_footnote
+    if periodic:
+        fringe['periodic'] = periodic
+    return fringe, letters
 
 
 def get_legacy_wage(wage_text):
@@ -1067,8 +1132,8 @@ def get_legacy_wage(wage_text):
         fringe_string = wage_items[2]
     else:
         raise ValueError(f'Unrecognized rate and fringe: {wage_text.strip()}')
-    fringe, refers_to_footnote = parse_legacy_fringe(fringe_string)
-    return {'rate': rate, 'fringe': fringe}, refers_to_footnote
+    fringe, letters = parse_legacy_fringe(fringe_string)
+    return {'rate': rate, 'fringe': fringe}, letters
 
 
 # Legacy documents keep zone differentials and holidays in free-form footnotes, so the ones that have been
@@ -1147,8 +1212,8 @@ def add_legacy_footnotes(job_wage, footnotes):
     """Read the holidays and any vacation contribution on every hour worked from the footnotes of a row whose fringe
     refers to one, as for a flat-layout row.
 
-    A footnote can add pay the record can't hold, like 'A: $36.40 PER DAY & 450.00 PER WEEK', so the text goes with
-    the fringe. Some blocks mark a fringe '+a+b' with no footnote text at all, as the flat layout then prints them.
+    The footnote text goes in the notes whatever is read from it. Some blocks mark a fringe '+a+b' with no footnote
+    text at all, as the flat layout then prints them.
     """
     fringe = job_wage.wage['fringe']
     holidays = get_holidays(footnotes)
@@ -1159,12 +1224,18 @@ def add_legacy_footnotes(job_wage, footnotes):
         fringe['percentage'] = percentage
 
 
-def apply_legacy_special_cases(state, job_wage, vacation_footnote, footnotes=None, holiday_footnote=True):
+def apply_legacy_special_cases(state, job_wage, vacation_footnote, footnotes=None, holiday_footnote=True,
+                               letters=frozenset()):
     """Apply the hand-checked tables, which read a row's footnotes for it, or else carry the footnotes given. The
-    footnotes go in the notes either way. The holiday tables apply only to a block with a holiday footnote, since
-    survey blocks for the same crafts have none."""
+    footnotes go in the notes either way, and amounts they pay by the day, week or month under the letters the fringe
+    refers to are read whatever the tables say. The holiday tables apply only to a block with a holiday footnote,
+    since survey blocks for the same crafts have none."""
     classification = job_wage.job['classification']
     job_wage.notes = footnotes
+    periodic = get_periodic_fringes(footnotes, letters) if footnotes else None
+    if periodic:
+        fringe = job_wage.wage['fringe']
+        fringe['periodic'] = fringe.get('periodic', []) + periodic
     rate_increases = LEGACY_RATE_INCREASES.get((state, job_wage.rate_identifier))
     if rate_increases:
         job_wages = []
@@ -1319,12 +1390,13 @@ def process_legacy_classification_lines(state, rate_identifier, survey_date, cla
             classification = ''
         row_lines = []
         after_row = row_seen = True
-        wage, refers_to_footnote = get_legacy_wage(correct_legacy_fringe(state, rate_identifier, wage_text))
+        wage, letters = get_legacy_wage(correct_legacy_fringe(state, rate_identifier, wage_text))
         job_wage = JobWage(rate_identifier, survey_date, job, wage)
         set_legacy_scope(job_wage, row_text, *scope)
         job_wages.extend(apply_legacy_special_cases(state, job_wage, vacation_footnote,
-                                                    footnotes if refers_to_footnote else None,
-                                                    bool(re.search(r'HOLIDAY', footnotes or '', re.IGNORECASE))))
+                                                    footnotes if letters else None,
+                                                    bool(re.search(r'HOLIDAY', footnotes or '', re.IGNORECASE)),
+                                                    letters))
         num_rows += 1
     return num_rows
 

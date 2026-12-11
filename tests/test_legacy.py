@@ -233,10 +233,9 @@ ELECTRICIAN......................$ 13.45       .80+8 1/2%
     assert fringes(rows) == [{'fixed': '0.00'}, {'fixed': '.80', 'percentage': '0.085'}]
 
 
-def test_weekly_fringe_fails():
-    # IN20260017.0: the record model has no weekly amount
-    with pytest.raises(ValueError, match='Weekly fringe'):
-        parse_rows('IN', 'Lake', '''
+def test_weekly_fringe_is_a_periodic_amount():
+    # IN20260017.0; the flat-layout successors print 0.00 for it
+    (row,) = parse_rows('IN', 'Lake', '''
  TEAM0414-002 07/01/2024
 
                                   Rates          Fringes
@@ -244,6 +243,7 @@ def test_weekly_fringe_fails():
 TRUCK DRIVER (Water Truck).......$ 39.81        838.45/WK
 ----------------------------------------------------------------
 ''')
+    assert row.wage['fringe'] == {'fixed': '0.0', 'periodic': [{'amount': '838.45', 'period': 'week'}]}
 
 
 def test_unrecognized_fringe_fails():
@@ -314,7 +314,7 @@ Crane, Forklift, and Scraper)....$ 48.73          32.23+A
                                               'Election Day', 'Thanksgiving Day', 'Christmas Day']
 
 
-def test_footnote_paying_by_the_day_or_week_stays_in_the_notes():
+def test_footnote_paying_by_the_day_and_week_is_a_periodic_fringe():
     # IN20260009.0, the first two of five rows: the fringe column holds only the footnote letter
     rows = parse_rows('IN', 'Lake', '''
  TEAM0135-010 04/01/2025
@@ -329,8 +329,70 @@ A: $36.40 PER DAY & 450.00 PER WEEK.
 
 ----------------------------------------------------------------
 ''')
-    assert fringes(rows) == [{'fixed': '0.0'}, {'fixed': '0.0'}]
+    assert fringes(rows) == [{'fixed': '0.0', 'periodic': [{'amount': '36.40', 'period': 'day'},
+                                                          {'amount': '450.00', 'period': 'week'}]}] * 2
     assert [row.notes for row in rows] == ['A: $36.40 PER DAY & 450.00 PER WEEK.'] * 2
+
+
+def test_periodic_fringe_under_a_letter_the_fringe_does_not_name_is_left_in_the_notes():
+    # VI20260002.0: c is a monthly amount for the rows that name it; d is for none of these
+    rows = parse_rows('VI', 'St. Croix', '''
+ SUVI2024-001 02/09/1990
+
+                                  Rates          Fringes
+
+BOILERMAKER......................$  8.42            a+b+c
+  
+Insulation Mechanic..............$  7.67          .17+e+f
+
+FOOTNOTES:
+
+  a. 6-2/3 (six and two-thirds) hours vacation pay per month
+  when a minimum of 120 hours is worked in the month.
+b  10 Paid Holidays
+c. $25.52 per month
+d. $23.16 per month.
+e. 11 Paid Holidays
+f. 12 hours per month paid vacation.
+
+----------------------------------------------------------------
+''')
+    assert fringes(rows) == [{'fixed': '0.0', 'periodic': [{'amount': '25.52', 'period': 'month'}]},
+                             {'fixed': '.17'}]
+    assert all('d. $23.16 per month.' in row.notes for row in rows)
+
+
+def test_benefit_amounts_after_an_hourly_premium_are_periodic_fringes():
+    # IL20260009.0: the weekly amounts sit under footnote a after the low-boy premium, which stays in the notes
+    (row,) = parse_rows('IL', 'Cook', '''
+ TEAM0786-001 06/01/2025
+
+COOK COUNTY - BUILDING AND RESIDENTIAL
+
+                                  Rates          Fringes
+
+TRUCK DRIVER  
+     2 & 3 Axles.................$ 53.95           0.30+a
+
+FOOTNOTES:
+
+  a.  An additional $.20 per axle shall be paid for all
+  vehicles with more than six (6) axles.
+   
+  Low-Boy work classification is an additional $1.50 per
+  hour.
+     Health and Welfare: $445.00 per week
+     Pension: $408 per week.
+
+  B.  900 straight time hours or more in 1 calendar year for
+  the same employer shall receive 1 week paid vacation; 3
+  years - 2 weeks paid vacation; 10 years - 3 weeks paid
+  vacation; 20 years - 4 weeks paid vacation.
+
+----------------------------------------------------------------
+''')
+    assert row.wage['fringe'] == {'fixed': '0.30', 'periodic': [{'amount': '445.00', 'period': 'week'},
+                                                                {'amount': '408', 'period': 'week'}]}
 
 
 def test_vacation_footnote_on_every_hour_is_a_percentage():
