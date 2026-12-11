@@ -20,6 +20,7 @@ uv run tools/compare-flat-successors.py --details out.json   # legacy vs flat-su
 uv run tools/create-wage-determinations.py TX20220249,TX20230249   # comma list or a file of decision numbers
 uv run tools/validate-record.py <file.json>
 uv run tools/write-json-schema.py      # regenerates schema/wage-determination.json from the model
+uv run tools/write-county-fips.py      # rewrites tools/county_fips.py from the Census national county file (downloads it, or takes a path)
 uv run tools/write-to-csv.py <in.json> <out.csv>
 tools/copy-wage-determinations.bash    # promotes verified records into wage-determinations/<model-version>/ and their documents into tests/documents/
 ```
@@ -35,7 +36,7 @@ Less-used helpers: `get-index.py` (pulls the full SAM.gov search index into `dat
 - `refresh()` parses each state's documents latest first, so a legacy statewide modification can take the header county list of its decision's latest parsed flat modification (`get_fallback_counties`, else the index's counties in the manifest's decision entry), passed as written, asterisks and all, as `fallback_counties` to `create_wage_determinations` and `check_document`, which name the independent cities as `get_counties` does.
 - `parse_document_entry` puts the document's verification level (`validated` with no flags, `parsed` with any) and `provenance` (source SHA-256, SAM.gov URL, parser commit) on every record, after hashing the records without them: the manifest's `records_sha256` is how a run detects that a parser change moved a document, so it must not change with the commit, and flag changes are reported on their own (`newly_flagged`, `newly_validated`). `create_wage_determinations` never sets either field, which keeps `wage-determinations/` free of them; `id` stays unset until its scheme is decided.
 - Every run reparses every document, so a parser change shows up in the next release's `changes.md` under records changed. Run `refresh.py --offline-index` over a seeded data set to see what a parser change moves across the corpus.
-- The structural checks were tuned against the 4,234 latest modifications (17 flagged). A check that flags a large share of the corpus has stopped meaning anything; tighten it rather than accept the noise.
+- The structural checks were tuned against the 4,234 latest modifications (17 flagged, and 26 more by `county-fips` for county names with no Census code). A check that flags a large share of the corpus has stopped meaning anything; tighten it rather than accept the noise.
 - `create-wage-determinations.py` is the manual path for the hand-verified set and shares `next_year_decision_number` with the pipeline.
 
 ## Automatic fixes
