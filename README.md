@@ -414,8 +414,8 @@ Four more scripts support bulk work and exploration:
     dotted leader or fringe (`DIVERS - $250.00 per day`) is a row of its own, per day, with
     no fringe.
   - Counties (or Louisiana parishes) named in the classification limit the records to
-    those counties, as do `EXCLUDING ... COUNTY`, `REMAINING COUNTIES` and `ALL AREAS OF
-    THE STATE NOT LISTED`. Misspelled county names, including swapped letters (`TOULMNE`)
+    those counties, as do `EXCLUDING ... COUNTY`, `REMAINING COUNTIES`, `REMAINDER OF STATE` and `ALL
+    AREAS OF THE STATE NOT LISTED`. Misspelled county names, including swapped letters (`TOULMNE`)
     and `ST. CLARE` for St Clair, are matched when they sit in a list of counties, and so is a
     county name cut off at the end of a row. A worse misspelling (`KICKING` for Licking,
     `YANDOT` for Wyandot, `PUTNMAN` for Putnam) is matched when the list leaves no doubt: it
@@ -433,7 +433,10 @@ Four more scripts support bulk work and exploration:
     COUNTY)` names both St Louis and St Louis City. `REMAINING COUNTIES` means the
     counties the same classification's other rows in the block don't name (rows for other
     zones or areas, `ZONE 1` and `ZONE 5`, count as the same classification), or failing
-    that, the counties the craft's other rows don't name.
+    that, the counties the craft's other rows don't name. A county the other rows cover
+    only some places of (`LIVINGSTON (Townships of Brighton, ...)`) stays among the
+    remaining ones; one they cover all but some places of (`CLINTON COUNTY (EXCEPT THE
+    CITY OF CLINTON)`) doesn't.
   - A row whose county list names only other counties of the state, because its rate block
     was written for a wider area (`CEMENT MASON/CONCRETE FINISHER (DAVIESS & MARTIN
     COUNTIES)` in a decision for Spencer County), is dropped. The list has to say it is a
