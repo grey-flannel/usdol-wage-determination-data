@@ -966,3 +966,34 @@ Tunnel/Shaft work: $5.00 per hour additional.
     assert rows[0].wage['fringe']['holidays'] == ["New Year's Day", "Washington's Birthday", 'Memorial Day',
                                                   'Independence Day', 'Victory Day', 'Labor Day', 'Columbus Day',
                                                   'Veterans Day', 'Thanksgiving Day', 'Christmas Day']
+
+
+# Source typos
+
+
+def test_known_fringe_typo_is_corrected_and_noted():
+    # IN20260003.1
+    rows = parse_rows('IN', 'Gibson, Greene, Parke, Sullivan, Vermillion and Vigo', '''
+ BRIN0005-001 09/21/2023
+
+TERRE HAUTE CLAY, GIBSON,  REENE, PARKE, SULLIVAN, VERMILLION
+and VIGO COUNTIES
+
+
+                                  Rates          Fringes
+
+BRICKLAYER  
+     BRICKLAYER, STONE MASON 
+     and POINTER/CLEANER/CAULKER.$ 30.13            11.65
+     CEMENT MASON (GREENE and 
+     SULLIVAN COUNTIES)..........$ 27.78            11.02
+     CEMENT MASON (REMAINING 
+     COUNTIES)...................$ 27.93            11.02
+     TERRAZZO FINISHER...........$ 23.38             1315
+     TERRAZZO....................$ 27.50            15.20
+     TILE and MARBLE FINISHER....$ 19.83             6.32
+     TILE, MARBLE, MOSAIC........$ 35.63            17.23
+''')
+    finisher = next(row for row in rows if row.job['classification'] == 'BRICKLAYER (TERRAZZO FINISHER)')
+    assert finisher.wage['fringe']['fixed'] == '13.15'
+    assert finisher.notes == "Corrected source typo: fringe written '1315' read as '13.15'."

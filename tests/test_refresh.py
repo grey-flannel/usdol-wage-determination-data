@@ -263,6 +263,16 @@ def test_the_records_hash_does_not_change_with_the_parser_version():
     assert changed['records_sha256'] != first['records_sha256']
 
 
+def test_manifest_entry_lists_the_source_typos_corrected():
+    # MT20260068.1 prints group 1's rate as 2,347.00
+    document = read_document('MT20260068.1', Path(__file__).parent / 'corrections')
+    entry, records = parse_document_entry('MT20260068.1', document, True, None, None)
+    assert entry['outcome'] == 'parsed'
+    assert entry['corrections'] == ["Corrected source typo: rate written '2,347.00' read as '23.47'."]
+    assert {str(r['wage']['rate']) for r in records if 'Corrected source typo' in (r.get('notes') or '')} == {'23.47'}
+    assert parse_document_entry('NM20260044.1', NM_MOD_1, True, None, None)[0]['corrections'] == []
+
+
 def failure(key, message='Unrecognized rate: X'):
     decision_number, modification_number = key.split('.')
     return {'key': key, 'decision_number': decision_number, 'modification_number': int(modification_number),

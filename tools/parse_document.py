@@ -1042,11 +1042,12 @@ def resolve_remaining_counties(job_wages, counties):
 FLAT_RATE_IDENTIFIER_LINE = re.compile(r'^\s*([A-Z]{4}[A-Z0-9-]{4,10})\s+([0-9]{2}/[0-9]{2}/[0-9]{4})\s*$')
 # Some rows have a third column of text between the rate and the fringe, such as the county in 'DOUGLAS' or a
 # truncated 'Employee...', which is kept as a note
-FLAT_RATE_LINE = re.compile(r'^(.*?)\.*\s*\$\s*([0-9]+\.[0-9]+)\s+'
-                            r'(?:([A-Za-z][A-Za-z .\']*?)\s{2,})?([0-9]+\.[0-9]+)\s*$')
+# Thousands separators are matched so a mistyped amount like '1,315.00' can be corrected (see SOURCE_CORRECTIONS)
+FLAT_RATE_LINE = re.compile(r'^(.*?)\.*\s*\$\s*([0-9][0-9,]*\.[0-9]+)\s+'
+                            r'(?:([A-Za-z][A-Za-z .\']*?)\s{2,})?([0-9][0-9,]*\.[0-9]+)\s*$')
 # A blank fringe column means no fringe, as in the legacy layout. The dotted leader is required, since footnote
 # text can end a line with a dollar amount.
-FLAT_RATE_ONLY_LINE = re.compile(r'^(.*?)\.{3,}\s*\$\s*([0-9]+\.[0-9]+)()()\s*$')
+FLAT_RATE_ONLY_LINE = re.compile(r'^(.*?)\.{3,}\s*\$\s*([0-9][0-9,]*\.[0-9]+)()()\s*$')
 
 # Suffixes for the two rows an elevator vacation footnote produces, matching each state's footnote wording
 VACATION_SUFFIXES = {
@@ -1198,8 +1199,13 @@ def get_flat_job_wages(state, document):
             raise ValueError(f'Rate outside of a rate block: {line}')
         elif rate_match:
             text = clean_flat_text(text_lines + [rate_match[1]])
+            rate, rate_note = correct_source_typo(state, rate_identifier, 'rate', rate_match[2])
+            fringe, fringe_note = correct_source_typo(state, rate_identifier, 'fringe', rate_match[4] or '0.00')
+            if ',' in rate + fringe:
+                raise ValueError(f'Unrecognized rate: {line}')
+            fringe_note = ' '.join(note for note in (rate_match[3], rate_note, fringe_note) if note) or None
             job_wages.extend(get_flat_row_job_wages(state, counties, construction_types, rate_identifier, survey_date,
-                                                    text, rate_match[2], rate_match[4] or '0.00', rate_match[3]))
+                                                    text, rate, fringe, fringe_note))
             num_rows += 1
             text_lines = []
         elif re.search(r'\.{3,}\s*\$', line):
@@ -1347,30 +1353,55 @@ LEGACY_ZONE_NOTES = {
     },
 }
 
-# Fringes mistyped in the source, by state, rate identifier and the fringe as written. Each has one reading,
-# confirmed by the same rate in a sibling block or by a later modification of the same decision.
-LEGACY_FRINGE_CORRECTIONS = {
-    ('ID', 'SUID1989-001', 'l.70'): '1.70',  # PLUMBER: a letter l for the digit 1
-    ('IN', 'BRIN0005-001', '1315'): '13.15',  # TERRAZZO FINISHER: 13.15 in BRIN0003-001, BRIN0011-001 and BRIN0019-001
-    ('IN', 'PLUM0172-006', '23.23.03'): '23.03',  # Steamfitter: 23.03 in PLUM0172-001 and -002 at the same rate
-    ('MI', 'ASBE0075-002', '30..93'): '30.93',  # INSULATOR: a doubled decimal point
+# Rates and fringes mistyped in the source, in either layout, by state, rate identifier, column and the text as
+# written, with the one reading the evidence supports. README.md's Data Issues table gives the documents and the
+# evidence for each.
+SOURCE_CORRECTIONS = {
+    ('ID', 'SUID1989-001', 'fringe', 'l.70'): '1.70',  # PLUMBER: a letter l for the digit 1
+    # TERRAZZO FINISHER: 13.15 in BRIN0003-001, BRIN0011-001 and BRIN0019-001
+    ('IN', 'BRIN0005-001', 'fringe', '1315'): '13.15',
+    ('IN', 'BRIN0005-001', 'fringe', '1,315.00'): '13.15',
+    ('IN', 'PLUM0172-006', 'fringe', '23.23.03'): '23.03',  # Steamfitter: 23.03 in PLUM0172-001 and -002
+    ('MI', 'ASBE0075-002', 'fringe', '30..93'): '30.93',  # INSULATOR: a doubled decimal point
+    # Power equipment operator group 1: 23.47 in modifications 0, 2 and 3
+    ('MT', 'ENGI0400-008', 'rate', '2,347.00'): '23.47',
     # Alarms and Computers: 6.25%+11.36 in ELEC0233-010 at the same rate
-    ('MT', 'ELEC0233-011', '11.36+625%'): '11.36+6.25%',
-    ('MT', 'ELEC0233-014', '11.36+625%'): '11.36+6.25%',
-    ('MT', 'ELEC0233-016', '11.36+625%'): '11.36+6.25%',
+    ('MT', 'ELEC0233-011', 'fringe', '11.36+625%'): '11.36+6.25%',
+    ('MT', 'ELEC0233-014', 'fringe', '11.36+625%'): '11.36+6.25%',
+    ('MT', 'ELEC0233-016', 'fringe', '11.36+625%'): '11.36+6.25%',
     # Electricians on homes and small apartments: 40.5% in ELEC0102-016 at the same rate, and 5.52 (40.5% of 13.63)
     # in the flat-layout modifications
-    ('NJ', 'ELEC0102-017', '40.5'): '40.5%',
-    ('NJ', 'ELEC0102-018', '40.5'): '40.5%',
+    ('NJ', 'ELEC0102-017', 'fringe', '40.5'): '40.5%',
+    ('NJ', 'ELEC0102-018', 'fringe', '40.5'): '40.5%',
     # Plumber: 11.48 in modification 1 and in PLUM0142-002, -003 and -005 to -007
-    ('TX', 'PLUM0142-004', '1148'): '11.48',
+    ('TX', 'PLUM0142-004', 'fringe', '1148'): '11.48',
 }
+# Every corrected record's notes say so in these words, so corrections can be found by searching for them
+CORRECTION_NOTE = "Corrected source typo: {column} written '{source}' read as '{reading}'."
+CORRECTION_NOTE_PATTERN = r"Corrected source typo: [a-z]+ written '[^']*' read as '[^']*'\."
 
 
-def correct_legacy_fringe(state, rate_identifier, wage_text):
+def correct_source_typo(state, rate_identifier, column, text):
+    """The text with a known typo corrected, and the note saying so, or the text unchanged and None."""
+    reading = SOURCE_CORRECTIONS.get((state, rate_identifier, column, text))
+    if reading is None:
+        return text, None
+    return reading, CORRECTION_NOTE.format(column=column, source=text, reading=reading)
+
+
+def correct_legacy_wage_text(state, rate_identifier, wage_text):
+    """A legacy row's rate and fringe text with any known typo in either corrected, and the note saying so."""
     items = wage_text.split()
-    correction = LEGACY_FRINGE_CORRECTIONS.get((state, rate_identifier, items[-1])) if len(items) == 2 else None
-    return f'{items[0]} {correction}' if correction else wage_text
+    if len(items) != 2:
+        return wage_text, None
+    rate, rate_note = correct_source_typo(state, rate_identifier, 'rate', items[0])
+    fringe, fringe_note = correct_source_typo(state, rate_identifier, 'fringe', items[1])
+    notes = ' '.join(note for note in (rate_note, fringe_note) if note) or None
+    return f'{rate} {fringe}', notes
+
+
+def add_note(notes, note):
+    return f'{notes} {note}' if notes else note
 
 
 FEDERAL_HOLIDAYS = ['New Year\'s Day', 'Memorial Day', 'Independence Day', 'Labor Day', 'Thanksgiving Day',
@@ -1414,7 +1445,7 @@ def apply_legacy_special_cases(state, job_wage, vacation_footnote, footnotes=Non
     refers to are read whatever the tables say. The holiday tables apply only to a block with a holiday footnote,
     since survey blocks for the same crafts have none."""
     classification = job_wage.job['classification']
-    job_wage.notes = footnotes
+    job_wage.notes = add_note(footnotes, job_wage.notes) if job_wage.notes else footnotes  # Keep a correction note
     periodic = get_periodic_fringes(footnotes, letters) if footnotes else None
     if periodic:
         fringe = job_wage.wage['fringe']
@@ -1574,8 +1605,9 @@ def process_legacy_classification_lines(state, rate_identifier, survey_date, cla
             classification = ''
         row_lines = []
         after_row = row_seen = True
-        wage, letters = get_legacy_wage(correct_legacy_fringe(state, rate_identifier, wage_text))
-        job_wage = JobWage(rate_identifier, survey_date, job, wage)
+        wage_text, correction = correct_legacy_wage_text(state, rate_identifier, wage_text)
+        wage, letters = get_legacy_wage(wage_text)
+        job_wage = JobWage(rate_identifier, survey_date, job, wage, correction)
         set_legacy_scope(job_wage, row_text, *scope)
         job_wages.extend(apply_legacy_special_cases(state, job_wage, vacation_footnote,
                                                     footnotes if letters else None,

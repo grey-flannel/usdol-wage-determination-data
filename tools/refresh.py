@@ -14,6 +14,7 @@ import gzip
 import hashlib
 import importlib.metadata
 import pathlib
+import re
 import subprocess  # noqa: S404 - only to read the parser's git commit
 import sys
 
@@ -27,7 +28,8 @@ from usdol_wage_determination_model import TUPLE_COLUMNS, WageDetermination
 from build_records import create_wage_determinations, serialize_wage_determinations
 from dataset import check_document, compare_manifests, describe_changes, document_key, get_end_dates
 from dataset import split_document_key
-from parse_document import get_counties, get_publication_date, is_flat_layout, read_header_county_list
+from parse_document import CORRECTION_NOTE_PATTERN, get_counties, get_publication_date, is_flat_layout
+from parse_document import read_header_county_list
 from sam_client import DOCUMENT_URL, SamClient, SamError
 
 
@@ -209,6 +211,12 @@ def hash_records(records):
     return sha256(b''.join(orjson.dumps(record) + b'\n' for record in records))
 
 
+def get_corrections(records):
+    """The source typo corrections the parser applied to a document, as its records' notes word them."""
+    notes = (record.get('notes') or '' for record in records)
+    return sorted({match for text in notes for match in re.findall(CORRECTION_NOTE_PATTERN, text)})
+
+
 def parse_document_entry(key, text, active, end_date, index_entry, fallback_counties=None, parser_version=None):
     """Parse one document into its records and manifest entry.
 
@@ -229,12 +237,12 @@ def parse_document_entry(key, text, active, end_date, index_entry, fallback_coun
                                        fallback_counties))
     except Exception as error:  # noqa: BLE001 - any parse error is an outcome to record, not a crash
         entry.update(outcome='failed', error={'type': type(error).__name__, 'message': str(error)[:1000]},
-                     record_count=0, records_sha256=None, flags=[], verification=None)
+                     record_count=0, records_sha256=None, flags=[], verification=None, corrections=[])
         return entry, []
     flags = check_document(key[:2], text, records, index_entry, fallback_counties)
     verification = 'parsed' if flags else 'validated'
     entry.update(outcome='parsed', error=None, record_count=len(records), records_sha256=hash_records(records),
-                 flags=flags, verification=verification)
+                 flags=flags, verification=verification, corrections=get_corrections(records))
     provenance = {'source_sha256': entry['source_sha256'],
                   'source_url': DOCUMENT_URL.format(decision_number=decision_number,
                                                     modification_number=modification_number)}
