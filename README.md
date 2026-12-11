@@ -337,8 +337,10 @@ Four more scripts support bulk work and exploration:
     only. A row that only excludes counties narrows the paragraph's list, and a row for the
     `REMAINING COUNTIES` takes the paragraph's counties that the block's other rows of the
     same classification don't name. A row that
-    names one area (`AREA 2`) takes that area's definition from the paragraph or the
-    footnotes when it is defined once and names a county of the document. Construction
+    names one area (`AREA 2`) takes that area's definition (`AREA 2:`, `Zone 2 - Monroe and
+    Washtenaw`) from the paragraph or the footnotes when it is defined once and names a
+    county of the document or the remaining counties (`Zone 5 - Remaining Counties in
+    Michigan`, which are those the other zones of the classification don't name). Construction
     types given county by county (`BROOME (Building, Heavy, and Highway) and CHENANGO
     (Heavy and Highway)`) are left to the header, whose `BUILDING CONSTRUCTION PROJECTS FOR
     BROOME COUNTY ONLY` takes building out of the other counties. Counties placed by
@@ -419,7 +421,8 @@ Four more scripts support bulk work and exploration:
     the row) or an excluded kind of work
     (`DOES NOT INCLUDE BUILDING CONSTRUCTION IN MERCER COUNTY`). `ST. LOUIS (CITY AND
     COUNTY)` names both St Louis and St Louis City. `REMAINING COUNTIES` means the
-    counties the same classification's other rows in the block don't name, or failing
+    counties the same classification's other rows in the block don't name (rows for other
+    zones or areas, `ZONE 1` and `ZONE 5`, count as the same classification), or failing
     that, the counties the craft's other rows don't name.
   - A row whose county list names only other counties of the state, because its rate block
     was written for a wider area (`CEMENT MASON/CONCRETE FINISHER (DAVIESS & MARTIN

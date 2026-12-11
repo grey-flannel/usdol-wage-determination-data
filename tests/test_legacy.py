@@ -781,6 +781,37 @@ SHEET METAL WORKER
     assert [sorted(row.counties) for row in rows] == [area_1, area_1, ['Monterey', 'San Benito'], ['Santa Cruz']]
 
 
+def test_zone_rows_take_their_zone_definitions_written_with_a_dash():
+    # MI20260001.1, with fewer counties and the definition of distribution work cut out
+    rows = parse_rows('MI', 'Alger, Bay, Kent, Macomb, Monroe, Oakland, Washtenaw and Wayne', '''
+ LABO1076-005 04/01/2025
+
+MICHIGAN STATEWIDE
+
+                                  Rates          Fringes
+
+LABORER (DISTRIBUTION WORK)
+     Zone 1......................$ 28.41            13.45
+     Zone 2......................$ 24.55            13.45
+     Zone 3......................$ 23.55            13.45
+     Zone 4......................$ 22.92            13.45
+     Zone 5......................$ 22.95            13.45
+
+  Underground Duct Layer Pay: $.40 per hour above the base pay
+  rate.
+
+Zone 1 - Macomb, Oakland and Wayne
+Zone 2 - Monroe and Washtenaw
+  Zone 3 - Bay
+  Zone 4 - Alger
+Zone 5 - Remaining Counties in Michigan
+
+----------------------------------------------------------------
+''')
+    assert [sorted(row.counties) for row in rows] == [
+        ['Macomb', 'Oakland', 'Wayne'], ['Monroe', 'Washtenaw'], ['Bay'], ['Alger'], ['Kent']]
+
+
 def test_heading_over_rows_gives_their_construction_types():
     # NY20260007.0, cut off before the block's notes
     rows = parse_rows('NY', 'Dutchess, Orange, Sullivan and Ulster', '''

@@ -1115,7 +1115,10 @@ def get_unscoped_classification(classification, counties):
     remaining = re.search(REMAINING_COUNTIES, text)
     if remaining:
         positions.append(remaining.start())
-    return re.sub(r'[\s(,:;-]+$', '', text[:min(positions)]) if positions else text
+    unscoped = re.sub(r'[\s(,:;-]+$', '', text[:min(positions)]) if positions else text
+    # Rows of one classification for different zones, 'LABORER (DISTRIBUTION WORK) (Zone 1)', 'ZONE 1 (THE COUNTIES
+    # OF' and '... ZONE 5 - REMAINING COUNTIES', are the same classification
+    return re.sub(r'[\s(,:;-]*(?<![A-Z])(?:ZONE|AREA)\s+["\']?[A-Z0-9]{1,3}(?![A-Z0-9]).*$', '', unscoped)
 
 
 def resolve_remaining_counties(job_wages, counties):
@@ -1642,8 +1645,9 @@ def get_legacy_block_header(classification_groups):
     return collapse_whitespace(' '.join(classification_groups[:first_rate]))
 
 
-# 'AREA 3:', and 'AREA ""A"" -' with the doubled quotes of the source
-LEGACY_AREA_DEFINITION = r'(?<![A-Z])(?:AREA|ZONE)\s+(?:([A-Z0-9]{1,3})\s*:|"+([A-Z0-9]{1,3})"+\s*-)'
+# 'AREA 3:', 'AREA ""A"" -' with the doubled quotes of the source, and 'Zone 1 - Macomb, Oakland and Wayne'
+LEGACY_AREA_DEFINITION = (r'(?<![A-Z])(?:AREA|ZONE)\s+(?:([A-Z0-9]{1,3})\s*:|"+([A-Z0-9]{1,3})"+\s*-|'
+                          r'([A-Z0-9]{1,3})\s+-\s)')
 LEGACY_AREA_NAME = r'(?<![A-Z])(?:AREA|ZONE)\s+["\']?([A-Z0-9]{1,3})(?![A-Z0-9])'
 
 
@@ -1651,7 +1655,7 @@ def find_legacy_area_definition(text, area):
     """An area's definition in a block's text, from 'AREA 3:' up to the next definition or footnote heading. An area
     defined more than once, as county by county in 'ALPINE COUNTY: Area 1: Northernmost part', has no one definition."""
     definitions = list(re.finditer(LEGACY_AREA_DEFINITION, text, re.IGNORECASE))
-    names = [(definition[1] or definition[2]).upper() for definition in definitions]
+    names = [(definition[1] or definition[2] or definition[3]).upper() for definition in definitions]
     if names.count(area) != 1:
         return None
     for index, definition in enumerate(definitions):
@@ -1666,7 +1670,8 @@ def get_legacy_area_header(header, footnotes, row_text, counties):
     """The block header for a row that names one area, with the definition of that area in place of all of them:
     'AREA 3: SACRAMENTO, ... & YOLO' for 'Drywall Installers/Lathers (Area 3)'. The definitions are in the header or
     in the footnotes below the rates; the flat layout folds the row's own one into its text. An area that names none
-    of the document's counties leaves the header as it is, rather than lose its scope."""
+    of the document's counties, and isn't the remaining counties ('Zone 5 - Remaining Counties in Michigan'), leaves
+    the header as it is, rather than lose its scope."""
     areas = {name.upper() for name in re.findall(LEGACY_AREA_NAME, row_text, re.IGNORECASE)}
     if len(areas) != 1:
         return header
@@ -1677,7 +1682,9 @@ def get_legacy_area_header(header, footnotes, row_text, counties):
     else:
         definition = find_legacy_area_definition(footnotes or '', area)
         area_header = f'{header} {definition}'
-    return area_header.strip() if definition and find_county_mentions(definition.upper(), counties) else header
+    names_counties = definition and (find_county_mentions(definition.upper(), counties) or
+                                     re.search(REMAINING_COUNTIES, definition.upper()))
+    return area_header.strip() if names_counties else header
 
 
 def names_construction_types_by_county(text, counties):
