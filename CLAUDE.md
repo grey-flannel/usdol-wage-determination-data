@@ -41,4 +41,8 @@ Less-used helpers: `get-index.py` (pulls the full SAM.gov search index into `dat
 - Footnote markers like `+a+b` on a rate line are unreliable: the same footnote can appear under a line with no marker. Trigger special cases on the footnote text in the rate block (as `has_vacation_footnote` does), not on the markers.
 - A document that fails to parse is logged and skipped, so read the console output.
 - `write-to-csv.py` hard-codes a header that has to match the column order of the model's `model_dump_tuple`. When the model is upgraded, check both, and rerun `write-json-schema.py`.
-- `to-do.md` (untracked) holds working notes on unsolved cases (OR, MI, IN, CA, NY group and county complexity, minimum wage executive order tables). `data/decision-numbers.txt` and `data/project-data.csv` list the target decisions.
+- `data/decision-numbers.txt` and `data/project-data.csv` list the target decisions.
+
+## To-dos and known gaps
+
+Record to-dos, parsing gaps, data problems and anything else that isn't being fixed right away as [GitHub issues](https://github.com/grey-flannel/usdol-wage-determination-data/issues), not in notes files or code comments. Check the open issues before starting related work, and comment on or close the ones a change resolves. Gaps that belong to the record shape go in the model repo's issues.
