@@ -1864,8 +1864,9 @@ def add_legacy_place_areas(job_wage, text, counties):
 
 
 # What scopes the rows of a legacy block: its header paragraph, the document's counties and construction types, the
-# area definitions of its header and footnotes, and the areas its rows price
-LegacyScope = collections.namedtuple('LegacyScope', 'header counties construction_types area_definitions block_areas')
+# area definitions of its header and footnotes, the areas its rows price, and the counties of the state
+LegacyScope = collections.namedtuple('LegacyScope', 'header counties construction_types area_definitions block_areas '
+                                                     'state_counties')
 
 
 def get_legacy_rate_text(classification_groups):
@@ -1880,11 +1881,15 @@ def set_legacy_scope(job_wage, row_text, scope):
     """Scope a legacy row by the counties and construction types its text and block header name, read as the flat
     layout's row text, which puts the header in parentheses after the classification, and by the area it names. The
     row text keeps the parentheses that the classification loses, so 'ORANGE (Excluding the town of Tuxedo)' reads as
-    it does there."""
+    it does there. Returns False for a row that, like a flat-layout row, names only counties of the state outside the
+    decision, and so has no place in it."""
     header, counties = scope.header, scope.counties
     row_text = re.sub(r'[\s.]+$', '', collapse_whitespace(row_text))
     text = row_text + (f' ({header})' if header else '')
     job_wage.counties, job_wage.remaining_counties = get_county_scope(text, counties)
+    if (job_wage.counties is None and not job_wage.remaining_counties and
+            names_only_other_counties(text, counties, scope.state_counties)):
+        return False
     job_wage.areas = get_county_areas(text, counties, job_wage.counties)
     own_counties, own_remaining = get_county_scope(row_text, counties)
     if own_counties is not None or own_remaining:
@@ -1894,6 +1899,7 @@ def set_legacy_scope(job_wage, row_text, scope):
     # Construction types given county by county are left to the header lines that exclude them
     if not names_construction_types_by_county(text.upper(), counties):
         job_wage.construction_types = get_construction_type_scope(text, scope.construction_types)
+    return True
 
 
 # A rate written without a dotted leader or fringe, under a block's rate rows: 'DIVERS - $250.00 per day'
@@ -1916,8 +1922,8 @@ def process_legacy_classification_lines(state, rate_identifier, survey_date, cla
                 daily := re.fullmatch(LEGACY_DAILY_RATE_LINE, classification_line.strip(), re.IGNORECASE)):
             job_wage = JobWage(rate_identifier, survey_date, get_legacy_job(daily[1]),
                                {'rate': daily[2], 'unit': 'day', 'fringe': {'fixed': '0.00'}})
-            set_legacy_scope(job_wage, daily[1], scope)
-            job_wages.append(job_wage)
+            if set_legacy_scope(job_wage, daily[1], scope):
+                job_wages.append(job_wage)
             continue
         has_wage = '.$ ' in classification_line
         if row_seen and not indentation:
@@ -1959,7 +1965,9 @@ def process_legacy_classification_lines(state, rate_identifier, survey_date, cla
         wage_text, correction = correct_legacy_wage_text(state, rate_identifier, wage_text)
         wage, letters = get_legacy_wage(wage_text)
         job_wage = JobWage(rate_identifier, survey_date, job, wage, correction)
-        set_legacy_scope(job_wage, row_text, scope)
+        num_rows += 1
+        if not set_legacy_scope(job_wage, row_text, scope):
+            continue
         # Every row carries the block's footnotes in its notes. What they pay is read for a row whose fringe names a
         # footnote, for every row of a block where no fringe names one, since then they govern the whole block, and
         # for a footnote adding money to every hour, like Nevada's savings account. A row without a letter in a block
@@ -1968,7 +1976,6 @@ def process_legacy_classification_lines(state, rate_identifier, survey_date, cla
         job_wages.extend(apply_legacy_special_cases(state, job_wage, vacation_footnote, footnotes,
                                                     bool(re.search(r'HOLIDAY', footnotes or '', re.IGNORECASE)),
                                                     letters, reads))
-        num_rows += 1
     return num_rows
 
 
@@ -2000,7 +2007,7 @@ def get_legacy_job_wages(state, document, counties=None):
         area_definitions = (find_legacy_area_definitions(header, counties) +
                             find_legacy_area_definitions(footnotes or '', counties))
         scope = LegacyScope(header, counties, construction_types, area_definitions,
-                            get_legacy_area_names(rate_text, counties))
+                            get_legacy_area_names(rate_text, counties), STATE_COUNTIES.get(state, ()))
         block_start = len(job_wages)
         block_lettered = names_footnote_letters(state, rate_identifier, wage_group)
         for classification_group in classification_groups:
@@ -2013,6 +2020,8 @@ def get_legacy_job_wages(state, document, counties=None):
                 job_wage.wage['unit'] = 'day'
     if num_rows != num_rate_rows(document):
         raise ValueError(f'Parsed {num_rows} rate rows but expected {num_rate_rows(document)}')
+    if num_rows and not job_wages:
+        raise ValueError(f'Every one of the {num_rows} rates names only counties outside the decision')
     resolve_remaining_counties(job_wages, counties)
     return job_wages
 

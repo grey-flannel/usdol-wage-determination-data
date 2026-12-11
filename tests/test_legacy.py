@@ -1313,6 +1313,29 @@ BOILERMAKER......................$ 43.34            27.66
         ('Chenango', 'highway')]
 
 
+def test_block_for_counties_outside_the_decision_is_left_out():
+    # IN20260011.0, for Crawford and Perry: the cement mason block was written for two other counties of the state
+    rows = parse_rows('IN', 'Crawford and Perry', '''
+ PLAS0692-026 04/01/2024
+
+DAVIESS & MARTIN COUNTIES
+
+                                  Rates          Fringes
+
+CEMENT MASON/CONCRETE FINISHER...$ 31.25            19.71
+----------------------------------------------------------------
+ PLUM0136-011 07/01/2025
+
+PERRY
+
+                                  Rates          Fringes
+
+PLUMBER (Including HVAC Work)....$ 32.26            13.70
+----------------------------------------------------------------
+''')
+    assert scopes(rows) == [('PLUMBER (Including HVAC Work)', ['Perry'], None)]
+
+
 def test_explicit_county_list_stands_beside_counties_placed_by_meridian():
     # WA20260001.1: the meridian phrase is carried over from another block, the county named only in a boundary
     # description is no scope, and Lewis is in the millwright block only for piledrivers, who have no row in it

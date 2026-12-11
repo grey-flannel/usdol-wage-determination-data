@@ -356,7 +356,9 @@ Four more scripts support bulk work and exploration:
     of Warren & Mt. Pleasant and the Village of Dillonvale in JEFFERSON COUNTY`) gets those
     places as its `location.area`. A list of counties stands even when the paragraph goes
     on to counties placed only by where they lie (`COUNTIES OR PARTS OF COUNTIES EAST OF
-    THE 120TH MERIDIAN`). Anything else unclear leaves the row in every county and
+    THE 120TH MERIDIAN`). A row whose text and paragraph name only other counties of the
+    state (`DAVIESS & MARTIN COUNTIES` in a decision for Crawford and Perry) is dropped, on
+    the same terms as a flat-layout row (below). Anything else unclear leaves the row in every county and
     construction type of the document.
   - A fringe is a `+` list of amounts and percentages of the rate, in either order and
     with or without a dollar sign (`9.75+13.25%`, `21.25%+$8.50`, `.80+8 1/2%`). Amounts
