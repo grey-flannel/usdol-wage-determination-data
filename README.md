@@ -146,10 +146,15 @@ Five more scripts support bulk work and exploration:
   and every rate goes to every county and construction type in the document.
 - Flat layout, from the 2026-05-18 modifications on: everything about a rate is folded
   into the classification text ahead of it, in upper case. The parser takes it apart:
-  - Footnote text (from `FOOTNOTE:`, `PAID HOLIDAYS:` and similar markers on) moves to
-    the record's `notes`, and the paid holidays it names go to `wage.fringe.holidays`.
+  - Footnote text moves to the record's `notes`, from the first footnote, holiday,
+    vacation, premium pay or zone pay heading on (`FOOTNOTE A -`, `A. PAID HOLIDAYS:`,
+    `HOLIDAY PAY:`, `ZONE PAY:` and the like), together with the list letter in front
+    of it. The paid holidays it names go to `wage.fringe.holidays`, allowing for common
+    misspellings such as `VETERN'S DAY`. Premium schedules without a heading stay in the
+    classification.
   - A footnote giving a 6%/8% vacation credit split at 5 years of service produces two
-    records, as it does for the legacy elevator mechanics.
+    records, as it does for the legacy elevator mechanics, labelled with the footnote's
+    own wording (`6 months to 5 years`, `Less than 5 years`).
   - Counties named in the classification limit the records to those counties, as do
     `EXCLUDING ... COUNTY` and `REMAINING COUNTIES`. Misspelled county names are matched
     when they sit in a list of counties.

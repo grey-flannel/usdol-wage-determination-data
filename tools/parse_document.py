@@ -115,35 +115,75 @@ ELEVATOR_HOLIDAYS = [
 ]
 
 HOLIDAY_PATTERNS = {
-    'New Year\'s Day': r'NEW YEAR[S\']* DAY',
-    'Martin Luther King Jr. Day': r'MARTIN LUTHER KING|M\. ?L\. ?KING|MLK',
+    'New Year\'s Day': r'NEW YEAR[S\']*(?: DAY|(?![S\'])(?! EVE))',
+    'Martin Luther King Jr. Day': r'MARTIN LUTHER|M\. ?L\. ?KING|MLK',
     'Lincoln\'s Birthday': r'LINCOLN\'?S BIRTHDAY',
-    'Washington\'s Birthday': r'PRESIDENT\'?S\'? DAY|WASHINGTON\'?S BIRTHDAY',
+    'Washington\'s Birthday': r'PRESIDENT\'?S?\'? (?:DAY|BIRTHDAY)|WASHINGTON\'?S BIRTHDAY',
     'Good Friday': r'GOOD FRIDAY',
     'Memorial Day': r'MEMORIAL DAY|DECORATION DAY',
     'Juneteenth National Independence Day': r'JUNETEENTH',
-    'Independence Day': r'(?<!JUNETEENTH NATIONAL )INDEPENDENCE DAY|FOURTH OF JULY|JULY 4',
+    'Independence Day': r'(?<!JUNETEENTH NATIONAL )INDEPENDENCE DAY|(?:FOURTH|4TH) OF J?ULY|JULY (?:THE )?(?:4|FOURTH)',
     'Labor Day': r'LA(?:BO|OB)R DAY',
     'Columbus Day': r'COLUMBUS DAY',
     'Election Day': r'ELECTION DAY',
     'Veterans Day': r'VETERAN\'?S\'? DAY|ARMISTICE DAY',
     'Thanksgiving Day': r'(?<!AFTER )(?<!BEFORE )THANKSGIVING',
-    'Day After Thanksgiving': r'(?:DAY|FRIDAY) AFTER THANKSGIVING',
+    'Day After Thanksgiving': (r'(?:DAY|FRIDAY) AFTER THANKSGIVING|'
+                               r'THANKSGIVING(?: DAY)?\s*(?:,|AND|&)\s*(?:THE )?FRIDAY AFTER'),
     'Christmas Eve': r'CHRISTMAS EVE|DAY BEFORE CHRISTMAS',
     'Christmas Day': r'(?<!AFTER )(?<!BEFORE )CHRISTMAS(?! EVE)',
     'New Year\'s Eve': r'NEW YEAR\'?S\'? EVE',
 }
 
+# Words of holiday names, to correct misspellings like VETERN'S DAY and THANKISGIVING before matching
+HOLIDAY_WORDS = ('BIRTHDAY', 'CHRISTMAS', 'COLUMBUS', 'INDEPENDENCE', 'JUNETEENTH', 'LINCOLNS', 'MEMORIAL',
+                 'PRESIDENTS', 'THANKSGIVING', 'VETERANS', 'WASHINGTONS')
+
 ANY_HOLIDAY = '(?:' + '|'.join(HOLIDAY_PATTERNS.values()) + ')'
 LIST_ITEM_MARKER = r'(?<![A-Z.])[A-Z]\.(?![A-Z]\.)\s*'
 
-HOLIDAYS_HEADING = r'(?:PAID )?(?<![A-Z])HOLIDAYS?\s*(?:\([^()]*\)\s*)?(?::|-(?= ))'
+HOLIDAYS_HEADING = (r'(?:PAID )?(?<![A-Z])HOLI(?:DAY|DYA)S?\s*(?:PAY\s*)?(?:\([^()]*\)\s*)?(?::|-(?= ))|'
+                    r'(?<![A-Z])THE FOLLOWING (?:PAID )?HOLIDAYS(?![A-Z])')
 HOLIDAY_ITEM = LIST_ITEM_MARKER + '(?=' + ANY_HOLIDAY + ')'
 
 # Text from the first of these markers to the end of a flat-layout row is footnote text rather than classification
-NOTES_MARKER = '|'.join((r'(?<![A-Z])FOOTNOTES?\s*:', HOLIDAYS_HEADING, r'PAID VACATION\s*:',
-                         r'(?<![A-Z])AREA DESCRIPTIONS?(?![A-Z])', HOLIDAY_ITEM))
-HOLIDAYS_MARKER = HOLIDAYS_HEADING + r'\s*(?:' + LIST_ITEM_MARKER + ')?|' + HOLIDAY_ITEM
+NOTES_MARKER = '|'.join((
+    r'(?<![A-Z])FOOTE? ?NOTES?(?![A-Z])',
+    r'(?<![A-Z])(?:GENERAL )?NOTES?\s*:',
+    HOLIDAYS_HEADING,
+    r'(?<![A-Z])(?:PAID )?VACATION(?: PAY)?(?: CREDIT)?\s*:',
+    r'(?<![A-Z])ADDITIONAL FRINGE(?![A-Z])',
+    r'(?<![A-Z])EMPLOYER CONTRIBUTES(?![A-Z])',
+    # Premium, zone and travel pay schedules
+    r'(?<![A-Z])(?:(?:TRAVEL(?: OR ZONE)?|ZONE|PREMI(?:UM|MUM)|INCENTIVE|SPECIALTY|(?:LONG )?BOOM(?: LENGTH)?)'
+    r'\s+PAY|PREMI(?:UM|MUM) RATE|ZONE DIFFERENTIALS?|TRAVEL ZONES)\s*(?:\([^()]*\)\s*)?(?::|-(?= ))',
+    r'(?<![A-Z])ZONE PAY(?=\s*(?:\(|ZONE|\$))',
+    r'(?<![A-Z])(?:ZONE|AREA) DEFINITIONS?(?![A-Z])',
+    r'(?<![A-Z])HAZARDOUS WASTE REMOVAL WORK\s*:',
+    r'(?<![A-Z])AREA DESCRIPTIONS?(?![A-Z])',
+    # A lettered footnote that starts with an amount, like 'A: $36.40 PER DAY'
+    r'(?<![A-Z0-9])(?<!ZONE )(?<!AREA )(?<!GROUP )(?<!LEVEL )(?<!CLASS )[A-Z][.:]\s*\$\s*[0-9.]',
+    HOLIDAY_ITEM,
+))
+# The list letter or opening parenthesis in front of a notes marker belongs to the note
+NOTES_LABEL = r'(?:\(\s*|(?<![A-Z0-9.])\(?[A-Z](?:[.):]|\s+-)\s*)$'
+HOLIDAYS_MARKER = '(?:' + HOLIDAYS_HEADING + r')\s*(?:' + LIST_ITEM_MARKER + ')?|' + HOLIDAY_ITEM
+
+
+def correct_holiday_spelling(text):
+    """Drop apostrophes and correct misspelled words of holiday names, so the patterns can be exact."""
+    text = re.sub(r"['`\u2018\u2019\ufffd]", '', text)
+    text = re.sub(r'(?<=[A-Z]{3})[ ,]S\b', 'S', text)  # WASHINGTON,S BIRTHDAY
+
+    def correct(match):
+        word = match[0]
+        for holiday_word in HOLIDAY_WORDS:
+            allowed = 2 if len(holiday_word) >= 10 else 1
+            if word[0] == holiday_word[0] and edit_distance(word, holiday_word) <= allowed:
+                return holiday_word
+        return word
+
+    return re.sub(r'[A-Z]{6,}', correct, text)
 
 
 def get_holidays(notes):
@@ -155,6 +195,7 @@ def get_holidays(notes):
     holidays = set()
     # The list may run over several lettered items; it ends at the first one that names no holiday
     for item in re.split(r'\s' + LIST_ITEM_MARKER, notes[match.end():]):
+        item = correct_holiday_spelling(item)
         item_holidays = {h for h, pattern in HOLIDAY_PATTERNS.items() if re.search(pattern, item)}
         if not item_holidays:
             break
@@ -338,7 +379,10 @@ def resolve_remaining_counties(job_wages, counties):
 
 
 FLAT_RATE_IDENTIFIER_LINE = re.compile(r'^\s*([A-Z]{4}[A-Z0-9-]{4,10})\s+([0-9]{2}/[0-9]{2}/[0-9]{4})\s*$')
-FLAT_RATE_LINE = re.compile(r'^(.*?)\.*\s*\$\s*([0-9]+\.[0-9]+)\s+([0-9]+\.[0-9]+)\s*$')
+# Some rows have a third column of text between the rate and the fringe, such as the county in 'DOUGLAS' or a
+# truncated 'Employee...', which is kept as a note
+FLAT_RATE_LINE = re.compile(r'^(.*?)\.*\s*\$\s*([0-9]+\.[0-9]+)\s+'
+                            r'(?:([A-Za-z][A-Za-z .\']*?)\s{2,})?([0-9]+\.[0-9]+)\s*$')
 
 # Suffixes for the two rows an elevator vacation footnote produces, matching each state's footnote wording
 VACATION_SUFFIXES = {
@@ -354,6 +398,12 @@ VACATION_SUFFIXES = {
 }
 DEFAULT_VACATION_SUFFIXES = (' (Under 5 years)', ' (Over 5 years)')
 
+# A flat-layout row carries its own footnote, so the suffixes follow its wording, in order of preference
+VACATION_LOW_WORDINGS = ((r'6 MONTHS (?:TO|BUT LESS THAN) 5 YEARS', ' (6 months to 5 years)'),
+                         (r'LESS THAN 5 YEARS', ' (Less than 5 years)'), (r'UNDER 5 YEARS', ' (Under 5 years)'))
+VACATION_HIGH_WORDINGS = ((r'MORE THAN 5 YEARS', ' (More than 5 years)'), (r'OVER 5 YEARS', ' (Over 5 years)'),
+                          (r'5 YEARS OR MORE', ' (5 years or more)'), (r'5 OR MORE YEARS', ' (5 or more years)'))
+
 
 def clean_flat_text(lines):
     text = ''.join(line if line.endswith(' ') else f'{line} ' for line in lines)
@@ -368,17 +418,51 @@ def split_notes(text, counties):
     match = re.search(NOTES_MARKER, text, re.IGNORECASE)
     if not match:
         return text, None
-    classification = text[:match.start()].strip()
-    notes = text[match.start():].strip()
-    trailing_scope = re.search(r'\s*(\([^()]*\))[\s.]*$', notes)
-    if trailing_scope and find_county_mentions(trailing_scope[1].upper(), counties):
-        classification = f'{classification} {trailing_scope[1]}'
-        notes = notes[:trailing_scope.start()].strip()
+    start = match.start()
+    label = re.search(NOTES_LABEL, text[:start], re.IGNORECASE)
+    if label:
+        # 'B)' after an open parenthesis, as in '(ZONE B)', closes it rather than labelling the note
+        is_open = text.count('(', 0, label.start()) > text.count(')', 0, label.start())
+        if not (label[0].rstrip().endswith(')') and is_open):
+            start = label.start()
+    classification = text[:start].strip()
+    notes = text[start:].strip()
+    # A county list after the footnote, like '(EL DORADO COUNTY (EAST OF ...); LASSEN COUNTY)', is the row's scope
+    scope_start = get_trailing_parenthetical(notes.rstrip(' .'))
+    if scope_start:
+        scope = notes[scope_start:].rstrip(' .')
+        is_note = re.match(r'\(\s*(?:' + NOTES_MARKER + ')', scope, re.IGNORECASE)
+        if not is_note and find_county_mentions(scope.upper(), counties):
+            classification = f'{classification} {scope}'
+            notes = notes[:scope_start].strip()
     return classification, notes
 
 
-def split_vacation_credit(state, job_wage):
+def get_trailing_parenthetical(text):
+    """Where the parenthetical ending the text starts, allowing nested parentheses, or None if it doesn't end in one."""
+    if not text.endswith(')'):
+        return None
+    depth = 0
+    for position in range(len(text) - 1, -1, -1):
+        if text[position] == ')':
+            depth += 1
+        elif text[position] == '(':
+            depth -= 1
+            if depth == 0:
+                return position
+    return None
+
+
+def get_vacation_suffix(text, wordings, default):
+    text = collapse_whitespace(text).upper().replace("'", '')
+    return next((suffix for pattern, suffix in wordings if re.search(pattern, text)), default)
+
+
+def split_vacation_credit(state, job_wage, text=None):
     low_suffix, high_suffix = VACATION_SUFFIXES.get(state, DEFAULT_VACATION_SUFFIXES)
+    if text is not None:
+        low_suffix = get_vacation_suffix(text, VACATION_LOW_WORDINGS, low_suffix)
+        high_suffix = get_vacation_suffix(text, VACATION_HIGH_WORDINGS, high_suffix)
     job_wages = []
     for suffix, percentage in ((low_suffix, '0.06'), (high_suffix, '0.08')):
         split_job_wage = copy.deepcopy(job_wage)
@@ -388,8 +472,11 @@ def split_vacation_credit(state, job_wage):
     return job_wages
 
 
-def get_flat_row_job_wages(state, counties, construction_types, rate_identifier, survey_date, text, rate, fringe):
+def get_flat_row_job_wages(state, counties, construction_types, rate_identifier, survey_date, text, rate, fringe,
+                           fringe_note=None):
     classification, notes = split_notes(text, counties)
+    if fringe_note:
+        notes = f'{notes} {fringe_note}' if notes else fringe_note
     classification = re.sub(r'[\s.]+$', '', classification)
     wage = {'rate': rate, 'fringe': {'fixed': fringe}}
     holidays = get_holidays(notes) if notes else None
@@ -398,8 +485,8 @@ def get_flat_row_job_wages(state, counties, construction_types, rate_identifier,
     row_counties, remaining_counties = get_county_scope(classification, counties)
     job_wage = JobWage(rate_identifier, survey_date, {'classification': classification}, wage, notes, row_counties,
                        get_construction_type_scope(classification, construction_types), remaining_counties)
-    if notes and has_vacation_footnote(notes):
-        return split_vacation_credit(state, job_wage)
+    if has_vacation_footnote(text):
+        return split_vacation_credit(state, job_wage, text)
     return [job_wage]
 
 
@@ -431,7 +518,7 @@ def get_flat_job_wages(state, document):
         elif rate_match:
             text = clean_flat_text(text_lines + [rate_match[1]])
             job_wages.extend(get_flat_row_job_wages(state, counties, construction_types, rate_identifier, survey_date,
-                                                    text, rate_match[2], rate_match[3]))
+                                                    text, rate_match[2], rate_match[4], rate_match[3]))
             text_lines = []
         elif re.search(r'\.{3,}\s*\$', line):
             raise ValueError(f'Unrecognized rate: {line}')
