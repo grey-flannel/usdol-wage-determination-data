@@ -894,8 +894,8 @@ def get_exclusion_spans(text):
     return spans
 
 
-REMAINING_COUNTIES = (r'(?:REMAINING|ALL OTHER) (?:COUNTIES|PARISHES)|REMAINDER OF (?:THE )?(?:COUNTIES|PARISHES)|'
-                      r'ALL (?:OTHER )?AREAS OF THE STATE NOT LISTED')
+REMAINING_COUNTIES = (r'(?:REMAINING|ALL OTHER) (?:COUNTIES|PARISHES)|'
+                      r'REMAINDER OF (?:THE )?(?:COUNTIES|PARISHES|STATE)|ALL (?:OTHER )?AREAS OF THE STATE NOT LISTED')
 DIRECTION = r'(?:(?:NORTH|SOUTH)(?:EAST|WEST)?|EAST|WEST)(?:ERN)?(?![A-Z])'
 LISTED_COUNTY_END = (r'\s*(?:[,;)&({-]|AND\b|$|[:.](?:\s|$)|(?:(?:AND|&)\s*)?(?:COUN[TI][A-Z]*|PARISH|CO\.)|' +
                      DIRECTION + r'|REMAINDER\b)')
@@ -1121,6 +1121,11 @@ def get_unscoped_classification(classification, counties):
     return re.sub(r'[\s(,:;-]*(?<![A-Z])(?:ZONE|AREA)\s+["\']?[A-Z0-9]{1,3}(?![A-Z0-9]).*$', '', unscoped)
 
 
+def get_partial_counties(areas):
+    """The counties of a row's areas that name the places it covers rather than the ones it leaves out."""
+    return {county for county, area in (areas or {}).items() if not re.match(EXCLUSION, area.upper())}
+
+
 def resolve_remaining_counties(job_wages, counties):
     """Give rows marked 'remaining counties' the counties that the other rows of the same classification in its
     rate block don't name, or failing that, the other rows of the same craft.
@@ -1138,7 +1143,10 @@ def resolve_remaining_counties(job_wages, counties):
         classification = get_unscoped_classification(job_wage.job['classification'], counties)
         same_classification = [other for other in siblings if other.rate_identifier == job_wage.rate_identifier and
                                get_unscoped_classification(other.job['classification'], counties) == classification]
-        named = set().union(*(other.counties for other in same_classification or siblings))
+        # A county the other rows cover only some places of, like 'LIVINGSTON (TOWNSHIPS OF BRIGHTON, ...)', has a
+        # remainder; one they cover all but some places of, like 'CLINTON COUNTY (EXCEPT THE CITY OF CLINTON)', doesn't
+        named = set().union(*(other.counties - get_partial_counties(other.areas)
+                              for other in same_classification or siblings))
         # A legacy row may already hold the counties its block header names, which the remainder is taken from
         scope = set(job_wage.counties if job_wage.counties is not None else counties)
         if named and named != scope and scope - named:

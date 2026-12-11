@@ -603,6 +603,32 @@ OPERATOR:  Power Equipment
         ['Antrim', 'Benzie', 'Charlevoix', 'Emmet', 'Kalkaska', 'Leelanau', 'Missaukee', 'Wexford']]
 
 
+def test_remainder_of_state_leaves_out_what_other_blocks_name_but_not_counties_they_name_in_part():
+    # MI20260001.1, with fewer counties
+    rows = parse_rows('MI', 'Kent, Livingston, Macomb, Monroe and Wayne', '''
+* CARP0004-004 06/01/2025
+
+REMAINDER OF STATE
+
+                                  Rates          Fringes
+
+CARPENTER ( Piledriver)..........$ 35.57            21.54
+----------------------------------------------------------------
+* CARP0004-005 06/01/2025
+
+LIVINGSTON (Townships of Brighton, Deerfield, Genoa, Hartland,
+Oceola & Tyrone), MACOMB, MONROE AND WAYNE COUNTIES
+
+
+                                  Rates          Fringes
+
+CARPENTER (Piledriver)...........$ 41.37            28.69
+----------------------------------------------------------------
+''')
+    assert [sorted(row.counties) for row in rows] == [
+        ['Kent', 'Livingston'], ['Livingston', 'Macomb', 'Monroe', 'Wayne']]
+
+
 def test_rate_lines_name_the_counties_and_cement_mason_is_not_mason_county():
     # WA20260085.0
     rows = parse_rows('WA', 'Grays Harbor, Island, Jefferson, Mason and San Juan', '''
