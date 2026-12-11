@@ -1142,7 +1142,7 @@ requires-dist = [
     { name = "orjson", specifier = ">=3.10.18" },
     { name = "pyarrow", specifier = ">=26.0.1" },
     { name = "us", specifier = ">=3.2.0" },
-    { name = "usdol-wage-determination-model", specifier = ">=0.6.0" },
+    { name = "usdol-wage-determination-model", editable = "../usdol-wage-determination-model" },
 ]
 
 [package.metadata.requires-dev]
@@ -1154,16 +1154,31 @@ dev = [
 
 [[package]]
 name = "usdol-wage-determination-model"
-version = "0.6.0"
-source = { registry = "https://pypi.org/simple" }
+version = "0.7.0"
+source = { editable = "../usdol-wage-determination-model" }
 dependencies = [
     { name = "pycountry" },
     { name = "pydantic" },
     { name = "pydantic-extra-types" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ca/84/b94a302fd3d2614fccee3cd04fefca4078a192394ae0366bd1e05a768c69/usdol_wage_determination_model-0.6.0.tar.gz", hash = "sha256:7d16ec9aea0e55269ca4576f79fff60446deaebc807c4a2630ccee03b7592320", size = 10253, upload-time = "2026-12-11T03:10:52.638Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/a0/b8/609411b317bdc7cb1bed8179d6de4f7837e32e50d8342a65fd4bb0f337ce/usdol_wage_determination_model-0.6.0-py3-none-any.whl", hash = "sha256:fe31a24995d566f1f9a39829af78b959a10d6b635be19a277a8d7f5e8faf95ac", size = 9543, upload-time = "2026-12-11T03:10:51.673Z" },
+
+[package.metadata]
+requires-dist = [
+    { name = "pycountry", specifier = ">=24.6.1" },
+    { name = "pydantic", specifier = ">=2.12" },
+    { name = "pydantic-extra-types", specifier = ">=2.10.5" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "bandit", specifier = ">=1.8.6" },
+    { name = "flake8", specifier = ">=7.3.0" },
+    { name = "holidays", specifier = ">=0.110" },
+    { name = "keyring", specifier = ">=25.6.0" },
+    { name = "pytest", specifier = ">=8.4.1" },
+    { name = "pytest-cov", specifier = ">=6.2.1" },
+    { name = "ruff", specifier = ">=0.12.0" },
+    { name = "safety", specifier = ">=3.2.9" },
 ]
 
 [[package]]

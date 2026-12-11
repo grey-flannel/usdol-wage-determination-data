@@ -24,6 +24,12 @@ uv sync
 Note that every script must be run from the repository root, because paths such as
 `data/documents` are relative to the current directory.
 
+Model 0.7.0 is not on PyPI yet, so `pyproject.toml` takes it from a sibling checkout at
+`../usdol-wage-determination-model` through a temporary `[tool.uv.sources]` table. The
+three workflows (`test.yml`, `refresh.yml` and `fix-parse-failures.yml`) run `uv sync
+--locked` on GitHub, where that path doesn't exist, so they fail until 0.7.0 is published,
+the table is removed and `uv lock` is rerun.
+
 ## Refresh Pipeline
 
 `tools/refresh.py` keeps a data set directory in step with SAM.gov. Each run:
