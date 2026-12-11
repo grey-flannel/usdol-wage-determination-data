@@ -799,6 +799,34 @@ COLUMN ARE PER DAY..................................$ 418.96                  26
                                           {'rate': '418.96', 'unit': 'day', 'fringe': {'fixed': '26.18'}}]
 
 
+def test_parenthetical_after_a_county_is_the_part_of_it_the_row_covers():
+    # CA20260007.4
+    rows = parse_rows('CA', 'Alpine, Amador and Calaveras', '''
+ PLUM0442-003 01/01/2026
+                                                     Rates                  Fringes
+PLUMBER   AMADOR (SOUTH OF SAN JOAQUIN RIVER) AND 
+ALPINE COUNTIES.....................................$ 58.45                  38.74
+----------------------------------------------------------------
+''')
+    assert rows[0].counties == {'Alpine', 'Amador'}
+    assert rows[0].areas == {'Amador': 'SOUTH OF SAN JOAQUIN RIVER'}
+
+
+def test_parenthetical_naming_what_a_county_includes_is_not_an_area():
+    # IA20260003.1
+    rows = parse_rows('IA', 'Dubuque and Johnson', '''
+ SUIA2002-004 12/01/2005
+                                                     Rates                  Fringes
+POWER EQUIPMENT OPERATOR: (WATER) CLASS A- Trenching 
+Machine (Cleveland 80 or similar capacity).    
+(DUBUQUE COUNTY (INCLUDING CITY OF DUBUQUE) AND 
+JOHNSON COUNTY).....................................$ 35.73                  14.55
+----------------------------------------------------------------
+''')
+    assert rows[0].counties == {'Dubuque', 'Johnson'}
+    assert rows[0].areas is None
+
+
 def test_text_between_rate_and_fringe_is_a_note():
     # KY20260054.1 and MN20260047.2
     rows = parse_rows('KY', 'Boone', '''

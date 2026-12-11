@@ -840,3 +840,36 @@ types of mechanical systems).....$ 56.32            26.52
 '''
     records = create_wage_determinations('CA20260026', 2, False, document)
     assert [r.construction_type for r in records] == ['building', 'heavy', 'highway']
+
+
+# Areas
+
+
+def test_county_detail_in_a_block_heading_is_the_area_of_each_row_under_it():
+    # NY20260007.0: Orange County is split at the town of Tuxedo
+    document = legacy_document('NY', 'Dutchess, Orange and Ulster', '''
+ BRNY0005-001 06/01/2024
+
+                                  Rates          Fringes
+
+BRICKLAYER (BUILDING   
+CONSTRUCTION)  
+     DUTCHESS, ORANGE 
+     (Excluding the town of 
+     Tuxedo) and ULSTER COUNTIES
+      Bricklayers, Cement 
+      Masons, Plasterers, Stone 
+      Masons.....................$ 46.45            37.50
+     ORANGE COUNTY (Town of 
+     Tuxedo)
+      Bricklayers, Cement 
+      Masons, Plasterers, Stone 
+      Masons.....................$ 47.44            38.00
+''')
+    records = create_wage_determinations('NY20260001', 0, True, document)
+    assert sorted((r.location.county, r.location.area, str(r.wage.rate)) for r in records) == [
+        ('Dutchess', None, '46.45'),
+        ('Orange', 'Excluding the town of Tuxedo', '46.45'),
+        ('Orange', 'Town of Tuxedo', '47.44'),
+        ('Ulster', None, '46.45'),
+    ]

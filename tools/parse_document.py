@@ -32,6 +32,7 @@ class JobWage:
     counties: frozenset | None = None
     construction_types: frozenset | None = None
     remaining_counties: bool = False
+    areas: dict | None = None  # Part of a county the row is limited to, by county
 
 
 def collapse_whitespace(text):
@@ -868,6 +869,32 @@ def get_county_scope(classification, counties):
     return None, False
 
 
+# Details after a county that don't limit the row to part of it
+NOT_AN_AREA = r'(?:CITY\s*(?:AND|&)\s*COUNTY|ALL OF (?:THE )?COUNTY|ENTIRE COUNTY|INCLUD)'
+
+
+def get_county_areas(classification, counties, included):
+    """The parts of the row's counties it is limited to, as the parenthetical after each county words it: 'AMADOR
+    (SOUTH OF SAN JOAQUIN RIVER)' gives Amador 'SOUTH OF SAN JOAQUIN RIVER'. A county named twice with different
+    details, or once with and once without, gets none, and so does a parenthetical cut off by the end of the row."""
+    if not included:
+        return None
+    text = classification.upper()
+    details = {}
+    for county, _, end in find_county_mentions(text, counties):
+        if county not in included:
+            continue
+        span = get_detail_span(text, end)
+        detail = None
+        if span and classification[span[1] - 1] == ')':
+            inside = classification[span[0]:span[1] - 1]
+            detail = collapse_whitespace(inside[inside.index('(') + 1:]) or None
+        details.setdefault(county, set()).add(detail)
+    areas = {county: next(iter(found)) for county, found in details.items()
+             if len(found) == 1 and None not in found and not re.match(NOT_AN_AREA, next(iter(found)).upper())}
+    return areas or None
+
+
 # A county list item, which may carry a detail like 'OGLE (OREGON AND SOUTH THEREOF)'
 COUNTY_LIST_ITEM = r"[A-Z.']+(?: [A-Z.']+){0,3}(?:\s*\([^()]*\))?"
 COUNTY_LIST_SEPARATOR = r'(?:,\s*(?:AND\s+|&\s*)?|\s*(?:(?<![A-Z])AND|&)\s*)'
@@ -1127,7 +1154,8 @@ def get_flat_row_job_wages(state, counties, construction_types, rate_identifier,
             names_only_other_counties(classification, counties, STATE_COUNTIES.get(state, ()))):
         return []
     job_wage = JobWage(rate_identifier, survey_date, {'classification': classification}, wage, notes, row_counties,
-                       get_construction_type_scope(classification, construction_types), remaining_counties)
+                       get_construction_type_scope(classification, construction_types), remaining_counties,
+                       get_county_areas(classification, counties, row_counties))
     if has_vacation_footnote(text):
         return split_vacation_credit(state, job_wage, text)
     return [job_wage]
@@ -1484,8 +1512,9 @@ def set_legacy_scope(job_wage, row_text, header, footnotes, counties, constructi
     header = get_legacy_area_header(header, footnotes, row_text, counties)
     text = row_text + (f' ({header})' if header else '')
     job_wage.counties, job_wage.remaining_counties = get_county_scope(text, counties)
+    job_wage.areas = get_county_areas(text, counties, job_wage.counties)
     if re.search(LEGACY_UNNAMED_COUNTIES, text.upper()):
-        job_wage.counties = None
+        job_wage.counties = job_wage.areas = None
     # Construction types given county by county are left to the header lines that exclude them
     if not names_construction_types_by_county(text.upper(), counties):
         job_wage.construction_types = get_construction_type_scope(text, construction_types)

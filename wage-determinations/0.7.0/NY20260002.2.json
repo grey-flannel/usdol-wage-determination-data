@@ -7028,7 +7028,8 @@
       "location": {
         "state": "NY",
         "county": "Saratoga",
-        "county_fips": "36091"
+        "county_fips": "36091",
+        "area": "TOWNSHIPS OF STILLWATER, HALFMOON, SARATOGA"
       },
       "rate_identifier": "LABO0190-001",
       "survey_date": "2024-07-01",
@@ -7066,7 +7067,8 @@
       "location": {
         "state": "NY",
         "county": "Saratoga",
-        "county_fips": "36091"
+        "county_fips": "36091",
+        "area": "TOWNSHIPS OF STILLWATER, HALFMOON, SARATOGA"
       },
       "rate_identifier": "LABO0190-001",
       "survey_date": "2024-07-01",
@@ -7256,7 +7258,8 @@
       "location": {
         "state": "NY",
         "county": "Saratoga",
-        "county_fips": "36091"
+        "county_fips": "36091",
+        "area": "TOWNS OF CHARLTON, CLIFTON PARK, GALWAY, HALFMOON, MILTON, STILLWATER AND WATERFORD"
       },
       "rate_identifier": "PLUM0007-001",
       "survey_date": "2025-05-01",
@@ -7332,7 +7335,8 @@
       "location": {
         "state": "NY",
         "county": "Saratoga",
-        "county_fips": "36091"
+        "county_fips": "36091",
+        "area": "REMAINDER OF COUNTY"
       },
       "rate_identifier": "PLUM0773-002",
       "survey_date": "2025-05-01",
@@ -19851,7 +19855,8 @@
       "location": {
         "state": "NY",
         "county": "Columbia",
-        "county_fips": "36021"
+        "county_fips": "36021",
+        "area": "TOWNS OF CLAVERACK, HILLSDALE, GHENT, STOCKPORT, AUSTERLITZ, CANAAN, NEW LEBANON, CHATHAM, KINDERHOOK, STYVESANT AND GREENPORT"
       },
       "rate_identifier": "ELEV0035-001",
       "survey_date": "2025-01-01",
@@ -19901,7 +19906,8 @@
       "location": {
         "state": "NY",
         "county": "Columbia",
-        "county_fips": "36021"
+        "county_fips": "36021",
+        "area": "TOWNS OF CLAVERACK, HILLSDALE, GHENT, STOCKPORT, AUSTERLITZ, CANAAN, NEW LEBANON, CHATHAM, KINDERHOOK, STYVESANT AND GREENPORT"
       },
       "rate_identifier": "ELEV0035-001",
       "survey_date": "2025-01-01",
@@ -19951,7 +19957,8 @@
       "location": {
         "state": "NY",
         "county": "Columbia",
-        "county_fips": "36021"
+        "county_fips": "36021",
+        "area": "THE TOWNS OF ANCRAM, CLERMONT, COPAKE, GALLATIN, GERMANTOWN, LIVINGSTON, AND TAGHKANIC"
       },
       "rate_identifier": "ELEV0138-004",
       "survey_date": "2026-01-01",
@@ -20001,7 +20008,8 @@
       "location": {
         "state": "NY",
         "county": "Columbia",
-        "county_fips": "36021"
+        "county_fips": "36021",
+        "area": "THE TOWNS OF ANCRAM, CLERMONT, COPAKE, GALLATIN, GERMANTOWN, LIVINGSTON, AND TAGHKANIC"
       },
       "rate_identifier": "ELEV0138-004",
       "survey_date": "2026-01-01",
@@ -20579,7 +20587,8 @@
       "location": {
         "state": "NY",
         "county": "Columbia",
-        "county_fips": "36021"
+        "county_fips": "36021",
+        "area": "TOWNSHIPS OF GREENPORT, CLAVERACK, CLERMONT, GERMANTOWN, LIVINGSTON, HILLSDALE, TAGHKANIC, GALLATIN, COPAKE, ANCRAM, PHILMONT, AND THE CITY OF HUDSON"
       },
       "rate_identifier": "LABO0017-001",
       "survey_date": "2019-07-01",
@@ -20617,7 +20626,8 @@
       "location": {
         "state": "NY",
         "county": "Columbia",
-        "county_fips": "36021"
+        "county_fips": "36021",
+        "area": "TOWNSHIPS OF GREENPORT, CLAVERACK, CLERMONT, GERMANTOWN, LIVINGSTON, HILLSDALE, TAGHKANIC, GALLATIN, COPAKE, ANCRAM, PHILMONT, AND THE CITY OF HUDSON"
       },
       "rate_identifier": "LABO0017-001",
       "survey_date": "2019-07-01",
@@ -20655,7 +20665,8 @@
       "location": {
         "state": "NY",
         "county": "Columbia",
-        "county_fips": "36021"
+        "county_fips": "36021",
+        "area": "TWPS. OF STUYVESANT, STOCKPORT, KINDERHOOK, NEW LEBANON, CANNAN, GHENT, CHATHAM, AUSTERLITZ"
       },
       "rate_identifier": "LABO0190-002",
       "survey_date": "2024-07-01",
@@ -20702,7 +20713,8 @@
       "location": {
         "state": "NY",
         "county": "Columbia",
-        "county_fips": "36021"
+        "county_fips": "36021",
+        "area": "TWPS. OF STUYVESANT, STOCKPORT, KINDERHOOK, NEW LEBANON, CANNAN, GHENT, CHATHAM, AUSTERLITZ"
       },
       "rate_identifier": "LABO0190-002",
       "survey_date": "2024-07-01",
@@ -20749,7 +20761,8 @@
       "location": {
         "state": "NY",
         "county": "Columbia",
-        "county_fips": "36021"
+        "county_fips": "36021",
+        "area": "TWPS. OF STUYVESANT, STOCKPORT, KINDERHOOK, NEW LEBANON, CANNAN, GHENT, CHATHAM, AUSTERLITZ"
       },
       "rate_identifier": "LABO0190-002",
       "survey_date": "2024-07-01",
@@ -20796,7 +20809,8 @@
       "location": {
         "state": "NY",
         "county": "Columbia",
-        "county_fips": "36021"
+        "county_fips": "36021",
+        "area": "TWPS. OF STUYVESANT, STOCKPORT, KINDERHOOK, NEW LEBANON, CANNAN, GHENT, CHATHAM, AUSTERLITZ"
       },
       "rate_identifier": "LABO0190-002",
       "survey_date": "2024-07-01",
@@ -20843,7 +20857,8 @@
       "location": {
         "state": "NY",
         "county": "Columbia",
-        "county_fips": "36021"
+        "county_fips": "36021",
+        "area": "TWPS. OF STUYVESANT, STOCKPORT, KINDERHOOK, NEW LEBANON, CANNAN, GHENT, CHATHAM, AUSTERLITZ"
       },
       "rate_identifier": "LABO0190-002",
       "survey_date": "2024-07-01",
@@ -20890,7 +20905,8 @@
       "location": {
         "state": "NY",
         "county": "Columbia",
-        "county_fips": "36021"
+        "county_fips": "36021",
+        "area": "TWPS. OF GREENPORT, CLAVERACK, HILLSDALE, LIVINGSTON, GERMANTOWN, TAGHKANIC, COPAKE, CLERMONT, GALLATIN, ANCRAM"
       },
       "rate_identifier": "LABO0235-006",
       "survey_date": "2023-05-01",
@@ -20942,7 +20958,8 @@
       "location": {
         "state": "NY",
         "county": "Columbia",
-        "county_fips": "36021"
+        "county_fips": "36021",
+        "area": "TWPS. OF GREENPORT, CLAVERACK, HILLSDALE, LIVINGSTON, GERMANTOWN, TAGHKANIC, COPAKE, CLERMONT, GALLATIN, ANCRAM"
       },
       "rate_identifier": "LABO0235-006",
       "survey_date": "2023-05-01",
@@ -20994,7 +21011,8 @@
       "location": {
         "state": "NY",
         "county": "Columbia",
-        "county_fips": "36021"
+        "county_fips": "36021",
+        "area": "TWPS. OF GREENPORT, CLAVERACK, HILLSDALE, LIVINGSTON, GERMANTOWN, TAGHKANIC, COPAKE, CLERMONT, GALLATIN, ANCRAM"
       },
       "rate_identifier": "LABO0235-006",
       "survey_date": "2023-05-01",
@@ -23794,7 +23812,8 @@
       "location": {
         "state": "NY",
         "county": "Fulton",
-        "county_fips": "36035"
+        "county_fips": "36035",
+        "area": "ALBIN, BLEECKER, BROAD, JOHNSTOWN, MAYFIELD, NORTHAMPTON AND PERTH"
       },
       "rate_identifier": "IRON0012-011",
       "survey_date": "2024-07-01",
@@ -23832,7 +23851,8 @@
       "location": {
         "state": "NY",
         "county": "Fulton",
-        "county_fips": "36035"
+        "county_fips": "36035",
+        "area": "ALBIN, BLEECKER, BROAD, JOHNSTOWN, MAYFIELD, NORTHAMPTON AND PERTH"
       },
       "rate_identifier": "IRON0012-011",
       "survey_date": "2024-07-01",
@@ -23870,7 +23890,8 @@
       "location": {
         "state": "NY",
         "county": "Fulton",
-        "county_fips": "36035"
+        "county_fips": "36035",
+        "area": "ALBIN, BLEECKER, BROAD, JOHNSTOWN, MAYFIELD, NORTHAMPTON AND PERTH"
       },
       "rate_identifier": "IRON0012-011",
       "survey_date": "2024-07-01",
@@ -23908,7 +23929,8 @@
       "location": {
         "state": "NY",
         "county": "Fulton",
-        "county_fips": "36035"
+        "county_fips": "36035",
+        "area": "TWPS. OF CAROGA, EPHRATAH, OPPENHEIM, STRATFORD"
       },
       "rate_identifier": "IRON0440-007",
       "survey_date": "2025-07-01",
@@ -23946,7 +23968,8 @@
       "location": {
         "state": "NY",
         "county": "Fulton",
-        "county_fips": "36035"
+        "county_fips": "36035",
+        "area": "TWPS OF CAROGA, EPHRATA, OPPENHEIM, AND STRAFORD"
       },
       "rate_identifier": "LABO0035-001",
       "survey_date": "2017-07-01",
@@ -23993,7 +24016,8 @@
       "location": {
         "state": "NY",
         "county": "Fulton",
-        "county_fips": "36035"
+        "county_fips": "36035",
+        "area": "TWPS OF CAROGA, EPHRATA, OPPENHEIM, AND STRAFORD"
       },
       "rate_identifier": "LABO0035-001",
       "survey_date": "2017-07-01",
@@ -24040,7 +24064,8 @@
       "location": {
         "state": "NY",
         "county": "Fulton",
-        "county_fips": "36035"
+        "county_fips": "36035",
+        "area": "TWPS OF CAROGA, EPHRATA, OPPENHEIM, AND STRAFORD"
       },
       "rate_identifier": "LABO0035-001",
       "survey_date": "2017-07-01",
@@ -24087,7 +24112,8 @@
       "location": {
         "state": "NY",
         "county": "Fulton",
-        "county_fips": "36035"
+        "county_fips": "36035",
+        "area": "TWPS OF CAROGA, EPHRATA, OPPENHEIM, AND STRAFORD"
       },
       "rate_identifier": "LABO0035-001",
       "survey_date": "2017-07-01",
@@ -24134,7 +24160,8 @@
       "location": {
         "state": "NY",
         "county": "Fulton",
-        "county_fips": "36035"
+        "county_fips": "36035",
+        "area": "TWPS. OF BLEEKER, MAYFIELD, NORTHHAMPTON, JOHNSTOWN, BROADALBIN AND PERTH"
       },
       "rate_identifier": "LABO0157-001",
       "survey_date": "2023-07-01",
@@ -24172,7 +24199,8 @@
       "location": {
         "state": "NY",
         "county": "Fulton",
-        "county_fips": "36035"
+        "county_fips": "36035",
+        "area": "TWPS. OF BLEEKER, MAYFIELD, NORTHHAMPTON, JOHNSTOWN, BROADALBIN AND PERTH"
       },
       "rate_identifier": "LABO0157-001",
       "survey_date": "2023-07-01",
@@ -24210,7 +24238,8 @@
       "location": {
         "state": "NY",
         "county": "Fulton",
-        "county_fips": "36035"
+        "county_fips": "36035",
+        "area": "TWPS. OF BLEEKER, MAYFIELD, NORTHHAMPTON, JOHNSTOWN, BROADALBIN AND PERTH"
       },
       "rate_identifier": "LABO0157-001",
       "survey_date": "2023-07-01",
@@ -24248,7 +24277,8 @@
       "location": {
         "state": "NY",
         "county": "Fulton",
-        "county_fips": "36035"
+        "county_fips": "36035",
+        "area": "TWPS. OF BLEEKER, MAYFIELD, NORTHHAMPTON, JOHNSTOWN, BROADALBIN AND PERTH"
       },
       "rate_identifier": "LABO0157-001",
       "survey_date": "2023-07-01",
@@ -24286,7 +24316,8 @@
       "location": {
         "state": "NY",
         "county": "Fulton",
-        "county_fips": "36035"
+        "county_fips": "36035",
+        "area": "TWPS. OF BLEEKER, MAYFIELD, NORTHHAMPTON, JOHNSTOWN, BROADALBIN AND PERTH"
       },
       "rate_identifier": "LABO0157-001",
       "survey_date": "2023-07-01",
@@ -25245,7 +25276,8 @@
       "location": {
         "state": "NY",
         "county": "Greene",
-        "county_fips": "36039"
+        "county_fips": "36039",
+        "area": "THAT PORTION NORTH OF A LINE FOLLOWING THE SOUTH LIMITS OF THE CITY OF CATSKILL"
       },
       "rate_identifier": "ELEC0236-001",
       "survey_date": "2024-06-01",
@@ -25283,7 +25315,8 @@
       "location": {
         "state": "NY",
         "county": "Greene",
-        "county_fips": "36039"
+        "county_fips": "36039",
+        "area": "PORTION OF"
       },
       "rate_identifier": "ELEC0363-004",
       "survey_date": "2024-04-01",
@@ -26533,7 +26566,8 @@
       "location": {
         "state": "NY",
         "county": "Greene",
-        "county_fips": "36039"
+        "county_fips": "36039",
+        "area": "TOWNS OF DURHAM, GREENVILLE, NEW BALTIMORE, COXCSACKIE AND ATHENS"
       },
       "rate_identifier": "ELEV0035-001",
       "survey_date": "2025-01-01",
@@ -26583,7 +26617,8 @@
       "location": {
         "state": "NY",
         "county": "Greene",
-        "county_fips": "36039"
+        "county_fips": "36039",
+        "area": "TOWNS OF DURHAM, GREENVILLE, NEW BALTIMORE, COXCSACKIE AND ATHENS"
       },
       "rate_identifier": "ELEV0035-001",
       "survey_date": "2025-01-01",
@@ -26633,7 +26668,8 @@
       "location": {
         "state": "NY",
         "county": "Greene",
-        "county_fips": "36039"
+        "county_fips": "36039",
+        "area": "THE TOWNS OF HUNTER AND CATSKILL"
       },
       "rate_identifier": "ELEV0138-004",
       "survey_date": "2026-01-01",
@@ -26683,7 +26719,8 @@
       "location": {
         "state": "NY",
         "county": "Greene",
-        "county_fips": "36039"
+        "county_fips": "36039",
+        "area": "THE TOWNS OF HUNTER AND CATSKILL"
       },
       "rate_identifier": "ELEV0138-004",
       "survey_date": "2026-01-01",
@@ -27261,7 +27298,8 @@
       "location": {
         "state": "NY",
         "county": "Greene",
-        "county_fips": "36039"
+        "county_fips": "36039",
+        "area": "TOWNSHIP OF CATSKILL"
       },
       "rate_identifier": "LABO0017-001",
       "survey_date": "2019-07-01",
@@ -27312,7 +27350,8 @@
       "location": {
         "state": "NY",
         "county": "Greene",
-        "county_fips": "36039"
+        "county_fips": "36039",
+        "area": "TOWNSHIP OF CATSKILL"
       },
       "rate_identifier": "LABO0017-001",
       "survey_date": "2019-07-01",
@@ -27363,7 +27402,8 @@
       "location": {
         "state": "NY",
         "county": "Greene",
-        "county_fips": "36039"
+        "county_fips": "36039",
+        "area": "TOWNSHIP OF CATSKILL"
       },
       "rate_identifier": "LABO0017-001",
       "survey_date": "2019-07-01",
@@ -27414,7 +27454,8 @@
       "location": {
         "state": "NY",
         "county": "Greene",
-        "county_fips": "36039"
+        "county_fips": "36039",
+        "area": "TOWNSHIP OF CATSKILL"
       },
       "rate_identifier": "LABO0017-001",
       "survey_date": "2019-07-01",
@@ -27465,7 +27506,8 @@
       "location": {
         "state": "NY",
         "county": "Greene",
-        "county_fips": "36039"
+        "county_fips": "36039",
+        "area": "EXCEPT CATSKILL TOWNSHIP"
       },
       "rate_identifier": "LABO0190-002",
       "survey_date": "2024-07-01",
@@ -27512,7 +27554,8 @@
       "location": {
         "state": "NY",
         "county": "Greene",
-        "county_fips": "36039"
+        "county_fips": "36039",
+        "area": "EXCEPT CATSKILL TOWNSHIP"
       },
       "rate_identifier": "LABO0190-002",
       "survey_date": "2024-07-01",
@@ -27559,7 +27602,8 @@
       "location": {
         "state": "NY",
         "county": "Greene",
-        "county_fips": "36039"
+        "county_fips": "36039",
+        "area": "EXCEPT CATSKILL TOWNSHIP"
       },
       "rate_identifier": "LABO0190-002",
       "survey_date": "2024-07-01",
@@ -27606,7 +27650,8 @@
       "location": {
         "state": "NY",
         "county": "Greene",
-        "county_fips": "36039"
+        "county_fips": "36039",
+        "area": "EXCEPT CATSKILL TOWNSHIP"
       },
       "rate_identifier": "LABO0190-002",
       "survey_date": "2024-07-01",
@@ -27653,7 +27698,8 @@
       "location": {
         "state": "NY",
         "county": "Greene",
-        "county_fips": "36039"
+        "county_fips": "36039",
+        "area": "EXCEPT CATSKILL TOWNSHIP"
       },
       "rate_identifier": "LABO0190-002",
       "survey_date": "2024-07-01",
@@ -30354,7 +30400,8 @@
       "location": {
         "state": "NY",
         "county": "Montgomery",
-        "county_fips": "36057"
+        "county_fips": "36057",
+        "area": "AMSTERDAM, CHARLESTON, FLORIDA, GLEN, MOHAWK AND ROOT"
       },
       "rate_identifier": "IRON0012-011",
       "survey_date": "2024-07-01",
@@ -30392,7 +30439,8 @@
       "location": {
         "state": "NY",
         "county": "Montgomery",
-        "county_fips": "36057"
+        "county_fips": "36057",
+        "area": "AMSTERDAM, CHARLESTON, FLORIDA, GLEN, MOHAWK AND ROOT"
       },
       "rate_identifier": "IRON0012-011",
       "survey_date": "2024-07-01",
@@ -30430,7 +30478,8 @@
       "location": {
         "state": "NY",
         "county": "Montgomery",
-        "county_fips": "36057"
+        "county_fips": "36057",
+        "area": "AMSTERDAM, CHARLESTON, FLORIDA, GLEN, MOHAWK AND ROOT"
       },
       "rate_identifier": "IRON0012-011",
       "survey_date": "2024-07-01",
@@ -30468,7 +30517,8 @@
       "location": {
         "state": "NY",
         "county": "Montgomery",
-        "county_fips": "36057"
+        "county_fips": "36057",
+        "area": "TWPS OF CANAJOHARIE, MINDEN, PALATINE, ST. JOHNSVILLE"
       },
       "rate_identifier": "IRON0440-007",
       "survey_date": "2025-07-01",
@@ -30553,7 +30603,8 @@
       "location": {
         "state": "NY",
         "county": "Montgomery",
-        "county_fips": "36057"
+        "county_fips": "36057",
+        "area": "TWPS OF CANAJOHARIE, MINDEN AND PALATINE, ROOT AND ST. JOHNSVILLE"
       },
       "rate_identifier": "LABO0035-001",
       "survey_date": "2017-07-01",
@@ -30600,7 +30651,8 @@
       "location": {
         "state": "NY",
         "county": "Montgomery",
-        "county_fips": "36057"
+        "county_fips": "36057",
+        "area": "TWPS OF CANAJOHARIE, MINDEN AND PALATINE, ROOT AND ST. JOHNSVILLE"
       },
       "rate_identifier": "LABO0035-001",
       "survey_date": "2017-07-01",
@@ -30647,7 +30699,8 @@
       "location": {
         "state": "NY",
         "county": "Montgomery",
-        "county_fips": "36057"
+        "county_fips": "36057",
+        "area": "TWPS OF CANAJOHARIE, MINDEN AND PALATINE, ROOT AND ST. JOHNSVILLE"
       },
       "rate_identifier": "LABO0035-001",
       "survey_date": "2017-07-01",
@@ -30694,7 +30747,8 @@
       "location": {
         "state": "NY",
         "county": "Montgomery",
-        "county_fips": "36057"
+        "county_fips": "36057",
+        "area": "TWPS. OF MOHAWK, GLEN, CHARLESTON, AMSTERDAM, AND FLORIDA"
       },
       "rate_identifier": "LABO0157-001",
       "survey_date": "2023-07-01",
@@ -30732,7 +30786,8 @@
       "location": {
         "state": "NY",
         "county": "Montgomery",
-        "county_fips": "36057"
+        "county_fips": "36057",
+        "area": "TWPS. OF MOHAWK, GLEN, CHARLESTON, AMSTERDAM, AND FLORIDA"
       },
       "rate_identifier": "LABO0157-001",
       "survey_date": "2023-07-01",
@@ -30770,7 +30825,8 @@
       "location": {
         "state": "NY",
         "county": "Montgomery",
-        "county_fips": "36057"
+        "county_fips": "36057",
+        "area": "TWPS. OF MOHAWK, GLEN, CHARLESTON, AMSTERDAM, AND FLORIDA"
       },
       "rate_identifier": "LABO0157-001",
       "survey_date": "2023-07-01",
@@ -30808,7 +30864,8 @@
       "location": {
         "state": "NY",
         "county": "Montgomery",
-        "county_fips": "36057"
+        "county_fips": "36057",
+        "area": "TWPS. OF MOHAWK, GLEN, CHARLESTON, AMSTERDAM, AND FLORIDA"
       },
       "rate_identifier": "LABO0157-001",
       "survey_date": "2023-07-01",
@@ -30846,7 +30903,8 @@
       "location": {
         "state": "NY",
         "county": "Montgomery",
-        "county_fips": "36057"
+        "county_fips": "36057",
+        "area": "TWPS. OF MOHAWK, GLEN, CHARLESTON, AMSTERDAM, AND FLORIDA"
       },
       "rate_identifier": "LABO0157-001",
       "survey_date": "2023-07-01",
@@ -36653,7 +36711,8 @@
       "location": {
         "state": "NY",
         "county": "Saratoga",
-        "county_fips": "36091"
+        "county_fips": "36091",
+        "area": "TWPS. OF DAY, HADLEY, EDINBURG, CORINTH, MOREAU, SOUTH GLENS FALLS, PROVIDENCE, GREENFIELD, WILTON, NORTHCUMBERLAND, GALWAY, MILTON, SARATOGA SPRINGS, CHARLTON, BALLSTON, MALTA AND CLIFTON PARK"
       },
       "rate_identifier": "LABO0157-001",
       "survey_date": "2023-07-01",
@@ -36691,7 +36750,8 @@
       "location": {
         "state": "NY",
         "county": "Saratoga",
-        "county_fips": "36091"
+        "county_fips": "36091",
+        "area": "TWPS. OF DAY, HADLEY, EDINBURG, CORINTH, MOREAU, SOUTH GLENS FALLS, PROVIDENCE, GREENFIELD, WILTON, NORTHCUMBERLAND, GALWAY, MILTON, SARATOGA SPRINGS, CHARLTON, BALLSTON, MALTA AND CLIFTON PARK"
       },
       "rate_identifier": "LABO0157-001",
       "survey_date": "2023-07-01",
@@ -36729,7 +36789,8 @@
       "location": {
         "state": "NY",
         "county": "Saratoga",
-        "county_fips": "36091"
+        "county_fips": "36091",
+        "area": "TWPS. OF DAY, HADLEY, EDINBURG, CORINTH, MOREAU, SOUTH GLENS FALLS, PROVIDENCE, GREENFIELD, WILTON, NORTHCUMBERLAND, GALWAY, MILTON, SARATOGA SPRINGS, CHARLTON, BALLSTON, MALTA AND CLIFTON PARK"
       },
       "rate_identifier": "LABO0157-001",
       "survey_date": "2023-07-01",
@@ -36767,7 +36828,8 @@
       "location": {
         "state": "NY",
         "county": "Saratoga",
-        "county_fips": "36091"
+        "county_fips": "36091",
+        "area": "TWPS. OF DAY, HADLEY, EDINBURG, CORINTH, MOREAU, SOUTH GLENS FALLS, PROVIDENCE, GREENFIELD, WILTON, NORTHCUMBERLAND, GALWAY, MILTON, SARATOGA SPRINGS, CHARLTON, BALLSTON, MALTA AND CLIFTON PARK"
       },
       "rate_identifier": "LABO0157-001",
       "survey_date": "2023-07-01",
@@ -36805,7 +36867,8 @@
       "location": {
         "state": "NY",
         "county": "Saratoga",
-        "county_fips": "36091"
+        "county_fips": "36091",
+        "area": "TWPS. OF DAY, HADLEY, EDINBURG, CORINTH, MOREAU, SOUTH GLENS FALLS, PROVIDENCE, GREENFIELD, WILTON, NORTHCUMBERLAND, GALWAY, MILTON, SARATOGA SPRINGS, CHARLTON, BALLSTON, MALTA AND CLIFTON PARK"
       },
       "rate_identifier": "LABO0157-001",
       "survey_date": "2023-07-01",
@@ -37230,7 +37293,8 @@
       "location": {
         "state": "NY",
         "county": "Saratoga",
-        "county_fips": "36091"
+        "county_fips": "36091",
+        "area": "TOWNS OF CHARLTON, CLIFTON PARK, GALWAY, HALFMOON, MILTON, STILLWATER AND WATERFORD"
       },
       "rate_identifier": "PLUM0007-001",
       "survey_date": "2025-05-01",
@@ -37306,7 +37370,8 @@
       "location": {
         "state": "NY",
         "county": "Saratoga",
-        "county_fips": "36091"
+        "county_fips": "36091",
+        "area": "REMAINDER OF COUNTY"
       },
       "rate_identifier": "PLUM0773-002",
       "survey_date": "2025-05-01",
@@ -51518,7 +51583,8 @@
       "location": {
         "state": "NY",
         "county": "Columbia",
-        "county_fips": "36021"
+        "county_fips": "36021",
+        "area": "TOWNS OF CLAVERACK, HILLSDALE, GHENT, STOCKPORT, AUSTERLITZ, CANAAN, NEW LEBANON, CHATHAM, KINDERHOOK, STYVESANT AND GREENPORT"
       },
       "rate_identifier": "ELEV0035-001",
       "survey_date": "2025-01-01",
@@ -51568,7 +51634,8 @@
       "location": {
         "state": "NY",
         "county": "Columbia",
-        "county_fips": "36021"
+        "county_fips": "36021",
+        "area": "TOWNS OF CLAVERACK, HILLSDALE, GHENT, STOCKPORT, AUSTERLITZ, CANAAN, NEW LEBANON, CHATHAM, KINDERHOOK, STYVESANT AND GREENPORT"
       },
       "rate_identifier": "ELEV0035-001",
       "survey_date": "2025-01-01",
@@ -51618,7 +51685,8 @@
       "location": {
         "state": "NY",
         "county": "Columbia",
-        "county_fips": "36021"
+        "county_fips": "36021",
+        "area": "THE TOWNS OF ANCRAM, CLERMONT, COPAKE, GALLATIN, GERMANTOWN, LIVINGSTON, AND TAGHKANIC"
       },
       "rate_identifier": "ELEV0138-004",
       "survey_date": "2026-01-01",
@@ -51668,7 +51736,8 @@
       "location": {
         "state": "NY",
         "county": "Columbia",
-        "county_fips": "36021"
+        "county_fips": "36021",
+        "area": "THE TOWNS OF ANCRAM, CLERMONT, COPAKE, GALLATIN, GERMANTOWN, LIVINGSTON, AND TAGHKANIC"
       },
       "rate_identifier": "ELEV0138-004",
       "survey_date": "2026-01-01",
@@ -52246,7 +52315,8 @@
       "location": {
         "state": "NY",
         "county": "Columbia",
-        "county_fips": "36021"
+        "county_fips": "36021",
+        "area": "TOWNSHIPS OF GREENPORT, CLAVERACK, CLERMONT, GERMANTOWN, LIVINGSTON, HILLSDALE, TAGHKANIC, GALLATIN, COPAKE, ANCRAM, PHILMONT, AND THE CITY OF HUDSON"
       },
       "rate_identifier": "LABO0017-001",
       "survey_date": "2019-07-01",
@@ -52284,7 +52354,8 @@
       "location": {
         "state": "NY",
         "county": "Columbia",
-        "county_fips": "36021"
+        "county_fips": "36021",
+        "area": "TOWNSHIPS OF GREENPORT, CLAVERACK, CLERMONT, GERMANTOWN, LIVINGSTON, HILLSDALE, TAGHKANIC, GALLATIN, COPAKE, ANCRAM, PHILMONT, AND THE CITY OF HUDSON"
       },
       "rate_identifier": "LABO0017-001",
       "survey_date": "2019-07-01",
@@ -52322,7 +52393,8 @@
       "location": {
         "state": "NY",
         "county": "Columbia",
-        "county_fips": "36021"
+        "county_fips": "36021",
+        "area": "TWPS. OF STUYVESANT, STOCKPORT, KINDERHOOK, NEW LEBANON, CANNAN, GHENT, CHATHAM, AUSTERLITZ"
       },
       "rate_identifier": "LABO0190-002",
       "survey_date": "2024-07-01",
@@ -52369,7 +52441,8 @@
       "location": {
         "state": "NY",
         "county": "Columbia",
-        "county_fips": "36021"
+        "county_fips": "36021",
+        "area": "TWPS. OF STUYVESANT, STOCKPORT, KINDERHOOK, NEW LEBANON, CANNAN, GHENT, CHATHAM, AUSTERLITZ"
       },
       "rate_identifier": "LABO0190-002",
       "survey_date": "2024-07-01",
@@ -52416,7 +52489,8 @@
       "location": {
         "state": "NY",
         "county": "Columbia",
-        "county_fips": "36021"
+        "county_fips": "36021",
+        "area": "TWPS. OF STUYVESANT, STOCKPORT, KINDERHOOK, NEW LEBANON, CANNAN, GHENT, CHATHAM, AUSTERLITZ"
       },
       "rate_identifier": "LABO0190-002",
       "survey_date": "2024-07-01",
@@ -52463,7 +52537,8 @@
       "location": {
         "state": "NY",
         "county": "Columbia",
-        "county_fips": "36021"
+        "county_fips": "36021",
+        "area": "TWPS. OF STUYVESANT, STOCKPORT, KINDERHOOK, NEW LEBANON, CANNAN, GHENT, CHATHAM, AUSTERLITZ"
       },
       "rate_identifier": "LABO0190-002",
       "survey_date": "2024-07-01",
@@ -52510,7 +52585,8 @@
       "location": {
         "state": "NY",
         "county": "Columbia",
-        "county_fips": "36021"
+        "county_fips": "36021",
+        "area": "TWPS. OF STUYVESANT, STOCKPORT, KINDERHOOK, NEW LEBANON, CANNAN, GHENT, CHATHAM, AUSTERLITZ"
       },
       "rate_identifier": "LABO0190-002",
       "survey_date": "2024-07-01",
@@ -52557,7 +52633,8 @@
       "location": {
         "state": "NY",
         "county": "Columbia",
-        "county_fips": "36021"
+        "county_fips": "36021",
+        "area": "TWPS. OF GREENPORT, CLAVERACK, HILLSDALE, LIVINGSTON, GERMANTOWN, TAGHKANIC, COPAKE, CLERMONT, GALLATIN, ANCRAM"
       },
       "rate_identifier": "LABO0235-006",
       "survey_date": "2023-05-01",
@@ -52609,7 +52686,8 @@
       "location": {
         "state": "NY",
         "county": "Columbia",
-        "county_fips": "36021"
+        "county_fips": "36021",
+        "area": "TWPS. OF GREENPORT, CLAVERACK, HILLSDALE, LIVINGSTON, GERMANTOWN, TAGHKANIC, COPAKE, CLERMONT, GALLATIN, ANCRAM"
       },
       "rate_identifier": "LABO0235-006",
       "survey_date": "2023-05-01",
@@ -52661,7 +52739,8 @@
       "location": {
         "state": "NY",
         "county": "Columbia",
-        "county_fips": "36021"
+        "county_fips": "36021",
+        "area": "TWPS. OF GREENPORT, CLAVERACK, HILLSDALE, LIVINGSTON, GERMANTOWN, TAGHKANIC, COPAKE, CLERMONT, GALLATIN, ANCRAM"
       },
       "rate_identifier": "LABO0235-006",
       "survey_date": "2023-05-01",
@@ -55461,7 +55540,8 @@
       "location": {
         "state": "NY",
         "county": "Fulton",
-        "county_fips": "36035"
+        "county_fips": "36035",
+        "area": "ALBIN, BLEECKER, BROAD, JOHNSTOWN, MAYFIELD, NORTHAMPTON AND PERTH"
       },
       "rate_identifier": "IRON0012-011",
       "survey_date": "2024-07-01",
@@ -55499,7 +55579,8 @@
       "location": {
         "state": "NY",
         "county": "Fulton",
-        "county_fips": "36035"
+        "county_fips": "36035",
+        "area": "ALBIN, BLEECKER, BROAD, JOHNSTOWN, MAYFIELD, NORTHAMPTON AND PERTH"
       },
       "rate_identifier": "IRON0012-011",
       "survey_date": "2024-07-01",
@@ -55537,7 +55618,8 @@
       "location": {
         "state": "NY",
         "county": "Fulton",
-        "county_fips": "36035"
+        "county_fips": "36035",
+        "area": "ALBIN, BLEECKER, BROAD, JOHNSTOWN, MAYFIELD, NORTHAMPTON AND PERTH"
       },
       "rate_identifier": "IRON0012-011",
       "survey_date": "2024-07-01",
@@ -55575,7 +55657,8 @@
       "location": {
         "state": "NY",
         "county": "Fulton",
-        "county_fips": "36035"
+        "county_fips": "36035",
+        "area": "TWPS. OF CAROGA, EPHRATAH, OPPENHEIM, STRATFORD"
       },
       "rate_identifier": "IRON0440-007",
       "survey_date": "2025-07-01",
@@ -55613,7 +55696,8 @@
       "location": {
         "state": "NY",
         "county": "Fulton",
-        "county_fips": "36035"
+        "county_fips": "36035",
+        "area": "TWPS OF CAROGA, EPHRATA, OPPENHEIM, AND STRAFORD"
       },
       "rate_identifier": "LABO0035-001",
       "survey_date": "2017-07-01",
@@ -55660,7 +55744,8 @@
       "location": {
         "state": "NY",
         "county": "Fulton",
-        "county_fips": "36035"
+        "county_fips": "36035",
+        "area": "TWPS OF CAROGA, EPHRATA, OPPENHEIM, AND STRAFORD"
       },
       "rate_identifier": "LABO0035-001",
       "survey_date": "2017-07-01",
@@ -55707,7 +55792,8 @@
       "location": {
         "state": "NY",
         "county": "Fulton",
-        "county_fips": "36035"
+        "county_fips": "36035",
+        "area": "TWPS OF CAROGA, EPHRATA, OPPENHEIM, AND STRAFORD"
       },
       "rate_identifier": "LABO0035-001",
       "survey_date": "2017-07-01",
@@ -55754,7 +55840,8 @@
       "location": {
         "state": "NY",
         "county": "Fulton",
-        "county_fips": "36035"
+        "county_fips": "36035",
+        "area": "TWPS OF CAROGA, EPHRATA, OPPENHEIM, AND STRAFORD"
       },
       "rate_identifier": "LABO0035-001",
       "survey_date": "2017-07-01",
@@ -55801,7 +55888,8 @@
       "location": {
         "state": "NY",
         "county": "Fulton",
-        "county_fips": "36035"
+        "county_fips": "36035",
+        "area": "TWPS. OF BLEEKER, MAYFIELD, NORTHHAMPTON, JOHNSTOWN, BROADALBIN AND PERTH"
       },
       "rate_identifier": "LABO0157-001",
       "survey_date": "2023-07-01",
@@ -55839,7 +55927,8 @@
       "location": {
         "state": "NY",
         "county": "Fulton",
-        "county_fips": "36035"
+        "county_fips": "36035",
+        "area": "TWPS. OF BLEEKER, MAYFIELD, NORTHHAMPTON, JOHNSTOWN, BROADALBIN AND PERTH"
       },
       "rate_identifier": "LABO0157-001",
       "survey_date": "2023-07-01",
@@ -55877,7 +55966,8 @@
       "location": {
         "state": "NY",
         "county": "Fulton",
-        "county_fips": "36035"
+        "county_fips": "36035",
+        "area": "TWPS. OF BLEEKER, MAYFIELD, NORTHHAMPTON, JOHNSTOWN, BROADALBIN AND PERTH"
       },
       "rate_identifier": "LABO0157-001",
       "survey_date": "2023-07-01",
@@ -55915,7 +56005,8 @@
       "location": {
         "state": "NY",
         "county": "Fulton",
-        "county_fips": "36035"
+        "county_fips": "36035",
+        "area": "TWPS. OF BLEEKER, MAYFIELD, NORTHHAMPTON, JOHNSTOWN, BROADALBIN AND PERTH"
       },
       "rate_identifier": "LABO0157-001",
       "survey_date": "2023-07-01",
@@ -55953,7 +56044,8 @@
       "location": {
         "state": "NY",
         "county": "Fulton",
-        "county_fips": "36035"
+        "county_fips": "36035",
+        "area": "TWPS. OF BLEEKER, MAYFIELD, NORTHHAMPTON, JOHNSTOWN, BROADALBIN AND PERTH"
       },
       "rate_identifier": "LABO0157-001",
       "survey_date": "2023-07-01",
@@ -56912,7 +57004,8 @@
       "location": {
         "state": "NY",
         "county": "Greene",
-        "county_fips": "36039"
+        "county_fips": "36039",
+        "area": "THAT PORTION NORTH OF A LINE FOLLOWING THE SOUTH LIMITS OF THE CITY OF CATSKILL"
       },
       "rate_identifier": "ELEC0236-001",
       "survey_date": "2024-06-01",
@@ -56950,7 +57043,8 @@
       "location": {
         "state": "NY",
         "county": "Greene",
-        "county_fips": "36039"
+        "county_fips": "36039",
+        "area": "PORTION OF"
       },
       "rate_identifier": "ELEC0363-004",
       "survey_date": "2024-04-01",
@@ -58200,7 +58294,8 @@
       "location": {
         "state": "NY",
         "county": "Greene",
-        "county_fips": "36039"
+        "county_fips": "36039",
+        "area": "TOWNS OF DURHAM, GREENVILLE, NEW BALTIMORE, COXCSACKIE AND ATHENS"
       },
       "rate_identifier": "ELEV0035-001",
       "survey_date": "2025-01-01",
@@ -58250,7 +58345,8 @@
       "location": {
         "state": "NY",
         "county": "Greene",
-        "county_fips": "36039"
+        "county_fips": "36039",
+        "area": "TOWNS OF DURHAM, GREENVILLE, NEW BALTIMORE, COXCSACKIE AND ATHENS"
       },
       "rate_identifier": "ELEV0035-001",
       "survey_date": "2025-01-01",
@@ -58300,7 +58396,8 @@
       "location": {
         "state": "NY",
         "county": "Greene",
-        "county_fips": "36039"
+        "county_fips": "36039",
+        "area": "THE TOWNS OF HUNTER AND CATSKILL"
       },
       "rate_identifier": "ELEV0138-004",
       "survey_date": "2026-01-01",
@@ -58350,7 +58447,8 @@
       "location": {
         "state": "NY",
         "county": "Greene",
-        "county_fips": "36039"
+        "county_fips": "36039",
+        "area": "THE TOWNS OF HUNTER AND CATSKILL"
       },
       "rate_identifier": "ELEV0138-004",
       "survey_date": "2026-01-01",
@@ -58928,7 +59026,8 @@
       "location": {
         "state": "NY",
         "county": "Greene",
-        "county_fips": "36039"
+        "county_fips": "36039",
+        "area": "TOWNSHIP OF CATSKILL"
       },
       "rate_identifier": "LABO0017-001",
       "survey_date": "2019-07-01",
@@ -58979,7 +59078,8 @@
       "location": {
         "state": "NY",
         "county": "Greene",
-        "county_fips": "36039"
+        "county_fips": "36039",
+        "area": "TOWNSHIP OF CATSKILL"
       },
       "rate_identifier": "LABO0017-001",
       "survey_date": "2019-07-01",
@@ -59030,7 +59130,8 @@
       "location": {
         "state": "NY",
         "county": "Greene",
-        "county_fips": "36039"
+        "county_fips": "36039",
+        "area": "TOWNSHIP OF CATSKILL"
       },
       "rate_identifier": "LABO0017-001",
       "survey_date": "2019-07-01",
@@ -59081,7 +59182,8 @@
       "location": {
         "state": "NY",
         "county": "Greene",
-        "county_fips": "36039"
+        "county_fips": "36039",
+        "area": "TOWNSHIP OF CATSKILL"
       },
       "rate_identifier": "LABO0017-001",
       "survey_date": "2019-07-01",
@@ -59132,7 +59234,8 @@
       "location": {
         "state": "NY",
         "county": "Greene",
-        "county_fips": "36039"
+        "county_fips": "36039",
+        "area": "EXCEPT CATSKILL TOWNSHIP"
       },
       "rate_identifier": "LABO0190-002",
       "survey_date": "2024-07-01",
@@ -59179,7 +59282,8 @@
       "location": {
         "state": "NY",
         "county": "Greene",
-        "county_fips": "36039"
+        "county_fips": "36039",
+        "area": "EXCEPT CATSKILL TOWNSHIP"
       },
       "rate_identifier": "LABO0190-002",
       "survey_date": "2024-07-01",
@@ -59226,7 +59330,8 @@
       "location": {
         "state": "NY",
         "county": "Greene",
-        "county_fips": "36039"
+        "county_fips": "36039",
+        "area": "EXCEPT CATSKILL TOWNSHIP"
       },
       "rate_identifier": "LABO0190-002",
       "survey_date": "2024-07-01",
@@ -59273,7 +59378,8 @@
       "location": {
         "state": "NY",
         "county": "Greene",
-        "county_fips": "36039"
+        "county_fips": "36039",
+        "area": "EXCEPT CATSKILL TOWNSHIP"
       },
       "rate_identifier": "LABO0190-002",
       "survey_date": "2024-07-01",
@@ -59320,7 +59426,8 @@
       "location": {
         "state": "NY",
         "county": "Greene",
-        "county_fips": "36039"
+        "county_fips": "36039",
+        "area": "EXCEPT CATSKILL TOWNSHIP"
       },
       "rate_identifier": "LABO0190-002",
       "survey_date": "2024-07-01",
@@ -62021,7 +62128,8 @@
       "location": {
         "state": "NY",
         "county": "Montgomery",
-        "county_fips": "36057"
+        "county_fips": "36057",
+        "area": "AMSTERDAM, CHARLESTON, FLORIDA, GLEN, MOHAWK AND ROOT"
       },
       "rate_identifier": "IRON0012-011",
       "survey_date": "2024-07-01",
@@ -62059,7 +62167,8 @@
       "location": {
         "state": "NY",
         "county": "Montgomery",
-        "county_fips": "36057"
+        "county_fips": "36057",
+        "area": "AMSTERDAM, CHARLESTON, FLORIDA, GLEN, MOHAWK AND ROOT"
       },
       "rate_identifier": "IRON0012-011",
       "survey_date": "2024-07-01",
@@ -62097,7 +62206,8 @@
       "location": {
         "state": "NY",
         "county": "Montgomery",
-        "county_fips": "36057"
+        "county_fips": "36057",
+        "area": "AMSTERDAM, CHARLESTON, FLORIDA, GLEN, MOHAWK AND ROOT"
       },
       "rate_identifier": "IRON0012-011",
       "survey_date": "2024-07-01",
@@ -62135,7 +62245,8 @@
       "location": {
         "state": "NY",
         "county": "Montgomery",
-        "county_fips": "36057"
+        "county_fips": "36057",
+        "area": "TWPS OF CANAJOHARIE, MINDEN, PALATINE, ST. JOHNSVILLE"
       },
       "rate_identifier": "IRON0440-007",
       "survey_date": "2025-07-01",
@@ -62220,7 +62331,8 @@
       "location": {
         "state": "NY",
         "county": "Montgomery",
-        "county_fips": "36057"
+        "county_fips": "36057",
+        "area": "TWPS OF CANAJOHARIE, MINDEN AND PALATINE, ROOT AND ST. JOHNSVILLE"
       },
       "rate_identifier": "LABO0035-001",
       "survey_date": "2017-07-01",
@@ -62267,7 +62379,8 @@
       "location": {
         "state": "NY",
         "county": "Montgomery",
-        "county_fips": "36057"
+        "county_fips": "36057",
+        "area": "TWPS OF CANAJOHARIE, MINDEN AND PALATINE, ROOT AND ST. JOHNSVILLE"
       },
       "rate_identifier": "LABO0035-001",
       "survey_date": "2017-07-01",
@@ -62314,7 +62427,8 @@
       "location": {
         "state": "NY",
         "county": "Montgomery",
-        "county_fips": "36057"
+        "county_fips": "36057",
+        "area": "TWPS OF CANAJOHARIE, MINDEN AND PALATINE, ROOT AND ST. JOHNSVILLE"
       },
       "rate_identifier": "LABO0035-001",
       "survey_date": "2017-07-01",
@@ -62361,7 +62475,8 @@
       "location": {
         "state": "NY",
         "county": "Montgomery",
-        "county_fips": "36057"
+        "county_fips": "36057",
+        "area": "TWPS. OF MOHAWK, GLEN, CHARLESTON, AMSTERDAM, AND FLORIDA"
       },
       "rate_identifier": "LABO0157-001",
       "survey_date": "2023-07-01",
@@ -62399,7 +62514,8 @@
       "location": {
         "state": "NY",
         "county": "Montgomery",
-        "county_fips": "36057"
+        "county_fips": "36057",
+        "area": "TWPS. OF MOHAWK, GLEN, CHARLESTON, AMSTERDAM, AND FLORIDA"
       },
       "rate_identifier": "LABO0157-001",
       "survey_date": "2023-07-01",
@@ -62437,7 +62553,8 @@
       "location": {
         "state": "NY",
         "county": "Montgomery",
-        "county_fips": "36057"
+        "county_fips": "36057",
+        "area": "TWPS. OF MOHAWK, GLEN, CHARLESTON, AMSTERDAM, AND FLORIDA"
       },
       "rate_identifier": "LABO0157-001",
       "survey_date": "2023-07-01",
@@ -62475,7 +62592,8 @@
       "location": {
         "state": "NY",
         "county": "Montgomery",
-        "county_fips": "36057"
+        "county_fips": "36057",
+        "area": "TWPS. OF MOHAWK, GLEN, CHARLESTON, AMSTERDAM, AND FLORIDA"
       },
       "rate_identifier": "LABO0157-001",
       "survey_date": "2023-07-01",
@@ -62513,7 +62631,8 @@
       "location": {
         "state": "NY",
         "county": "Montgomery",
-        "county_fips": "36057"
+        "county_fips": "36057",
+        "area": "TWPS. OF MOHAWK, GLEN, CHARLESTON, AMSTERDAM, AND FLORIDA"
       },
       "rate_identifier": "LABO0157-001",
       "survey_date": "2023-07-01",
@@ -68320,7 +68439,8 @@
       "location": {
         "state": "NY",
         "county": "Saratoga",
-        "county_fips": "36091"
+        "county_fips": "36091",
+        "area": "TWPS. OF DAY, HADLEY, EDINBURG, CORINTH, MOREAU, SOUTH GLENS FALLS, PROVIDENCE, GREENFIELD, WILTON, NORTHCUMBERLAND, GALWAY, MILTON, SARATOGA SPRINGS, CHARLTON, BALLSTON, MALTA AND CLIFTON PARK"
       },
       "rate_identifier": "LABO0157-001",
       "survey_date": "2023-07-01",
@@ -68358,7 +68478,8 @@
       "location": {
         "state": "NY",
         "county": "Saratoga",
-        "county_fips": "36091"
+        "county_fips": "36091",
+        "area": "TWPS. OF DAY, HADLEY, EDINBURG, CORINTH, MOREAU, SOUTH GLENS FALLS, PROVIDENCE, GREENFIELD, WILTON, NORTHCUMBERLAND, GALWAY, MILTON, SARATOGA SPRINGS, CHARLTON, BALLSTON, MALTA AND CLIFTON PARK"
       },
       "rate_identifier": "LABO0157-001",
       "survey_date": "2023-07-01",
@@ -68396,7 +68517,8 @@
       "location": {
         "state": "NY",
         "county": "Saratoga",
-        "county_fips": "36091"
+        "county_fips": "36091",
+        "area": "TWPS. OF DAY, HADLEY, EDINBURG, CORINTH, MOREAU, SOUTH GLENS FALLS, PROVIDENCE, GREENFIELD, WILTON, NORTHCUMBERLAND, GALWAY, MILTON, SARATOGA SPRINGS, CHARLTON, BALLSTON, MALTA AND CLIFTON PARK"
       },
       "rate_identifier": "LABO0157-001",
       "survey_date": "2023-07-01",
@@ -68434,7 +68556,8 @@
       "location": {
         "state": "NY",
         "county": "Saratoga",
-        "county_fips": "36091"
+        "county_fips": "36091",
+        "area": "TWPS. OF DAY, HADLEY, EDINBURG, CORINTH, MOREAU, SOUTH GLENS FALLS, PROVIDENCE, GREENFIELD, WILTON, NORTHCUMBERLAND, GALWAY, MILTON, SARATOGA SPRINGS, CHARLTON, BALLSTON, MALTA AND CLIFTON PARK"
       },
       "rate_identifier": "LABO0157-001",
       "survey_date": "2023-07-01",
@@ -68472,7 +68595,8 @@
       "location": {
         "state": "NY",
         "county": "Saratoga",
-        "county_fips": "36091"
+        "county_fips": "36091",
+        "area": "TWPS. OF DAY, HADLEY, EDINBURG, CORINTH, MOREAU, SOUTH GLENS FALLS, PROVIDENCE, GREENFIELD, WILTON, NORTHCUMBERLAND, GALWAY, MILTON, SARATOGA SPRINGS, CHARLTON, BALLSTON, MALTA AND CLIFTON PARK"
       },
       "rate_identifier": "LABO0157-001",
       "survey_date": "2023-07-01",
@@ -68897,7 +69021,8 @@
       "location": {
         "state": "NY",
         "county": "Saratoga",
-        "county_fips": "36091"
+        "county_fips": "36091",
+        "area": "TOWNS OF CHARLTON, CLIFTON PARK, GALWAY, HALFMOON, MILTON, STILLWATER AND WATERFORD"
       },
       "rate_identifier": "PLUM0007-001",
       "survey_date": "2025-05-01",
@@ -68973,7 +69098,8 @@
       "location": {
         "state": "NY",
         "county": "Saratoga",
-        "county_fips": "36091"
+        "county_fips": "36091",
+        "area": "REMAINDER OF COUNTY"
       },
       "rate_identifier": "PLUM0773-002",
       "survey_date": "2025-05-01",

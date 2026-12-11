@@ -63,10 +63,13 @@ def create_wage_determinations(decision_number, modification_number, active, doc
     for construction_type, county, job_wage in itertools.product(construction_types, counties, job_wages):
         if not covers_scope(job_wage, construction_type, county, excluded_scopes):
             continue
+        location = locations[county]
+        if job_wage.areas and county in job_wage.areas:
+            location = {**location, 'area': job_wage.areas[county]}
         wage_determination = {
             **common,
             'construction_type': construction_type,
-            'location': locations[county],
+            'location': location,
             'rate_identifier': job_wage.rate_identifier,
             'survey_date': job_wage.survey_date,
             'job': job_wage.job,
