@@ -336,11 +336,18 @@ Four more scripts support bulk work and exploration:
     paragraph leaves out, since a paragraph is sometimes written for the block's other rows
     only. A row that only excludes counties narrows the paragraph's list, and a row for the
     `REMAINING COUNTIES` takes the paragraph's counties that the block's other rows of the
-    same classification don't name. A row that
-    names one area (`AREA 2`) takes that area's definition (`AREA 2:`, `Zone 2 - Monroe and
-    Washtenaw`) from the paragraph or the footnotes when it is defined once and names a
-    county of the document or the remaining counties (`Zone 5 - Remaining Counties in
-    Michigan`, which are those the other zones of the classification don't name). Construction
+    same classification don't name. In a block that prices more than one area, a row that
+    names one area (`AREA 2`, or `(A-1)` for an area defined as `A-1 AREA:`) takes that
+    area's definition (`AREA 2:`, `Zone 2 - Monroe and Washtenaw`, a bare `ZONE A` over a
+    county list) from the paragraph, the classification over the rows or the footnotes, when
+    it names a county of the document or the remaining counties (`Zone 5 - Remaining
+    Counties in Michigan`, which are those the other zones of the classification don't
+    name). An area defined in several places is the sum of them, and a definition under a
+    county's own heading (`ELDORADO COUNTY: Area 1: North Central part Area 2: Remainder`)
+    is that county's part, which becomes its `location.area`. The definitions are the
+    block's scope: a county none of them places is left out, unless the paragraph names it
+    outside them. A block that prices one area (`"AREA 1" WAGE RATES ARE LISTED BELOW`,
+    with area 2 paid more) covers every county it names. Construction
     types given county by county (`BROOME (Building, Heavy, and Highway) and CHENANGO
     (Heavy and Highway)`) are left to the header, whose `BUILDING CONSTRUCTION PROJECTS FOR
     BROOME COUNTY ONLY` takes building out of the other counties. Counties the paragraph
@@ -474,7 +481,7 @@ Four more scripts support bulk work and exploration:
 - The header's limits on the whole decision (`Navajo Indian Reservation Only`, `Excludes
   elevated storage tanks`, `Heavy Construction (Does not include work on or pertaining to
   the Mississippi or Missouri Rivers ...)`) go to `restrictions`, as written, with
-  paragraphs joined by `; `. Lines that only name construction types or give their
+  paragraphs joined by a semicolon and a space. Lines that only name construction types or give their
   standard definitions, notes like the independent city key, additions like `including
   the independent city of Alexandria*`, and the exclusions already applied as scope are
   left out. Older documents' header ends at their first `Note:`.

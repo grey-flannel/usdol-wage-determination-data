@@ -981,6 +981,229 @@ Zone 5 - Remaining Counties in Michigan
         ['Macomb', 'Oakland', 'Wayne'], ['Monroe', 'Washtenaw'], ['Bay'], ['Alger'], ['Kent']]
 
 
+def test_area_rows_take_the_parts_of_counties_defined_under_county_headings():
+    # CA20260019.4, without the group descriptions: area 1 is twelve whole counties and parts of three more, defined
+    # county by county, and area 2 the rest of those three
+    rows = parse_rows('CA', 'Alameda, Contra Costa, El Dorado, Marin, Monterey, Napa, Placer, Sacramento, San Benito, '
+                      'San Francisco, Santa Clara, Santa Cruz, Solano, Sonoma, Yolo and Yuba', '''
+ ENGI0003-011 06/30/2025
+
+SEE AREA DESCRIPTIONS BELOW
+
+                                  Rates          Fringes
+
+OPERATOR:  Power Equipment   
+(LANDSCAPE WORK ONLY)  
+     GROUP 1
+      AREA 1.....................$ 55.85            28.56
+      AREA 2.....................$ 57.85            28.56
+     GROUP 2
+      AREA 1.....................$ 52.25            28.56
+      AREA 2.....................$ 54.25            28.56
+     GROUP 3
+      AREA 1.....................$ 47.64            28.56
+      AREA 2.....................$ 49.64            28.56
+
+AREA DESCRIPTIONS:
+
+  AREA 1: ALAMEDA, CONTRA COSTA, MARIN,  NAPA, SACRAMENTO, SAN
+  BENITO, SAN FRANCISCO, SANTA CLARA, SANTA CRUZ, SOLANO,
+  YOLO, AND YUBA COUNTIES
+
+
+  THE REMAINING COUNTIES ARE SPLIT BETWEEN AREA 1 AND AREA 2 AS
+  NOTED BELOW:
+
+ELDORADO COUNTY:
+Area 1: North Central part
+Area 2: Remainder
+
+MONTEREY COUNTY 
+Area 1: Remainder 
+Area 2: Southwestern part
+
+PLACER COUNTY:
+Area 1: All but the Central portion
+Area 2: Remainder
+
+----------------------------------------------------------------
+''')
+    area_1 = {'Alameda', 'Contra Costa', 'El Dorado', 'Marin', 'Monterey', 'Napa', 'Placer', 'Sacramento', 'San Benito',
+              'San Francisco', 'Santa Clara', 'Santa Cruz', 'Solano', 'Yolo', 'Yuba'}
+    assert [row.counties for row in rows[:2]] == [area_1, {'El Dorado', 'Monterey', 'Placer'}]
+    assert rows[0].areas['El Dorado'] == 'North Central part'
+    assert rows[0].areas['Placer'] == 'All but the Central portion'
+    assert rows[1].areas['Monterey'] == 'Southwestern part'
+
+
+def test_area_named_before_the_word_area():
+    # WA20260001.1, without the group definitions
+    rows = parse_rows('WA', 'Adams, Asotin, Benton, Columbia, Douglas, Ferry, Franklin, Garfield, Grant, King, '
+                      'Lincoln, Okanogan, Pend Oreille, Spokane, Stevens, Walla Walla and Whitman', '''
+ LABO0238-004 06/01/2025
+
+A-1 AREA: ASOTIN, BENTON, FRANKLIN, GARFIELD, LINCOLN, SPOKANE,
+WALLA WALLA, AND WHITMAN COUNTIES
+A-2 AREA: ADAMS,COLUMBIA,DOUGLAS (East of 120th Meridian),
+FERRY, GRANT, OKANOGAN, PEND OREILLE, AND STEVENS COUNTIES
+
+
+                                  Rates          Fringes
+
+LABORER (A-1)  
+     GROUP 1.....................$ 34.03            16.90
+     GROUP 2.....................$ 37.13            16.90
+     GROUP 3.....................$ 37.46            16.90
+     GROUP 4.....................$ 37.80            16.90
+     GROUP 5.....................$ 38.14            16.90
+LABORER (A-2)  
+     GROUP 1.....................$ 37.03            16.90
+     GROUP 2.....................$ 40.13            16.90
+     GROUP 3.....................$ 40.46            16.90
+     GROUP 4.....................$ 40.80            16.90
+     GROUP 5.....................$ 41.14            16.90
+
+----------------------------------------------------------------
+''')
+    assert [sorted(row.counties) for row in rows[::5]] == [
+        ['Asotin', 'Benton', 'Franklin', 'Garfield', 'Lincoln', 'Spokane', 'Walla Walla', 'Whitman'],
+        ['Adams', 'Columbia', 'Douglas', 'Ferry', 'Grant', 'Okanogan', 'Pend Oreille', 'Stevens']]
+    assert rows[5].areas == {'Douglas': 'East of 120th Meridian'}
+
+
+def test_area_definitions_in_the_classification_over_the_rows():
+    # WA20260001.1, without the zone pay and group definitions; area 1 is defined twice, once per zone center
+    rows = parse_rows('WA', 'Adams, Asotin, Benton, Chelan, Columbia, Douglas, Ferry, Franklin, Garfield, Grant, '
+                      'King, Kittitas, Lincoln, Okanogan, Pend Oreille, Spokane, Stevens, Walla Walla, Whitman and '
+                      'Yakima', '''
+ TEAM0690-004 06/01/2024
+
+ADAMS, ASOTIN, BENTON, CHELAN, COLUMBIA, DOUGLAS, FERRY,
+FRANKLIN, GARFIELD, GRANT KITTITAS, LINCOLN, OKANOGAN, PEND
+OREILLE, SPOKANE, STEVENS, WALLA WALLA, WHITMAN AND YAKIMA
+COUNTIES
+
+
+                                  Rates          Fringes
+
+Truck drivers: (AREA 1:   
+SPOKANE ZONE CENTER: Adams,   
+Chelan, Douglas, Ferry,   
+Grant, Kittitas, Lincoln,   
+Okanogan, Pen Oreille,   
+Spokane, Stevens, and Whitman   
+Counties   
+  
+AREA 1: LEWISTON ZONE CENTER:   
+Asotin, Columbia, and   
+Garfield Counties  
+  
+AREA 2: PASCO ZONE CENTER:   
+Benton, Franklin, Walla Walla   
+and Yakima Counties)  
+     AREA 1:
+      GROUP 1....................$ 36.83            20.93
+      GROUP 2....................$ 39.47            20.93
+      GROUP 3....................$ 39.58            20.93
+      GROUP 4....................$ 39.91            20.93
+      GROUP 5....................$ 40.02            20.93
+      GROUP 6....................$ 40.22            20.93
+      GROUP 7....................$ 40.56            20.93
+      GROUP 8....................$ 40.88            20.93
+     AREA 2:
+      GROUP 1....................$ 33.83            20.93
+      GROUP 2....................$ 36.47            20.93
+      GROUP 3....................$ 36.58            20.93
+      GROUP 4....................$ 36.91            20.93
+      GROUP 5....................$ 37.02            20.93
+      GROUP 6....................$ 37.22            20.93
+      GROUP 7....................$ 37.56            20.93
+      GROUP 8....................$ 37.88            20.93
+
+----------------------------------------------------------------
+''')
+    assert sorted(rows[0].counties) == ['Adams', 'Asotin', 'Chelan', 'Columbia', 'Douglas', 'Ferry', 'Garfield',
+                                        'Grant', 'Kittitas', 'Lincoln', 'Okanogan', 'Pend Oreille', 'Spokane',
+                                        'Stevens', 'Whitman']
+    assert sorted(rows[8].counties) == ['Benton', 'Franklin', 'Walla Walla', 'Yakima']
+
+
+def test_bare_zone_heading_over_a_county_list_defines_the_zone():
+    # MA20260001.0
+    rows = parse_rows('MA', 'Barnstable, Bristol, Dukes, Essex, Middlesex, Nantucket, Norfolk and Suffolk', '''
+ ASBE0006-001 09/01/2024
+
+                                  Rates          Fringes
+
+Insulator/asbestos worker  
+     Includes the application 
+     of all insulating 
+     materials, protective 
+     coverings, coatings, and 
+     finishes to all types of 
+     mechanical systems
+      (ZONE A)...................$ 55.45            36.63
+      (ZONE B)...................$ 55.45            36.63
+
+ZONES:
+
+ZONE A
+  BARNSTABLE COUNTY (Brewster, Chatham, Dennis, Eastham,
+  Harwich, Orleans, Provincetown, Truro, Wellfleet, Yarmouth)
+  BRISTOL COUNTY (Easton), MIDDLESEX COUNTY, and NORFOLK
+  COUNTY (Avon, Braintree, Brookline, Canton, Cohasset,
+  Dedham, Dover, Foxborough, Holbrook, Medfield, Medway,
+  Millis, Milton, Needham, Norfolk, Norwood, Quincy,
+  Randolph, Sharon, Stoughton, Walpole, Wellesley, Westwood,
+  Weymouth)
+
+ZONE B
+  BARNSTABLE COUNTY (Barnstable, Bourne, Falmouth, Mashpee,
+  Sandwich), BRISTOL COUNTY (All cities except Easton),and
+  NORFOLK COUNTY (Bellingham, Franklin, Plainville)
+
+----------------------------------------------------------------
+''')
+    assert [sorted(row.counties) for row in rows] == [['Barnstable', 'Bristol', 'Middlesex', 'Norfolk'],
+                                                      ['Barnstable', 'Bristol', 'Norfolk']]
+    assert rows[0].areas['Bristol'] == 'Easton' and rows[1].areas['Bristol'] == 'All cities except Easton'
+
+
+def test_block_pricing_one_area_covers_every_county_it_names():
+    # CA20260019.4, cut short: the rows are area 1's rates and area 2 is paid more, so the area 1 definition, which
+    # leaves out Sutter, doesn't narrow them
+    rows = parse_rows('CA', 'El Dorado, Napa, Sutter and Yolo', '''
+ ENGI0003-009 06/30/2025
+
+EL DORADO, NAPA, SUTTER, AND YOLO COUNTIES
+
+""AREA 1"" WAGE RATES ARE LISTED BELOW
+
+""AREA 2"" RECEIVES AN ADDITIONAL $2.00 PER HOUR ABOVE AREA 1
+RATES.
+
+SEE AREA DESCRIPTIONS BELOW
+
+
+                                  Rates          Fringes
+
+OPERATOR:  Power Equipment   
+(AREA 1:)  
+     GROUP 1.....................$ 65.54            34.69
+
+AREA DESCRIPTIONS:
+
+AREA 1: NAPA AND YOLO COUNTIES
+
+ELDORADO COUNTY:
+Area 1: North Central part
+Area 2: Remainder
+
+----------------------------------------------------------------
+''')
+    assert rows[0].counties == {'El Dorado', 'Napa', 'Sutter', 'Yolo'}
+
+
 def test_heading_over_rows_gives_their_construction_types():
     # NY20260007.0, cut off before the block's notes
     rows = parse_rows('NY', 'Dutchess, Orange, Sullivan and Ulster', '''
