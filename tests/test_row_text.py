@@ -721,6 +721,29 @@ AT THE RATE OF FOUR HOURS PAY.......................$ 38.95                  21.
     assert [row.wage['fringe'].get('holidays') for row in rows] == [None, ['Christmas Eve'], None]
 
 
+def test_four_hours_pay_before_a_holiday_is_not_a_holiday():
+    # NJ20260048.3: half a day before Christmas and New Year's Day, written '4 HRS. PAY'
+    rows = parse_rows('NJ', 'Burlington', '''
+ ASBE0089-003 07/01/2025
+                                                     Rates                  Fringes
+ASBESTOS WORKER/HEAT & FROST INSULATOR: INCLUDES 
+THE APPLICATION OF ALL INSULATING MATERIALS, 
+PROTECTIVE COVERINGS, COATINGS AND FINISHINGS TO 
+ALL TYPES OF MECHANICAL SYSTEMS; ALSO, THE 
+APPLICATION OF FIRESTOPPING MATERIAL TO OPENINGS 
+AND PENETRATIONS IN WALLS, FLOORS, CEILINGS AND 
+CURTAIN WALLS; ALSO, ALL LEAD ABATEMENT (BURLINGTON 
+COUNTY (TOWNSHIPS OF BORDENTOWN, BURLINGTON, 
+CHESTERFIELD, EASTHAMPTON, FLORENCE, MANSFIELD, MT. 
+HOLLY, NEW HANOVER, NORTH HANOVER, PEMBERTON, 
+SPRINGFIELD AND WOODLAND) PAID HOLIDAYS:THE LAST 
+DAY PRIOR TO THE CHRISTMAS AND NEW YEAR'S DAY 
+OBSERVED HOLIDAY: 4 HRS. PAY........................$ 55.80                  40.80
+----------------------------------------------------------------
+''')
+    assert rows[0].notes.startswith('PAID HOLIDAYS:THE LAST DAY PRIOR TO THE CHRISTMAS')
+    assert 'holidays' not in rows[0].wage['fringe']
+
 def test_alternative_holiday_lists_record_only_the_holidays_in_both():
     # NC20260019.2: list A has Good Friday, list B doesn't, and nothing says which applies
     rows = parse_rows('NC', 'Brunswick', '''

@@ -430,8 +430,8 @@ def correct_holiday_spelling(text):
 
 
 # A holiday named in the same clause as one of these is only part of a day, like 'THE AFTERNOON OF THE DAY BEFORE
-# CHRISTMAS' or 'RECEIVE FOUR HOURS PAY', and isn't recorded
-PARTIAL_DAY_CLAUSE = r'[^,;&.]*\b(?:HALF[- ]?DAYS?|1/2 DAY|AFTERNOON|MORNING|(?:4|FOUR) HOURS?)\b[^,;&.]*'
+# CHRISTMAS', 'RECEIVE FOUR HOURS PAY' or '4 HRS. PAY', and isn't recorded
+PARTIAL_DAY_CLAUSE = r'[^,;&.]*\b(?:HALF[- ]?DAYS?|1/2 DAY|AFTERNOON|MORNING|(?:4|FOUR) (?:HOURS?|HRS?))\b[^,;&.]*'
 # Two holidays offered as alternatives, like 'VETERANS DAY (OR THE DAY AFTER THANKSGIVING, AT THE OPTION OF THE
 # CONTRACTOR)', where neither is certain
 ALTERNATIVE_HOLIDAYS = '(' + ANY_HOLIDAY + r')\s*\(?\s*OR\s+(?:THE\s+)?(' + ANY_HOLIDAY + ')'
