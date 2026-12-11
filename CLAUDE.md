@@ -23,8 +23,6 @@ tools/copy-wage-determinations.bash    # promotes verified records into wage-det
 
 Less-used helpers: `get-index.py` (pulls the full SAM.gov search index into `data/index.json`, ~76 MB), `download-documents.py` (bulk-downloads raw documents listed in the index), `check-wage-determination.py` (prints parsed rows and opens the source doc in Sublime for manual review), `get-records.py` and `get-summaries.py` (ad-hoc exploration).
 
-`pyproject.toml` temporarily sources the model from the sibling checkout (`[tool.uv.sources]`) because 0.6.0 isn't on PyPI yet. Once it is published, delete that table and run `uv lock`.
-
 ## Data flow
 
 1. **Fetch.** `create-wage-determinations.py` walks modification numbers 0, 1, 2... for each decision number, hitting `https://sam.gov/api/prod/wdol/v1/wd/{decision}/{mod}` (cached on disk via `cachier`) and stopping at the first missing one. Raw text is saved to `data/documents/{STATE}/{decision}.{mod}.txt`. If SAM.gov has no copy, it falls back to the local file, which is how the handmade documents work.
