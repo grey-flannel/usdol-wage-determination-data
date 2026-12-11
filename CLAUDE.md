@@ -23,19 +23,23 @@ tools/copy-wage-determinations.bash    # promotes verified records into wage-det
 
 Less-used helpers: `get-index.py` (pulls the full SAM.gov search index into `data/index.json`, ~76 MB), `download-documents.py` (bulk-downloads raw documents listed in the index), `check-wage-determination.py` (prints parsed rows and opens the source doc in Sublime for manual review), `get-records.py` and `get-summaries.py` (ad-hoc exploration).
 
+`pyproject.toml` temporarily sources the model from the sibling checkout (`[tool.uv.sources]`) because 0.6.0 isn't on PyPI yet. Once it is published, delete that table and run `uv lock`.
+
 ## Data flow
 
 1. **Fetch.** `create-wage-determinations.py` walks modification numbers 0, 1, 2... for each decision number, hitting `https://sam.gov/api/prod/wdol/v1/wd/{decision}/{mod}` (cached on disk via `cachier`) and stopping at the first missing one. Raw text is saved to `data/documents/{STATE}/{decision}.{mod}.txt`. If SAM.gov has no copy, it falls back to the local file, which is how the handmade documents work.
-2. **Parse.** Header regexes pull out the publication date, counties and construction types. Rate blocks are split on rate identifiers (`ELEC0300-001`, `SUAZ2022-001`) and parsed line by line, with indented lines treated as subclassifications. The effective end date comes from the publication date of the next modification, or of the next year's mod 0.
-3. **Expand.** Output is the cross product of construction types × counties × job wages, one model record per combination, validated by `WageDetermination`.
+2. **Parse.** `tools/parse_document.py` holds all document parsing and has no I/O. Header regexes pull out the publication date, counties and construction types. `get_job_wages` returns `JobWage` rows and picks the parser by layout (`is_flat_layout`): legacy documents are split on rate identifiers and parsed line by line, with indented lines treated as subclassifications; flat documents (2026-05-18 on) have one long classification per rate, which is split into classification, footnote `notes`, holidays, and county and construction-type scope. The effective end date comes from the publication date of the next modification, or of the next year's mod 0.
+3. **Expand.** Output is the cross product of construction types × counties × job wages, minus the combinations a row's scope or a header `Excludes ... Construction in ... Counties` line rules out, one model record per combination, validated by `WageDetermination`.
 4. **Write.** `data/wage-determinations/{STATE}/{decision}.{mod}.json`, keyed by `"{decision}.{mod}"`.
 5. **Publish.** Records that have been checked by hand against the source are copied into `wage-determinations/<model-version>/`, which is the deliverable. `copy-wage-determinations.bash` takes the folder name from the installed model version. Older version folders are kept.
 
 ## Parser conventions
 
 - `data/` is gitignored, except for the handmade documents that aren't on SAM.gov (listed under Data Issues in `README.md`). Force-add new ones with `git add -f`.
-- Per-document quirks are hard-coded by state and rate identifier in `apply_special_case_modifications` (zone pay differentials, holiday footnotes and similar) and `get_counties`. Add new special cases there rather than generalizing the parser.
-- `validate_job_wages` compares the parsed row count to the number of `....$` rate lines in the document. When a special case turns one line into several rows, add the extra count to `num_experience_splits` for that decision number or parsing fails.
+- Legacy per-document quirks are tables keyed by state and rate identifier or classification prefix (`LEGACY_RATE_INCREASES`, `LEGACY_ZONE_NOTES`, `LEGACY_HOLIDAYS`, `VACATION_SUFFIXES`), applied in `apply_legacy_special_cases`, plus `get_counties`. Add new legacy special cases there rather than generalizing the legacy parser.
+- Flat-layout rows need no per-document cases: scope, holidays and the vacation split come from the row text. The scope functions (`get_county_scope`, `get_construction_type_scope`) are deliberately conservative, since a wrongly dropped county is worse than an extra record. When one misfires, tighten the pattern rather than adding a per-decision exception, and rerun every decision in the affected states to see what else moves.
+- Both parsers raise when a rate line isn't accounted for (legacy: rows parsed vs `....$` lines; flat: a rate outside a block or a dotted leader with no parsable rate), so a count mismatch means a parsing gap, not a missing table entry.
+- The flat layout writes union average identifiers as `UAVGNY0002`; `normalize_rate_identifier` restores the hyphens the model requires.
 - Footnote markers like `+a+b` on a rate line are unreliable: the same footnote can appear under a line with no marker. Trigger special cases on the footnote text in the rate block (as `has_vacation_footnote` does), not on the markers.
 - A document that fails to parse is logged and skipped, so read the console output.
 - `write-to-csv.py` hard-codes a header that has to match the column order of the model's `model_dump_tuple`. When the model is upgraded, check both, and rerun `write-json-schema.py`.

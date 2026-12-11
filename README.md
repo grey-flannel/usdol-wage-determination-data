@@ -30,11 +30,13 @@ Note that every script must be run from the repository root, because paths such 
    If SAM.gov has no copy, the script falls back to a local file in `data/documents/`.
 2. Save: the raw text of each document goes to
    `data/documents/<STATE>/<decision>.<mod>.txt`.
-3. Parse: the script reads the publication date, counties and construction types from
-   the header, then splits the rate blocks into job classifications and wages. The
-   effective end date comes from the publication date of the next modification.
-4. Expand: each document becomes the cross product of construction types, counties and
-   jobs, one record per combination, validated against the model.
+3. Parse: `parse_document.py` reads the publication date, counties and construction
+   types from the header, then splits the rate blocks into job classifications and
+   wages. The effective end date comes from the publication date of the next
+   modification. SAM.gov has published two layouts, and the parser handles both (see
+   Document Layouts).
+4. Expand: each document becomes one record per construction type, county and job that
+   the job's rate applies to, validated against the model.
 5. Write: records land in `data/wage-determinations/<STATE>/<decision>.<mod>.json`, as
    an object keyed by `<decision>.<mod>` whose value is the list of records.
 6. Review: compare the parsed rows with the source document by hand
@@ -99,7 +101,7 @@ tools/copy-wage-determinations.bash
 Export a record file as CSV, where the columns follow the model's `model_dump_tuple`:
 
 ```bash
-uv run tools/write-to-csv.py wage-determinations/0.5.0/TX20220249.1.json TX20220249.1.csv
+uv run tools/write-to-csv.py wage-determinations/0.6.0/TX20220249.1.json TX20220249.1.csv
 ```
 
 Regenerate the JSON Schema after upgrading the model. Update the column list in
@@ -126,10 +128,39 @@ Four more scripts support bulk work and exploration:
 - `get-records.py` and `get-summaries.py` are ad-hoc exploration scripts with hard-coded
   inputs.
 
+## Document Layouts
+
+- Legacy layout, through early 2026: footnotes, zone differentials and group definitions
+  sit in their own paragraphs under each rate block. The parser doesn't read them, so
+  the ones in the published decisions are hard-coded by state in `parse_document.py`,
+  and every rate goes to every county and construction type in the document.
+- Flat layout, from the 2026-05-18 modifications on: everything about a rate is folded
+  into the classification text ahead of it, in upper case. The parser takes it apart:
+  - Footnote text (from `FOOTNOTE:`, `PAID HOLIDAYS:` and similar markers on) moves to
+    the record's `notes`, and the paid holidays it names go to `wage.fringe.holidays`.
+  - A footnote giving a 6%/8% vacation credit split at 5 years of service produces two
+    records, as it does for the legacy elevator mechanics.
+  - Counties named in the classification limit the records to those counties, as do
+    `EXCLUDING ... COUNTY` and `REMAINING COUNTIES`. Misspelled county names are matched
+    when they sit in a list of counties.
+  - `BUILDING CONSTRUCTION`, `HEAVY & HIGHWAY` and the like limit the records to those
+    construction types, as does a header line such as `Excludes Building Construction
+    in COLUMBIA, FULTON, GREENE & MONTGOMERY Counties`.
+  - The classification keeps its scope text, so a rate that covers only some towns in a
+    county still says so.
+
 ## Data Issues
 
 - AZ20240039 modifications 6 and 7 and CO20230022.3 are not on SAM.gov. Handmade copies
   are committed under `data/documents/` and used when SAM.gov has no document.
+- Flat-layout documents no longer define their numbered areas (`TILE LAYER AREA 2`), so
+  a rate that names only an area is written for every county in the document.
+- Flat-layout documents cut off some long classifications mid-word, and fold percentage
+  fringes into the dollar amount.
+- Legacy-layout statewide decisions (`Counties: New York Statewide.`) list no counties
+  and are skipped.
+- The scope rules are heuristics over free text. Check new decisions against the source
+  before publishing them.
 
 ## References
 
