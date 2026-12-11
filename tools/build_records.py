@@ -10,6 +10,10 @@ from parse_document import get_construction_types, get_counties, get_excluded_sc
 from parse_document import get_publication_date
 
 
+# Decision number prefixes that aren't the USPS code of their state or territory
+USPS_STATE_CODES = {'CM': 'MP'}  # Northern Mariana Islands
+
+
 def create_wage_determinations(decision_number, modification_number, active, document, end_date=None):
     state = decision_number[0:2]
     publication_date = get_publication_date(document)
@@ -38,7 +42,7 @@ def create_wage_determinations(decision_number, modification_number, active, doc
         wage_determination = {
             **common,
             'construction_type': construction_type,
-            'location': {'state': state, 'county': county},
+            'location': {'state': USPS_STATE_CODES.get(state, state), 'county': county},
             'rate_identifier': job_wage.rate_identifier,
             'survey_date': job_wage.survey_date,
             'job': job_wage.job,

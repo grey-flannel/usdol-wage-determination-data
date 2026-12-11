@@ -1,0 +1,49 @@
+"General Decision Number: CA20260007 12/03/2026
+
+
+State: California
+
+
+Construction Types: Building, Heavy and Highway
+
+
+Counties: California Counties of 
+Alpine, Amador, Butte, Colusa, El 
+Dorado, Glenn, Lassen, Marin, Modoc, 
+Napa, Nevada, Placer, Plumas, 
+Sacramento, Shasta, Sierra, Siskiyou, 
+Solano, Sonoma, Sutter, Tehama, Trinity, 
+Yolo and Yuba
+
+
+
+
+Building Construction Projects (excluding Amador County only)
+Dredging Projects-Includes Dredging Projects (does not include hopper dredge work)
+Heavy Construction Projects (excludes water well drilling)
+Highway Construction Projects
+
+
+Modification Number     Publication Date
+          3                01/23/2026
+          4                05/18/2026
+          5                09/03/2026
+          6                12/03/2026
+
+ ASBE0016-001 01/01/2024
+                                                     Rates                  Fringes
+ASBESTOS WORKERS/INSULATOR: INCLUDES THE 
+APPLICATION OF ALL INSULATING MATERIALS, PROTECTIVE 
+COVERINGS, COATINGS, AND FINISHES TO ALL TYPES OF 
+MECHANICAL SYSTEMS (AREA 1: MARIN, NAPA, SOLANO, 
+AND SONOMA COUNTIES)................................$ 84.76                  25.07
+ASBESTOS WORKERS/INSULATOR: INCLUDES THE 
+APPLICATION OF ALL INSULATING MATERIALS, PROTECTIVE 
+COVERINGS, COATINGS, AND FINISHES TO ALL TYPES OF 
+MECHANICAL SYSTEMS (AREA 2: ALPINE, AMADOR, BUTTE, 
+COLUSA, EL DORADO, GLENN, MODOC, NEVADA, PLACER, 
+PLUMAS, SACRAMENTO, SHASTA, SIERRA, SISKIYOU, 
+SUTTER, TEHEMA, TRINITY, YOLO, & YUBA COUNTIES).....$ 64.56                  25.07
+----------------------------------------------------------------
+
+================================================================

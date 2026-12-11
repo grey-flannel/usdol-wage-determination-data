@@ -1,0 +1,38 @@
+"General Decision Number: NY20260005 05/18/2026
+
+
+State: New York
+
+
+Construction Types: Building, Heavy and Highway
+
+
+Counties: New York Counties of 
+Chemung and Schuyler
+
+
+
+
+Excludes building and heavy construction in Schuyler County 
+
+
+Modification Number     Publication Date
+          1                01/30/2026
+          2                05/18/2026
+
+ ASBE0030-001 05/01/2023
+                                                     Rates                  Fringes
+HAZARDOUS MATERIAL HANDLER (SCOPE OF WORK:  DUTIES 
+LIMITED TO PREPARATION, WETTING, STRIPPING, 
+REMOVAL, SCRAPPING, VACUUMING, BAGGING, AND 
+DISPOSING OF ALL INSULATION MATERIALS, WHETHER THEY 
+CONTAIN ASBESTOS OR NOT FROM MECHANICAL SYSTEM).....$ 38.50                  25.04
+ASBESTOS/INSULATOR WORKER (INCLUDES APPLICATION OF 
+ALL  MATERIALS, PROTECTIVE COVERINGS, COATINGS AND 
+FINISHINGS TO ALL TYPES OF MECHANICAL SYSTEMS.  
+ALSO THE APPLICATION OF FIRESTOPPING MATERIAL TO 
+OPENINGS AND PENETRATIONS IN WALLS, FLOORS, 
+CEILINGS, CURTAIN WALLS AND ALL LEAD ABATEMENT.)....$ 43.25                  27.29
+----------------------------------------------------------------
+
+================================================================

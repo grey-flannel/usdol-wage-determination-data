@@ -36,8 +36,10 @@ def collapse_whitespace(text):
 
 
 def split_text_list(text):
-    text = text.replace(' and ', ', ').replace(',,', ',')
-    return text.split(', ')
+    # Only the last item is joined with 'and', so names like 'Lewis and Clark' earlier in the list stay whole.
+    # A comma before 'D.C.' is part of the name 'Washington, D.C.'.
+    items = re.split(r',+ (?!D\.C\.)', text)
+    return items[:-1] + re.sub(r'^and ', '', items[-1]).split(' and ', 1)
 
 
 def to_iso_date(text):
@@ -56,18 +58,35 @@ def get_publication_date(document):
     return to_iso_date(match[2])
 
 
+def check_counties(counties):
+    """Fail on a header county list that can't be right, rather than publish records for junk counties."""
+    for county in counties:
+        if county != 'Washington, D.C.' and not re.fullmatch(r"[A-Za-z][A-Za-z.'&-]*(?: [A-Za-z.'&-]+){0,3}", county):
+            raise ValueError(f'Not a county name in the header: {county[:80]}')
+    duplicates = {county for county in counties if counties.count(county) > 1}
+    if duplicates:
+        raise ValueError(f'Header lists the same county more than once: {", ".join(sorted(duplicates))}')
+    return counties
+
+
 def get_counties(state, document):
     if is_flat_layout(document):
-        match = re.search(r'^Count(?:y|ies): .*Count(?:y|ies) of\s*\n(.+?)\n\s*\n', document, re.MULTILINE | re.DOTALL)
-        # An asterisk marks an independent city listed among the counties
-        return split_text_list(collapse_whitespace(match[1].replace('*', ''))) if match else []
-    match = re.search(r'Count(?:y|ies): (.+) Count(?:y|ies) in', collapse_whitespace(document))
+        match = re.search(r'^Count(?:y|ies): [^\n]*Count(?:y|ies) of\s*\n(.+?)\n\s*\n', document,
+                          re.MULTILINE | re.DOTALL)
+        if not match:
+            return []
+        # An asterisk marks an independent city listed among the counties. A city that shares its name with a
+        # county in the list (Virginia's Fairfax, Roanoke) is called '... City' to keep the two apart.
+        names = split_text_list(collapse_whitespace(match[1]))
+        return check_counties([f'{name[:-1]} City' if name.endswith('*') and name[:-1] in names else
+                               name.rstrip('*') for name in names])
+    match = re.search(r'Count(?:y|ies): (.+?) Count(?:y|ies) in', collapse_whitespace(document))
     if not match:
         return []
     counties = split_text_list(match[1])
     if state == 'VA' and 'Prince William' in counties:
         counties.extend(['Manassas', 'Manassas Park'])
-    return counties
+    return check_counties(counties)
 
 
 def get_construction_types(document):
@@ -78,13 +97,30 @@ def get_construction_types(document):
     return list(dict.fromkeys(construction_types))
 
 
+HEADER_EXCLUSION_PATTERNS = (
+    # Excludes Building Construction in COLUMBIA & GREENE Counties; Excludes building and heavy construction in X County
+    r'^Excludes (\w+(?:(?:,| and| &) \w+)*) Construction in (.+?) Count(?:y|ies)\s*$',
+    # Building Construction Projects (excluding Amador County only)
+    r'^(\w+) Construction Projects \(excluding (.+?) Count(?:y|ies)(?: only)?\)',
+    # Except Scott County
+    r'^Except()(?:ing)? (.+?) Count(?:y|ies)\s*$',
+)
+
+
 def get_excluded_scopes(document, counties):
-    """Find header lines like 'Excludes Building Construction in COLUMBIA & GREENE Counties'."""
+    """Find header lines that take construction types out of some counties, as (construction type, county) pairs.
+
+    A line that names no construction type, like 'Except Scott County', takes the counties out altogether.
+    """
+    header = document.split('Modification Number')[0]
     excluded_scopes = set()
-    pattern = r'^Excludes (\w+) Construction in (.+?) Count(?:y|ies)\s*$'
-    for construction_type, county_text in re.findall(pattern, document, re.MULTILINE | re.IGNORECASE):
-        mentions = find_county_mentions(county_text.upper(), counties)
-        excluded_scopes.update((construction_type.lower(), county) for county, _, _ in mentions)
+    for pattern in HEADER_EXCLUSION_PATTERNS:
+        for type_text, county_text in re.findall(pattern, header, re.MULTILINE | re.IGNORECASE):
+            words = re.findall(r'[a-z]+', type_text.lower())
+            construction_types = [t for t in CONSTRUCTION_TYPES if t in words] if words else CONSTRUCTION_TYPES
+            mentions = find_county_mentions(county_text.upper(), counties)
+            excluded_scopes.update((construction_type, county) for construction_type in construction_types
+                                   for county, _, _ in mentions)
     return excluded_scopes
 
 
@@ -213,9 +249,14 @@ def has_vacation_footnote(text):
 # County and construction type scope
 
 
+# Louisiana's counties are parishes
+COUNTY_WORD = r'(?:COUNT(?:Y|IES)|PARISH(?:ES)?)'
+
+
 def county_pattern(county):
     words = [r'(?:ST\.?|SAINT)' if w in ('ST.', 'ST', 'SAINT') else re.escape(w) for w in county.upper().split()]
-    return r'(?<![A-Z])' + r'\s+'.join(words) + r'(?![A-Z])'
+    # Not a county in a place name like 'FORT WAYNE' or 'THE STATE OF IOWA'
+    return r'(?<![A-Z])(?<!FORT )(?<!STATE OF )' + r'\s+'.join(words) + r'(?![A-Z])'
 
 
 def edit_distance(a, b):
@@ -248,28 +289,66 @@ def find_closing_parenthesis(text, start):
 
 def get_detail_span(text, end):
     """Span of a parenthetical right after a county, which describes part of that county (its towns, say)."""
-    detail = re.match(r'\s*(?:COUNTY|CO\.)?[.:,]?\s*\(', text[end:])
+    detail = re.match(r'\s*(?:(?:COUNTY|PARISH|CO\.)?[.:,]?|COUNTIES|PARISHES)\s*\(', text[end:])
     if not detail:
         return None
     closing = find_closing_parenthesis(text, end + detail.end() - 1)
-    return None if 'COUNTIES' in text[end:closing] else (end, closing + 1)
+    # A parenthetical that ends in 'COUNTIES' is a list of more counties, not a detail of this one
+    inside = text[end + detail.end():closing if text[closing] == ')' else len(text)]
+    is_county_list = re.search(r'(?<![A-Z])(?:COUNTIES|PARISHES)[\s.:]*$', inside)
+    return None if is_county_list else (end, closing + 1)
+
+
+def find_list_end(text, start):
+    """End of a list that starts at start: the first semicolon, colon or sentence end outside parentheses, or the
+    parenthesis that closes around it."""
+    depth = 0
+    for position in range(start, len(text)):
+        char = text[position]
+        if char == '(':
+            depth += 1
+        elif char == ')':
+            depth -= 1
+            if depth < 0:
+                return position
+        elif depth == 0 and (char in ';:' or text.startswith('. ', position) and text[position - 2:position] != 'ST'):
+            return position
+    return len(text)
+
+
+def get_reference_spans(text):
+    """Spans of text that name a county only as a landmark or as part of a place name, not as a scope: city lists
+    ('THE CITIES OF CLINTON, FORT MADISON') and county lines ('THE EL PASO/PUEBLO COUNTY LINE')."""
+    spans = []
+    for match in re.finditer(r'(?<![A-Z])CIT(?:Y|IES) OF ', text):
+        end = find_list_end(text, match.end())
+        # The list goes back to counties at the first item that says so: 'THE CITY OF COUNCIL BLUFFS, LEE COUNTY'
+        county_item = re.search(r"(?:,|\bAND)\s+[A-Z.' ]+?\s+" + COUNTY_WORD + r'(?![A-Z])', text[match.end():end])
+        spans.append((match.start(), match.end() + county_item.start() if county_item else end))
+    name = r"[A-Z.']+(?: [A-Z.']+){0,2}"
+    county_line = (r'(?<![A-Z])' + name + r'(?:\s*[/&-]\s*' + name + r')?\s+' + COUNTY_WORD +
+                   r'\s+(?:LINES?|BOUNDAR(?:Y|IES)|BORDERS?)(?![A-Z])')
+    for match in re.finditer(county_line, text):
+        spans.append(match.span())
+    return spans
 
 
 def find_county_mentions(text, counties):
     """Find the document's counties named in upper-case text, as (county, start, end) in text order.
 
-    Names inside a parenthetical that details part of a county aren't mentions. A misspelled county counts when
-    it is a whole list item followed by 'COUNTY' or next to a correctly spelled county.
+    Names inside a parenthetical that details part of a county aren't mentions, and nor are names used as
+    landmarks or in place names (see get_reference_spans). A misspelled county counts when it is a whole list item
+    followed by 'COUNTY' or next to a correctly spelled county.
     """
     candidates = []
     for county in counties:
         candidates.extend((m.start(), m.end(), county) for m in re.finditer(county_pattern(county), text))
     candidates.sort(key=lambda c: (c[0], c[0] - c[1]))
     mentions = []
-    masked_spans = []
+    masked_spans = get_reference_spans(text)
     masked_until = 0
     for start, end, county in candidates:
-        if start < masked_until:
+        if start < masked_until or any(span_start <= start < span_end for span_start, span_end in masked_spans):
             continue
         mentions.append((county, start, end))
         masked_until = end
@@ -287,13 +366,20 @@ def find_county_mentions(text, counties):
     exact_spans = [(start, end) for _, start, end in mentions]
     is_exact = [overlaps(start, end, exact_spans) for start, end, _ in items]
     for index, (start, end, item) in enumerate(items):
-        name = re.sub(r' COUNT(?:Y|IES)$', '', item)
+        name = re.sub(r' ' + COUNTY_WORD + '$', '', item)
         if is_exact[index] or overlaps(start, end, masked_spans):
             continue
+        mentioned = {county for county, _, _ in mentions}
+        # SAM.gov cuts some long rows off mid-word, so a county name can be truncated at the very end
+        is_last_list_item = end == len(text.rstrip(' .)')) and re.search(r'(?:,|&|\bAND)\s*$', text[:start])
+        if is_last_list_item and len(name) >= 4:
+            truncated = [c for c in counties if c not in mentioned and c.upper().startswith(name) and c.upper() != name]
+            if len(truncated) == 1:
+                mentions.append((truncated[0], start, end))
+                continue
         beside_county = any(is_exact[i] for i in (index - 1, index + 1) if 0 <= i < len(items))
         if name == item and not beside_county:
             continue
-        mentioned = {county for county, _, _ in mentions}
         for county in counties:
             if county not in mentioned and is_misspelling(name, county):
                 mentions.append((county, start, start + len(name)))
@@ -309,10 +395,11 @@ def get_excluded_counties(text, mentions):
         for county, start, end in mentions:
             if start < position:
                 continue
-            if not re.fullmatch(r'[\s,;&]*(?:AND\s+)?(?:THE\s+)?(?:COUNT(?:Y|IES)\s+OF\s+)?', text[position:start]):
+            separator = r'[\s,;&]*(?:AND\s+)?(?:THE\s+)?(?:' + COUNTY_WORD + r'\s+OF\s+)?'
+            if not re.fullmatch(separator, text[position:start]):
                 break
             excluded.add(county)
-            position = end + len(re.match(r'(?:\s+COUNT(?:Y|IES))?', text[end:])[0])
+            position = end + len(re.match(r'(?:\s+' + COUNTY_WORD + ')?', text[end:])[0])
     return excluded
 
 
@@ -323,13 +410,15 @@ def get_county_scope(classification, counties):
     """
     text = classification.upper()
     mentions = find_county_mentions(text, counties)
-    if re.search(r'(?:REMAINING|ALL OTHER) COUNTIES|REMAINDER OF (?:THE )?COUNTIES', text) and not mentions:
+    remaining = (r'(?:REMAINING|ALL OTHER) (?:COUNTIES|PARISHES)|REMAINDER OF (?:THE )?(?:COUNTIES|PARISHES)|'
+                 r'ALL (?:OTHER )?AREAS OF THE STATE NOT LISTED')
+    if re.search(remaining, text) and not mentions:
         return None, True
     if not mentions:
         return None, False
     excluded = get_excluded_counties(text, mentions)
     included = {county for county, _, _ in mentions} - excluded
-    if len(included) == 1 and 'COUNT' not in text:
+    if len(included) == 1 and not re.search(COUNTY_WORD, text):
         end = next(end for county, _, end in mentions if county in included)
         if not re.match(r'\s*[:.]?\s*(?:\)|$)', text[end:]) and not get_detail_span(text, end):
             included = set()  # A lone county name mid-sentence is more likely an ordinary word than a scope
@@ -342,12 +431,21 @@ def get_county_scope(classification, counties):
 
 CONSTRUCTION_TYPE_PATTERNS = (
     (r'HEAVY\s*(?:&|AND|/)\s*HIGHWAY', ('heavy', 'highway')),
-    (r'(?<![A-Z])BUILDING\s+CONSTRUCTION|\(\s*BUILDING\s*\)|(?<![A-Z])BUILDING\s*[:)]|:\s*BUILDING(?![A-Z])|'
-     r'COUNTY\s+BUILDING(?![A-Z])', ('building',)),
+    # 'SCAFFOLD BUILDING)' and 'OUTSIDE OF THE BUILDING)' are work, not a construction type
+    (r'(?<![A-Z])BUILDING\s+CONSTRUCTION|\(\s*BUILDING\s*\)|(?<![A-Z])(?<!SCAFFOLD )(?<!THE )BUILDING\s*[:)]|'
+     r':\s*BUILDING(?![A-Z])|COUNTY\s+BUILDING(?![A-Z])', ('building',)),
     (r'(?<![A-Z])HEAVY\s+CONSTRUCTION|\(\s*HEAVY\s*\)', ('heavy',)),
     (r'(?<![A-Z-])HIGHWAY\s+CONSTRUCTION|\(\s*HIGHWAY\s*\)', ('highway',)),
     (r'(?<![A-Z])RESIDENTIAL\s+CONSTRUCTION|\(\s*RESIDENTIAL\s*\)', ('residential',)),
 )
+
+
+def is_job_list_item(text, start, end):
+    """Whether a match sits inside a semicolon-separated list of jobs or equipment, like 'NOZZLEMAN; LABORERS
+    (BUILDING); LANDSCAPE', where it qualifies one item rather than the whole row."""
+    before = text[:start].rsplit(':', 1)[-1]
+    after = text[end:].split(':', 1)[0]
+    return ';' in before and ';' in after
 
 
 def get_construction_type_scope(classification, construction_types):
@@ -355,7 +453,7 @@ def get_construction_type_scope(classification, construction_types):
     text = classification.upper()
     scope = set()
     for pattern, pattern_types in CONSTRUCTION_TYPE_PATTERNS:
-        if re.search(pattern, text):
+        if any(not is_job_list_item(text, m.start(), m.end()) for m in re.finditer(pattern, text)):
             scope.update(pattern_types)
     scope &= set(construction_types)
     return frozenset(scope) if scope else None

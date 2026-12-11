@@ -155,12 +155,25 @@ Five more scripts support bulk work and exploration:
   - A footnote giving a 6%/8% vacation credit split at 5 years of service produces two
     records, as it does for the legacy elevator mechanics, labelled with the footnote's
     own wording (`6 months to 5 years`, `Less than 5 years`).
-  - Counties named in the classification limit the records to those counties, as do
-    `EXCLUDING ... COUNTY` and `REMAINING COUNTIES`. Misspelled county names are matched
-    when they sit in a list of counties.
+  - Counties (or Louisiana parishes) named in the classification limit the records to
+    those counties, as do `EXCLUDING ... COUNTY`, `REMAINING COUNTIES` and `ALL AREAS OF
+    THE STATE NOT LISTED`. Misspelled county names are matched when they sit in a list
+    of counties, and so is a county name cut off at the end of a row. County names used
+    as landmarks (`THE EL PASO/PUEBLO COUNTY LINE`, a boundary description in
+    parentheses) or as part of a place name (`THE CITIES OF ... FORT MADISON`, `THE
+    STATE OF IOWA`) don't limit anything.
   - `BUILDING CONSTRUCTION`, `HEAVY & HIGHWAY` and the like limit the records to those
-    construction types, as does a header line such as `Excludes Building Construction
-    in COLUMBIA, FULTON, GREENE & MONTGOMERY Counties`.
+    construction types, unless they qualify one item of a semicolon-separated job list
+    (`LABORERS (BUILDING);`). Header lines such as `Excludes Building Construction in
+    COLUMBIA, FULTON, GREENE & MONTGOMERY Counties`, `Building Construction Projects
+    (excluding Amador County only)` and `Except Scott County` take construction types
+    or whole counties out.
+  - An independent city marked `*` in the header county list loses the asterisk, or is
+    named `Roanoke City` when a county of the same name is also listed. A county list
+    with something that can't be a county name, or the same county twice, fails the
+    document.
+- Decision numbers start with SAM.gov's state code, which is the USPS code except for
+  the Northern Mariana Islands (`CM`, written as `MP` in the records).
   - The classification keeps its scope text, so a rate that covers only some towns in a
     county still says so.
 

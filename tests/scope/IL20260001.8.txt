@@ -1,0 +1,85 @@
+"General Decision Number: IL20260001 12/03/2026
+
+
+State: Illinois
+
+
+Construction Types: Building
+
+
+Counties: Illinois Counties of 
+Adams, Bond, Boone, Brown, Bureau, 
+Calhoun, Carroll, Cass, Clinton, De 
+Kalb, Fulton, Greene, Hancock, 
+Henderson, Henry, Jersey, Jo Daviess, 
+Knox, La Salle, Lee, Livingston, Logan, 
+Macoupin, Marshall, Mason, McDonough, 
+McLean, Menard, Mercer, Monroe, 
+Montgomery, Morgan, Ogle, Pike, Putnam, 
+Randolph, Rock Island, Schuyler, Scott, 
+Stark, Stephenson, Warren, Washington, 
+Whiteside, Winnebago and Woodford
+
+
+
+
+Excludes Landscape projects for Boone and Dekalb Counties 
+
+
+Modification Number     Publication Date
+          3                01/30/2026
+          4                05/18/2026
+          5                05/21/2026
+          6                10/22/2026
+          7                11/12/2026
+          8                12/03/2026
+
+ TEAM0179-011 06/01/2024
+                                                     Rates                  Fringes
+TRUCK DRIVER: 2 OR 3 AXLE TRUCKS (LIVINGSTON 
+(AVOCA, BELLE PRAIRIE, BROUGHTON, CHARLOTTE, 
+CHATSWORTH, DWIGHT, EPPARDS POINT, ESMEN, FAYETTE, 
+FORREST, GERMANVILLE, INDIAN GROVE, NEBRASKA, 
+ODELL, OWEGA, PIKE, PLEASANT RIDGE, PONTIAC, ROOKS 
+CREEK, ROUND GROVE, SAUNEMIN, SULLIVAN, UNION, 
+&amp; WALDO), MCLEAN (NORTH OF A STRAIGHT LINE 
+STARTING AT THE INTERSECTION OF MCLEAN-WOODFORD 
+COUNTIES LINE &amp; ROUTE 24 IN A SOUTHEASTERN 
+DIRECTION TO THE SOUTH SOUTHWEST CORNER OF 
+LIVINGSTON COUNTY), AND WOODF.......................$ 44.82                  0.25
+TRUCK DRIVER: 4 AXLE TRUCKS (LIVINGSTON (AVOCA, 
+BELLE PRAIRIE, BROUGHTON, CHARLOTTE, CHATSWORTH, 
+DWIGHT, EPPARDS POINT, ESMEN, FAYETTE, FORREST, 
+GERMANVILLE, INDIAN GROVE, NEBRASKA, ODELL, OWEGA, 
+PIKE, PLEASANT RIDGE, PONTIAC, ROOKS CREEK, ROUND 
+GROVE, SAUNEMIN, SULLIVAN, UNION, &amp; WALDO), 
+MCLEAN (NORTH OF A STRAIGHT LINE STARTING AT THE 
+INTERSECTION OF MCLEAN-WOODFORD COUNTIES LINE &amp; 
+ROUTE 24 IN A SOUTHEASTERN DIRECTION TO THE SOUTH 
+SOUTHWEST CORNER OF LIVINGSTON COUNTY), AND 
+WOODFORD (..........................................$ 44.97                  0.25
+TRUCK DRIVER: 5 AXLE TRUCKS (LIVINGSTON (AVOCA, 
+BELLE PRAIRIE, BROUGHTON, CHARLOTTE, CHATSWORTH, 
+DWIGHT, EPPARDS POINT, ESMEN, FAYETTE, FORREST, 
+GERMANVILLE, INDIAN GROVE, NEBRASKA, ODELL, OWEGA, 
+PIKE, PLEASANT RIDGE, PONTIAC, ROOKS CREEK, ROUND 
+GROVE, SAUNEMIN, SULLIVAN, UNION, &amp; WALDO), 
+MCLEAN (NORTH OF A STRAIGHT LINE STARTING AT THE 
+INTERSECTION OF MCLEAN-WOODFORD COUNTIES LINE &amp; 
+ROUTE 24 IN A SOUTHEASTERN DIRECTION TO THE SOUTH 
+SOUTHWEST CORNER OF LIVINGSTON COUNTY), AND 
+WOODFORD (..........................................$ 45.17                  0.25
+TRUCK DRIVER: 6 AXLE TRUCKS (LIVINGSTON (AVOCA, 
+BELLE PRAIRIE, BROUGHTON, CHARLOTTE, CHATSWORTH, 
+DWIGHT, EPPARDS POINT, ESMEN, FAYETTE, FORREST, 
+GERMANVILLE, INDIAN GROVE, NEBRASKA, ODELL, OWEGA, 
+PIKE, PLEASANT RIDGE, PONTIAC, ROOKS CREEK, ROUND 
+GROVE, SAUNEMIN, SULLIVAN, UNION, &amp; WALDO), 
+MCLEAN (NORTH OF A STRAIGHT LINE STARTING AT THE 
+INTERSECTION OF MCLEAN-WOODFORD COUNTIES LINE &amp; 
+ROUTE 24 IN A SOUTHEASTERN DIRECTION TO THE SOUTH 
+SOUTHWEST CORNER OF LIVINGSTON COUNTY), AND 
+WOODFORD (..........................................$ 45.37                  0.25
+----------------------------------------------------------------
+
+================================================================

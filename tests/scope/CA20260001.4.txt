@@ -1,0 +1,38 @@
+"General Decision Number: CA20260001 12/03/2026
+
+
+State: California
+
+
+Construction Types: Building, Heavy, Highway and Residential
+
+
+Counties: California Counties of 
+San Diego
+
+
+
+
+Building Construction Projects 
+Dredging Projects-Includes Dredging Projects (does not include hopper dredge work)
+Heavy Construction Projects (excludes water well drilling)
+Highway Construction Projects
+Residential Construction Projects (Consisting of single family homes and apartments up to and including 4 stories).
+
+
+Modification Number     Publication Date
+          2                01/23/2026
+          3                05/18/2026
+          4                12/03/2026
+
+ CARP0619-003 07/01/2025
+                                                     Rates                  Fringes
+CARPENTER: (1)  BRIDGE..............................$ 52.37                  26.18
+CARPENTER: (2)  COMMERCIAL BUILDING.................$ 48.94                  26.18
+CARPENTER: (3) HEAVY & HIGHWAY......................$ 51.40                  16.28
+CARPENTER: (4)  RESIDENTIAL CARPENTER...............$ 39.15                  26.18
+CARPENTER: (5) RESIDENTIAL INSULATION INSTALLER.....$ 24.16                  15.76
+PILEDRIVERMAN.......................................$ 52.37                  26.18
+----------------------------------------------------------------
+
+================================================================

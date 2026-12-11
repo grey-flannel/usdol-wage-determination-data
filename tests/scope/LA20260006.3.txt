@@ -1,0 +1,92 @@
+"General Decision Number: LA20260006 12/03/2026
+
+
+State: Louisiana
+
+
+Construction Types: Heavy
+
+
+Counties: Louisiana Counties of 
+Acadia, Allen, Ascension, Assumption, 
+Avoyelles, Beauregard, Bienville, 
+Bossier, Caddo, Calcasieu, Caldwell, 
+Cameron, Catahoula, Claiborne, 
+Concordia, De Soto, East Baton Rouge, 
+East Carroll, East Feliciana, 
+Evangeline, Franklin, Grant, Iberia, 
+Iberville, Jackson, Jefferson Davis, La 
+Salle, Lafayette, Lafourche, Lincoln, 
+Livingston, Madison, Morehouse, 
+Natchitoches, Ouachita, Plaquemines, 
+Pointe Coupee, Rapides, Red River, 
+Richland, Sabine, St Helena, St James, 
+St Landry, St Martin, St Mary, 
+Tangipahoa, Tensas, Terrebonne, Union, 
+Vermilion, Vernon, Washington, Webster, 
+West Baton Rouge, West Carroll, West 
+Feliciana and Winn
+
+
+
+
+Elevated storage tanks (Does not include JEFFERSON, ORLEANS,  ST. BERNARD, ST. CHARLES, ST. JOHN THE BAPTIST, AND ST. TAMMANY  PARISHES)
+
+
+Modification Number     Publication Date
+          1                01/30/2026
+          2                05/18/2026
+          3                12/03/2026
+
+ CARP1098-007 07/01/2024
+                                                     Rates                  Fringes
+CARPENTER (ACADIA, EVANGELINE, LAFAYETTE, ST. 
+LANDRY, ST. MARTIN, ST. MARY AND VERMILLLION 
+PARISHES)...........................................$ 32.59                  11.06
+PILEDRIVERMAN (ACADIA, EVANGELINE, LAFAYETTE, ST. 
+LANDRY, ST. MARTIN, ST. MARY AND VERMILLLION 
+PARISHES)...........................................$ 32.59                  11.06
+----------------------------------------------------------------
+
+ IRON0623-002 01/01/2025
+                                                     Rates                  Fringes
+IRONWORKER (ASCENSION, ASSUMPTION, AVOYELLES, EAST 
+BATON ROUGE, EAST FELICIANA, IBERIA, IBERVILLE, 
+POINTE COUPEE, ST. HELENA, ST. MARTIN, ST. MARY, 
+WEST BATON ROUGE, AND WEST FELICIANA PARISHES;   
+ACADIA, EVANGELINE, LAFAYETTE, ST. LANDRY, AND 
+VERMILION PARISHES (EAST OF A LINE DRAWN FROM THE 
+MEETING POINT OF THE BOUNDARIES OF THE PARISHES OF 
+AVOYELLES, EVANGELINE AND RAPIDES, SOUTHEAST ALONG 
+THE WESTERN CITY LIMITS OF ABBEVILLE TO THE GULF OF 
+ MEXICO);   CATAHOULA, CONCORDIA, AND LA SALLE 
+PARISH..............................................$ 34.75                  13.86
+----------------------------------------------------------------
+
+ IRON0623-014 01/01/2025
+                                                     Rates                  Fringes
+IRONWORKER: STRUCTURAL (MADISON PARISH (CITIES OF 
+MOUND & DELTA & ADJACENT AREAS))....................$ 34.75                  13.86
+----------------------------------------------------------------
+
+ LABO0099-006 07/01/2006
+                                                     Rates                  Fringes
+LABORER (LAFOURCHE AND PLAQUEMINES PARISHES)........$ 11.19                  1.73
+LABORER (ST. JAMES AND WASHINGTON PARISHES).........$ 10.00                  1.73
+LABORER (TERREBONNE PARISH).........................$ 12.79                  1.73
+----------------------------------------------------------------
+
+ PLUM0141-002 08/01/2024
+                                                     Rates                  Fringes
+PLUMBER AND STEAMFITTER (BIENVILLE, BOSSIER, CADDO, 
+CLAIBORNE, DE SOTO, RED RIVER, SABINE & WEBSTER 
+PARISHES; NATCHITOCHES, AND VERNON PARISHES 
+(NORTHWEST OF A LINE DRAWN FROM  NATCHITOCHES TO 
+ANACOCO THROUGH BELLWOOD & NORTH OF HWY #111 
+BETWEEN ANACOCO & HADDENS); AND WINN PARISH (WEST 
+OF A LINE DRAWN FROM WINNFIELD TO THE JUNCTION OF 
+THE PARISH BOUNDARIES OF WINN, BIENVILLE & 
+JACKSON))...........................................$ 28.98                  14.92
+----------------------------------------------------------------
+
+================================================================
