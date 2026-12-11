@@ -634,6 +634,20 @@ LICENSE/CERTIFICATION) $1.80........................$ 9.79                  1.73
                      'Christmas Day']}}
 
 
+def test_paid_holiday_heading_ending_in_a_semicolon():
+    # PA20260020.8
+    rows = parse_rows('PA', 'Bedford, Blair, Centre, Franklin, Fulton, Huntingdon and Mifflin', '''
+ SHEE0019-012 06/01/2025
+                                                     Rates                  Fringes
+SHEET METAL WORKER (CENTRE, BLAIR, BEDFORD,
+FRANKLIN, FULTON, HUNTINGDON AND MIFFLIN COUNTIES)
+FOOTNOTE; PAID HOLIDAY; ELECTION DAY................$ 45.02                  44.09
+----------------------------------------------------------------
+''')
+    assert rows[0].notes == 'FOOTNOTE; PAID HOLIDAY; ELECTION DAY'
+    assert rows[0].wage['fringe']['holidays'] == ['Election Day']
+
+
 def test_lettered_holiday_lists_named_by_a_legacy_fringe_both_apply():
     # SC20260004.1 marks the dredges over 20" '14.66+a+b' and those under '1.73+b', so a row naming both letters
     # gets Good Friday from list a and a row naming b alone doesn't

@@ -379,7 +379,9 @@ ANY_HOLIDAY = '(?:' + '|'.join(HOLIDAY_PATTERNS.values()) + ')'
 LIST_ITEM_MARKER = r'(?<![A-Z.])[A-Z]\.(?![A-Z]\.)\s*'
 
 HOLIDAYS_HEADING = (r'(?:PAID )?(?<![A-Z])HOLI(?:DAY|DYA)S?\s*(?:PAY\s*)?(?:\([^()]*\)\s*)?(?::|-(?= ))|'
-                    r'(?<![A-Z])THE FOLLOWING (?:PAID )?HOLIDAYS(?![A-Z])')
+                    r'(?<![A-Z])THE FOLLOWING (?:PAID )?HOLIDAYS(?![A-Z])|'
+                    # 'FOOTNOTE; PAID HOLIDAY; ELECTION DAY'. A bare 'HOLIDAY;' ends a clause about one.
+                    r'(?<![A-Z])PAID HOLIDAYS?\s*;')
 HOLIDAY_ITEM = LIST_ITEM_MARKER + '(?=' + ANY_HOLIDAY + ')'
 
 # Text from the first of these markers to the end of a flat-layout row is footnote text rather than classification

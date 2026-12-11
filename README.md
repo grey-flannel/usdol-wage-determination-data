@@ -363,7 +363,8 @@ Four more scripts support bulk work and exploration:
     `HOLIDAY PAY:`, `ZONE PAY:`, `CRANE PREMIUMS:`, `DEPTH PAY (SURFACE DIVING):` and the
     like), together with the list letter in front of it. A colon or semicolon left on the
     end of the classification is dropped. The paid holidays it names go to `wage.fringe.holidays`, allowing for common
-    misspellings such as `VETERN'S DAY`. The list never overstates what is certainly
+    misspellings such as `VETERN'S DAY`, and a heading closed by a semicolon (`FOOTNOTE; PAID
+    HOLIDAY; ELECTION DAY`). The list never overstates what is certainly
     paid: part days (`THE AFTERNOON OF THE DAY BEFORE CHRISTMAS`) and holidays offered as a
     choice (`VETERAN'S DAY (OR THE DAY AFTER THANKSGIVING ...)`) are left out, and where a
     footnote gives two alternative lists only the holidays in both are kept. Premium
