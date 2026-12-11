@@ -36,3 +36,9 @@ cp data/wage-determinations/TX/TX20240275.7.json "${target}/"
 cp data/wage-determinations/UT/UT20240087.0.json "${target}/"
 cp data/wage-determinations/VA/VA20240162.1.json "${target}/"
 cp data/wage-determinations/VT/VT20240025.2.json "${target}/"
+
+# The source documents are the fixtures for the golden-file tests
+for record in "${target}"/*.json; do
+    name=$(basename "${record}" .json)
+    cp "data/documents/${name:0:2}/${name}.txt" tests/documents/
+done

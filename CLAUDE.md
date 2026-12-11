@@ -8,17 +8,17 @@ Scrapes USDOL Davis-Bacon prevailing wage determination documents from SAM.gov, 
 
 ## Commands
 
-All tools are standalone scripts run from the repo root (paths like `data/...` are relative to cwd). There's no test suite.
+All tools are standalone scripts run from the repo root (paths like `data/...` are relative to cwd). Record building lives in `tools/build_records.py` (`create_wage_determinations`, no I/O) so the tests can call it.
 
 ```bash
 uv sync
-uv run ruff check tools/
+uv run ruff check tools/ tests/
+uv run pytest                          # regenerates every record in the newest published folder offline and compares byte for byte; run after any parser change
 uv run tools/create-wage-determinations.py TX20220249,TX20230249   # comma list or a file of decision numbers
-uv run tools/check-regressions.py      # regenerates the newest published folder's records and diffs them; run after any parser change
 uv run tools/validate-record.py <file.json>
 uv run tools/write-json-schema.py      # regenerates schema/wage-determination.json from the model
 uv run tools/write-to-csv.py <in.json> <out.csv>
-tools/copy-wage-determinations.bash    # promotes verified records into wage-determinations/<model-version>/
+tools/copy-wage-determinations.bash    # promotes verified records into wage-determinations/<model-version>/ and their documents into tests/documents/
 ```
 
 Less-used helpers: `get-index.py` (pulls the full SAM.gov search index into `data/index.json`, ~76 MB), `download-documents.py` (bulk-downloads raw documents listed in the index), `check-wage-determination.py` (prints parsed rows and opens the source doc in Sublime for manual review), `get-records.py` and `get-summaries.py` (ad-hoc exploration).
@@ -29,7 +29,7 @@ Less-used helpers: `get-index.py` (pulls the full SAM.gov search index into `dat
 2. **Parse.** `tools/parse_document.py` holds all document parsing and has no I/O. Header regexes pull out the publication date, counties and construction types. `get_job_wages` returns `JobWage` rows and picks the parser by layout (`is_flat_layout`): legacy documents are split on rate identifiers and parsed line by line, with indented lines treated as subclassifications; flat documents (2026-05-18 on) have one long classification per rate, which is split into classification, footnote `notes`, holidays, and county and construction-type scope. The effective end date comes from the publication date of the next modification, or of the next year's mod 0.
 3. **Expand.** Output is the cross product of construction types × counties × job wages, minus the combinations a row's scope or a header `Excludes ... Construction in ... Counties` line rules out, one model record per combination, validated by `WageDetermination`.
 4. **Write.** `data/wage-determinations/{STATE}/{decision}.{mod}.json`, keyed by `"{decision}.{mod}"`.
-5. **Publish.** Records that have been checked by hand against the source are copied into `wage-determinations/<model-version>/`, which is the deliverable. `copy-wage-determinations.bash` takes the folder name from the installed model version. Older version folders are kept.
+5. **Publish.** Records that have been checked by hand against the source are copied into `wage-determinations/<model-version>/`, which is the deliverable. `copy-wage-determinations.bash` takes the folder name from the installed model version. Older version folders are kept. The source document of every published record is committed under `tests/documents/` as a test fixture.
 
 ## Parser conventions
 
@@ -39,6 +39,7 @@ Less-used helpers: `get-index.py` (pulls the full SAM.gov search index into `dat
 - Both parsers raise when a rate line isn't accounted for (legacy: rows parsed vs `....$` lines; flat: a rate outside a block or a dotted leader with no parsable rate), so a count mismatch means a parsing gap, not a missing table entry.
 - The flat layout writes union average identifiers as `UAVGNY0002`; `normalize_rate_identifier` restores the hyphens the model requires.
 - Footnote markers like `+a+b` on a rate line are unreliable: the same footnote can appear under a line with no marker. Trigger special cases on the footnote text in the rate block (as `has_vacation_footnote` does), not on the markers.
+- `tests/test_published_records.py` rebuilds each record file in the newest `wage-determinations/` folder from `tests/documents/{decision}.{mod}.txt`, taking `active` and the effective end date from the published record, since both come from SAM.gov. The superseding-document lookup that finds the end date is not covered. CI (`.github/workflows/test.yml`) runs ruff and pytest on every push and pull request.
 - A document that fails to parse is logged and skipped, so read the console output.
 - `write-to-csv.py` hard-codes a header that has to match the column order of the model's `model_dump_tuple`. When the model is upgraded, check both, and rerun `write-json-schema.py`.
 - `data/decision-numbers.txt` and `data/project-data.csv` list the target decisions.

@@ -1,0 +1,65 @@
+"""Builds model records from a parsed document. Like parse_document, this module does no I/O."""
+
+import itertools
+
+import orjson
+
+from usdol_wage_determination_model import WageDetermination
+
+from parse_document import get_construction_types, get_counties, get_excluded_scopes, get_job_wages
+from parse_document import get_publication_date
+
+
+def create_wage_determinations(decision_number, modification_number, active, document, end_date=None):
+    state = decision_number[0:2]
+    publication_date = get_publication_date(document)
+    counties = get_counties(state, document)
+    construction_types = get_construction_types(document)
+    excluded_scopes = get_excluded_scopes(document, counties)
+    job_wages = get_job_wages(state, document)
+    effective = {'start_date': publication_date}
+    if end_date is not None:
+        effective['end_date'] = end_date
+    common = {
+        'decision_number': decision_number,
+        'modification_number': modification_number,
+        'publication_date': publication_date,
+        'effective': effective,
+        'active': active,
+    }
+    wage_determinations = []
+    for construction_type, county, job_wage in itertools.product(construction_types, counties, job_wages):
+        if job_wage.construction_types is not None and construction_type not in job_wage.construction_types:
+            continue
+        if job_wage.counties is not None and county not in job_wage.counties:
+            continue
+        if (construction_type, county) in excluded_scopes:
+            continue
+        wage_determination = {
+            **common,
+            'construction_type': construction_type,
+            'location': {'state': state, 'county': county},
+            'rate_identifier': job_wage.rate_identifier,
+            'survey_date': job_wage.survey_date,
+            'job': job_wage.job,
+        }
+        if job_wage.wage is not None:
+            wage_determination['wage'] = job_wage.wage
+        if job_wage.notes is not None:
+            wage_determination['notes'] = job_wage.notes
+        wage_determinations.append(WageDetermination(**wage_determination))
+    if not wage_determinations:
+        raise ValueError('No wage determinations found')
+    return wage_determinations
+
+
+def serialize_wage_determinations(wage_determinations):
+    serialized_wage_determinations = [orjson.loads(w.model_dump_json()) for w in wage_determinations]
+    for serialized_wage_determination in serialized_wage_determinations:
+        WageDetermination(**serialized_wage_determination)  # Confirm the output round-trips through the model
+    return serialized_wage_determinations
+
+
+def dump_wage_determination_records(decision_number, modification_number, serialized_wage_determinations):
+    wage_determination_records = {f'{decision_number}.{modification_number}': serialized_wage_determinations}
+    return orjson.dumps(wage_determination_records, option=orjson.OPT_INDENT_2)

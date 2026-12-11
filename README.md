@@ -36,7 +36,8 @@ Note that every script must be run from the repository root, because paths such 
    modification. SAM.gov has published two layouts, and the parser handles both (see
    Document Layouts).
 4. Expand: each document becomes one record per construction type, county and job that
-   the job's rate applies to, validated against the model.
+   the job's rate applies to, validated against the model. `build_records.py` does this and,
+   like `parse_document.py`, does no I/O.
 5. Write: records land in `data/wage-determinations/<STATE>/<decision>.<mod>.json`, as
    an object keyed by `<decision>.<mod>` whose value is the list of records.
 6. Review: compare the parsed rows with the source document by hand
@@ -80,19 +81,22 @@ Validate a record file against the model, which prints `Validated` or the error:
 uv run tools/validate-record.py data/wage-determinations/TX/TX20220249.1.json
 ```
 
-Check for parser regressions by regenerating every record in the newest published folder
-(or a folder you name) and comparing byte for byte. It reports records that fail to
-parse or that change, and exits nonzero if any do. Run it after any parser change and
-before publishing:
+Check for parser regressions by running the tests, which rebuild every record file in
+the newest published folder from its source document in `tests/documents/` and compare
+byte for byte. They make no network calls: `active` and the effective end date come from
+SAM.gov rather than the document, so the tests take them from the published records,
+and the lookup of the superseding document that sets the end date is not tested. Run
+them after any parser change and before publishing. CI runs them, with ruff, on every
+push and pull request:
 
 ```bash
-uv run tools/check-regressions.py
-uv run tools/check-regressions.py wage-determinations/0.4.1
+uv run pytest
 ```
 
 Promote verified records to the published folder. This script has no arguments: it
 names the folder after the installed model version and copies a hard-coded list of
-files, so edit the list to publish more decisions:
+files, so edit the list to publish more decisions. It also copies each published record's
+source document into `tests/documents/`, where the tests need it, so commit those too:
 
 ```bash
 tools/copy-wage-determinations.bash
@@ -114,7 +118,7 @@ uv run tools/write-json-schema.py
 Check the code with:
 
 ```bash
-uv run ruff check tools/
+uv run ruff check tools/ tests/
 ```
 
 Four more scripts support bulk work and exploration:

@@ -1,0 +1,397 @@
+"General Decision Number: MO20220050 02/25/2022
+
+Superseded General Decision Number: MO20210050
+
+State: Missouri
+
+Construction Type: Building
+
+County: St Charles County in Missouri.
+
+BUILDING CONSTRUCTION PROJECTS (does not include single family
+homes or apartments up to and including 4 stories).
+
+Note: Contracts subject to the Davis-Bacon Act are generally
+required to pay at least the applicable minimum wage rate
+required under Executive Order 14026 or Executive Order 13658.
+Please note that these Executive Orders apply to covered
+contracts entered into by the federal government that are
+subject to the Davis-Bacon Act itself, but do not apply to
+contracts subject only to the Davis-Bacon Related Acts,
+including those set forth at 29 CFR 5.1(a)(2)-(60).
+
+______________________________________________________________
+|If the contract is entered    |. Executive Order 14026      |
+|into on or after January 30,  |  generally applies to the   |
+|2022, or the contract is      |  contract.                  |
+|renewed or extended (e.g., an |. The contractor must pay    |
+|option is exercised) on or    |  all covered workers at     |
+|after January 30, 2022:       |  least $15.00 per hour (or  |
+|                              |  the applicable wage rate   |
+|                              |  listed on this wage        |
+|                              |  determination, if it is    |
+|                              |  higher) for all hours      |
+|                              |  spent performing on the    |
+|                              |  contract in 2022.          |
+|______________________________|_____________________________|
+|If the contract was awarded on|. Executive Order 13658      |
+|or between January 1, 2015 and|  generally applies to the   |
+|January 29, 2022, and the     |  contract.                  |
+|contract is not renewed or    |. The contractor must pay all|
+|extended on or after January  |  covered workers at least   |
+|30, 2022:                     |  $11.25 per hour (or the    |
+|                              |  applicable wage rate listed|
+|                              |  on this wage determination,|
+|                              |  if it is higher) for all   |
+|                              |  hours spent performing on  |
+|                              |  that contract in 2022.     |
+|______________________________|_____________________________|
+
+The applicable Executive Order minimum wage rate will be
+adjusted annually. If this contract is covered by one of the
+Executive Orders and a classification considered necessary for
+performance of work on the contract does not appear on this
+wage determination, the contractor must still submit a
+conformance request.
+
+Additional information on contractor requirements and worker
+protections under the Executive Orders is available at
+https://www.dol.gov/agencies/whd/government-contracts.
+
+
+Modification Number     Publication Date
+          0              01/07/2022
+          1              02/04/2022
+          2              02/18/2022
+          3              02/25/2022
+
+ ASBE0001-005 10/02/2020
+
+                                  Rates          Fringes
+
+ASBESTOS WORKER/HEAT & FROST   
+INSULATOR........................$ 40.44            25.14
+----------------------------------------------------------------
+ BOIL0027-001 01/01/2021
+
+                                  Rates          Fringes
+
+BOILERMAKER......................$ 38.37            33.66
+----------------------------------------------------------------
+ BRMO0001-007 06/03/2020
+
+                                  Rates          Fringes
+
+BRICKLAYER.......................$ 37.45            22.21
+----------------------------------------------------------------
+ BRMO0018-002 07/01/2020
+
+                                  Rates          Fringes
+
+TILE FINISHER....................$ 28.51            16.74
+TILE SETTER......................$ 32.66            17.96
+----------------------------------------------------------------
+ CARP0002-009 05/01/2021
+
+                                  Rates          Fringes
+
+CARPENTER (Including Drywall   
+Hanging & Form Work).............$ 41.36            18.40
+----------------------------------------------------------------
+ CARP1310-001 05/01/2021
+
+                                  Rates          Fringes
+
+CARPENTER (Floor   
+Laying-Carpet and Vinyl Only)....$ 36.08            18.40
+----------------------------------------------------------------
+ ELEC0001-001 05/31/2020
+
+                                  Rates          Fringes
+
+ELECTRICIAN (Including Low   
+Voltage Wiring Installer;   
+Alarm, Computer & Telephone   
+Installation)....................$ 40.61            27.06
+----------------------------------------------------------------
+ ELEV0003-001 01/01/2022
+
+                                  Rates          Fringes
+
+ELEVATOR MECHANIC................$ 55.29       36.885+a+b
+
+  a. VACATION: Employer contributes 8% of basic hourly rate as
+  vacation pay credit for more than 5 years of service; and
+  6% for 6 months to 5 years of service.
+
+  b. PAID HOLIDAYS:  New Year's Day, Memorial Day, Independence
+  Day, Labor Day, Veterans' Day, Thanksgiving Day,the Friday
+  after Thanksgiving Day and Christmas Day.
+
+----------------------------------------------------------------
+ ENGI0513-003 05/03/2021
+
+                                  Rates          Fringes
+
+POWER EQUIPMENT OPERATOR:  
+     Backhoe/Excavator...........$ 37.11            28.36
+     Bobcat/Skid Loader..........$ 37.11            28.36
+     Crane.......................$ 37.11            28.36
+     Forklift....................$ 37.11            28.36
+     Grader/Blade................$ 37.11            28.36
+     Loader......................$ 37.11            28.36
+     Paver.......................$ 37.11            28.36
+     Roller......................$ 37.11            28.36
+----------------------------------------------------------------
+ IRON0396-001 08/04/2021
+
+                                  Rates          Fringes
+
+IRONWORKER, ORNAMENTAL,   
+REINFORCING, AND STRUCTURAL......$ 36.71            28.96
+----------------------------------------------------------------
+ LABO0660-001 03/02/2021
+
+                                  Rates          Fringes
+
+LABORER  
+     Common or General; Asphalt 
+     Shoveler, Brick & 
+     Cement/Concrete Mason 
+     Tender; Pipelayer...........$ 35.16            14.97
+----------------------------------------------------------------
+ PAIN0002-001 09/01/2017
+
+                                  Rates          Fringes
+
+PAINTER  
+     Brush & Roller..............$ 32.34            15.32
+     Drywall Finishing/Taping....$ 32.34            15.32
+----------------------------------------------------------------
+ PAIN0513-006 11/01/2020
+
+                                  Rates          Fringes
+
+GLAZIER..........................$ 40.00            24.25
+----------------------------------------------------------------
+ PLAS0527-002 04/01/2021
+
+                                  Rates          Fringes
+
+CEMENT MASON/CONCRETE FINISHER...$ 35.96            19.58
+----------------------------------------------------------------
+ PLUM0562-005 07/01/2021
+
+                                  Rates          Fringes
+
+PIPEFITTER, Includes  HVAC   
+Pipe Installation................$ 45.10            27.85
+PLUMBER, Excludes HVAC Pipe   
+Installation.....................$ 45.10            27.85
+----------------------------------------------------------------
+ ROOF0002-001 03/01/2020
+
+                                  Rates          Fringes
+
+ROOFER...........................$ 34.00            18.87
+----------------------------------------------------------------
+ SFMO0268-002 09/01/2021
+
+                                  Rates          Fringes
+
+SPRINKLER FITTER (Fire   
+Sprinklers)......................$ 47.53            26.05
+----------------------------------------------------------------
+ SHEE0036-001 08/01/2021
+
+                                  Rates          Fringes
+
+SHEET METAL WORKER, Includes   
+HVAC Duct and Unit   
+Installation.....................$ 45.48            24.28
+----------------------------------------------------------------
+ TEAM0682-003 04/01/2021
+
+                                  Rates          Fringes
+
+TRUCK DRIVER, Includes Dump   
+Truck............................$ 21.90              a+b
+
+  a.PAID HOLIDAYS: Christmas, Fourth of July, Labor Day,
+  Memorial Day, New Years Day and Thanksgiving Day.
+
+  b.PAID VACATION: 1 week paid vacation after 2 years
+  continuous service; 2 weeks paid vacation after 5 years
+  continuous service; 3 weeks paid vacation after 10 years
+  continuous service.
+
+----------------------------------------------------------------
+  SUMO2010-049 06/14/2010
+
+                                  Rates          Fringes
+
+OPERATOR:  Hoist.................$ 26.02            13.01
+  
+PAINTER:  Spray..................$ 17.78             0.00
+----------------------------------------------------------------
+
+WELDERS - Receive rate prescribed for craft performing
+operation to which welding is incidental.
+
+================================================================
+
+Note: Executive Order (EO) 13706, Establishing Paid Sick Leave
+for Federal Contractors applies to all contracts subject to the
+Davis-Bacon Act for which the contract is awarded (and any
+solicitation was issued) on or after January 1, 2017.  If this
+contract is covered by the EO, the contractor must provide
+employees with 1 hour of paid sick leave for every 30 hours
+they work, up to 56 hours of paid sick leave each year.
+Employees must be permitted to use paid sick leave for their
+own illness, injury or other health-related needs, including
+preventive care; to assist a family member (or person who is
+like family to the employee) who is ill, injured, or has other
+health-related needs, including preventive care; or for reasons
+resulting from, or to assist a family member (or person who is
+like family to the employee) who is a victim of, domestic
+violence, sexual assault, or stalking.  Additional information
+on contractor requirements and worker protections under the EO
+is available at
+https://www.dol.gov/agencies/whd/government-contracts.
+
+Unlisted classifications needed for work not included within
+the scope of the classifications listed may be added after
+award only as provided in the labor standards contract clauses
+(29CFR 5.5 (a) (1) (ii)).
+
+
+----------------------------------------------------------------
+
+
+The body of each wage determination lists the classification
+and wage rates that have been found to be prevailing for the
+cited type(s) of construction in the area covered by the wage
+determination. The classifications are listed in alphabetical
+order of ""identifiers"" that indicate whether the particular
+rate is a union rate (current union negotiated rate for local),
+a survey rate (weighted average rate) or a union average rate
+(weighted union average rate).
+
+Union Rate Identifiers
+
+A four letter classification abbreviation identifier enclosed
+in dotted lines beginning with characters other than ""SU"" or
+""UAVG"" denotes that the union classification and rate were
+prevailing for that classification in the survey. Example:
+PLUM0198-005 07/01/2014. PLUM is an abbreviation identifier of
+the union which prevailed in the survey for this
+classification, which in this example would be Plumbers. 0198
+indicates the local union number or district council number
+where applicable, i.e., Plumbers Local 0198. The next number,
+005 in the example, is an internal number used in processing
+the wage determination. 07/01/2014 is the effective date of the
+most current negotiated rate, which in this example is July 1,
+2014.
+
+Union prevailing wage rates are updated to reflect all rate
+changes in the collective bargaining agreement (CBA) governing
+this classification and rate.
+
+Survey Rate Identifiers
+
+Classifications listed under the ""SU"" identifier indicate that
+no one rate prevailed for this classification in the survey and
+the published rate is derived by computing a weighted average
+rate based on all the rates reported in the survey for that
+classification.  As this weighted average rate includes all
+rates reported in the survey, it may include both union and
+non-union rates. Example: SULA2012-007 5/13/2014. SU indicates
+the rates are survey rates based on a weighted average
+calculation of rates and are not majority rates. LA indicates
+the State of Louisiana. 2012 is the year of survey on which
+these classifications and rates are based. The next number, 007
+in the example, is an internal number used in producing the
+wage determination. 5/13/2014 indicates the survey completion
+date for the classifications and rates under that identifier.
+
+Survey wage rates are not updated and remain in effect until a
+new survey is conducted.
+
+Union Average Rate Identifiers
+
+Classification(s) listed under the UAVG identifier indicate
+that no single majority rate prevailed for those
+classifications; however, 100% of the data reported for the
+classifications was union data. EXAMPLE: UAVG-OH-0010
+08/29/2014. UAVG indicates that the rate is a weighted union
+average rate. OH indicates the state. The next number, 0010 in
+the example, is an internal number used in producing the wage
+determination. 08/29/2014 indicates the survey completion date
+for the classifications and rates under that identifier.
+
+A UAVG rate will be updated once a year, usually in January of
+each year, to reflect a weighted average of the current
+negotiated/CBA rate of the union locals from which the rate is
+based.
+
+
+
+----------------------------------------------------------------
+
+                   WAGE DETERMINATION APPEALS PROCESS
+
+1.) Has there been an initial decision in the matter? This can
+be:
+
+*  an existing published wage determination
+*  a survey underlying a wage determination
+*  a Wage and Hour Division letter setting forth a position on
+   a wage determination matter
+*  a conformance (additional classification and rate) ruling
+
+On survey related matters, initial contact, including requests
+for summaries of surveys, should be with the Wage and Hour
+National Office because National Office has responsibility for
+the Davis-Bacon survey program. If the response from this
+initial contact is not satisfactory, then the process described
+in 2.) and 3.) should be followed.
+
+With regard to any other matter not yet ripe for the formal
+process described here, initial contact should be with the
+Branch of Construction Wage Determinations.  Write to:
+
+            Branch of Construction Wage Determinations
+            Wage and Hour Division
+            U.S. Department of Labor
+            200 Constitution Avenue, N.W.
+            Washington, DC 20210
+
+2.) If the answer to the question in 1.) is yes, then an
+interested party (those affected by the action) can request
+review and reconsideration from the Wage and Hour Administrator
+(See 29 CFR Part 1.8 and 29 CFR Part 7). Write to:
+
+            Wage and Hour Administrator
+            U.S. Department of Labor
+            200 Constitution Avenue, N.W.
+            Washington, DC 20210
+
+The request should be accompanied by a full statement of the
+interested party's position and by any information (wage
+payment data, project description, area practice material,
+etc.) that the requestor considers relevant to the issue.
+
+3.) If the decision of the Administrator is not favorable, an
+interested party may appeal directly to the Administrative
+Review Board (formerly the Wage Appeals Board).  Write to:
+
+            Administrative Review Board
+            U.S. Department of Labor
+            200 Constitution Avenue, N.W.
+            Washington, DC 20210
+
+4.) All decisions by the Administrative Review Board are final.
+
+================================================================
+
+          END OF GENERAL DECISIO"

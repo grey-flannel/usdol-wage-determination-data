@@ -4,11 +4,8 @@ import sys
 
 import cachier
 import httpx
-import orjson
 
-from usdol_wage_determination_model import WageDetermination
-
-from parse_document import get_construction_types, get_counties, get_excluded_scopes, get_job_wages
+from build_records import create_wage_determinations, dump_wage_determination_records, serialize_wage_determinations
 from parse_document import get_publication_date
 
 
@@ -84,58 +81,11 @@ def get_superseding_record(decision_number, modification_number):
     return superseding_record
 
 
-def get_effective_dates(decision_number, modification_number, publication_date):
-    effective_dates = {'start_date': publication_date}
+def get_effective_end_date(decision_number, modification_number):
     superseding_record = get_superseding_record(decision_number, modification_number)
     if superseding_record:
-        effective_dates['end_date'] = get_publication_date(superseding_record[4])
-    return effective_dates
-
-
-def create_wage_determinations(decision_number, modification_number, active, state, document):
-    publication_date = get_publication_date(document)
-    counties = get_counties(state, document)
-    construction_types = get_construction_types(document)
-    excluded_scopes = get_excluded_scopes(document, counties)
-    job_wages = get_job_wages(state, document)
-    common = {
-        'decision_number': decision_number,
-        'modification_number': modification_number,
-        'publication_date': publication_date,
-        'effective': get_effective_dates(decision_number, modification_number, publication_date),
-        'active': active,
-    }
-    wage_determinations = []
-    for construction_type, county, job_wage in itertools.product(construction_types, counties, job_wages):
-        if job_wage.construction_types is not None and construction_type not in job_wage.construction_types:
-            continue
-        if job_wage.counties is not None and county not in job_wage.counties:
-            continue
-        if (construction_type, county) in excluded_scopes:
-            continue
-        wage_determination = {
-            **common,
-            'construction_type': construction_type,
-            'location': {'state': state, 'county': county},
-            'rate_identifier': job_wage.rate_identifier,
-            'survey_date': job_wage.survey_date,
-            'job': job_wage.job,
-        }
-        if job_wage.wage is not None:
-            wage_determination['wage'] = job_wage.wage
-        if job_wage.notes is not None:
-            wage_determination['notes'] = job_wage.notes
-        wage_determinations.append(WageDetermination(**wage_determination))
-    if not wage_determinations:
-        raise ValueError('No wage determinations found')
-    return wage_determinations
-
-
-def serialize_wage_determinations(wage_determinations):
-    serialized_wage_determinations = [orjson.loads(w.model_dump_json()) for w in wage_determinations]
-    for serialized_wage_determination in serialized_wage_determinations:
-        WageDetermination(**serialized_wage_determination)  # Confirm the output round-trips through the model
-    return serialized_wage_determinations
+        return get_publication_date(superseding_record[4])
+    return None
 
 
 def write_wage_determination_records(decision_number, modification_number, state, wage_determinations):
@@ -144,8 +94,8 @@ def write_wage_determination_records(decision_number, modification_number, state
     os.makedirs(wage_determination_path, exist_ok=True)
     print(f'Writing wage determination record to {wage_determination_filename}')
     with open(wage_determination_filename, 'wb') as wage_determination_file:
-        wage_determination_records = {f'{decision_number}.{modification_number}': wage_determinations}
-        wage_determination_file.write(orjson.dumps(wage_determination_records, option=orjson.OPT_INDENT_2))
+        wage_determination_file.write(
+            dump_wage_determination_records(decision_number, modification_number, wage_determinations))
 
 
 def get_decision_numbers(decision_numbers_parameter):
@@ -162,8 +112,9 @@ def main():
     print(f'Collected {len(record_list)} wage determination documents to be parsed')
     for decision_number, modification_number, active, state, document in record_list:
         try:
-            wage_determinations = create_wage_determinations(decision_number, modification_number, active, state,
-                                                             document)
+            end_date = get_effective_end_date(decision_number, modification_number)
+            wage_determinations = create_wage_determinations(decision_number, modification_number, active, document,
+                                                             end_date)
         except Exception as error:
             print(f'Unable to parse document {decision_number}.{modification_number}: {error}')
             continue
