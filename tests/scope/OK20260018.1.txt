@@ -1,0 +1,106 @@
+"General Decision Number: OK20260018 05/18/2026
+
+
+State: Oklahoma
+
+
+Construction Types: Highway
+
+
+Counties: Oklahoma Counties of 
+Beckham, Caddo, Cotton, Custer, Greer, 
+Harmon, Jackson, Jefferson, Kiowa, Roger 
+Mills, Stephens, Tillman and Washita
+
+
+
+
+ 
+
+
+Modification Number     Publication Date
+          0                01/02/2026
+          1                05/18/2026
+
+
+ SUOK2011-005 04/18/2011
+                                                     Rates                  Fringes
+TRUCK DRIVER (WATER TRUCK)..........................$ 12.00                  0.00
+TRUCK DRIVER (TANDEM AXLE/SEMI TRAILER).............$ 13.53                  0.00
+TRUCK DRIVER (STRAIGHT TRUCK).......................$ 15.92                  0.00
+TRUCK DRIVER (SINGLE AXLE TRUCK (INCLUDES PILOT 
+CAR))...............................................$ 12.30                  0.00
+TRUCK DRIVER (OFF THE ROAD TRUCK)...................$ 11.84                  0.00
+TRUCK DRIVER (LOWBOY/FLOAT).........................$ 16.02                  0.00
+TRUCK DRIVER (FLATBED TRUCK)........................$ 15.30                  0.00
+TRUCK DRIVER (DUMP TRUCK)...........................$ 12.84                  0.00
+TRUCK DRIVER (CONCRETE TRUCK).......................$ 14.22                  0.00
+POWER EQUIPMENT OPERATOR: ROLLER (ASPHALT) 
+(REMAINING COUNTIES)................................$ 12.61                  0.00
+POWER EQUIPMENT OPERATOR: ROLLER (ASPHALT) (CADDO 
+COUNTY).............................................$ 12.73                  0.00
+POWER EQUIPMENT OPERATOR: GRADER/BLADE (REMAINING 
+COUNTIES)...........................................$ 13.30                  0.00
+POWER EQUIPMENT OPERATOR: GRADER/BLADE (CADDO 
+COUNTY).............................................$ 13.18                  0.00
+POWER EQUIPMENT OPERATOR: BACKHOE/TRACKHOE 
+(REMAINING COUNTIES)................................$ 13.71                  0.00
+POWER EQUIPMENT OPERATOR: BACKHOE/TRACKHOE (CADDO 
+COUNTY).............................................$ 13.46                  0.00
+POWER EQUIPMENT OPERATOR: (TRENCHER)................$ 14.66                  0.00
+POWER EQUIPMENT OPERATOR: (TRANSFER MATERIAL 
+MACHINE)............................................$ 12.38                  0.75
+POWER EQUIPMENT OPERATOR: (TRACTOR/BOX BLADE).......$ 9.79                  0.00
+POWER EQUIPMENT OPERATOR: (STRIPING MACHINE)........$ 12.11                  0.00
+POWER EQUIPMENT OPERATOR: (SCRAPER).................$ 12.82                  0.00
+POWER EQUIPMENT OPERATOR: (ROTOMILL)................$ 17.33                  0.00
+POWER EQUIPMENT OPERATOR: (ROLLER (DIRT 
+COMPACTION))........................................$ 10.22                  0.00
+POWER EQUIPMENT OPERATOR: (OILER)...................$ 13.84                  0.00
+POWER EQUIPMENT OPERATOR: (MIXER)...................$ 14.56                  0.00
+POWER EQUIPMENT OPERATOR: (MILLING MACHINE).........$ 11.81                  0.00
+POWER EQUIPMENT OPERATOR: (MECHANIC)................$ 16.89                  0.00
+POWER EQUIPMENT OPERATOR: (LOADER (FRONT END))......$ 12.21                  0.00
+POWER EQUIPMENT OPERATOR: (EXCAVATOR)...............$ 15.45                  0.00
+POWER EQUIPMENT OPERATOR: (DISTRIBUTOR TRUCK).......$ 12.24                  0.00
+POWER EQUIPMENT OPERATOR: (CRANE)...................$ 16.61                  0.00
+POWER EQUIPMENT OPERATOR: (CONCRETE SAW)............$ 12.46                  0.00
+POWER EQUIPMENT OPERATOR: (CONCRETE PAVING MACHINE).$ 14.42                  0.00
+POWER EQUIPMENT OPERATOR: (BULLDOZER)...............$ 13.69                  0.00
+POWER EQUIPMENT OPERATOR: (BROOM)...................$ 11.02                  0.00
+POWER EQUIPMENT OPERATOR: (BOBCAT/SKID LOADER)......$ 12.06                  0.00
+POWER EQUIPMENT OPERATOR: (ASPHALT PLANT)...........$ 14.70                  0.00
+POWER EQUIPMENT OPERATOR: (ASPHALT PAVING MACHINE)..$ 12.32                  0.00
+POWER EQUIPMENT OPERATOR: (ASPHALT PAVER SCREED)....$ 13.19                  0.00
+LABORER, COMMON OR GENERAL (WASHITA COUNTY).........$ 10.27                  0.00
+LABORER, COMMON OR GENERAL (STEPHENS COUNTY)........$ 10.31                  0.00
+LABORER, COMMON OR GENERAL (ROGER MILLS COUNTY).....$ 10.08                  0.00
+LABORER, COMMON OR GENERAL (REMAINING COUNTIES).....$ 10.29                  0.00
+LABORER, COMMON OR GENERAL (KIOWA COUNTY)...........$ 9.54                  0.00
+LABORER, COMMON OR GENERAL (JEFFERSON COUNTY).......$ 10.07                  0.00
+LABORER, COMMON OR GENERAL (GREER COUNTY)...........$ 10.05                  0.00
+LABORER, COMMON OR GENERAL (CUSTER COUNTY)..........$ 10.60                  0.00
+LABORER, COMMON OR GENERAL (CADDO COUNTY)...........$ 10.30                  0.00
+LABORER, COMMON OR GENERAL (BECKHAM COUNTY).........$ 10.47                  0.00
+LABORER (VIBRATING PLATE)...........................$ 12.70                  0.00
+LABORER (TRAFFIC CONTROL (INCLUDES FLAGGER, SETTING 
+UP AND MOVING CONES/BARRELS)).......................$ 10.39                  0.00
+LABORER (PIPELAYER).................................$ 11.83                  0.00
+LABORER (ASPHALT RAKER AND SHOVELER)................$ 10.49                  0.00
+LABORER (AIR/POWER TOOL OPERATOR (INCLUDES HANDHELD 
+CONCRETE SAWS AND CHIPPING GUNS))...................$ 12.79                  0.00
+IRONWORKER: REINFORCING.............................$ 13.63                  0.00
+GUARDRAIL INSTALLER (INCLUDES GUARDRAIL/POST DRIVER 
+WORK)...............................................$ 9.70                  0.00
+FORM WORKER (WASHITA COUNTY)........................$ 11.13                  0.00
+FORM WORKER (REMAINING COUNTIES)....................$ 11.46                  0.00
+CEMENT MASON/CONCRETE FINISHER (WASHITA COUNTY).....$ 12.95                  0.00
+CEMENT MASON/CONCRETE FINISHER (REMAINING COUNTIES).$ 12.53                  0.00
+CEMENT MASON/CONCRETE FINISHER (CUSTER COUNTY)......$ 13.38                  0.00
+CEMENT MASON/CONCRETE FINISHER (CADDO COUNTY).......$ 11.04                  0.00
+CARPENTER, EXCLUDES FORM WORK (REMAINING COUNTIES)..$ 12.57                  0.00
+CARPENTER, EXCLUDES FORM WORK (CUSTER COUNTY).......$ 12.39                  0.00
+CARPENTER, EXCLUDES FORM WORK (CADDO COUNTY)........$ 12.18                  0.00
+----------------------------------------------------------------
+
+================================================================

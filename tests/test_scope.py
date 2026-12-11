@@ -168,3 +168,78 @@ def test_all_areas_not_listed_is_the_remaining_counties():
 def test_county_cut_off_at_the_end_of_a_row_is_matched():
     # '... CORNER OF LIVINGSTON COUNTY), AND WOODF'
     assert row('IL20260001.8', 'TRUCK DRIVER: 2 OR 3 AXLE').counties == {'Livingston', 'McLean', 'Woodford'}
+
+
+def test_remaining_counties_follow_the_rows_own_classification():
+    # A survey block splits each classification by county in its own way: 'FORM WORKER (WASHITA COUNTY)' and
+    # 'FORM WORKER (REMAINING COUNTIES)' leave the remaining form workers 12 of the 13 counties
+    counties = set(get_counties('OK', read('OK20260018.1')))
+    assert row('OK20260018.1', 'FORM WORKER (REMAINING').counties == counties - {'Washita'}
+    assert row('OK20260018.1', 'CEMENT MASON/CONCRETE FINISHER (REMAINING').counties == counties - {
+        'Washita', 'Custer', 'Caddo'}
+    assert row('OK20260018.1', 'POWER EQUIPMENT OPERATOR: ROLLER (ASPHALT) (REMAINING').counties == counties - {
+        'Caddo'}
+
+
+def test_remaining_counties_across_blocks_of_one_craft():
+    # Plumber blocks word the job differently, so 'PLUMBERS AND PIPEFITTERS (REMAINING COUNTIES)' is what the other
+    # PLUM blocks leave
+    assert row('IN20260004.3', 'PLUMBERS AND PIPEFITTERS (REMAINING').counties == {'Brown', 'Decatur', 'Jennings'}
+    # 'LABORER, ASBESTOS/MOLD/LEAD LABORER: REMAINING COUNTIES' after '... MARIN AND NAPA COUNTIES'
+    remaining = row('CA20260007.6', 'LABORER, ASBESTOS/MOLD/LEAD LABORER: REMAINING').counties
+    assert remaining == set(get_counties('CA', read('CA20260007.6'))) - {'Marin', 'Napa'}
+
+
+def test_saint_counties_in_every_spelling():
+    # '... ST.FRANCOIS, STE. GENEVIEVE, ST. LOUIS ...' and '... POLK, ST.CLAIR, SALINE ...'
+    assert {'St Francois', 'Ste Genevieve', 'St Louis'} <= row('MO20260001.5', 'PLUMBERS AND PIPEFITTERS').counties
+    assert 'St Clair' in row('MO20260001.5', 'LABORER, GROUP 1').counties
+
+
+def test_city_and_county_of_the_same_name():
+    both = {'St Louis', 'St Louis City'}
+    assert row('MO20260001.5', 'CARPENTERS (ST. LOUIS COUNTY AND CITY)').counties == both
+    # '... WELL DRILLING MACHINE (ST. LOUIS CITY AND COUNTY)'
+    assert row('MO20260001.5', 'POWER EQUIPMENT OPERATORS: GROUP 2').counties == both
+    # 'CEMENT MASON (JEFFERSON, ST. CHARLES COUNTIES AND ST.LOUIS (CITY AND COUNTY))'
+    assert row('MO20260001.5', 'CEMENT MASON (JEFFERSON').counties == {'Jefferson', 'St Charles'} | both
+
+
+def test_county_names_inside_job_text_are_not_scope():
+    # '... LASER BEAM MAN; JACKSON OR ANY OTHER SIMILAR TAMP; ... (LAFAYETTE COUNTY)'
+    assert row('MO20260001.5', 'LABORER: GROUP 2').counties == {'Lafayette'}
+    # '... LOADING MACHINE (SUCH AS BARBER-GREENE) ...'
+    assert 'Greene' not in row('MO20260001.5', 'POWER EQUIPMENT OPERATORS: GROUP 2').counties
+
+
+def test_zone_pay_schedule_naming_counties_and_cities_is_not_scope():
+    # '(ZONE 1: BASE RATE. ZONE 2: $3.00. ZONE 3: $6.00. FOR THE FOLLOWING COUNTIES: MULTNOMAH; CLACKAMAS; ...
+    # FOR THE FOLLOWING CITIES: ALBANY, BEND, COOS BAY, ...)' applies to every county
+    assert row('OR20260001.5', 'POWER EQUIPMENT OPERATOR GROUP 1A').counties is None
+
+
+def test_excluded_construction_in_a_county_is_not_scope():
+    # 'CEMENT MASON (DOES NOT INCLUDE BUILDING CONSTRUCTION IN MERCER COUNTY - SEE SUNJ1993-001)'
+    assert row('NJ20260001.2', 'CEMENT MASON').counties is None
+
+
+def test_all_counties_except_a_list_naming_other_decisions_counties():
+    # '(ALL COUNTIES EXCEPT DEL NORTE, MODOC & SISKIYOU)', where Del Norte isn't in this decision
+    counties = set(get_counties('CA', read('CA20260007.6')))
+    assert row('CA20260007.6', 'LINE CONSTRUCTION: (3) GROUNDMAN').counties == counties - {'Modoc', 'Siskiyou'}
+
+
+def test_county_limit_on_one_item_of_a_job_list_is_not_scope():
+    # '... TRAFFIC CONTROL COORDINATOR; ASPHALT RAKER/LUTE PERSON (ONLY IN MONMOUTH COUNTY); WALK-BEHIND SAW CUTTER'
+    assert row('NJ20260001.2', 'LABORERS: HIGHWAY CONSTRUCTION: GROUP 2').counties is None
+
+
+def test_two_word_county_split_by_a_stray_comma():
+    # '... GREEN, LAKE (EXCEPT TOWNSHIPS OF BERLIN, SENECA, AND ST. MARIE), IOWA ...' is Green Lake
+    counties = row('WI20260015.2', 'ELECTRICIAN').counties
+    assert 'Green Lake' in counties and 'Green' not in counties
+
+
+def test_welder_note_does_not_duplicate_a_priced_welder_row():
+    welders = [w for w in get_job_wages('VI', read('VI20260001.1')) if w.job['classification'] == 'WELDER']
+    assert [w.wage['rate'] for w in welders] == ['7.25']

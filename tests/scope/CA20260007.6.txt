@@ -30,6 +30,7 @@ Modification Number     Publication Date
           5                09/03/2026
           6                12/03/2026
 
+
  ASBE0016-001 01/01/2024
                                                      Rates                  Fringes
 ASBESTOS WORKERS/INSULATOR: INCLUDES THE 
@@ -44,6 +45,45 @@ MECHANICAL SYSTEMS (AREA 2: ALPINE, AMADOR, BUTTE,
 COLUSA, EL DORADO, GLENN, MODOC, NEVADA, PLACER, 
 PLUMAS, SACRAMENTO, SHASTA, SIERRA, SISKIYOU, 
 SUTTER, TEHEMA, TRINITY, YOLO, & YUBA COUNTIES).....$ 64.56                  25.07
+----------------------------------------------------------------
+
+ ELEC1245-004 01/01/2025
+                                                     Rates                  Fringes
+LINE CONSTRUCTION: (1) LINEMAN; CABLE SPLICER   
+(HOLIDAYS: NEW YEAR'S DAY, M.L. KING DAY, MEMORIAL 
+DAY, INDEPENDENCE DAY, LABOR DAY, VETERANS DAY, 
+THANKSGIVING DAY AND DAY AFTER THANKSGIVING, 
+CHRISTMAS DAY)  (ALL COUNTIES EXCEPT DEL NORTE, 
+MODOC & SISKIYOU)...................................$ 70.16                  24.71
+LINE CONSTRUCTION: (2) EQUIPMENT SPECIALIST 
+OPERATES CRAWLER TRACTORS, COMMERCIAL MOTOR 
+VEHICLES, BACKHOES, TRENCHERS, CRANES (50 TONS AND 
+BELOW), OVERHEAD & UNDERGROUND DISTRIBUTION LINE  
+EQUIPMENT  (HOLIDAYS: NEW YEAR'S DAY, M.L. KING 
+DAY, MEMORIAL DAY, INDEPENDENCE DAY, LABOR DAY, 
+VETERANS DAY, THANKSGIVING DAY AND DAY AFTER 
+THANKSGIVING, CHRISTMAS DAY)  (ALL COUNTIES EXCEPT 
+DEL NORTE, MODOC & SISKIYOU)........................$ 53.30                  22.26
+LINE CONSTRUCTION: (3) GROUNDMAN   (HOLIDAYS: NEW 
+YEAR'S DAY, M.L. KING DAY, MEMORIAL DAY, 
+INDEPENDENCE DAY, LABOR DAY, VETERANS DAY, 
+THANKSGIVING DAY AND DAY AFTER THANKSGIVING, 
+CHRISTMAS DAY)  (ALL COUNTIES EXCEPT DEL NORTE, 
+MODOC & SISKIYOU)...................................$ 40.76                  21.76
+LINE CONSTRUCTION: (4) POWDERMAN (HOLIDAYS: NEW 
+YEAR'S DAY, M.L. KING DAY, MEMORIAL DAY, 
+INDEPENDENCE DAY, LABOR DAY, VETERANS DAY, 
+THANKSGIVING DAY AND DAY AFTER THANKSGIVING, 
+CHRISTMAS DAY)  (ALL COUNTIES EXCEPT DEL NORTE, 
+MODOC & SISKIYOU)...................................$ 51.87                  18.79
+----------------------------------------------------------------
+
+ LABO0067-003 07/01/2024
+                                                     Rates                  Fringes
+LABORER, ASBESTOS/MOLD/LEAD LABORER: MARIN AND NAPA 
+COUNTIES............................................$ 37.75                  29.69
+LABORER, ASBESTOS/MOLD/LEAD LABORER: REMAINING 
+COUNTIES............................................$ 36.75                  29.69
 ----------------------------------------------------------------
 
 ================================================================

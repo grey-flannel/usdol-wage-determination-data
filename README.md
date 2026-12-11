@@ -167,7 +167,15 @@ Five more scripts support bulk work and exploration:
     of counties, and so is a county name cut off at the end of a row. County names used
     as landmarks (`THE EL PASO/PUEBLO COUNTY LINE`, a boundary description in
     parentheses) or as part of a place name (`THE CITIES OF ... FORT MADISON`, `THE
-    STATE OF IOWA`) don't limit anything.
+    STATE OF IOWA`) don't limit anything, and nor do names inside job text (`JACKSON OR
+    ANY OTHER SIMILAR TAMP`, `BARBER-GREENE`), zone pay schedules, an item-level limit in
+    a job list (`ASPHALT RAKER (ONLY IN MONMOUTH COUNTY);`) or an excluded kind of work
+    (`DOES NOT INCLUDE BUILDING CONSTRUCTION IN MERCER COUNTY`). `ST. LOUIS (CITY AND
+    COUNTY)` names both St Louis and St Louis City. `REMAINING COUNTIES` means the
+    counties the same classification's other rows in the block don't name, or failing
+    that, the counties the craft's other rows don't name.
+  - A document that prices `WELDER` itself gets no extra no-wage welder row from the
+    `WELDERS - Receive rate prescribed for craft` note.
   - `BUILDING CONSTRUCTION`, `HEAVY & HIGHWAY` and the like limit the records to those
     construction types, unless they qualify one item of a semicolon-separated job list
     (`LABORERS (BUILDING);`). Header lines such as `Excludes Building Construction in

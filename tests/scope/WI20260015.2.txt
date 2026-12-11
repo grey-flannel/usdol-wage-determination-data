@@ -1,0 +1,52 @@
+"General Decision Number: WI20260015 12/03/2026
+
+
+State: Wisconsin
+
+
+Construction Types: Heavy
+
+
+Counties: Wisconsin Counties of 
+Adams, Ashland, Barron, Bayfield, Brown, 
+Buffalo, Burnett, Calumet, Chippewa, 
+Clark, Columbia, Crawford, Dane, Dodge, 
+Door, Douglas, Dunn, Eau Claire, 
+Florence, Fond Du Lac, Forest, Grant, 
+Green, Green Lake, Iowa, Iron, Jackson, 
+Jefferson, Juneau, Kenosha, Kewaunee, La 
+Crosse, Lafayette, Langlade, Lincoln, 
+Manitowoc, Marathon, Marinette, 
+Marquette, Menominee, Milwaukee, Monroe, 
+Oconto, Oneida, Outagamie, Ozaukee, 
+Pepin, Pierce, Polk, Portage, Price, 
+Racine, Richland, Rock, Rusk, Sauk, 
+Sawyer, Shawano, Sheboygan, St Croix, 
+Taylor, Trempealeau, Vernon, Vilas, 
+Walworth, Washburn, Washington, 
+Waukesha, Waupaca, Waushara, Winnebago 
+and Wood
+
+
+
+
+Excluding Tunnel, Sewer, and Water Lines
+
+
+Modification Number     Publication Date
+          0                01/02/2026
+          1                05/18/2026
+          2                12/03/2026
+
+
+ ELEC0159-003 05/26/2024
+                                                     Rates                  Fringes
+ELECTRICIAN (COLUMBIA, DANE, DODGE (AREA WEST OF 
+HWY 26, EXCEPT CHESTER AND EMMET TOWNSHIPS), GREEN, 
+LAKE (EXCEPT TOWNSHIPS OF BERLIN, SENECA, AND ST. 
+MARIE), IOWA, MARQUETTE (EXCEPT TOWNSHIPS OF 
+NESHKOKA, CRYSTAL LAKE, NEWTON, AND SPRINGFIELD), 
+AND SAUK COUNTIES)..................................$ 48.55                  25.91
+----------------------------------------------------------------
+
+================================================================
