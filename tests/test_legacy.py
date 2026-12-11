@@ -395,6 +395,51 @@ FOOTNOTES:
                                                                 {'amount': '408', 'period': 'week'}]}
 
 
+def test_statement_under_the_rates_that_they_are_per_day_covers_the_block():
+    # CA20260001.0
+    rows = parse_rows('CA', 'Alpine', '''
+ CARP0619-004 07/01/2025
+
+                                  Rates          Fringes
+
+Diver  
+     (1) Wet.....................$ 901.92           26.18
+     (2) Standby.................$ 450.96           26.18
+     (3) Tender..................$ 442.96           26.18
+     (4) Assistant Tender........$ 418.96           26.18
+
+Amounts in ""Rates' column are per day
+----------------------------------------------------------------
+''')
+    assert [(row.wage['rate'], row.wage['unit']) for row in rows] == [
+        ('901.92', 'day'), ('450.96', 'day'), ('442.96', 'day'), ('418.96', 'day')]
+
+
+def test_per_day_wages_note_over_hourly_amounts_sets_no_unit():
+    # MA20260002.0, two of the fifteen rows: the footnote calls groups 8 and 9 per day wages, but their rates are
+    # hourly amounts
+    rows = parse_rows('MA', 'Barnstable', '''
+ ENGI0098-005 12/01/2024
+
+                                  Rates          Fringes
+
+Power equipment operators:  
+     Group  8....................$ 44.06          31.04+A
+     Group  9....................$ 44.37          31.04+A
+
+HAZARDOUS WASTE PREMIUM  $2.00
+
+FOOTNOTE FOR POWER EQUIPMENT OPERATORS:  
+Group 8 and Group 9 are per day wages.  
+  A.  Paid Holidays: New year's Day, Washington's Birthday,
+  Memorial Day, Independence Day, Labor Day, Columbus Day,
+  Veterans Day, Thanksgiving Day and Christmas Day
+----------------------------------------------------------------
+''')
+    assert not any('unit' in row.wage for row in rows)
+    assert all('per day wages' in row.notes for row in rows)
+
+
 def test_vacation_footnote_on_every_hour_is_a_percentage():
     # NH20260003.1; the flat-layout modification 2 folds the 8% into the fringe
     rows = parse_rows('NH', 'Rockingham', '''

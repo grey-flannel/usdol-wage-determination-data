@@ -784,6 +784,21 @@ WORKED..............................................$ 75.14                  47.
 # Rate lines
 
 
+def test_rates_stated_per_day_have_a_daily_unit():
+    # CA20260015.6
+    rows = parse_rows('CA', 'Alpine', '''
+ CARP0213-002 07/01/2025
+                                                     Rates                  Fringes
+DIVER: (1) WET  AMOUNTS IN ""RATES' COLUMN ARE PER 
+DAY.................................................$ 901.92                  26.18
+DIVER: (4) ASSISTANT TENDER  AMOUNTS IN ""RATES' 
+COLUMN ARE PER DAY..................................$ 418.96                  26.18
+----------------------------------------------------------------
+''')
+    assert [row.wage for row in rows] == [{'rate': '901.92', 'unit': 'day', 'fringe': {'fixed': '26.18'}},
+                                          {'rate': '418.96', 'unit': 'day', 'fringe': {'fixed': '26.18'}}]
+
+
 def test_text_between_rate_and_fringe_is_a_note():
     # KY20260054.1 and MN20260047.2
     rows = parse_rows('KY', 'Boone', '''

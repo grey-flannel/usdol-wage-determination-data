@@ -431,6 +431,16 @@ def get_periodic_fringes(text, letters=None):
     return amounts or None
 
 
+# A statement that the rates are per day rather than per hour, as under California's diver rates: 'AMOUNTS IN
+# ""RATES' COLUMN ARE PER DAY'. Massachusetts' 'GROUP 8 AND GROUP 9 ARE PER DAY WAGES' sits over rates of $44 that
+# can't be daily wages, so it stays in the notes.
+DAILY_RATES = r'(?<![A-Z])AMOUNTS\s+IN\W+RATES\W*\s*COLUMN\s+ARE\s+PER\s+DAY(?![A-Z])'
+
+
+def states_daily_rates(text):
+    return re.search(DAILY_RATES, text, re.IGNORECASE) is not None
+
+
 # County and construction type scope
 
 
@@ -971,6 +981,8 @@ def get_flat_row_job_wages(state, counties, construction_types, rate_identifier,
         notes = f'{notes} {fringe_note}' if notes else fringe_note
     classification = re.sub(r'[\s.:;,]+$', '', classification)
     wage = {'rate': rate, 'fringe': {'fixed': fringe}}
+    if states_daily_rates(text):
+        wage['unit'] = 'day'
     holidays = get_holidays(notes) if notes else None
     if holidays:
         wage['fringe']['holidays'] = holidays
@@ -1411,10 +1423,15 @@ def get_legacy_job_wages(state, document, counties=None):
         vacation_footnote = has_vacation_footnote(wage_group)
         footnotes = get_legacy_footnotes(classification_groups)
         scope = (get_legacy_block_header(classification_groups), footnotes, counties, construction_types)
+        block_start = len(job_wages)
         for classification_group in classification_groups:
             num_rows += process_legacy_classification_lines(state, rate_identifier, survey_date,
                                                             classification_group.splitlines(), vacation_footnote,
                                                             footnotes, job_wages, scope)
+        # A statement under the rates that they are per day covers every row of the block
+        if states_daily_rates(wage_group):
+            for job_wage in job_wages[block_start:]:
+                job_wage.wage['unit'] = 'day'
     if num_rows != num_rate_rows(document):
         raise ValueError(f'Parsed {num_rows} rate rows but expected {num_rate_rows(document)}')
     resolve_remaining_counties(job_wages, counties)
