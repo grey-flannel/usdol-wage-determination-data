@@ -60,25 +60,29 @@ def normalize_county(name):
     return re.sub(r'^SAINTE? ', lambda m: 'STE ' if m[0].startswith('SAINTE') else 'ST ', name)
 
 
-def get_index_counties(index_entry):
+def get_index_county_names(names):
     """The index's county names, with independent cities named the way get_counties names them."""
+    return [f'{name[:-1]} City' if name.endswith('*') and name[:-1] in names else name.rstrip('*') for name in names]
+
+
+def get_index_counties(index_entry):
     names = [county['value'] for county in index_entry['location']['state'].get('counties', [])]
-    return {normalize_county(f'{name[:-1]} City' if name.endswith('*') and name[:-1] in names else name.rstrip('*'))
-            for name in names}
+    return {normalize_county(name) for name in get_index_county_names(names)}
 
 
 def get_index_construction_types(index_entry):
     return {construction_type.lower() for construction_type in index_entry.get('constructionTypes', [])}
 
 
-def check_document(state, document, records, index_entry=None):
+def check_document(state, document, records, index_entry=None, fallback_counties=None):
     """Structural checks on one parsed document, as a list of flags. No flags means the document passed.
 
     index_entry is the document's entry in the active index, given only for the latest modification of an active
-    decision, since the index describes only that one.
+    decision, since the index describes only that one. fallback_counties are the counties the document was parsed
+    with when its header names none.
     """
     flags = []
-    counties = get_counties(state, document)
+    counties = get_counties(state, document) or list(fallback_counties or [])
     construction_types = get_construction_types(document)
     if index_entry is not None:
         header_counties = {normalize_county(county) for county in counties}

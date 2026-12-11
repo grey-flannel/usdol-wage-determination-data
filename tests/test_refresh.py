@@ -18,10 +18,11 @@ from sam_client import SamClient, SamError
 
 
 documents_path = Path(__file__).parent / 'documents'
+statewide_path = Path(__file__).parent / 'statewide'
 
 
-def read_document(key):
-    return (documents_path / f'{key}.txt').read_text()
+def read_document(key, path=documents_path):
+    return (path / f'{key}.txt').read_text()
 
 
 NM_MOD_1 = read_document('NM20260044.1')
@@ -30,6 +31,9 @@ NM_MOD_0 = NM_MOD_1.replace('NM20260044 05/18/2026', 'NM20260044 01/05/2026')
 NY_MOD_2 = read_document('NY20260002.2')
 TX_2022_MOD_1 = read_document('TX20220249.1')
 TX_2023_MOD_0 = read_document('TX20230249.0')
+# A legacy statewide decision, whose header names no counties, and its flat successor, which names them
+AL_MOD_0 = read_document('AL20260001.0', statewide_path)
+AL_MOD_1 = read_document('AL20260001.1', statewide_path)
 
 
 def index_entry(decision_number, revision_number, document, drop_county=None):
@@ -169,6 +173,31 @@ def test_a_document_that_fails_to_parse_is_recorded_and_the_run_completes(tmp_pa
     failures = read_json(tmp_path / 'failures.json')
     assert [(f['key'], f['outcome']) for f in failures['documents']] == [('NM20260044.1', 'failed')]
     assert failures['newly_failed'] == ['NM20260044.1']
+
+
+def test_a_statewide_legacy_modification_takes_the_counties_of_its_flat_successor(tmp_path):
+    flat_counties = get_counties('AL', AL_MOD_1)
+    fake = FakeSam([index_entry('AL20260001', 1, AL_MOD_1, drop_county=flat_counties[0])],
+                   {'AL20260001.0': AL_MOD_0, 'AL20260001.1': AL_MOD_1})
+    manifest = run(tmp_path, fake)
+    assert get_counties('AL', AL_MOD_0) == []
+    assert manifest['documents']['AL20260001.0']['outcome'] == 'parsed'
+    records = read_records(tmp_path, 'AL')
+    # The flat successor's counties, not the index's, which here leaves one out
+    assert {r['location']['county'] for r in records if r['modification_number'] == 0} == set(flat_counties)
+    assert [r['decision_number'] for r in records] == sorted(r['decision_number'] for r in records)
+    assert [r['modification_number'] for r in records] == sorted(r['modification_number'] for r in records)
+
+
+def test_a_statewide_legacy_modification_without_a_flat_successor_takes_the_index_counties(tmp_path):
+    flat_counties = get_counties('AL', AL_MOD_1)
+    fake = FakeSam([index_entry('AL20260001', 0, AL_MOD_1, drop_county=flat_counties[0])],
+                   {'AL20260001.0': AL_MOD_0})
+    manifest = run(tmp_path, fake)
+    entry = manifest['documents']['AL20260001.0']
+    assert entry['outcome'] == 'parsed'
+    assert not [flag for flag in entry['flags'] if flag['check'] == 'index-counties']
+    assert {r['location']['county'] for r in read_records(tmp_path, 'AL')} == set(flat_counties[1:])
 
 
 def test_a_decision_that_leaves_the_index_stays_as_inactive(tmp_path):

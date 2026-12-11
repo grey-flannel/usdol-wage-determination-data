@@ -24,8 +24,8 @@ import pyarrow.parquet
 
 from build_records import FIELD_NAMES, create_wage_determinations, serialize_wage_determinations
 from dataset import check_document, compare_manifests, describe_changes, document_key, get_end_dates
-from dataset import split_document_key
-from parse_document import get_publication_date
+from dataset import get_index_county_names, split_document_key
+from parse_document import get_counties, get_publication_date, is_flat_layout
 from sam_client import DOCUMENT_URL, SamClient, SamError
 
 
@@ -188,7 +188,7 @@ def write_records(records_path, state, records):
     pyarrow.parquet.write_table(table, records_path / f'{state}.parquet', compression='zstd')
 
 
-def parse_document_entry(key, text, active, end_date, index_entry):
+def parse_document_entry(key, text, active, end_date, index_entry, fallback_counties=None):
     """Parse one document into its records and manifest entry."""
     decision_number, modification_number = split_document_key(key)
     entry = {'decision_number': decision_number, 'modification_number': modification_number, 'state': key[:2],
@@ -199,16 +199,35 @@ def parse_document_entry(key, text, active, end_date, index_entry):
         entry['publication_date'] = None
     try:
         records = serialize_wage_determinations(
-            create_wage_determinations(decision_number, modification_number, active, text, end_date))
+            create_wage_determinations(decision_number, modification_number, active, text, end_date,
+                                       fallback_counties))
     except Exception as error:  # noqa: BLE001 - any parse error is an outcome to record, not a crash
         entry.update(outcome='failed', error={'type': type(error).__name__, 'message': str(error)[:1000]},
                      record_count=0, records_sha256=None, flags=[], verification=None)
         return entry, []
-    flags = check_document(key[:2], text, records, index_entry)
+    flags = check_document(key[:2], text, records, index_entry, fallback_counties)
     entry.update(outcome='parsed', error=None, record_count=len(records),
                  records_sha256=sha256(b''.join(orjson.dumps(record) + b'\n' for record in records)),
                  flags=flags, verification='flagged' if flags else 'checked')
     return entry, records
+
+
+def get_fallback_counties(dataset_path, key, text, documents, decision_entry):
+    """Counties for a legacy document whose header names none, as a statewide decision's doesn't: the header
+    counties of the decision's latest flat-layout modification that parsed, or else the SAM.gov index's. None for any
+    other document."""
+    if is_flat_layout(text) or get_counties(key[:2], text):
+        return None
+    decision_number, modification_number = split_document_key(key)
+    later = sorted((k for k, entry in documents.items() if entry['decision_number'] == decision_number and
+                    entry['modification_number'] > modification_number and entry['outcome'] == 'parsed'),
+                   key=split_document_key, reverse=True)
+    for later_key in later:
+        later_text = read_document(dataset_path, later_key)
+        counties = is_flat_layout(later_text) and get_counties(key[:2], later_text)
+        if counties:
+            return counties
+    return get_index_county_names(decision_entry.get('counties', [])) or None
 
 
 def read_document(dataset_path, key):
@@ -282,16 +301,18 @@ def refresh(dataset_path, sam_client=None, index=None, max_fetch=None, now=None,
     for key in document_keys:
         keys_by_state.setdefault(key[:2], []).append(key)
     for state, keys in sorted(keys_by_state.items()):
-        state_records = []
-        for key in sorted(keys, key=split_document_key):
+        state_records = {}
+        # Latest first, so a legacy statewide modification can take its counties from a later flat one
+        for key in sorted(keys, key=split_document_key, reverse=True):
             decision_number, modification_number = split_document_key(key)
             latest = decisions[decision_number]['active'] and \
                 modification_number == decisions[decision_number]['revision_number']
-            entry, records = parse_document_entry(key, read_document(dataset_path, key), latest,
-                                                  end_dates.get((decision_number, modification_number)),
-                                                  index.get(decision_number) if latest else None)
-            documents[key] = entry
-            state_records.extend(records)
+            text = read_document(dataset_path, key)
+            fallback_counties = get_fallback_counties(dataset_path, key, text, documents, decisions[decision_number])
+            documents[key], state_records[key] = parse_document_entry(
+                key, text, latest, end_dates.get((decision_number, modification_number)),
+                index.get(decision_number) if latest else None, fallback_counties)
+        state_records = [record for key in sorted(keys, key=split_document_key) for record in state_records[key]]
         if state_records:
             write_records(records_path, state, state_records)
             states_written.add(state)

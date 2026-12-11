@@ -30,8 +30,9 @@ Less-used helpers: `get-index.py` (pulls the full SAM.gov search index into `dat
 
 `tools/refresh.py` is the automated path; `.github/workflows/refresh.yml` runs it daily, restoring the data set from the latest `data-*` release, publishing a new release when `changes.json` shows a change, and running `file_issues.py`. README.md's Refresh Pipeline section describes the data set layout, checks and workflow.
 
-- All SAM.gov access goes through `SamClient` in `tools/sam_client.py`, which takes an `httpx.Client`. `tests/test_refresh.py` drives `refresh()` end to end through an `httpx.MockTransport` serving real documents from `tests/documents/`; keep new pipeline tests at that level.
+- All SAM.gov access goes through `SamClient` in `tools/sam_client.py`, which takes an `httpx.Client`. `tests/test_refresh.py` drives `refresh()` end to end through an `httpx.MockTransport` serving real documents from `tests/documents/` and, for a legacy statewide decision with its flat successor, `tests/statewide/`; keep new pipeline tests at that level.
 - Pure logic lives in `tools/dataset.py` (end dates, structural checks, county normalization, change detection) and `tools/file_issues.py` (issue grouping and dedup); `refresh.py` does the I/O.
+- `refresh()` parses each state's documents latest first, so a legacy statewide modification can take the header counties of its decision's latest parsed flat modification (`get_fallback_counties`, else the index's counties in the manifest's decision entry), passed as `fallback_counties` to `create_wage_determinations` and `check_document`.
 - Every run reparses every document, so a parser change shows up in the next release's `changes.md` under records changed. Run `refresh.py --offline-index` over a seeded data set to see what a parser change moves across the corpus.
 - The structural checks were tuned against the 4,234 latest modifications (17 flagged). A check that flags a large share of the corpus has stopped meaning anything; tighten it rather than accept the noise.
 - `create-wage-determinations.py` is the manual path for the hand-verified set and shares `next_year_decision_number` with the pipeline.

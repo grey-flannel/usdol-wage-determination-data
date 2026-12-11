@@ -686,8 +686,8 @@ Carpenters:
 # Records
 
 
-def test_statewide_decision_has_no_records():
-    # AK20260001.0 names no counties, so there is nothing to expand the rates into
+def test_statewide_decision_takes_its_counties_from_elsewhere():
+    # AK20260001.0 names no counties, so there is nothing to expand the rates into unless the caller gives some
     document = legacy_document('AK', 'Alaska', '''
  BOIL0502-002 01/01/2025
 
@@ -698,6 +698,8 @@ BOILERMAKER......................$ 58.33            28.79
 ''').replace('Counties: Alaska Counties in Somewhere.', 'Counties: Alaska Statewide.')
     with pytest.raises(ValueError, match='No wage determinations found'):
         create_wage_determinations('AK20260001', 0, False, document)
+    records = create_wage_determinations('AK20260001', 0, False, document, fallback_counties=['Juneau', 'Sitka'])
+    assert [record.location.county for record in records] == ['Juneau', 'Sitka']
 
 
 def test_records_cover_every_construction_type_in_a_run_on_list():

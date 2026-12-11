@@ -40,7 +40,9 @@ Note that every script must be run from the repository root, because paths such 
    index. A modification's effective end date is the publication date of the next
    modification held; for the last modification of a decision that has left the index it
    is the publication date of modification 0 of next year's decision, if held. Decisions
-   that leave the index stay in the data set as inactive.
+   that leave the index stay in the data set as inactive. A legacy statewide modification,
+   whose header names no counties, is parsed with the counties of a later modification or
+   the index (see Data Issues).
 5. Runs structural checks on each parsed document (see below) and writes the outputs. A
    document that fails to parse is recorded and the run carries on; the exit code is 0
    unless the run itself broke.
@@ -406,8 +408,10 @@ Four more scripts support bulk work and exploration:
   modification of the same decision, which still has the definitions, is narrower.
 - Flat-layout documents cut off some long classifications mid-word, and fold percentage
   fringes into the dollar amount.
-- Legacy-layout statewide decisions (`Counties: New York Statewide.`) list no counties
-  and are skipped.
+- Legacy-layout statewide decisions (`Counties: New York Statewide.`) list no counties.
+  `refresh.py` gives such a modification the header counties of the decision's latest
+  flat-layout modification that parsed, or failing that the SAM.gov index's counties for
+  the decision. `create-wage-determinations.py` doesn't, so it still skips them.
 - The record holds a fringe percentage to three places, so a legacy `59.25%` is written
   as 0.593.
 - Flat-layout documents drop the dollar amount of a legacy `21.25%+$8.50` fringe, and

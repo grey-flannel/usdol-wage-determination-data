@@ -50,13 +50,16 @@ def covers_scope(job_wage, construction_type, county, excluded_scopes):
     return (construction_type, county) not in excluded_scopes
 
 
-def create_wage_determinations(decision_number, modification_number, active, document, end_date=None):
+def create_wage_determinations(decision_number, modification_number, active, document, end_date=None,
+                               fallback_counties=None):
+    """The document's records. fallback_counties stands in for the header's county list when it names none, as a
+    legacy statewide decision's doesn't."""
     state = decision_number[0:2]
     publication_date = get_publication_date(document)
-    counties = get_counties(state, document)
+    counties = get_counties(state, document) or list(fallback_counties or [])
     construction_types = get_construction_types(document)
     excluded_scopes = get_excluded_scopes(document, counties)
-    job_wages = get_job_wages(state, document)
+    job_wages = get_job_wages(state, document, counties)
     effective = {'start_date': publication_date}
     if end_date is not None:
         effective['end_date'] = end_date
