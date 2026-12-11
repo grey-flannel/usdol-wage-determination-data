@@ -341,6 +341,14 @@ Four more scripts support bulk work and exploration:
     COUNTY)` names both St Louis and St Louis City. `REMAINING COUNTIES` means the
     counties the same classification's other rows in the block don't name, or failing
     that, the counties the craft's other rows don't name.
+  - A row whose county list names only other counties of the state, because its rate block
+    was written for a wider area (`CEMENT MASON/CONCRETE FINISHER (DAVIESS & MARTIN
+    COUNTIES)` in a decision for Spencer County), is dropped. The list has to say it is a
+    list of counties, and a row that names a decision county anywhere, lists towns, or
+    names counties only to place a boundary or a pay note is kept. A document whose every
+    row is dropped fails. The state's counties are the ones named in any header in the
+    data set, kept in `tools/state_counties.py` and rewritten from the data set with
+    `uv run tools/write-state-counties.py`.
   - A document that prices `WELDER` itself gets no extra no-wage welder row from the
     `WELDERS - Receive rate prescribed for craft` note.
   - `BUILDING CONSTRUCTION`, `HEAVY & HIGHWAY` and the like limit the records to those

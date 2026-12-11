@@ -240,6 +240,29 @@ def test_two_word_county_split_by_a_stray_comma():
     assert 'Green Lake' in counties and 'Green' not in counties
 
 
+def test_row_naming_only_counties_outside_the_decision_is_dropped():
+    # 'CEMENT MASON/CONCRETE FINISHER (DAVIESS & MARTIN COUNTIES)' in a decision for Spencer County
+    classifications = {r.job.classification for r in build('IN20260012.2')}
+    assert classifications == {'LABORER (UNSKILLED)'}
+
+
+def test_decision_whose_every_row_names_other_counties_fails():
+    # 'LABORER (BREMER COUNTY)', the only rate kept in this excerpt of a decision for Woodbury County
+    with pytest.raises(ValueError, match='outside the decision'):
+        get_job_wages('IA', read('IA20260023.1'))
+
+
+def test_rows_naming_other_counties_less_certainly_are_kept():
+    # '(TOWNS OF ADDISON, ... URBANA AND WAYNE COUNTIES)' lists towns of Steuben County
+    assert row('NY20260018.1', 'PLUMBER, PIPEFITTER').counties is None
+    # 'DEWITT (NORTHSIDE), WESTERN (NORTHSIDE), MCLEAN (SOUTHSIDE), AND WOODFORD (SOUTHSIDE) COUNTIES' names De Witt
+    assert rows('IL20260002.5', 'ELECTRICAL LOW VOLTAGE WIRING INSTALLER')
+    # '(THAT PORTION WEST OF A LINE FROM THE SOUTH SOUTHEAST CORNER OF HIGHLANDS COUNTY TO ... COLLIER COUNTY)'
+    assert row('FL20260015.1', 'ELECTRICIAN').counties is None
+    # '... THREE DOLLARS ($3.00) ABOVE THE STANDARD SAN BERNARDINO/RIVERSIDE COUNTY HOURLY WAGE RATE'
+    assert row('CA20260012.6', 'BRICKLAYER; MARBLE SETTER').counties is None
+
+
 def test_welder_note_does_not_duplicate_a_priced_welder_row():
     welders = [w for w in get_job_wages('VI', read('VI20260001.1')) if w.job['classification'] == 'WELDER']
     assert [w.wage['rate'] for w in welders] == ['7.25']

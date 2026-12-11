@@ -13,6 +13,8 @@ import decimal
 import html
 import re
 
+from state_counties import STATE_COUNTIES
+
 
 CONSTRUCTION_TYPES = ('building', 'heavy', 'highway', 'residential')
 
@@ -611,6 +613,74 @@ def get_county_scope(classification, counties):
     return None, False
 
 
+# A county list item, which may carry a detail like 'OGLE (OREGON AND SOUTH THEREOF)'
+COUNTY_LIST_ITEM = r"[A-Z.']+(?: [A-Z.']+){0,3}(?:\s*\([^()]*\))?"
+COUNTY_LIST_SEPARATOR = r'(?:,\s*(?:AND\s+|&\s*)?|\s*(?:(?<![A-Z])AND|&)\s*)'
+# The rest of a list that ends in 'COUNTIES', unless the word goes on to a pay note or a boundary, like 'SAN
+# BERNARDINO/RIVERSIDE COUNTY HOURLY WAGE RATE'
+COUNTY_LIST_END = (r'(?:\s*\([^()]*\))?(?:' + COUNTY_LIST_SEPARATOR + COUNTY_LIST_ITEM +
+                   r')*?\s*,?\s*(?:AND\s+|&\s*)?' + COUNTY_WORD +
+                   r'(?![A-Z])(?!\s*(?:HOURLY|WAGES?|RATES?|SCALES?|LINES?|BORDERS?|BOUNDAR|COURTHOUSE|SEAT)(?![A-Z]))')
+COUNTY_LIST_HEADING = r'(?<![A-Z])' + COUNTY_WORD + r'\s*(?:OF\s+|:\s*)$'
+# A list after one of these places something relative to the counties: 'THE CORNER OF HIGHLANDS COUNTY', 'NORTH TO
+# GENESEE COUNTY', 'TOWNSHIPS IN IOSCO COUNTY'
+PLACE_PREPOSITION = r'(?<![A-Z])(?:OF|TO|IN|FROM|NEAR|AT|WITH|WITHIN|BEYOND|ADJOINING|BETWEEN)\s*$'
+# A list of these is a list of places inside a county, even when it ends in 'COUNTIES', as in '(TOWNS OF ADDISON,
+# ... URBANA AND WAYNE COUNTIES)'
+PLACE_LIST_HEADING = r'(?<![A-Z])(?:TOWNS?|TOWNSHIPS?|TWPS?|BOROUGHS?|CIT(?:Y|IES)|VILLAGES?)(?![A-Z])'
+
+
+def is_explicit_county_list_item(text, mention):
+    """Whether a county mention is an item of a list that says it is a list of counties: one that ends in
+    'COUNTIES', follows 'THE COUNTIES OF', or fills a parenthetical that ends in 'COUNTIES'. Lists of towns, and
+    counties named only to place something relative to them, don't count."""
+    _, start, end = mention
+    parenthetical = get_enclosing_parenthetical(text, start)
+    segment = text[parenthetical[0] + 1 if parenthetical else 0:start]
+    while re.search(r'\([^()]*\)', segment):
+        segment = re.sub(r'\([^()]*\)', '', segment)
+    if re.search(PLACE_LIST_HEADING, re.split(r'[:;]', segment)[-1]):
+        return False
+    list_start = start
+    while separator := re.search(COUNTY_LIST_SEPARATOR + '$', text[:list_start]):
+        item = re.search(COUNTY_LIST_ITEM + '$', text[:separator.start()].rstrip())
+        if not item:
+            break
+        list_start = item.start()
+    before = text[:list_start]
+    if re.search(COUNTY_LIST_HEADING, before):
+        return True
+    if re.search(PLACE_PREPOSITION, before):
+        return False
+    if re.match(COUNTY_LIST_END, text[end:]):
+        return True
+    return parenthetical is not None and re.search(r'(?<![A-Z])(?:COUNTIES|PARISHES)[\s.:]*\)?$',
+                                                   text[slice(*parenthetical)]) is not None
+
+
+def names_only_other_counties(classification, counties, state_counties):
+    """Whether a flat-layout row's county list names only counties of the state outside the decision, as in
+    'CEMENT MASON/CONCRETE FINISHER (DAVIESS & MARTIN COUNTIES)' in a decision for Spencer County, where the rate
+    block was written for a wider area. Anything less certain, such as a decision county named anywhere in the row,
+    a county named as a word or landmark, or a county list inside an exclusion, keeps the row."""
+    text = classification.upper()
+    # Every explicit county list says 'COUNTY' or 'COUNTIES' somewhere
+    if not re.search(COUNTY_WORD, text) or re.search(REMAINING_COUNTIES, text) or find_county_mentions(text, counties):
+        return False
+    # A decision county written without its space, like DEWITT for De Witt
+    if any(re.search(r'(?<![A-Z])' + re.sub(r"[\s.']+", '', county.upper()) + r'(?![A-Z])', text)
+           for county in counties if re.search(r"[\s.']", county)):
+        return False
+    mentions = find_county_mentions(text, [county for county in state_counties if county not in counties])
+    mentions = [mention for mention in mentions if is_listed_county(text, mention, mentions) and
+                not qualifies_job_list_item(text, mention)]
+    if not mentions or get_excluded_counties(text, mentions):
+        return False
+    exclusion_spans = get_exclusion_spans(text)
+    mentions = [mention for mention in mentions if not any(s <= mention[1] < e for s, e in exclusion_spans)]
+    return bool(mentions) and all(is_explicit_county_list_item(text, mention) for mention in mentions)
+
+
 CONSTRUCTION_TYPE_PATTERNS = (
     (r'HEAVY\s*(?:&|AND|/)\s*HIGHWAY', ('heavy', 'highway')),
     # 'SCAFFOLD BUILDING)' and 'OUTSIDE OF THE BUILDING)' are work, not a construction type
@@ -788,6 +858,9 @@ def get_flat_row_job_wages(state, counties, construction_types, rate_identifier,
     if percentage:
         wage['fringe']['percentage'] = percentage
     row_counties, remaining_counties = get_county_scope(classification, counties)
+    if (row_counties is None and not remaining_counties and
+            names_only_other_counties(classification, counties, STATE_COUNTIES.get(state, ()))):
+        return []
     job_wage = JobWage(rate_identifier, survey_date, {'classification': classification}, wage, notes, row_counties,
                        get_construction_type_scope(classification, construction_types), remaining_counties)
     if has_vacation_footnote(text):
@@ -805,6 +878,7 @@ def get_flat_job_wages(state, document):
     construction_types = get_construction_types(document)
     body = document.split('=' * 64)[0]
     job_wages = []
+    num_rows = 0
     rate_identifier = None
     text_lines = []
     for line in body.splitlines():
@@ -824,13 +898,16 @@ def get_flat_job_wages(state, document):
             text = clean_flat_text(text_lines + [rate_match[1]])
             job_wages.extend(get_flat_row_job_wages(state, counties, construction_types, rate_identifier, survey_date,
                                                     text, rate_match[2], rate_match[4] or '0.00', rate_match[3]))
+            num_rows += 1
             text_lines = []
         elif re.search(r'\.{3,}\s*\$', line):
             raise ValueError(f'Unrecognized rate: {line}')
         elif rate_identifier is not None and line.strip() and not re.fullmatch(r'\s*Rates\s+Fringes\s*', line):
             text_lines.append(line)
-    if not job_wages:
+    if not num_rows:
         raise ValueError('No rates found')
+    if not job_wages:
+        raise ValueError(f'Every one of the {num_rows} rates names only counties outside the decision')
     resolve_remaining_counties(job_wages, counties)
     return job_wages
 

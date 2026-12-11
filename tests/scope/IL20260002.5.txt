@@ -1,0 +1,39 @@
+"General Decision Number: IL20260002 12/03/2026
+
+
+State: Illinois
+
+
+Construction Types: Building
+
+
+Counties: Illinois Counties of 
+Alexander, Champaign, Christian, Clark, 
+Clay, Coles, Crawford, Cumberland, De 
+Witt, Douglas, Edgar, Edwards, 
+Effingham, Fayette, Ford, Franklin, 
+Gallatin, Hamilton, Hardin, Iroquois, 
+Jackson, Jasper, Jefferson, Johnson, 
+Lawrence, Marion, Massac, Moultrie, 
+Perry, Piatt, Pope, Pulaski, Richland, 
+Saline, Shelby, Union, Vermilion, 
+Wabash, Wayne, White and Williamson
+
+
+
+
+ 
+
+
+Modification Number     Publication Date
+          3                01/23/2026
+          4                05/18/2026
+          5                12/03/2026
+
+
+ ELEC0197-007 09/01/2026
+                                                     Rates                  Fringes
+ELECTRICAL LOW VOLTAGE WIRING INSTALLER: BUILDING 
+(DEWITT (NORTHSIDE), WESTERN (NORTHSIDE), MCLEAN 
+(SOUTHSIDE), AND  WOODFORD (SOUTHSIDE) COUNTIES)....$ 43.06                  21.04
+----------------------------------------------------------------
