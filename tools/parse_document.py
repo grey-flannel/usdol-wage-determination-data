@@ -166,8 +166,8 @@ HOLIDAY_PATTERNS = {
     'Thanksgiving Day': r'(?<!AFTER )(?<!BEFORE )THANKSGIVING',
     'Day After Thanksgiving': (r'(?:DAY|FRIDAY) AFTER THANKSGIVING|'
                                r'THANKSGIVING(?: DAY)?\s*(?:,|AND|&)\s*(?:THE )?FRIDAY AFTER'),
-    'Christmas Eve': r'CHRISTMAS EVE|DAY BEFORE CHRISTMAS',
-    'Christmas Day': r'(?<!AFTER )(?<!BEFORE )CHRISTMAS(?! EVE)',
+    'Christmas Eve': r'(?<!BEFORE )CHRISTMAS EVE|DAY (?:BEFORE|PRIOR TO) CHRISTMAS(?! EVE)',
+    'Christmas Day': r'(?<!AFTER )(?<!BEFORE )(?<!PRIOR TO )CHRISTMAS(?! EVE)',
     'New Year\'s Eve': r'NEW YEAR\'?S\'? EVE',
 }
 
@@ -188,12 +188,17 @@ NOTES_MARKER = '|'.join((
     r'(?<![A-Z])(?:GENERAL )?NOTES?\s*:',
     HOLIDAYS_HEADING,
     r'(?<![A-Z])(?:PAID )?VACATION(?: PAY)?(?: CREDIT)?\s*:',
-    r'(?<![A-Z])ADDITIONAL FRINGE(?![A-Z])',
+    r'(?<![A-Z])ADDI?TIONAL FRINGE(?![A-Z])',
     r'(?<![A-Z])EMPLOYER CONTRIBUTES(?![A-Z])',
     # Premium, zone and travel pay schedules
-    r'(?<![A-Z])(?:(?:TRAVEL(?: OR ZONE)?|ZONE|PREMI(?:UM|MUM)|INCENTIVE|SPECIALTY|(?:LONG )?BOOM(?: LENGTH)?)'
-    r'\s+PAY|PREMI(?:UM|MUM) RATE|ZONE DIFFERENTIALS?|TRAVEL ZONES)\s*(?:\([^()]*\)\s*)?(?::|-(?= ))',
-    r'(?<![A-Z])ZONE PAY(?=\s*(?:\(|ZONE|\$))',
+    r'(?<![A-Z])(?:(?:(?:HOURLY )?(?:TRAVEL(?: OR ZONE)?|ZONE)|PREMI(?:UM|MUM)|INCENTIVE|SPECIALTY|HAZARDOUS'
+    r'|(?:LONG )?BOOM(?: LENGTH)?|HEIGHT)\s+PAY|PREMI(?:UM|MUM) RATE|HEIGHT RATES?|ZONE DIFFERENTIALS?'
+    r'(?: FOR [A-Z ]+?)?|TRAVEL ZONES|BOOM LENG?THS?, INCLUDING JIBS?)\s*(?:\([^()]*\)\s*)?(?::|-(?= ))',
+    r'(?<![A-Z])ZONE PAY(?=\s*(?:\(|ZONE|\$|-))',
+    # Qualified premium headings. A bare 'PREMIUMS:' and 'CRANE PREMIUMS:' are left out until the published records
+    # that carry them are republished.
+    r'(?<![A-Z])(?:HOURLY|HAZARDOUS WASTE|HAZMAT) PREMIUMS?(?: FOR BOOM LENGTHS?)?\s*(?:\([^()]*\)\s*)?'
+    r'(?::|-(?= )|(?=\$)|(?= (?:THE )?FOLLOWING ))',
     r'(?<![A-Z])(?:ZONE|AREA) DEFINITIONS?(?![A-Z])',
     r'(?<![A-Z])HAZARDOUS WASTE REMOVAL WORK\s*:',
     r'(?<![A-Z])AREA DESCRIPTIONS?(?![A-Z])',
@@ -222,6 +227,29 @@ def correct_holiday_spelling(text):
     return re.sub(r'[A-Z]{6,}', correct, text)
 
 
+# A holiday named in the same clause as one of these is only part of a day, like 'THE AFTERNOON OF THE DAY BEFORE
+# CHRISTMAS' or 'RECEIVE FOUR HOURS PAY', and isn't recorded
+PARTIAL_DAY_CLAUSE = r'[^,;&.]*\b(?:HALF[- ]?DAYS?|1/2 DAY|AFTERNOON|MORNING|(?:4|FOUR) HOURS?)\b[^,;&.]*'
+# Two holidays offered as alternatives, like 'VETERANS DAY (OR THE DAY AFTER THANKSGIVING, AT THE OPTION OF THE
+# CONTRACTOR)', where neither is certain
+ALTERNATIVE_HOLIDAYS = '(' + ANY_HOLIDAY + r')\s*\(?\s*OR\s+(?:THE\s+)?(' + ANY_HOLIDAY + ')'
+
+
+def find_holidays(text):
+    return {h for h, pattern in HOLIDAY_PATTERNS.items() if re.search(pattern, text)}
+
+
+def get_item_holidays(item):
+    """The holidays a list item grants for certain: whole days, and not one of a choice of two."""
+    # A clause saying how the day is paid belongs with the one before, as in 'THE LAST WORKING DAY BEFORE CHRISTMAS,
+    # TO BE PAID AT THE RATE OF FOUR HOURS PAY'
+    item = re.sub(r',\s*(?=(?:TO BE )?PAID\b)', ' ', item)
+    item = re.sub(PARTIAL_DAY_CLAUSE, ' ', item)
+    return find_holidays(re.sub(ALTERNATIVE_HOLIDAYS,
+                                lambda match: match[0] if find_holidays(match[1]) == find_holidays(match[2]) else ' ',
+                                item))
+
+
 def get_holidays(notes):
     """Read the paid holidays named in a footnote, or None if it doesn't list any."""
     notes = notes.upper()
@@ -232,18 +260,41 @@ def get_holidays(notes):
     # The list may run over several lettered items; it ends at the first one that names no holiday
     for item in re.split(r'\s' + LIST_ITEM_MARKER, notes[match.end():]):
         item = correct_holiday_spelling(item)
-        item_holidays = {h for h, pattern in HOLIDAY_PATTERNS.items() if re.search(pattern, item)}
-        if not item_holidays:
+        if not find_holidays(item):
             break
-        holidays |= item_holidays
+        item_holidays = get_item_holidays(item)
+        # Two full lists that share holidays are alternatives, like NC's lists with and without Good Friday with
+        # nothing on the rate line saying which applies, so only the holidays in both are certain
+        if len(holidays) >= 3 and len(item_holidays) >= 3 and holidays & item_holidays:
+            holidays &= item_holidays
+        else:
+            holidays |= item_holidays
     return [h for h in HOLIDAY_PATTERNS if h in holidays] or None
 
 
 def has_vacation_footnote(text):
     # Elevator rate blocks may footnote a 6%/8% vacation credit split at 5 years of service. The rate line
-    # doesn't reliably carry a +a+b marker for it, so look for the footnote text itself.
+    # doesn't reliably carry a +a+b marker for it, so look for the footnote text itself. A credit with a third tier,
+    # like NY and NJ's 4%/6%/8%, doesn't fit the two rows and stays in the notes.
     text = collapse_whitespace(text).upper()
-    return '6%' in text and '8%' in text and '5 YEARS' in text
+    return set(re.findall(r'([0-9.]+) ?%', text)) == {'6', '8'} and '5 YEARS' in text
+
+
+# A vacation contribution paid on every hour worked, whatever the length of service, like 'VACATION: EIGHT PERCENT (8%)
+# OF THE STRAIGHT TIME RATE, MULTIPLIED BY THE TOTAL HOURS WORKED'
+UNCONDITIONAL_VACATION = (r'VACATION(?: CONTRIBUTION)?\s*(?::|OF)\s*(?:[A-Z]+ PERCENT\s*)?\(?([0-9]+(?:\.[0-9]+)?)%\)?'
+                          r' OF (?:THE )?STRAIGHT TIME (?:RATE|PAY),? (?:MULTIPLIED BY THE TOTAL|FOR ALL) HOURS WORKED')
+
+
+def get_vacation_percentage(text):
+    """The vacation contribution as a fraction of the hourly rate, or None if there isn't a single unconditional one."""
+    text = collapse_whitespace(text).upper()
+    percentages = set(re.findall(UNCONDITIONAL_VACATION, text))
+    # Alternative footnotes that agree are fine; ones that disagree, or other vacation percentages, are left in notes
+    mentioned = re.findall(r'VACATION[^%]{0,80}?([0-9]+(?:\.[0-9]+)?)%', text)
+    if len(percentages) != 1 or set(mentioned) != percentages:
+        return None
+    return str(decimal.Decimal(percentages.pop()) / 100)
 
 
 # County and construction type scope
@@ -583,6 +634,9 @@ def get_flat_row_job_wages(state, counties, construction_types, rate_identifier,
     holidays = get_holidays(notes) if notes else None
     if holidays:
         wage['fringe']['holidays'] = holidays
+    percentage = get_vacation_percentage(notes) if notes else None
+    if percentage:
+        wage['fringe']['percentage'] = percentage
     row_counties, remaining_counties = get_county_scope(classification, counties)
     job_wage = JobWage(rate_identifier, survey_date, {'classification': classification}, wage, notes, row_counties,
                        get_construction_type_scope(classification, construction_types), remaining_counties)

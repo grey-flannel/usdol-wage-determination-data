@@ -1,7 +1,7 @@
-"""The text of a flat-layout rate row: its classification, footnotes, holidays, vacation credit and rate line.
+'''The text of a flat-layout rate row: its classification, footnotes, holidays, vacation credit and rate line.
 
 Each rate block is copied from the source document named in the test, under a header with the counties it needs.
-"""
+'''
 
 import pytest
 
@@ -185,6 +185,125 @@ YUBA COUNTIES)......................................$ 43.25                  35.
                                                   'Labor Day', 'Veterans Day', 'Thanksgiving Day', 'Christmas Day']
 
 
+def test_qualified_premium_headings_start_the_notes():
+    # WI20260002.2, MO20260001.5 and CT20260004.1
+    rows = parse_rows('WI', 'Adams', '''
+ ENGI0139-002 06/02/2025
+                                                     Rates                  Fringes
+POWER EQUIPMENT OPERATOR: GROUP 1 CRANES, TOWER
+CRANES AND DERRICKS WITH OR WITHOUT ATTACHMENTS
+WITH A LIFTING CAPACITY OF OVER 100 TONS; CRANES,
+TOWER CRANES, AND DERRICKS WITH BOOM, LEADS AND/OR
+JIB LENGTHS 176 FT OR LONGER.
+
+      HAZARDOUS WASTE PREMIUMS:  EPA LEVEL ""A""
+PROTECTION: $3.00 PER HOUR  EPA LEVEL ""B""
+PROTECTION: $2.00 PER HOUR  EPA LEVEL ""C""
+PROTECTION: $1.00 PER HOUR..........................$ 55.28                  27.89
+----------------------------------------------------------------
+''') + parse_rows('MO', 'Iron, Madison, St. Francois, Ste. Genevieve and Washington', '''
+ PAIN1292-003 09/01/2025
+                                                     Rates                  Fringes
+PAINTERS: BRIDGES, STACKS & TANKS (IRON, MADISON,
+ST. FRANCOIS, STE. GENEVIEVE AND WASHINGTON
+COUNTIES).   HEIGHT RATES (ALL AREAS):  0VER 60 FT.
+$0.50 PER HOUR   UNDER 60 FT. $0.25 PER HOUR........$ 36.53                  17.92
+----------------------------------------------------------------
+''') + parse_rows('CT', 'Fairfield', '''
+ ENGI0478-003 04/06/2025
+                                                     Rates                  Fringes
+POWER EQUIPMENT OPERATORS: FRONT END LOADERS (3 CY
+UP TO 7 CY) HAZARDOUS WASTE PREMIUM $3.00 PER HOUR
+OVER CLASSIFIED RATE.  A. PAID HOLIDAYS: NEW YEAR'S
+DAY, GOOD FRIDAY, MEMORIAL DAY, INDEPENDENCE DAY,
+LABOR DAY, THANKSGIVING DAY AND CHRISTMAS DAY.......$ 53.44                  29.80
+----------------------------------------------------------------
+''')
+    assert [(row.job['classification'], row.notes[:30]) for row in rows] == [
+        ('POWER EQUIPMENT OPERATOR: GROUP 1 CRANES, TOWER CRANES AND DERRICKS WITH OR WITHOUT ATTACHMENTS WITH A '
+         'LIFTING CAPACITY OF OVER 100 TONS; CRANES, TOWER CRANES, AND DERRICKS WITH BOOM, LEADS AND/OR JIB LENGTHS '
+         '176 FT OR LONGER', 'HAZARDOUS WASTE PREMIUMS: EPA '),
+        ('PAINTERS: BRIDGES, STACKS & TANKS (IRON, MADISON, ST. FRANCOIS, STE. GENEVIEVE AND WASHINGTON COUNTIES)',
+         'HEIGHT RATES (ALL AREAS): 0VER'),
+        ('POWER EQUIPMENT OPERATORS: FRONT END LOADERS (3 CY UP TO 7 CY)', 'HAZARDOUS WASTE PREMIUM $3.00 '),
+    ]
+    assert len(rows[2].wage['fringe']['holidays']) == 7
+
+
+def test_hourly_premiums_paragraph_without_a_colon():
+    # MO20260001.5: "(HOURLY PREMIUMS FOLLOWING CLASSIFICATIONS ..." after the county list
+    rows = parse_rows('MO', 'Cass, Clay, Jackson, Platte and Ray', '''
+ ENGI0101-005 04/01/2025
+                                                     Rates                  Fringes
+POWER EQUIPMENT OPERATOR: GROUP 1 WOOD AND LOG
+CHIPPERS (ALL TYPES) (CASS, CLAY, JACKSON,PLATTE
+AND RAY COUNTIES) (HOURLY PREMIUMS FOLLOWING
+CLASSIFICATIONS SHALL RECEIVE ($1.00) ABOVE GROUP 1
+RATE: CLAMSHELLS - 3YD. CAPACITY OR OVER.)..........$ 40.17                  29.86
+----------------------------------------------------------------
+''')
+    assert rows[0].job['classification'] == ('POWER EQUIPMENT OPERATOR: GROUP 1 WOOD AND LOG CHIPPERS (ALL TYPES) '
+                                             '(CASS, CLAY, JACKSON,PLATTE AND RAY COUNTIES)')
+    assert rows[0].notes.startswith('(HOURLY PREMIUMS FOLLOWING CLASSIFICATIONS')
+
+
+def test_zone_pay_heading_with_the_dash_against_the_next_word():
+    # NV20260002.4
+    rows = parse_rows('NV', 'Nye', '''
+ ELEC0396-004 10/01/2025
+                                                     Rates                  Fringes
+LINE CONSTRUCTION: GROUNDMAN (ZONE PAY -NNSS $5.00;
+NTTR $5.00).........................................$ 49.66                  31.50
+----------------------------------------------------------------
+''')
+    assert rows[0].job['classification'] == 'LINE CONSTRUCTION: GROUNDMAN'
+    assert rows[0].notes == '(ZONE PAY -NNSS $5.00; NTTR $5.00)'
+
+
+def test_zone_pay_heading_takes_its_qualifiers():
+    # WA20260001.5 "HOURLY ZONE PAY:" and OR20260001.5 "ZONE DIFFERENTIAL FOR CEMENT MASON -"
+    rows = parse_rows('WA', 'Clark, Klickitat and Skamania', '''
+ ELEC0048-003 06/01/2025
+                                                     Rates                  Fringes
+ELECTRICIAN (CLARK, KLICKITAT AND SKAMANIA
+COUNTIES).   HOURLY ZONE PAY:  HOURLY ZONE PAY SHALL
+BE PAID ON JOBS LOCATED OUTSIDE OF THE FREE ZONE....$ 55.00                  29.73
+----------------------------------------------------------------
+''') + parse_rows('OR', 'Benton', '''
+ PLAS0555-001 07/01/2025
+                                                     Rates                  Fringes
+CEMENT MASON (ZONE DIFFERENTIAL FOR CEMENT MASON -
+ADD TO BASIC HOURLY RATE FOR THE FOLLOWING CITIES:
+(REFERENCE CITY) BEND, PORTLAND, PENDLETON, MEDFORD,
+CORVALLIS, SALEM, EUGENE.)..........................$ 41.98                  20.31
+----------------------------------------------------------------
+''')
+    assert [(row.job['classification'], row.notes[:30]) for row in rows] == [
+        ('ELECTRICIAN (CLARK, KLICKITAT AND SKAMANIA COUNTIES)', 'HOURLY ZONE PAY: HOURLY ZONE P'),
+        ('CEMENT MASON', '(ZONE DIFFERENTIAL FOR CEMENT '),
+    ]
+
+
+def test_misspelled_additional_fringe_heading():
+    # RI20260001.6
+    rows = parse_rows('RI', 'Providence', '''
+ ELEV0039-001 01/01/2025
+                                                     Rates                  Fringes
+ELEVATOR MECHANIC  (ADDTIONAL FRINGE TO BE PAID A.
+PAID HOLIDAYS: NEW YEARS DAY; MEMORIAL DAY;
+INDEPENDENCE DAY; LABOR DAY; VETERANS' DAY;
+THANKSGIVING DAY; THE FRIDAY AFTER THANKSGIVING
+DAY; AND CHRISTMAS DAY. B. EMPLOYER CONTRIBUTES 8%
+BASIC HOURLY RATE FOR 5 YEARS OR MORE OF SERVICE OF
+6% BASIC HOURLY RATE FOR 6 MONTHS TO 5 YEARS OF
+SERVICE AS VACATION PAY CREDIT.)....................$ 64.52                  38.44
+----------------------------------------------------------------
+''')
+    assert [row.job['classification'] for row in rows] == ['ELEVATOR MECHANIC (6 months to 5 years)',
+                                                            'ELEVATOR MECHANIC (5 years or more)']
+    assert rows[0].notes.startswith('(ADDTIONAL FRINGE TO BE PAID A. PAID HOLIDAYS')
+
+
 # Holidays
 
 
@@ -264,7 +383,95 @@ CHRISTMAS DAY.......................................$ 57.83                  33.
                                                   'Thanksgiving Day', 'Christmas Day']
 
 
-# Elevator vacation credit
+def test_holidays_offered_as_alternatives_and_half_days_are_not_recorded():
+    # NJ20260062.1: the source grants ten holidays, one of them a choice and one a half day
+    rows = parse_rows('NJ', 'Atlantic', '''
+ TEAM0676-005 05/01/2025
+                                                     Rates                  Fringes
+TRUCK DRIVERS: OFF THE ROAD TRUCK; FLATBED TRUCK
+SHIFT WORK:  AN OWNER MANDATED IRREGULAR SHIFT STARING
+ANY TIME OTHER THAN BETWEEN 6:00 AM AND 8:00 AM TO
+RECEIVE $1.00 PER HOUR, FOR EACH HOUR WORKED, IN
+ADDITION TO THE REGULAR RATE OF PAY.  PAID HOLIDAYS:  NEW
+YEAR'S DAY, PRESIDENT'S DAY, MEMORIAL DAY,
+INDEPENDENCE DAY, LABOR DAY, PRESIDENTIAL ELECTION
+DAY, VETERAN'S DAY (OR THE DAY AFTER THANKSGIVING,
+AT THE OPTION OF THE CONTRACTOR), THANKSGIVING DAY,
+THE AFTERNOON OF THE DAY BEFORE CHRISTMAS (DEC. 24)
+PROVIDED THAT THE WORKER WORKS IN THE MORNING, AND
+CHRISTMAS DAY, PROVIDED THAT THE WORKER WORKS OR IS
+AVAILABLE FOR WORK ON AT LEAST TWO DAYS IN THE WEEK
+IN WHICH THE HOLIDAY OCCURS.........................$ 44.65                  34.11
+----------------------------------------------------------------
+''')
+    assert rows[0].wage['fringe']['holidays'] == ["New Year's Day", "Washington's Birthday", 'Memorial Day',
+                                                  'Independence Day', 'Labor Day', 'Election Day',
+                                                  'Thanksgiving Day', 'Christmas Day']
+    assert 'VETERAN\'S DAY (OR THE DAY AFTER THANKSGIVING' in rows[0].notes
+
+
+def test_part_day_holidays_are_not_recorded():
+    # OH20260001.6 and NJ20260036.1
+    rows = parse_rows('OH', 'Allen, Carroll, Columbiana, Harrison and Jefferson', '''
+ ELEC0245-001 08/26/2024
+                                                     Rates                  Fringes
+LINE CONSTRUCTION: EQUIPMENT OPERATOR (ALLEN)   FOOTNOTE:  A. HALF DAY'S PAID
+HOLIDAY: THE LAST 4 HOURS OF THE WORKDAY PRIOR TO
+CHRISTMAS OR NEW YEAR'S DAY.........................$ 32.95                  17.08
+----------------------------------------------------------------
+
+ ELEC0246-001 10/26/2026
+                                                     Rates                  Fringes
+ELECTRICIAN (CARROLL, COLUMBIANA, HARRISON AND
+JEFFERSON COUNTIES IN OHIO; BROOKE AND HANCOCK
+COUNTIES IN WEST VIRGINIA.) FOOTNOTE:  A. 1 1/2
+PAID HOLIDAYS: THE LAST SCHEDULED WORKDAY PRIOR TO
+CHRISTMAS & 4 HOURS ON GOOD FRIDAY..................$ 49.00                  39.33
+----------------------------------------------------------------
+''') + parse_rows('NJ', 'Middlesex', '''
+ ROOF0030-027 05/01/2025
+                                                     Rates                  Fringes
+ROOFER: SLATE AND TILE (MIDDLESEX COUNTY (SOUTH AND
+WEST OF ROUTE #18))  MOPPER, AND OPERATOR OF
+FELT-LAYING MACHINE: $.50 PER HOUR ADDITIONAL.
+WORK APPLYING ROOFING MATERIAL, ON ANY NEW
+CONSTRUCTION JOB, ON THOSE DAYS ON WHICH A
+FELT-LAYING MACHINE OR SLAG-DISPENSING MACHINE IS
+USED: $.50 PER HOUR ADDITIONAL.  PAID HOLIDAY:
+THE LAST WORKING DAY BEFORE CHRISTMAS, TO BE PAID
+AT THE RATE OF FOUR HOURS PAY.......................$ 38.95                  21.85
+----------------------------------------------------------------
+''')
+    assert [row.wage['fringe'].get('holidays') for row in rows] == [None, ['Christmas Eve'], None]
+
+
+def test_alternative_holiday_lists_record_only_the_holidays_in_both():
+    # NC20260019.2: list A has Good Friday, list B doesn't, and nothing says which applies
+    rows = parse_rows('NC', 'Brunswick', '''
+ ENGI0025-002 10/01/2025
+                                                     Rates                  Fringes
+WELDER (HYDRAULIC DREDGES UNDER 20""). PREMIUMS:
+ADDITIONAL 20% FOR HAZARDOUS MATERIAL WORK
+FOOTNOTE APPLICABLE TO ABOVE CRAFTS:     A. NEW
+YEAR'S DAY, GOOD FRIDAY, MEMORIAL DAY, INDEPENDENCE
+DAY, LABOR DAY, THANKSGIVING DAY AND  CHRISTMAS
+DAY.  VACATION CONTRIBUTION OF 8% OF STRAIGHT TIME
+RATE MULTIPLIED BY THE TOTAL HOURS WORKED.       B.
+NEW YEAR'S DAY, MEMORIAL DAY, INDEPENDENCE DAY,
+LABOR DAY, THANKSGIVING DAY, CHRISTMAS DAY. PLUS
+VACATION CONTRIBUTION OF 8% OF STRAIGHT TIME PAY
+FOR ALL HOURS WORKED.   INCENTIVE PAY : (ADD TO
+HOURLY RATE)  OPERATOR (NCCCO
+LICENSE/CERTIFICATION) $1.80........................$ 9.79                  1.73
+----------------------------------------------------------------
+''')
+    assert rows[0].wage == {'rate': '9.79', 'fringe': {
+        'fixed': '1.73', 'percentage': '0.08',
+        'holidays': ["New Year's Day", 'Memorial Day', 'Independence Day', 'Labor Day', 'Thanksgiving Day',
+                     'Christmas Day']}}
+
+
+# Vacation credit
 
 
 def test_vacation_credit_without_a_heading_is_split():
@@ -310,6 +517,57 @@ THANKSGIVING DAY; AND CHRISTMAS DAY.................$ 74.17                  38.
         ('ELEVATOR MECHANIC (Over 5 years)', '0.08'),
     ]
     assert rows[0].notes.startswith('FOOTNOTE FOR ELEVATOR MECHANICS: A.VACATION:')
+
+
+def test_unconditional_vacation_contribution_is_a_fringe_percentage():
+    # CT20260006.2
+    rows = parse_rows('CT', 'Fairfield', '''
+ ENGI0025-001 10/01/2025
+                                                     Rates                  Fringes
+DREDGING: CLASS D: OILER, DECKHAND, SHOREMAN,
+RODMAN, SCOWMAN, COOK, MESSMAN, PORTER/JANITOR.
+   INCENTIVE PAY: (ADD TO HOURLY RATE)  OPERATOR
+(NCCCO LICENSE/CERTIFICATION) $1.80    FOOTNOTES APPLICABLE
+TO ABOVE CRAFTS:  A. PAID HOLIDAYS:  NEW YEAR'S
+DAY, MARTIN LUTHER KING, JR.'S BIRTHDAY, MEMORIAL
+DAY, GOOD FRIDAY, INDEPENDENCE DAY, LABOR DAY,
+VETERANS' DAY, THANKSGIVING DAY AND CHRISTMAS DAY
+B. VACATION:  EIGHT PERCENT (8%) OF THE STRAIGHT
+TIME RATE, MULTIPLIED BY THE TOTAL HOURS WORKED.....$ 30.86                  14.15
+----------------------------------------------------------------
+''')
+    assert rows[0].job['classification'] == ('DREDGING: CLASS D: OILER, DECKHAND, SHOREMAN, RODMAN, SCOWMAN, COOK, '
+                                             'MESSMAN, PORTER/JANITOR')
+    assert rows[0].wage['fringe']['percentage'] == '0.08'
+    assert len(rows[0].wage['fringe']['holidays']) == 9
+
+
+def test_three_tier_vacation_credit_is_left_in_the_notes():
+    # NY20260003.7: 4%, 6% and 8%, which the two elevator rows can't hold
+    rows = parse_rows('NY', 'Kings', '''
+ ELEV0001-002 03/17/2022
+                                                     Rates                  Fringes
+ELEVATOR MECHANIC (ELEVATOR CONSTRUCTOR)
+FOOTNOTE:    A. PAID HOLIDAYS:  NEW YEAR'S DAY,
+GOOD FRIDAY, PRESIDENT'S DAY, MEMORIAL DAY,
+INDEPENDENCE DAY, LABOR DAY, COLUMBUS DAY,
+VETERAN'S DAY, THANKSGIVING DAY, FRIDAY AFTER
+THANKSGIVING, AND CHRISTMAS DAY.  B. PAID VACATION:
+AN EMPLOYEE WHO HAS WORKED LESS THAN 5 YEARS SHALL
+RECIEVE VACATION PAY CREDIT ON THE BASIS OF 4% OF
+HIS HOURLY RATE FOR ALL HOURS WORKED; AN EMPLOYEE
+WHO HAS WORKED 5 TO 15 YEARS SHALL RECEIVE VACATION
+PAY CREDIT ON THE BASIS OF 6% OF HIS HOURLY RATE
+FOR ALL HOURS WORKED; AN EMPLOYEE WHO HAS WORKED 15
+OR MORE YEARS SHALL RECEIVE VACATION PAY CREDIT ON
+THE BASIS OF 8% OF HIS HOURLY RATE FOR ALL HOURS
+WORKED..............................................$ 75.14                  47.45
+----------------------------------------------------------------
+''')
+    assert len(rows) == 1
+    assert rows[0].job['classification'] == 'ELEVATOR MECHANIC (ELEVATOR CONSTRUCTOR)'
+    assert 'percentage' not in rows[0].wage['fringe']
+    assert 'ON THE BASIS OF 4%' in rows[0].notes
 
 
 # Rate lines

@@ -150,11 +150,17 @@ Five more scripts support bulk work and exploration:
     vacation, premium pay or zone pay heading on (`FOOTNOTE A -`, `A. PAID HOLIDAYS:`,
     `HOLIDAY PAY:`, `ZONE PAY:` and the like), together with the list letter in front
     of it. The paid holidays it names go to `wage.fringe.holidays`, allowing for common
-    misspellings such as `VETERN'S DAY`. Premium schedules without a heading stay in the
-    classification.
+    misspellings such as `VETERN'S DAY`. The list never overstates what is certainly
+    paid: part days (`THE AFTERNOON OF THE DAY BEFORE CHRISTMAS`) and holidays offered as a
+    choice (`VETERAN'S DAY (OR THE DAY AFTER THANKSGIVING ...)`) are left out, and where a
+    footnote gives two alternative lists only the holidays in both are kept. Premium
+    schedules without a heading stay in the classification.
   - A footnote giving a 6%/8% vacation credit split at 5 years of service produces two
     records, as it does for the legacy elevator mechanics, labelled with the footnote's
-    own wording (`6 months to 5 years`, `Less than 5 years`).
+    own wording (`6 months to 5 years`, `Less than 5 years`). A credit with a third tier
+    (4%/6%/8%) stays in `notes`. A single vacation contribution on every hour worked
+    (`VACATION: EIGHT PERCENT (8%) OF THE STRAIGHT TIME RATE`) goes to
+    `wage.fringe.percentage`.
   - Counties (or Louisiana parishes) named in the classification limit the records to
     those counties, as do `EXCLUDING ... COUNTY`, `REMAINING COUNTIES` and `ALL AREAS OF
     THE STATE NOT LISTED`. Misspelled county names are matched when they sit in a list
