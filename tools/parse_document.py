@@ -59,7 +59,8 @@ def get_publication_date(document):
 def get_counties(state, document):
     if is_flat_layout(document):
         match = re.search(r'^Count(?:y|ies): .*Count(?:y|ies) of\s*\n(.+?)\n\s*\n', document, re.MULTILINE | re.DOTALL)
-        return split_text_list(collapse_whitespace(match[1])) if match else []
+        # An asterisk marks an independent city listed among the counties
+        return split_text_list(collapse_whitespace(match[1].replace('*', ''))) if match else []
     match = re.search(r'Count(?:y|ies): (.+) Count(?:y|ies) in', collapse_whitespace(document))
     if not match:
         return []
@@ -114,7 +115,7 @@ ELEVATOR_HOLIDAYS = [
 ]
 
 HOLIDAY_PATTERNS = {
-    'New Year\'s Day': r'NEW YEAR\'?S\'? DAY',
+    'New Year\'s Day': r'NEW YEAR[S\']* DAY',
     'Martin Luther King Jr. Day': r'MARTIN LUTHER KING|M\. ?L\. ?KING|MLK',
     'Lincoln\'s Birthday': r'LINCOLN\'?S BIRTHDAY',
     'Washington\'s Birthday': r'PRESIDENT\'?S\'? DAY|WASHINGTON\'?S BIRTHDAY',
@@ -136,7 +137,7 @@ HOLIDAY_PATTERNS = {
 ANY_HOLIDAY = '(?:' + '|'.join(HOLIDAY_PATTERNS.values()) + ')'
 LIST_ITEM_MARKER = r'(?<![A-Z.])[A-Z]\.(?![A-Z]\.)\s*'
 
-HOLIDAYS_HEADING = r'(?:PAID )?(?<![A-Z])HOLIDAYS?\s*(?::|-(?= ))'
+HOLIDAYS_HEADING = r'(?:PAID )?(?<![A-Z])HOLIDAYS?\s*(?:\([^()]*\)\s*)?(?::|-(?= ))'
 HOLIDAY_ITEM = LIST_ITEM_MARKER + '(?=' + ANY_HOLIDAY + ')'
 
 # Text from the first of these markers to the end of a flat-layout row is footnote text rather than classification
