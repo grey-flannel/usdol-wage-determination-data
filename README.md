@@ -340,14 +340,16 @@ Four more scripts support bulk work and exploration:
     construction type of the document.
   - A fringe is a `+` list of amounts and percentages of the rate, in either order and
     with or without a dollar sign (`9.75+13.25%`, `21.25%+$8.50`, `.80+8 1/2%`). Amounts
-    are added up, as are percentages. A weekly fringe (`838.45/WK`) fails the document,
-    since the record can't hold it. Fringes mistyped in the source (`30..93`, `1148`) are
-    corrected from a table, each with the evidence for its one reading.
+    are added up, as are percentages. A weekly fringe (`838.45/WK`) goes to
+    `wage.fringe.periodic`. Rates and fringes mistyped in the source (`30..93`, `1148`)
+    are corrected from a table shared with the flat layout (see Data Issues).
   - A fringe that refers to a footnote (`32.23+A`, `13.40+a`, or just `A`) carries the
     block's text below its rates in `notes`, with the paid holidays and any vacation
-    contribution on every hour worked read from it as for the flat layout. Footnotes that
-    add money the record can't hold, like `A: $36.40 PER DAY & 450.00 PER WEEK`, stay in
-    the notes.
+    contribution on every hour worked read from it as for the flat layout. Amounts it pays
+    by the day, week or month (`A: $36.40 PER DAY & 450.00 PER WEEK`) go to
+    `wage.fringe.periodic`, but only under a letter the fringe names. A footnote that adds
+    money to every hour, like Nevada's savings account, applies to every row of its block
+    even without a letter.
   - The footnotes in the published decisions (elevator vacation splits and holidays,
     zone pay, Virginia and Missouri holidays) are hard-coded by state in
     `parse_document.py`. Those rows keep that reading of the holidays and vacation split,
@@ -376,6 +378,16 @@ Four more scripts support bulk work and exploration:
     hour, is added to `wage.fringe.fixed`, and the footnote stays in `notes`. Amounts added
     to the rate for some kinds of work (`$2.00 ADDED TO BASE RATE FOR ALL HAZARDOUS WASTE
     WORK`) stay in `notes` only.
+  - A footnote amount paid by the day, week or month with no condition (`A. $456.70 PER
+    WEEK, PLUS $67.10 PER DAY`, `PENSION: $182.20 PER WEEK`) goes to
+    `wage.fringe.periodic`, and the footnote stays in `notes`. The amount has to open a
+    footnote item or follow another such amount. Pay for some work or some days (`SEWER
+    CLEANERS SHALL RECEIVE $4.00 PER DAY`, `$30.00/PER DAY` zone pay, `NOT TO EXCEED
+    $14.00 PER DAY`) stays in `notes` only.
+  - Rates the block says are per day (`AMOUNTS IN "RATES' COLUMN ARE PER DAY`, California's
+    divers) get `wage.unit` `day`, in either layout. Massachusetts' `GROUP 8 AND GROUP 9
+    ARE PER DAY WAGES`, over rates that look hourly, and Washington's sandhog rate per
+    shift are left as they are.
   - Counties (or Louisiana parishes) named in the classification limit the records to
     those counties, as do `EXCLUDING ... COUNTY`, `REMAINING COUNTIES` and `ALL AREAS OF
     THE STATE NOT LISTED`. Misspelled county names, including swapped letters (`TOULMNE`)
@@ -412,6 +424,23 @@ Four more scripts support bulk work and exploration:
     not Richmond County, 51159). A county list
     with something that can't be a county name, or the same county twice, fails the
     document.
+- In either layout, a parenthetical right after a county in a row's scope
+  (`AMADOR (SOUTH OF SAN JOAQUIN RIVER)`, `ORANGE (Excluding the town of Tuxedo)`) goes to
+  that county's `location.area`, as written. A county named twice with different
+  details, or once with and once without, gets no area, and nor does a detail cut off at
+  the end of the row, `(CITY AND COUNTY)` or one that says what the county includes.
+- The header's limits on the whole decision (`Navajo Indian Reservation Only`, `Excludes
+  elevated storage tanks`, `Heavy Construction (Does not include work on or pertaining to
+  the Mississippi or Missouri Rivers ...)`) go to `restrictions`, as written, with
+  paragraphs joined by `; `. Lines that only name construction types or give their
+  standard definitions, notes like the independent city key, additions like `including
+  the independent city of Alexandria*`, and the exclusions already applied as scope are
+  left out. Older documents' header ends at their first `Note:`.
+- The Executive Order minimum wages a document's notice states (`Executive Order 13658
+  ... at least $13.65 per hour ... from May 11, 2026, through December 31, 2026`, and the
+  boxed tables of 2022 to 2025) go on every record of the document as `minimum_wages`,
+  with the order, rate and dates. A year (`in 2025`) runs from January 1 to December 31.
+  Documents without a notice, as in the territories, have none.
 - Decision numbers start with SAM.gov's state code, which is the USPS code except for
   the Northern Mariana Islands (`CM`, written as `MP` in the records).
   - The classification keeps its scope text, so a rate that covers only some towns in a
@@ -430,8 +459,29 @@ Four more scripts support bulk work and exploration:
   `refresh.py` gives such a modification the header counties of the decision's latest
   flat-layout modification that parsed, or failing that the SAM.gov index's counties for
   the decision. `create-wage-determinations.py` doesn't, so it still skips them.
-- The record holds a fringe percentage to three places, so a legacy `59.25%` is written
-  as 0.593.
+- A fringe percentage keeps three places, or four when the source gives that many, so
+  a legacy `9.25%` is written as 0.0925.
+- Paid holidays recorded include Inauguration Day (`INAUGURAL DAY`), Patriots' Day,
+  Victory Day (`V-J DAY`), a floating day, personal days and the employee's birthday.
+  The model holds a set of holidays, so `2 PERSONAL DAYS` is one Personal Day, with the
+  count in `notes`, and personal holidays earned over the year aren't recorded.
+- Rates and fringes mistyped in the source are corrected from `SOURCE_CORRECTIONS` in
+  `tools/parse_document.py`, in either layout. Each corrected record's `notes` end with
+  `Corrected source typo: fringe written '1315' read as '13.15'.` (or `rate`), and the
+  manifest entry of each document lists its corrections under `corrections`. Where
+  nothing else in the data set backs the reading, the table says unconfirmed.
+
+  | Documents | Rate identifier | Classification | Source | Corrected | Evidence |
+  | --- | --- | --- | --- | --- | --- |
+  | ID20260006.0 | SUID1989-001 | Plumber | `l.70` | 1.70 | Unconfirmed: a letter l for the digit 1; the flat ID20260006.1 prints 0.00 |
+  | IN20260003.0 to .3 | BRIN0005-001 | Terrazzo finisher | `1315`, flat `1,315.00` | 13.15 | BRIN0003-001, BRIN0011-001 and BRIN0019-001 pay terrazzo finishers 13.15 at the same \$23.38 rate |
+  | IN20260001.0 to .2 | PLUM0172-006 | Steamfitter | `23.23.03` | 23.03 | PLUM0172-001 and -002 pay 23.03 at the same \$44.93 rate; the flat IN20260001.3 prints 0.00 |
+  | MI20260078.0, .1, MI20260080.0, .1 | ASBE0075-002 | Insulator | `30..93` | 30.93 | Unconfirmed: a doubled decimal point; the flat modifications print 0.00 |
+  | MT20260068.1 | ENGI0400-008 | Power equipment operator group 1 | rate `2,347.00` | 23.47 | Modifications 0, 2 and 3 give 23.47 |
+  | MT20260025.0 and ten other MT documents | ELEC0233-011, -014, -016 | Alarms and computers | `11.36+625%` | 11.36+6.25% | ELEC0233-010 gives `6.25%+11.36` at the same \$23.90 rate |
+  | NJ20260020.0, NJ20260024.0, .1 | ELEC0102-017, -018 | Electrician, homes and small apartments | `40.5` | 40.5% | ELEC0102-016 gives 40.5% at the same rate, and the flat modifications 5.52, 40.5% of \$13.63 |
+  | TX20260216.0 | PLUM0142-004 | Plumber | `1148` | 11.48 | Modification 1 and PLUM0142-002, -003 and -005 to -007 give 11.48 |
+
 - Flat-layout documents drop the dollar amount of a legacy `21.25%+$8.50` fringe, and
   print 0.00 for a legacy fringe SAM.gov couldn't read (`30..93`, `l.70`,
   `838.45/WK`), so the legacy modification is the better source for those rates.
