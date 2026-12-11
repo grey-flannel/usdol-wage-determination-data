@@ -449,9 +449,32 @@ def get_item_holidays(item):
                                 item))
 
 
-def get_holidays(notes):
-    """Read the paid holidays named in a footnote, or None if it doesn't list any."""
+def get_lettered_holiday_lists(notes):
+    """The full holiday lists of a footnote's lettered items, as {letter: holidays}."""
+    markers = list(re.finditer(r'(?<![A-Z.])([A-Z])\.(?![A-Z]\.)', notes))
+    lists = {}
+    for marker, following in zip(markers, markers[1:] + [None]):
+        holidays = get_item_holidays(correct_holiday_spelling(notes[marker.end():following.start() if following
+                                                                    else len(notes)]))
+        if len(holidays) >= 3:
+            lists.setdefault(marker[1].lower(), set()).update(holidays)
+    return lists
+
+
+def get_holidays(notes, letters=None):
+    """Read the paid holidays named in a footnote, or None if it doesn't list any.
+
+    letters are the footnote letters a legacy fringe refers to, in lower case. When the footnote gives holiday lists
+    under several letters, as SC's 'a.' with Good Friday and 'b.' without, the fringe's letters say which apply:
+    '+a+b' has both, so the holidays of either. Without letters the lists are alternatives (see below).
+    """
     notes = notes.upper()
+    if letters:
+        lists = get_lettered_holiday_lists(notes)
+        named = [holidays for letter, holidays in lists.items() if letter in letters]
+        if len(lists) >= 2 and named:
+            holidays = set().union(*named)
+            return [h for h in HOLIDAY_PATTERNS if h in holidays]
     match = re.search(HOLIDAYS_MARKER, notes)
     if not match:
         return None

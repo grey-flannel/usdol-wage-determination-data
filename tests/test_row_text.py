@@ -4,7 +4,7 @@ Each rate block is copied from the source document named in the test, under a he
 '''
 
 
-from parse_document import get_job_wages
+from parse_document import get_holidays, get_job_wages
 
 
 def flat_document(state, counties, block):
@@ -632,6 +632,26 @@ LICENSE/CERTIFICATION) $1.80........................$ 9.79                  1.73
         'fixed': '1.73', 'percentage': '0.08',
         'holidays': ["New Year's Day", 'Memorial Day', 'Independence Day', 'Labor Day', 'Thanksgiving Day',
                      'Christmas Day']}}
+
+
+def test_lettered_holiday_lists_named_by_a_legacy_fringe_both_apply():
+    # SC20260004.1 marks the dredges over 20" '14.66+a+b' and those under '1.73+b', so a row naming both letters
+    # gets Good Friday from list a and a row naming b alone doesn't
+    footnote = '''FOOTNOTE APPLICABLE TO ABOVE CRAFTS:
+
+  a. New Year's Day, Good Friday, Memorial Day, Independence
+  Day, Labor Day, Thanksgiving Day and  Christmas Day.
+  Vacation Contribution of 8% of straight time rate
+  multiplied by the total hours worked.
+
+  b. New Year's Day, Memorial Day, Independence Day, Labor Day,
+  Thanksgiving Day, Christmas Day. Plus Vacation contribution
+  of 8% of straight time pay for all hours worked.'''
+    footnote = ' '.join(footnote.split())
+    both = ["New Year's Day", 'Memorial Day', 'Independence Day', 'Labor Day', 'Thanksgiving Day', 'Christmas Day']
+    assert get_holidays(footnote, {'a', 'b'}) == both[:1] + ['Good Friday'] + both[1:]
+    assert get_holidays(footnote, {'b'}) == both
+    assert get_holidays(footnote) == both
 
 
 # Vacation credit
