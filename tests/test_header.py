@@ -1,4 +1,5 @@
-'''Fields read from a document's header and notices rather than its rate rows: Executive Order minimum wages.
+'''Fields read from a document's header and notices rather than its rate rows: Executive Order minimum wages and the
+header's restrictions.
 
 Excerpts are copied from the source document named in each test; the published fixtures under tests/documents are
 read whole.
@@ -6,7 +7,7 @@ read whole.
 
 from pathlib import Path
 
-from parse_document import get_minimum_wages
+from parse_document import get_counties, get_minimum_wages, get_restrictions
 
 
 documents_path = Path(__file__).parent / 'documents'
@@ -77,3 +78,164 @@ def test_calendar_year_notice():
 def test_document_without_a_notice_has_no_minimum_wage():
     # The territories' documents (PR, VI, GU, AS and CM) carry no Executive Order notice
     assert get_minimum_wages((Path(__file__).parent / 'scope' / 'VI20260001.1.txt').read_text()) is None
+
+
+# Restrictions
+
+
+def restrictions(document):
+    return get_restrictions(document, get_counties(document[26:28], document))
+
+
+def test_flat_header_line_limiting_the_decision():
+    # AZ20260005.1
+    assert restrictions('''"General Decision Number: AZ20260005 05/18/2026
+
+
+State: Arizona
+
+
+Construction Types: Residential
+
+
+Counties: Arizona Counties of 
+Apache, Coconino and Navajo
+
+
+
+
+Navajo Indian Reservation Only
+
+
+Modification Number     Publication Date
+''') == 'Navajo Indian Reservation Only'
+
+
+def test_legacy_paragraph_with_a_limit_is_kept_whole():
+    # AZ20260005.0, where the limit and the residential definition share a paragraph
+    assert restrictions('''"General Decision Number: AZ20260005 01/02/2026
+
+Superseded General Decision Number: AZ20250005
+
+State: Arizona
+
+Construction Type: Residential
+
+Counties: Apache, Coconino and Navajo Counties in Arizona.
+
+
+NAVAJO INDIAN RESERVATION ONLY  RESIDENTIAL CONSTRUCTION
+PROJECTS (consisting of single family homes and apartments up
+to and including four stories)
+
+
+Modification Number     Publication Date
+''') == ('NAVAJO INDIAN RESERVATION ONLY RESIDENTIAL CONSTRUCTION PROJECTS (consisting of single family homes and '
+             'apartments up to and including four stories)')
+
+
+def test_limit_on_one_construction_type_is_kept_whole():
+    # IA20260028.4: each construction type's line is its own paragraph, the first wrapped inside its parenthesis
+    assert restrictions('''"General Decision Number: IA20260028 06/25/2026
+
+
+State: Iowa
+
+
+Construction Types: Heavy and Highway
+
+
+Counties: Iowa Counties of 
+Woodbury, Worth and Wright
+
+
+
+
+Heavy Construction (Does not include work on or pertaining to the Mississippi 
+or Missouri Rivers or on Water and Sewage Treatment Plants)
+
+Highway Construction (does not include building structures in rest areas)
+
+
+Modification Number     Publication Date
+''') == ('Heavy Construction (Does not include work on or pertaining to the Mississippi or Missouri Rivers or on Water '
+             'and Sewage Treatment Plants); Highway Construction (does not include building structures in rest areas)')
+
+
+def test_exclusion_already_applied_to_the_records_is_not_repeated():
+    # NY20260002.2's 'Excludes Building Construction in COLUMBIA, FULTON, GREENE & MONTGOMERY Counties' takes those
+    # counties' building records out, so it isn't a restriction too
+    assert restrictions((documents_path / 'NY20260002.2.txt').read_text()) is None
+
+
+def test_notes_and_additions_are_not_restrictions():
+    # VA20260025.1: the independent city key and the 29 CFR 1.6(c)(1) notice
+    assert restrictions('''"General Decision Number: VA20260025 05/18/2026
+
+
+State: Virginia
+
+
+Construction Types: Heavy
+
+
+Counties: Virginia Counties of 
+Bland, Carroll, Dickenson, Grayson, 
+Henry, Lee, Russell, Wise, Wythe, 
+Martinsville*, Norton* and Galax*
+
+
+
+
+* Designates Independent City
+
+Non-collectively bargained prevailing wage and fringe benefits rates within 
+this general wage determination were revised pursuant to 29 CFR 1.6(c)(1) 
+on 12/13/2024.
+
+
+Modification Number     Publication Date
+''') is None
+    # KS20260016.0: what the heavy construction includes
+    assert restrictions('''"General Decision Number: KS20260016 01/02/2026
+
+
+State: Kansas
+
+Construction Type: Heavy
+
+County: Ellis County in Kansas.
+
+HEAVY CONSTRUCTION PROJECTS (including sewer/water
+construction).
+
+
+Modification Number     Publication Date
+''') is None
+
+
+def test_standard_highway_definition_is_not_a_restriction():
+    # AL20260122.0: the flat layout drops this definition, which every legacy highway decision in the South carries
+    assert restrictions('''"General Decision Number: AL20260122 01/02/2026
+
+
+State: Alabama
+
+Construction Type: Highway
+
+County: Barbour County in Alabama.
+
+HIGHWAY CONSTRUCTION PROJECTS (excluding tunnels, building
+structures in rest area projects & railroad construction;
+bascule, suspension & spandrel arch bridges designed for
+commercial navigation, bridges involving marine construction;
+and other major bridges).
+
+
+Modification Number     Publication Date
+''') is None
+
+
+def test_older_documents_end_the_header_at_the_minimum_wage_note():
+    # AZ20240039.7 puts the Executive Order notes above the modification table
+    assert restrictions((documents_path / 'AZ20240039.7.txt').read_text()) is None

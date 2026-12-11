@@ -8,7 +8,8 @@ from usdol_wage_determination_model import WageDetermination
 
 from dataset import get_county_fips
 from parse_document import get_construction_types, get_excluded_scopes, get_header_counties, get_independent_cities
-from parse_document import get_job_wages, get_minimum_wages, get_publication_date, name_independent_cities
+from parse_document import get_job_wages, get_minimum_wages, get_publication_date, get_restrictions
+from parse_document import name_independent_cities
 
 
 # Decision number prefixes that aren't the USPS code of their state or territory
@@ -45,6 +46,7 @@ def create_wage_determinations(decision_number, modification_number, active, doc
     excluded_scopes = get_excluded_scopes(document, counties)
     job_wages = get_job_wages(state, document, counties)
     minimum_wages = get_minimum_wages(document)
+    restrictions = get_restrictions(document, counties)
     effective = {'start_date': publication_date}
     if end_date is not None:
         effective['end_date'] = end_date
@@ -55,6 +57,8 @@ def create_wage_determinations(decision_number, modification_number, active, doc
         'effective': effective,
         'active': active,
     }
+    if restrictions is not None:
+        common['restrictions'] = restrictions
     wage_determinations = []
     for construction_type, county, job_wage in itertools.product(construction_types, counties, job_wages):
         if not covers_scope(job_wage, construction_type, county, excluded_scopes):

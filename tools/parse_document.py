@@ -186,6 +186,82 @@ def get_legacy_header_exclusions(header, counties):
     return excluded_scopes
 
 
+# Header notes that aren't limits on the decision: SAM.gov's independent city key, the 29 CFR 1.6(c)(1) revision
+# notice and Minnesota's pointer to its classification rules
+HEADER_BOILERPLATE = (
+    r'\* ?Designates Independent City',
+    r'\* ?Independent Ci\w+(?: of .*?)?(?= (?:building|residential|heavy|highway)\b|$)',
+    r'Non-collectively bargained prevailing wage and fringe benefits rates within this general wage determination were '
+    r'revised pursuant to 29 CFR 1\.6\(c\)\(1\) on [0-9/]+\.',
+    r'Please refer to Minnesota Rules .*? to the Branch of Construction Wage Determinations\.',
+)
+# The standard definitions of residential, building and highway construction, which the construction type already
+# carries: '(consisting of single family homes and apartments up to and including 4 stories)', '(excluding tunnels,
+# building structures in rest area projects & railroad construction; ... and other major bridges)'
+STANDARD_DEFINITION = (r'\(?\s*(?:[a-z]+ )*?(?:single[- ]family homes|consisting of|consists of)'
+                       r'[^()]*?(?:4|four) st[a-z]*\s*\.?\)?'
+                       r'|\(excluding tunnels, building structures in rest area[^()]*? major bridges\)')
+LIMIT_WORD = r'\b(?:only|exclud\w*|except\w*|not|limited)\b'
+# What a line that adds to a decision rather than limiting it says: 'including the independent city of Alexandria*',
+# '(Including Sewer and Water Lines)'
+INCLUSION = r'\(?\b(?:also )?includ\w*\b(?:(?!' + LIMIT_WORD + r')[^()])*\)?'
+# Words of a line that only names construction types, as 'HEAVY AND HIGHWAY CONSTRUCTION PROJECTS', with the
+# misspellings the headers have ('RESIDENTAL', 'CONDTRUCTION', 'PROJEECTS')
+CONSTRUCTION_TYPE_WORDS = (r'\b(?:build\w*|re+side?n\w*|heavy|highway|marine|con\w*ru\w*|proj\w*|and|statewide|'
+                           r'count(?:y|ies))\b')
+
+
+def read_header_notes(document):
+    """The header's paragraphs between the county list and the modification table, each collapsed onto one line.
+    A flat-layout block whose lines each name a construction type, as California's 'Building Construction Projects',
+    'Heavy Construction Projects (excludes water well drilling)', is a paragraph per line; a line continuing an open
+    parenthesis or starting in lower case belongs to the line before."""
+    # Notes, as on the Executive Order minimum wages, end the header in documents that put them above the table
+    header = re.split(r'^\s*Note:', document.split('Modification Number')[0], flags=re.MULTILINE)[0]
+    match = re.search(r'^Count(?:y|ies):.*?\n[ \t]*\n(.*)', header, re.MULTILINE | re.DOTALL)
+    if not match:
+        return []
+    paragraphs = []
+    for block in re.split(r'\n[ \t]*\n', match[1]):
+        lines = []
+        for line in (line.strip() for line in block.splitlines()):
+            if lines and line and (lines[-1].count('(') > lines[-1].count(')') or line[0].islower()):
+                lines[-1] += ' ' + line
+            elif line:
+                lines.append(line)
+        if is_flat_layout(document) and len(lines) > 1 and all(
+                re.match(r'(?:building|residential|heavy|highway|dredging)\b', line, re.IGNORECASE) for line in lines):
+            paragraphs.extend(lines)
+        elif lines:
+            paragraphs.append(' '.join(lines))
+    return [collapse_whitespace(paragraph) for paragraph in paragraphs]
+
+
+def get_restrictions(document, counties):
+    """The header's limits on the whole decision, as written: 'Navajo Indian Reservation Only', 'Excludes elevated
+    storage tanks', 'Heavy Construction (Does not include work on or pertaining to the Mississippi or Missouri Rivers
+    ...)'. Paragraphs are joined with '; '. None if nothing is left.
+
+    Left out are the exclusions get_excluded_scopes applies, notes that limit nothing, and paragraphs with nothing
+    besides construction type names, the standard residential and building definitions, additions like 'including
+    the independent city of Alexandria*', and the names of the state and the header's counties."""
+    state = re.search(r'^State: (.+?)\s*$', document, re.MULTILINE)
+    names = [re.escape(name) for name in [*counties, *([state[1]] if state else [])]]
+    restrictions = []
+    for paragraph in read_header_notes(document):
+        for pattern in (*HEADER_EXCLUSION_PATTERNS, *HEADER_BOILERPLATE):
+            paragraph = re.sub(pattern, '', paragraph, flags=re.IGNORECASE | re.MULTILINE)
+        for pattern, _ in LEGACY_HEADER_SCOPE_PATTERNS:
+            paragraph = re.sub(pattern + '(?: ONLY)?', '', paragraph, flags=re.IGNORECASE)
+        paragraph = collapse_whitespace(paragraph).strip(' ;,')
+        rest = paragraph
+        for pattern in (STANDARD_DEFINITION, INCLUSION, CONSTRUCTION_TYPE_WORDS, *names):
+            rest = re.sub(pattern, ' ', rest, flags=re.IGNORECASE)
+        if re.search(r'[a-z]', rest, re.IGNORECASE):
+            restrictions.append(paragraph)
+    return '; '.join(restrictions) or None
+
+
 # Executive Order minimum wage notices. The current form: 'If a contract is subject to Executive Order 13658, the
 # contractor must pay all covered workers at least $13.65 per hour (or the applicable wage rate listed on this wage
 # determination, if it is higher) for all hours spent performing on the contract from May 11, 2026, through December
