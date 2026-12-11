@@ -75,7 +75,7 @@
       "type": "object"
     },
     "Fringe": {
-      "description": "Fringe benefits: a fixed hourly amount, a percentage of the base rate, or both, plus paid holidays.",
+      "description": "Fringe benefits: a fixed hourly amount, a percentage of the base rate, periodic amounts, plus paid holidays.",
       "properties": {
         "fixed": {
           "anyOf": [
@@ -99,13 +99,23 @@
               "type": "number"
             },
             {
-              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,1}|(?=[\\d.]{1,5}0*$)\\d{0,1}\\.\\d{0,3}0*$)",
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,1}|(?=[\\d.]{1,6}0*$)\\d{0,1}\\.\\d{0,4}0*$)",
               "type": "string"
             }
           ],
           "default": null,
-          "description": "Fringe benefits as a fraction of the base rate, e.g. 0.123",
+          "description": "Fringe benefits as a fraction of the base rate, e.g. 0.5925 for 59.25%",
           "title": "Percentage"
+        },
+        "periodic": {
+          "default": null,
+          "description": "Amounts paid per day, week or month in addition to the hourly fringe, in source order",
+          "items": {
+            "$ref": "#/$defs/PeriodicAmount"
+          },
+          "minItems": 1,
+          "title": "Periodic",
+          "type": "array"
         },
         "holidays": {
           "default": null,
@@ -126,12 +136,15 @@
       "enum": [
         "New Year's Day",
         "Martin Luther King Jr. Day",
+        "Inauguration Day",
         "Lincoln's Birthday",
         "Washington's Birthday",
         "Good Friday",
+        "Patriots' Day",
         "Memorial Day",
         "Juneteenth National Independence Day",
         "Independence Day",
+        "Victory Day",
         "Labor Day",
         "Columbus Day",
         "Election Day",
@@ -140,7 +153,10 @@
         "Day After Thanksgiving",
         "Christmas Eve",
         "Christmas Day",
-        "New Year's Eve"
+        "New Year's Eve",
+        "Floating Holiday",
+        "Personal Day",
+        "Employee's Birthday"
       ],
       "title": "Holiday",
       "type": "string"
@@ -167,7 +183,7 @@
       "type": "object"
     },
     "Location": {
-      "description": "Place a wage determination applies to: a state and county, optionally narrowed to a zone.",
+      "description": "Place a wage determination applies to: a state and county, optionally narrowed to an area or a zone.",
       "properties": {
         "state": {
           "description": "Two-letter USPS code of a US state, DC or territory",
@@ -175,8 +191,22 @@
           "type": "string"
         },
         "county": {
-          "description": "County name",
+          "description": "County name, or the equivalent: parish, borough, census area, independent city",
           "title": "County",
+          "type": "string"
+        },
+        "county_fips": {
+          "default": null,
+          "description": "Five-digit FIPS code of the county or equivalent: two-digit state code, three-digit county code",
+          "pattern": "^[0-9]{5}$",
+          "title": "County Fips",
+          "type": "string"
+        },
+        "area": {
+          "default": null,
+          "description": "Part of the county the rate is limited to, as the document words it, e.g. north of the 63rd parallel, City of Hartford, within 25 miles of Los Angeles",
+          "minLength": 1,
+          "title": "Area",
           "type": "string"
         },
         "zone": {
@@ -192,8 +222,122 @@
       "title": "Location",
       "type": "object"
     },
+    "MinimumWage": {
+      "description": "Hourly minimum wage that a wage determination states under an order or law, for a period of dates.",
+      "properties": {
+        "order": {
+          "description": "Order or law that sets the minimum, as the document names it, e.g. Executive Order 13658",
+          "minLength": 1,
+          "title": "Order",
+          "type": "string"
+        },
+        "rate": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,3}|(?=[\\d.]{1,7}0*$)\\d{0,3}\\.\\d{0,3}0*$)",
+              "type": "string"
+            }
+          ],
+          "description": "Minimum hourly rate",
+          "title": "Rate"
+        },
+        "effective": {
+          "$ref": "#/$defs/DateRange",
+          "description": "Dates the minimum rate applies"
+        }
+      },
+      "required": [
+        "order",
+        "rate",
+        "effective"
+      ],
+      "title": "MinimumWage",
+      "type": "object"
+    },
+    "PeriodicAmount": {
+      "description": "Fringe amount paid once per day, week or month rather than per hour worked.",
+      "properties": {
+        "amount": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,5}|(?=[\\d.]{1,10}0*$)\\d{0,5}\\.\\d{0,4}0*$)",
+              "type": "string"
+            }
+          ],
+          "description": "Amount in currency per period",
+          "title": "Amount"
+        },
+        "period": {
+          "description": "Period the amount is paid for; hourly amounts belong in Fringe.fixed",
+          "enum": [
+            "day",
+            "week",
+            "month"
+          ],
+          "title": "Period",
+          "type": "string"
+        }
+      },
+      "required": [
+        "amount",
+        "period"
+      ],
+      "title": "PeriodicAmount",
+      "type": "object"
+    },
+    "Provenance": {
+      "description": "Where a record came from: the source document and the software that produced the record.",
+      "properties": {
+        "source_sha256": {
+          "description": "SHA-256 digest of the source document text, as 64 lowercase hex digits",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Sha256",
+          "type": "string"
+        },
+        "source_url": {
+          "default": null,
+          "description": "URL the source document was retrieved from, if it was retrieved from one",
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "title": "Source Url",
+          "type": "string"
+        },
+        "parser_version": {
+          "default": null,
+          "description": "Name or version of the parser that produced the record",
+          "minLength": 1,
+          "title": "Parser Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_sha256"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Verification": {
+      "description": "How far a record has been checked against its source, from least to most.\n\nLevels compare in declaration order, not alphabetically, so `level >= Verification.sample_audited` works.",
+      "enum": [
+        "parsed",
+        "validated",
+        "sample_audited",
+        "hand_checked"
+      ],
+      "title": "Verification",
+      "type": "string"
+    },
     "Wage": {
-      "description": "Hourly base wage rate and its fringe benefits.",
+      "description": "Base wage rate and its fringe benefits.",
       "properties": {
         "currency": {
           "default": "USD",
@@ -386,8 +530,18 @@
               "type": "string"
             }
           ],
-          "description": "Hourly base rate",
+          "description": "Base rate per unit",
           "title": "Rate"
+        },
+        "unit": {
+          "default": "hour",
+          "description": "Period the base rate is quoted for: hour, or day for rates quoted per day; omitted from serialized output when hour",
+          "enum": [
+            "hour",
+            "day"
+          ],
+          "title": "Unit",
+          "type": "string"
         },
         "fringe": {
           "$ref": "#/$defs/Fringe",
@@ -469,6 +623,13 @@
   },
   "description": "One modification of a USDOL Davis-Bacon wage determination, with the wage for one job in one location.",
   "properties": {
+    "id": {
+      "default": null,
+      "description": "Stable identifier of the record; its scheme is set by the publisher",
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
     "decision_number": {
       "description": "Wage determination number: state, year and sequence, e.g. CA20250001",
       "pattern": "^[A-Z]{2}[0-9]{8}$",
@@ -504,9 +665,16 @@
       "$ref": "#/$defs/Location",
       "description": "Where the wage determination applies"
     },
+    "restrictions": {
+      "default": null,
+      "description": "Limit the document places on the whole wage determination, as it words it, e.g. Navajo Indian Reservation Only",
+      "minLength": 1,
+      "title": "Restrictions",
+      "type": "string"
+    },
     "rate_identifier": {
-      "description": "Source of the rate: union-negotiated like LABO0324-012 (craft, local number, rate sequence), survey like SUCA2025-100, union average like UAVG-NY-0001, or empty when the source lists no identifier",
-      "pattern": "^([A-Z]{4}[0-9]{4}-[0-9]{3}|UAVG-[A-Z]{2}-[0-9]{4})?$",
+      "description": "Source of the rate, as the document lists it with any hyphens restored: union-negotiated like LABO0324-012 (craft, local number, rate sequence); survey like SUCA2025-100 or state-adopted like SANV2025-001 (prefix, state, year, sequence), sometimes without the sequence, like SUWY2004; union average like UAVG-NY-0001 (state, sequence); survey from a union average like SUUAVG-AZ-0006 (written SUUAVGAZ0006 in the source); or empty when the source lists no identifier",
+      "pattern": "^([A-Z]{4}[0-9]{4}-[0-9]{3}|S[AU][A-Z]{2}[0-9]{4}|(SU)?UAVG-[A-Z]{2}-[0-9]{4})?$",
       "title": "Rate Identifier",
       "type": "string"
     },
@@ -525,11 +693,31 @@
       "default": null,
       "description": "Base rate and fringe benefits"
     },
+    "minimum_wages": {
+      "default": null,
+      "description": "Minimum wages the document states for covered contracts, in document order; the published rate is left as listed even when it is lower",
+      "items": {
+        "$ref": "#/$defs/MinimumWage"
+      },
+      "minItems": 1,
+      "title": "Minimum Wages",
+      "type": "array"
+    },
     "notes": {
       "default": null,
-      "description": "Free-text notes from the wage determination",
+      "description": "Free text from the wage determination that the structured fields do not hold: footnotes, conditional premiums, alternatives and anything else",
       "title": "Notes",
       "type": "string"
+    },
+    "verification": {
+      "$ref": "#/$defs/Verification",
+      "default": null,
+      "description": "How far the record has been checked against its source"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance",
+      "default": null,
+      "description": "Source document and parser the record came from"
     }
   },
   "required": [
