@@ -1601,14 +1601,14 @@ def add_legacy_footnotes(job_wage, footnotes):
 
 
 def apply_legacy_special_cases(state, job_wage, vacation_footnote, footnotes=None, holiday_footnote=True,
-                               letters=frozenset()):
-    """Apply the hand-checked tables, which read a row's footnotes for it, or else carry the footnotes given. The
-    footnotes go in the notes either way, and amounts they pay by the day, week or month under the letters the fringe
-    refers to are read whatever the tables say. The holiday tables apply only to a block with a holiday footnote,
-    since survey blocks for the same crafts have none."""
+                               letters=frozenset(), reads=True):
+    """Apply the hand-checked tables, which read a row's footnotes for it, or else read the footnotes given, when
+    reads says they govern the row. The footnotes go in the notes either way, and amounts they pay by the day, week or
+    month under the letters the fringe refers to are read whatever the tables say. The holiday tables apply only to a
+    block with a holiday footnote, since survey blocks for the same crafts have none."""
     classification = job_wage.job['classification']
     job_wage.notes = add_note(footnotes, job_wage.notes) if job_wage.notes else footnotes  # Keep a correction note
-    periodic = get_periodic_fringes(footnotes, letters) if footnotes else None
+    periodic = get_periodic_fringes(footnotes, letters) if footnotes and reads else None
     if periodic:
         fringe = job_wage.wage['fringe']
         fringe['periodic'] = fringe.get('periodic', []) + periodic
@@ -1633,7 +1633,7 @@ def apply_legacy_special_cases(state, job_wage, vacation_footnote, footnotes=Non
         if holiday_footnote and state == holiday_state and classification.startswith(prefix):
             job_wage.wage['fringe']['holidays'] = holidays
             return [job_wage]
-    if footnotes:
+    if footnotes and reads:
         add_legacy_footnotes(job_wage, footnotes)
     return [job_wage]
 
@@ -1762,7 +1762,7 @@ def set_legacy_scope(job_wage, row_text, header, footnotes, counties, constructi
 
 
 def process_legacy_classification_lines(state, rate_identifier, survey_date, classification_lines, vacation_footnote,
-                                        footnotes, job_wages, scope):
+                                        footnotes, job_wages, scope, block_lettered=False):
     num_rows = 0
     classification = ''
     headings = []  # Indented lines over the rows below them, as (indentation, text), like 'BUILDING:' over 'GROUP 1'
@@ -1814,13 +1814,28 @@ def process_legacy_classification_lines(state, rate_identifier, survey_date, cla
         wage, letters = get_legacy_wage(wage_text)
         job_wage = JobWage(rate_identifier, survey_date, job, wage, correction)
         set_legacy_scope(job_wage, row_text, *scope)
-        # A footnote adding money to every hour, like Nevada's savings account, applies without a letter
-        row_footnotes = footnotes if letters or footnotes and get_fringe_addition(footnotes) else None
-        job_wages.extend(apply_legacy_special_cases(state, job_wage, vacation_footnote, row_footnotes,
+        # Every row carries the block's footnotes in its notes. What they pay is read for a row whose fringe names a
+        # footnote, for every row of a block where no fringe names one, since then they govern the whole block, and
+        # for a footnote adding money to every hour, like Nevada's savings account. A row without a letter in a block
+        # where others have one may not be governed by them, so it carries them as notes only.
+        reads = bool(letters) or not block_lettered or bool(footnotes and get_fringe_addition(footnotes))
+        job_wages.extend(apply_legacy_special_cases(state, job_wage, vacation_footnote, footnotes,
                                                     bool(re.search(r'HOLIDAY', footnotes or '', re.IGNORECASE)),
-                                                    letters))
+                                                    letters, reads))
         num_rows += 1
     return num_rows
+
+
+def names_footnote_letters(state, rate_identifier, wage_group):
+    """Whether any fringe of a rate block refers to a footnote by letter, as '32.23+A' does."""
+    for line in wage_group.splitlines():
+        if '.$ ' in line:
+            try:
+                if get_legacy_wage(correct_legacy_wage_text(state, rate_identifier, line.split('.$ ', 1)[1])[0])[1]:
+                    return True
+            except ValueError:
+                continue  # The row's own parse reports it
+    return False
 
 
 def get_legacy_job_wages(state, document, counties=None):
@@ -1837,10 +1852,11 @@ def get_legacy_job_wages(state, document, counties=None):
         header = drop_other_state_counties(get_legacy_block_header(classification_groups), state_name)
         scope = (header, footnotes, counties, construction_types)
         block_start = len(job_wages)
+        block_lettered = names_footnote_letters(state, rate_identifier, wage_group)
         for classification_group in classification_groups:
             num_rows += process_legacy_classification_lines(state, rate_identifier, survey_date,
                                                             classification_group.splitlines(), vacation_footnote,
-                                                            footnotes, job_wages, scope)
+                                                            footnotes, job_wages, scope, block_lettered)
         # A statement under the rates that they are per day covers every row of the block
         if states_daily_rates(wage_group):
             for job_wage in job_wages[block_start:]:

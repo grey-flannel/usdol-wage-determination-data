@@ -254,7 +254,15 @@
         "currency": "USD",
         "rate": "40.88",
         "fringe": {
-          "fixed": "22.75"
+          "fixed": "22.75",
+          "holidays": [
+            "New Year's Day",
+            "Memorial Day",
+            "Independence Day",
+            "Labor Day",
+            "Thanksgiving Day",
+            "Christmas Day"
+          ]
         }
       },
       "minimum_wages": [
@@ -274,7 +282,8 @@
             "end_date": "2022-12-31"
           }
         }
-      ]
+      ],
+      "notes": "FOOTNOTES; a. 6 Paid Holidays: New Year's Day; Memorial Day; July 4th; Labor Day; Thanksgiving Day; & Christmas Day b. 1 week's paid vacation for 1 year's service; 2 weeks' paid vacation for 2 or more years' service"
     },
     {
       "decision_number": "OH20220086",
@@ -377,7 +386,8 @@
             "end_date": "2022-12-31"
           }
         }
-      ]
+      ],
+      "notes": "PAID HOLIDAYS: a. New Year's Day, Memorial Day, Independence Day, Labor Day, Vetern's Day, Thanksgiving Day, the Friday after Thanksgiving, and Christmas Day. b. Employer contributes 8% of regular hourly rate to vacation pay credit for employee who has worked in business more than 5 years; 6% for less than 5 years' service."
     },
     {
       "decision_number": "OH20220086",
@@ -434,7 +444,8 @@
             "end_date": "2022-12-31"
           }
         }
-      ]
+      ],
+      "notes": "PAID HOLIDAYS: a. New Year's Day, Memorial Day, Independence Day, Labor Day, Vetern's Day, Thanksgiving Day, the Friday after Thanksgiving, and Christmas Day. b. Employer contributes 8% of regular hourly rate to vacation pay credit for employee who has worked in business more than 5 years; 6% for less than 5 years' service."
     },
     {
       "decision_number": "OH20220086",

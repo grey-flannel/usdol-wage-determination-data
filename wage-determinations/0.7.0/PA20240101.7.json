@@ -1382,7 +1382,10 @@
         "currency": "USD",
         "rate": "43.09",
         "fringe": {
-          "fixed": "42.52"
+          "fixed": "42.52",
+          "holidays": [
+            "Election Day"
+          ]
         }
       },
       "minimum_wages": [
@@ -1402,7 +1405,8 @@
             "end_date": "2024-12-31"
           }
         }
-      ]
+      ],
+      "notes": "FOOTNOTE: Paid Holiday: Election Day"
     },
     {
       "decision_number": "PA20240101",

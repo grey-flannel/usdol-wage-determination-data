@@ -314,6 +314,57 @@ Crane, Forklift, and Scraper)....$ 48.73          32.23+A
                                               'Election Day', 'Thanksgiving Day', 'Christmas Day']
 
 
+def test_footnote_no_fringe_names_governs_the_whole_block():
+    # OH20260001.0
+    (row,) = parse_rows('OH', 'Belmont', '''
+ ELEC0038-002 04/28/2025
+
+                                  Rates          Fringes
+
+ELECTRICIAN
+     Excluding Sound &
+     Communications Work.........$ 46.63            24.92
+
+FOOTNOTES;
+  a. 6 Paid Holidays: New Year's Day; Memorial Day; July 4th;
+  Labor Day; Thanksgiving Day; & Christmas Day
+  b. 1 week's paid vacation for 1 year's service; 2 weeks' paid
+  vacation for 2 or more years' service
+
+----------------------------------------------------------------
+''')
+    assert row.notes.startswith("FOOTNOTES; a. 6 Paid Holidays: New Year's Day;")
+    assert row.wage['fringe'] == {'fixed': '24.92', 'holidays': [
+        "New Year's Day", 'Memorial Day', 'Independence Day', 'Labor Day', 'Thanksgiving Day', 'Christmas Day']}
+
+
+def test_row_without_a_letter_in_a_lettered_block_carries_the_footnote_as_notes_only():
+    # NY20260039.0, whose finishers' fringe alone names no footnote
+    rows = parse_rows('NY', 'Warren', '''
+ BRNY0002-004 07/01/2024
+
+ALBANY CHAPTER
+
+                                  Rates          Fringes
+
+BRICKLAYER
+     MARBLE, TILE AND TERRAZZO
+      & WORKERS..................$ 34.66          19.58+a
+     MARBLE, TILE AND TERRAZZO
+     FINISHERS...................$ 29.38            19.16
+
+FOOTNOTE:
+  a. PAID HOLIDAYS: Memorial Day, July the 4th, Labor Day,
+  Thankgiving Day (provided the employee is employed one day
+  before and one day after the holiday.
+
+----------------------------------------------------------------
+''')
+    assert [row.notes[:25] for row in rows] == ['FOOTNOTE: a. PAID HOLIDAY'] * 2
+    assert [row.wage['fringe'].get('holidays') for row in rows] == [
+        ['Memorial Day', 'Independence Day', 'Labor Day', 'Thanksgiving Day'], None]
+
+
 def test_footnote_paying_by_the_day_and_week_is_a_periodic_fringe():
     # IN20260009.0, the first two of five rows: the fringe column holds only the footnote letter
     rows = parse_rows('IN', 'Lake', '''

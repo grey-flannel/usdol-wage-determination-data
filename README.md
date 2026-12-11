@@ -354,13 +354,17 @@ Four more scripts support bulk work and exploration:
     are added up, as are percentages. A weekly fringe (`838.45/WK`) goes to
     `wage.fringe.periodic`. Rates and fringes mistyped in the source (`30..93`, `1148`)
     are corrected from a table shared with the flat layout (see Data Issues).
-  - A fringe that refers to a footnote (`32.23+A`, `13.40+a`, or just `A`) carries the
-    block's text below its rates in `notes`, with the paid holidays and any vacation
-    contribution on every hour worked read from it as for the flat layout. Amounts it pays
-    by the day, week or month (`A: $36.40 PER DAY & 450.00 PER WEEK`) go to
-    `wage.fringe.periodic`, but only under a letter the fringe names. A footnote that adds
-    money to every hour, like Nevada's savings account, applies to every row of its block
-    even without a letter.
+  - Every row carries the block's text below its rates (footnotes, group and zone
+    definitions, premiums) in `notes`, as the flat layout folds it into each row. The paid
+    holidays and any vacation contribution on every hour worked are read from it, as for
+    the flat layout, for a row whose fringe refers to a footnote (`32.23+A`, `13.40+a`, or
+    just `A`) and for every row of a block where no fringe names a letter, since the text
+    then governs the whole block. A row without a letter in a block where other fringes
+    have one (`19.16` beside `19.58+a`) may not be governed by the footnote, so it carries
+    it as notes only. Amounts the footnote pays by the day, week or month (`A: $36.40 PER
+    DAY & 450.00 PER WEEK`) go to `wage.fringe.periodic`, but only under a letter the
+    fringe names. A footnote that adds money to every hour, like Nevada's savings account,
+    applies to every row of its block even without a letter.
   - The footnotes in the published decisions (elevator vacation splits and holidays,
     zone pay, Virginia and Missouri holidays) are hard-coded by state in
     `parse_document.py`. Those rows keep that reading of the holidays and vacation split,
