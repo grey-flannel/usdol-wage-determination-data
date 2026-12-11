@@ -328,6 +328,10 @@ Four more scripts support bulk work and exploration:
     (4%/6%/8%) stays in `notes`. A single vacation contribution on every hour worked
     (`VACATION: EIGHT PERCENT (8%) OF THE STRAIGHT TIME RATE`) goes to
     `wage.fringe.percentage`.
+  - Nevada's `SAVINGS ACCOUNT OF $5.55 SHOULD BE ADDED TO THE BASE RATE`, paid on every
+    hour, is added to `wage.fringe.fixed`, and the footnote stays in `notes`. Amounts added
+    to the rate for some kinds of work (`$2.00 ADDED TO BASE RATE FOR ALL HAZARDOUS WASTE
+    WORK`) stay in `notes` only.
   - Counties (or Louisiana parishes) named in the classification limit the records to
     those counties, as do `EXCLUDING ... COUNTY`, `REMAINING COUNTIES` and `ALL AREAS OF
     THE STATE NOT LISTED`. Misspelled county names are matched when they sit in a list

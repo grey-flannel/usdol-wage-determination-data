@@ -633,6 +633,43 @@ TIME RATE, MULTIPLIED BY THE TOTAL HOURS WORKED.....$ 30.86                  14.
     assert len(rows[0].wage['fringe']['holidays']) == 9
 
 
+def test_savings_account_added_to_the_base_rate_goes_into_the_fringe():
+    # NV20260002.4
+    rows = parse_rows('NV', 'Clark, Lincoln and Nye', '''
+ LABO0872-010 10/01/2025
+                                                     Rates                  Fringes
+LABORER: BULLGANG, MUCKER, TRACKMAN (ZONE PAY:
+MERCURY, FORWARD AREAS & NTTR $5.00  FOOT NOTE:
+SAVINGS ACCOUNT OF $4.22 SHOULD BE ADDED TO THE
+BASE RATE)..........................................$ 46.44                  27.27
+LABORER: MINER-TUNNEL HARDROCK (ZONE PAY: MERCURY,
+FORWARD AREAS & NTTR $5.00  FOOT NOTE:  SAVINGS
+ACCOUNT OF $4.22 SHOULD BE ADDED TO THE BASE RATE)..$ 46.69                  27.27
+----------------------------------------------------------------
+''')
+    assert [(row.wage['rate'], row.wage['fringe']['fixed']) for row in rows] == [('46.44', '31.49'),
+                                                                                  ('46.69', '31.49')]
+    assert rows[0].notes == ('(ZONE PAY: MERCURY, FORWARD AREAS & NTTR $5.00 FOOT NOTE: SAVINGS ACCOUNT OF $4.22 '
+                             'SHOULD BE ADDED TO THE BASE RATE)')
+
+
+def test_premium_added_to_the_base_rate_for_some_work_stays_in_the_notes():
+    # NY20260008.3
+    rows = parse_rows('NY', 'Cattaraugus, Chautauqua and Erie', '''
+ LABO0210-003 07/01/2023
+                                                     Rates                  Fringes
+LABORER GROUP  1 LABORERS; FLAGMEN; OUTBOARD AND
+HAND BOATS; DEMOLITION WORKER; IBC BARRIERS (EXCEPT
+ON STRUCTURES); GUARD RAILS;ROAD MARKERS  (ERIE
+COUNTY HEAVY & HIGHWAY)  FOR HEAVY/HIGHWAY &
+TUNNEL: ADDITIONAL $1.00  ADDED TO BASE RATE FOR
+ALL DELEADER & ASBESTOS WORK. ADDITIONAL $2.00
+ADDED TO BASE RATE FOR ALL HAZARDOUS WASTE WORK.....$ 34.66                  28.65
+----------------------------------------------------------------
+''')
+    assert rows[0].wage['fringe'] == {'fixed': '28.65'}
+
+
 def test_three_tier_vacation_credit_is_left_in_the_notes():
     # NY20260003.7: 4%, 6% and 8%, which the two elevator rows can't hold
     rows = parse_rows('NY', 'Kings', '''
