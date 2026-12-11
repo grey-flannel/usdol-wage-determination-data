@@ -191,6 +191,14 @@ def test_all_areas_not_listed_is_the_remaining_counties():
     assert zone_5 == set(get_counties('IA', read('IA20260028.4'))) - named
 
 
+def test_remaining_counties_of_zones_whose_rows_differ_in_spacing():
+    # ZONE 4's row has 'EXCAVATOR (OVER1/2 CU. YD.)' where the others have 'OVER 1/2', and is still the same job
+    zones = rows('IA20260028.4', 'POWER EQUIPMENT OPERATOR: GROUP A')
+    (zone_5,) = [row for row in zones if row.remaining_counties]
+    named = set().union(*(row.counties for row in zones if row is not zone_5 and row.counties))
+    assert zone_5.counties == set(get_counties('IA', read('IA20260028.4'))) - named
+
+
 def test_county_cut_off_at_the_end_of_a_row_is_matched():
     # '... CORNER OF LIVINGSTON COUNTY), AND WOODF'
     assert row('IL20260001.8', 'TRUCK DRIVER: 2 OR 3 AXLE').counties == {'Livingston', 'McLean', 'Woodford'}
