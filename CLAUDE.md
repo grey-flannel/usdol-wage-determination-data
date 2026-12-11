@@ -36,5 +36,5 @@ Less-used helpers: `get-index.py` (pulls the full SAM.gov search index into `dat
 - Per-document quirks are hard-coded by state and rate identifier in `apply_special_case_modifications` (zone pay differentials, holiday footnotes and similar) and `get_counties`. Add new special cases there rather than generalizing the parser.
 - `validate_job_wages` compares the parsed row count to the number of `....$` rate lines in the document. When a special case turns one line into several rows, add the extra count to `num_experience_splits` for that decision number or parsing fails.
 - A document that fails to parse is logged and skipped, so read the console output.
-- The model types `holidays` as a set, so `serialize_wage_determination` sorts them into `Holiday` enum (calendar) order on output. Anything else that writes records needs to do the same, or reruns will reshuffle them.
+- `write-to-csv.py` hard-codes a header that has to match the column order of the model's `model_dump_tuple`. When the model is upgraded, check both, and rerun `write-json-schema.py`.
 - `to-do.md` (untracked) holds working notes on unsolved cases (OR, MI, IN, CA, NY group and county complexity, minimum wage executive order tables). `data/decision-numbers.txt` and `data/project-data.csv` list the target decisions.

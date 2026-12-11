@@ -26,9 +26,13 @@ field_names = (
     'location.zone.radius_max',
     'survey_date',
     'job.classification',
+    'job.subclassification',
     'wage.currency',
     'wage.rate',
-    'wage.fringe',
+    'wage.fringe.fixed',
+    'wage.fringe.percentage',
+    'wage.fringe.holidays',
+    'notes',
 )
 
 

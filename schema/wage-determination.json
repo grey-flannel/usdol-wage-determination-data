@@ -3,6 +3,7 @@
   "$id": "https://greyflannelconsulting.com/schemas/wage-determination.json",
   "$defs": {
     "ConstructionType": {
+      "description": "Davis-Bacon Act construction category that a wage determination applies to.",
       "enum": [
         "building",
         "highway",
@@ -22,6 +23,7 @@
               "type": "number"
             },
             {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
               "type": "string"
             }
           ],
@@ -35,6 +37,7 @@
               "type": "number"
             },
             {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
               "type": "string"
             }
           ],
@@ -49,14 +52,17 @@
       "type": "object"
     },
     "DateRange": {
+      "description": "Inclusive range of dates, open-ended when no end date is given.",
       "properties": {
         "start_date": {
+          "description": "First date of the range",
           "format": "date",
           "title": "Start Date",
           "type": "string"
         },
         "end_date": {
           "default": "9999-12-31",
+          "description": "Last date of the range; defaults to the maximum date (open-ended)",
           "format": "date",
           "title": "End Date",
           "type": "string"
@@ -68,10 +74,81 @@
       "title": "DateRange",
       "type": "object"
     },
+    "Fringe": {
+      "description": "Fringe benefits: a fixed hourly amount, a percentage of the base rate, or both, plus paid holidays.",
+      "properties": {
+        "fixed": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,3}|(?=[\\d.]{1,7}0*$)\\d{0,3}\\.\\d{0,3}0*$)",
+              "type": "string"
+            }
+          ],
+          "default": null,
+          "description": "Fringe benefits in currency per hour",
+          "title": "Fixed"
+        },
+        "percentage": {
+          "anyOf": [
+            {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,1}|(?=[\\d.]{1,5}0*$)\\d{0,1}\\.\\d{0,3}0*$)",
+              "type": "string"
+            }
+          ],
+          "default": null,
+          "description": "Fringe benefits as a fraction of the base rate, e.g. 0.123",
+          "title": "Percentage"
+        },
+        "holidays": {
+          "default": null,
+          "description": "Paid holidays",
+          "items": {
+            "$ref": "#/$defs/Holiday"
+          },
+          "title": "Holidays",
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "title": "Fringe",
+      "type": "object"
+    },
+    "Holiday": {
+      "description": "Paid holidays that can be listed in a wage determination's fringe benefits.",
+      "enum": [
+        "New Year's Day",
+        "Martin Luther King Jr. Day",
+        "Memorial Day",
+        "Independence Day",
+        "Labor Day",
+        "Veterans Day",
+        "Thanksgiving Day",
+        "Day After Thanksgiving",
+        "Christmas Day"
+      ],
+      "title": "Holiday",
+      "type": "string"
+    },
     "Job": {
+      "description": "Job classification and optional subclassification, as listed in the wage determination.",
       "properties": {
         "classification": {
+          "description": "Job classification as listed in the wage determination",
           "title": "Classification",
+          "type": "string"
+        },
+        "subclassification": {
+          "default": null,
+          "description": "Job subclassification as listed in the wage determination",
+          "title": "Subclassification",
           "type": "string"
         }
       },
@@ -82,18 +159,22 @@
       "type": "object"
     },
     "Location": {
+      "description": "Place a wage determination applies to: a state and county, optionally narrowed to a zone.",
       "properties": {
         "state": {
+          "description": "Two-letter USPS code of a US state, DC or territory",
           "title": "State",
           "type": "string"
         },
         "county": {
+          "description": "County name",
           "title": "County",
           "type": "string"
         },
         "zone": {
           "$ref": "#/$defs/Zone",
-          "default": null
+          "default": null,
+          "description": "Distance band from a center coordinate, for zone-based rates"
         }
       },
       "required": [
@@ -104,9 +185,11 @@
       "type": "object"
     },
     "Wage": {
+      "description": "Hourly base wage rate and its fringe benefits.",
       "properties": {
         "currency": {
           "default": "USD",
+          "description": "Currency code of the rate and fixed fringe",
           "enum": [
             "AED",
             "AFN",
@@ -287,26 +370,20 @@
         "rate": {
           "anyOf": [
             {
-              "exclusiveMinimum": 0.0,
+              "minimum": 0.0,
               "type": "number"
             },
             {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,3}|(?=[\\d.]{1,7}0*$)\\d{0,3}\\.\\d{0,3}0*$)",
               "type": "string"
             }
           ],
+          "description": "Hourly base rate",
           "title": "Rate"
         },
         "fringe": {
-          "anyOf": [
-            {
-              "exclusiveMinimum": 0.0,
-              "type": "number"
-            },
-            {
-              "type": "string"
-            }
-          ],
-          "title": "Fringe"
+          "$ref": "#/$defs/Fringe",
+          "description": "Fringe benefits paid in addition to the base rate"
         }
       },
       "required": [
@@ -317,6 +394,7 @@
       "type": "object"
     },
     "Zone": {
+      "description": "Distance band (radius_min to radius_max, in miles) around a center coordinate, used for zone-based rates.",
       "properties": {
         "center": {
           "anyOf": [
@@ -333,6 +411,7 @@
                       "type": "number"
                     },
                     {
+                      "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                       "type": "string"
                     }
                   ]
@@ -343,6 +422,7 @@
                       "type": "number"
                     },
                     {
+                      "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
                       "type": "string"
                     }
                   ]
@@ -354,16 +434,19 @@
               "type": "string"
             }
           ],
+          "description": "Center coordinate the radii are measured from",
           "title": "Center"
         },
         "radius_min": {
           "default": 0.0,
+          "description": "Inner radius of the band, in miles",
           "minimum": 0,
           "title": "Radius Min",
           "type": "number"
         },
         "radius_max": {
           "default": null,
+          "description": "Outer radius of the band, in miles",
           "minimum": 0,
           "title": "Radius Max",
           "type": "number"
@@ -376,55 +459,69 @@
       "type": "object"
     }
   },
+  "description": "One modification of a USDOL Davis-Bacon wage determination, with the wage for one job in one location.",
   "properties": {
     "decision_number": {
+      "description": "Wage determination number: state, year and sequence, e.g. CA20250001",
       "pattern": "^[A-Z]{2}[0-9]{8}$",
       "title": "Decision Number",
       "type": "string"
     },
     "modification_number": {
+      "description": "Modification sequence number of the wage determination; 0 is the original",
       "minimum": 0,
       "title": "Modification Number",
       "type": "integer"
     },
     "publication_date": {
+      "description": "Date this modification was published",
       "format": "date",
       "title": "Publication Date",
       "type": "string"
     },
     "effective": {
-      "$ref": "#/$defs/DateRange"
+      "$ref": "#/$defs/DateRange",
+      "description": "Dates this modification is in effect"
     },
     "active": {
+      "description": "Whether this is the current version on SAM.gov",
       "title": "Active",
       "type": "boolean"
     },
-    "construction_types": {
-      "items": {
-        "$ref": "#/$defs/ConstructionType"
-      },
-      "minItems": 1,
-      "title": "Construction Types",
-      "type": "array",
-      "uniqueItems": true
+    "construction_type": {
+      "$ref": "#/$defs/ConstructionType",
+      "description": "Davis-Bacon construction category"
     },
     "location": {
-      "$ref": "#/$defs/Location"
+      "$ref": "#/$defs/Location",
+      "description": "Where the wage determination applies"
     },
     "rate_identifier": {
+      "description": "Source of the rate: union-negotiated like LABO0324-012 (craft, local number, rate sequence), survey like SUCA2025-100, union average like UAVG-NY-0001, or empty when the source lists no identifier",
+      "pattern": "^([A-Z]{4}[0-9]{4}-[0-9]{3}|UAVG-[A-Z]{2}-[0-9]{4})?$",
       "title": "Rate Identifier",
       "type": "string"
     },
     "survey_date": {
+      "description": "Effective date of the underlying rate: CBA effective date or survey completion date",
       "format": "date",
       "title": "Survey Date",
       "type": "string"
     },
     "job": {
-      "$ref": "#/$defs/Job"
+      "$ref": "#/$defs/Job",
+      "description": "Job the wage applies to"
     },
     "wage": {
-      "$ref": "#/$defs/Wage"
+      "$ref": "#/$defs/Wage",
+      "default": null,
+      "description": "Base rate and fringe benefits"
+    },
+    "notes": {
+      "default": null,
+      "description": "Free-text notes from the wage determination",
+      "title": "Notes",
+      "type": "string"
     }
   },
   "required": [
@@ -433,12 +530,11 @@
     "publication_date",
     "effective",
     "active",
-    "construction_types",
+    "construction_type",
     "location",
     "rate_identifier",
     "survey_date",
-    "job",
-    "wage"
+    "job"
   ],
   "title": "WageDetermination",
   "type": "object"
