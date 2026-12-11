@@ -1583,15 +1583,16 @@ LEGACY_HOLIDAYS = {
 LEGACY_VACATION_STATES_WITHOUT_FOOTNOTE = ('NH',)
 
 
-def add_legacy_footnotes(job_wage, footnotes):
+def add_legacy_footnotes(job_wage, footnotes, letters=None):
     """Read the holidays, any vacation contribution on every hour worked and any unconditional addition to the
     fringe from the footnotes of a row whose fringe refers to one, as for a flat-layout row.
 
     The footnote text goes in the notes whatever is read from it. Some blocks mark a fringe '+a+b' with no footnote
-    text at all, as the flat layout then prints them.
+    text at all, as the flat layout then prints them. The letters the fringe refers to say which of several lettered
+    holiday lists apply.
     """
     fringe = job_wage.wage['fringe']
-    holidays = get_holidays(footnotes)
+    holidays = get_holidays(footnotes, letters)
     if holidays:
         fringe['holidays'] = holidays
     percentage = get_vacation_percentage(footnotes)
@@ -1636,7 +1637,7 @@ def apply_legacy_special_cases(state, job_wage, vacation_footnote, footnotes=Non
             job_wage.wage['fringe']['holidays'] = holidays
             return [job_wage]
     if footnotes and reads:
-        add_legacy_footnotes(job_wage, footnotes)
+        add_legacy_footnotes(job_wage, footnotes, letters)
     return [job_wage]
 
 
