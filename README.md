@@ -329,7 +329,14 @@ Four more scripts support bulk work and exploration:
     identifier and its rates, as if the paragraph were folded into the row the way the flat
     layout folds it, with the same county and construction type rules (below). Indented
     lines over a group of rows (`BUILDING CONSTRUCTION:` over `GROUP 1`) count for each
-    row under them, and a row back at the margin starts a new classification. A row that
+    row under them, and a row back at the margin starts a new classification. Indented rows
+    right under a row at the margin share its classification. A row that names counties of
+    its own (`LABORER (Jefferson County)` under `Jefferson and Washington Counties`) covers
+    those counties rather than every county the paragraph names, even counties the
+    paragraph leaves out, since a paragraph is sometimes written for the block's other rows
+    only. A row that only excludes counties narrows the paragraph's list, and a row for the
+    `REMAINING COUNTIES` takes the paragraph's counties that the block's other rows of the
+    same classification don't name. A row that
     names one area (`AREA 2`) takes that area's definition from the paragraph or the
     footnotes when it is defined once and names a county of the document. Construction
     types given county by county (`BROOME (Building, Heavy, and Highway) and CHENANGO

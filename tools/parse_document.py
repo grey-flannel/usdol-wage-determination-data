@@ -1136,8 +1136,10 @@ def resolve_remaining_counties(job_wages, counties):
         same_classification = [other for other in siblings if other.rate_identifier == job_wage.rate_identifier and
                                get_unscoped_classification(other.job['classification'], counties) == classification]
         named = set().union(*(other.counties for other in same_classification or siblings))
-        if named and named != set(counties):
-            job_wage.counties = frozenset(set(counties) - named)
+        # A legacy row may already hold the counties its block header names, which the remainder is taken from
+        scope = set(job_wage.counties if job_wage.counties is not None else counties)
+        if named and named != scope and scope - named:
+            job_wage.counties = frozenset(scope - named)
 
 
 # Flat layout
@@ -1689,6 +1691,25 @@ def names_construction_types_by_county(text, counties):
 LEGACY_UNNAMED_COUNTIES = r'PARTS\s+OF\s+COUNTIES\s+(?:EAST|WEST|NORTH|SOUTH)\s+OF'
 
 
+def narrow_legacy_scope(job_wage, row_text, header, counties, own_counties, own_remaining):
+    """Scope a legacy row whose own text names counties, as 'LABORER (Jefferson County)' does under the block header
+    'Jefferson and Washington Counties'. The row's own list stands in for the header's, which may be written for the
+    block's other rows only ('CHAUTAUQUA COUNTY (Townships of ...)' over a row for 'CATTARAUGUS COUNTY AND CHAUTAUQUA
+    COUNTY (Remaining Townships)'). A row that only excludes counties narrows the header's list, and a row for the
+    remaining counties takes them from it."""
+    header_counties = get_county_scope(header, counties)[0] if header else None
+    if own_remaining:
+        job_wage.counties, job_wage.remaining_counties = header_counties, True
+        job_wage.areas = get_county_areas(header, counties, header_counties) if header else None
+        return
+    excludes = re.search(EXCLUSION, row_text.upper()) is not None
+    job_wage.counties = (own_counties & header_counties if excludes and header_counties else None) or own_counties
+    job_wage.remaining_counties = False
+    header_areas = get_county_areas(header, counties, job_wage.counties) if header else None
+    areas = {**(header_areas or {}), **(get_county_areas(row_text, counties, job_wage.counties) or {})}
+    job_wage.areas = areas or None
+
+
 def set_legacy_scope(job_wage, row_text, header, footnotes, counties, construction_types):
     """Scope a legacy row by the counties and construction types its text and block header name, read as the flat
     layout's row text, which puts the header in parentheses after the classification. The row text keeps the
@@ -1698,6 +1719,9 @@ def set_legacy_scope(job_wage, row_text, header, footnotes, counties, constructi
     text = row_text + (f' ({header})' if header else '')
     job_wage.counties, job_wage.remaining_counties = get_county_scope(text, counties)
     job_wage.areas = get_county_areas(text, counties, job_wage.counties)
+    own_counties, own_remaining = get_county_scope(row_text, counties)
+    if own_counties is not None or own_remaining:
+        narrow_legacy_scope(job_wage, row_text, header, counties, own_counties, own_remaining)
     if re.search(LEGACY_UNNAMED_COUNTIES, text.upper()):
         job_wage.counties = job_wage.areas = None
     # Construction types given county by county are left to the header lines that exclude them
@@ -1712,6 +1736,7 @@ def process_legacy_classification_lines(state, rate_identifier, survey_date, cla
     headings = []  # Indented lines over the rows below them, as (indentation, text), like 'BUILDING:' over 'GROUP 1'
     row_lines = []
     after_row = row_seen = False
+    margin_row = ''  # The classification of a row at the margin, which indented rows right under it share
     for classification_line in classification_lines:
         if not classification_line.strip():
             continue  # Survey blocks separate rows with lines of spaces
@@ -1721,7 +1746,7 @@ def process_legacy_classification_lines(state, rate_identifier, survey_date, cla
             # A line back at the margin after rows starts a new classification, as 'BRICKLAYER (HEAVY CONSTRUCTION)'
             # does after the rows under 'BRICKLAYER (BUILDING CONSTRUCTION)', leaving behind any group definitions
             # printed between them, as in AK20260006.0
-            classification, headings, row_lines, row_seen = '', [], [], False
+            classification, headings, row_lines, row_seen, margin_row = '', [], [], False, ''
         elif after_row:
             # An indented line after a row ends the headings at its depth
             headings = [(i, text) for i, text in headings if i < indentation]
@@ -1737,17 +1762,19 @@ def process_legacy_classification_lines(state, rate_identifier, survey_date, cla
             subclassification = ''.join(text for _, text in headings + row_lines)
             headings += [(i, text) for i, text in row_lines if i < indentation]
             subclassification, wage_text = subclassification.split('.$ ', 1)
-            job = get_legacy_job(classification, subclassification)
+            # 'LABORER (Common or General)....$ 36.91' at the margin, then indented rows for some of its counties
+            craft = classification if classification.strip() else margin_row
+            job = get_legacy_job(craft, subclassification)
             # For scope, each heading and the row's own text read as parentheticals, as the flat layout writes
             # 'GROUP 3 (BUILDING)' and 'ELECTRICIAN (RESIDENTIAL)'
             own_text = ''.join(text for i, text in row_lines if i >= indentation).split('.$ ')[0]
             own_text = re.sub(r'[\s.]+$', '', own_text)
             parts = [' '.join(text for _, text in group) for _, group in itertools.groupby(headings, lambda h: h[0])]
-            row_text = ' '.join([classification] + [f'({part.strip()})' for part in parts + [own_text]])
+            row_text = ' '.join([craft] + [f'({part.strip()})' for part in parts + [own_text]])
         else:
             classification, wage_text = classification.split('.$ ', 1)
             job = get_legacy_job(classification)
-            row_text = classification
+            row_text = margin_row = re.sub(r'[\s.]+$', '', classification)
             classification = ''
         row_lines = []
         after_row = row_seen = True

@@ -631,6 +631,127 @@ CEMENT MASON/CONCRETE FINISHER...$ 27.83             0.00
         ['Grays Harbor', 'Jefferson', 'Mason'], ['Island', 'San Juan'], None, None]
 
 
+def test_row_counties_narrow_the_block_header():
+    # MO20260001.1, whose header gives the union of the rows' counties
+    rows = parse_rows('MO', 'Jefferson, Lincoln, Montgomery, St Charles, Warren and Washington', '''
+ LABO0110-005 05/01/2025
+
+Jefferson and Washington Counties
+
+                                  Rates          Fringes
+
+LABORER (Jefferson County)
+     GROUP 1.....................$ 40.36            15.96
+     GROUP 2.....................$ 40.36            15.96
+LABORER (Washington County)
+     GROUP 1.....................$ 37.25            15.96
+     GROUP 2.....................$ 37.25            15.96
+----------------------------------------------------------------
+ LABO0660-006 06/02/2025
+
+Lincoln, Montgomery, St Charles and Warren Counties
+
+                                  Rates          Fringes
+
+LABORER (Common or General)......$ 36.91            15.62
+     Lincoln, Montgomery, and
+     Warren Counties.............$ 39.76            15.96
+     St. Charles County..........$ 41.18            15.96
+----------------------------------------------------------------
+''')
+    assert [(row.job['classification'], sorted(row.counties)) for row in rows] == [
+        ('LABORER (Jefferson County) (GROUP 1)', ['Jefferson']),
+        ('LABORER (Jefferson County) (GROUP 2)', ['Jefferson']),
+        ('LABORER (Washington County) (GROUP 1)', ['Washington']),
+        ('LABORER (Washington County) (GROUP 2)', ['Washington']),
+        # The indented rows under a row at the margin share its classification
+        ('LABORER (Common or General)', ['Lincoln', 'Montgomery', 'St Charles', 'Warren']),
+        ('LABORER (Common or General) (Lincoln, Montgomery, and Warren Counties)', ['Lincoln', 'Montgomery', 'Warren']),
+        ('LABORER (Common or General) (St. Charles County)', ['St Charles'])]
+
+
+def test_row_counties_outside_the_block_header_stand():
+    # MI20260001.1, whose header names only the second row's counties, and NY20260008.0, whose header names only
+    # the second row's townships
+    rows = parse_rows('MI', 'Allegan, Bay, Clare, Kent, Livingston, Midland, Van Buren and Washtenaw', '''
+ IRON0025-002 06/01/2025
+
+BAY, CLARE, LIVINGSTON, MIDLAND AND WASHTENAW COUNTIES:
+
+
+                                  Rates          Fringes
+
+Ironworker - pre-engineered
+metal building erector
+     ALLEGAN, KENT, VAN
+     BUREN COUNTIES:.............$ 28.80            27.43
+     Bay, Livingston (east of
+     Burkhardt Road), Midland,
+     Washtenaw...................$ 30.02            28.13
+IRONWORKER
+     Ornamental and Structural...$ 36.55            35.93
+----------------------------------------------------------------
+''')
+    assert [(sorted(row.counties), row.areas) for row in rows] == [
+        (['Allegan', 'Kent', 'Van Buren'], None),
+        (['Bay', 'Livingston', 'Midland', 'Washtenaw'], {'Livingston': 'east of Burkhardt Road'}),
+        (['Bay', 'Clare', 'Livingston', 'Midland', 'Washtenaw'], None)]
+    rows = parse_rows('NY', 'Cattaraugus and Chautauqua', '''
+ LABO0621-002 07/01/2025
+
+CHAUTAUQUA COUNTY (Townships of Ripley, Westfield, Portland,
+Pomfret, Dunkirk, Sheridan, Hanover, Villenova, Arkwright,
+Cherry Creek and Charlotte)
+
+
+                                  Rates          Fringes
+
+Laborers:
+     CATTARAUGUS COUNTY AND
+     CHAUTAUQUA COUNTY
+     (Remaining Townships)
+     HEAVY AND HIGHWAY
+      GROUP 1....................$ 33.93            28.69
+     CHAUTAUQUA COUNTY
+     (Townships of Ripley,
+     Westfield, Portland,
+     Pomfret, Dunkirk,
+     Sheridan, Hanover,
+     Villenova, Arkwright,
+     Cherry Creek and
+     Charlotte) HEAVY AND
+     HIGHWAY CONSTRUCTION
+      GROUP 1....................$ 31.19            25.03
+----------------------------------------------------------------
+''', 'Heavy and Highway')
+    assert [sorted(row.counties) for row in rows] == [['Cattaraugus', 'Chautauqua'], ['Chautauqua']]
+
+
+def test_remaining_counties_row_takes_them_from_the_block_header():
+    # IN20260006.0
+    rows = parse_rows('IN', 'Clay, Daviess, Greene, Sullivan, Vigo and Warrick', '''
+ BRIN0004-015 06/01/2024
+
+TERRE HAUTE
+CLAY, DAVIESS, GREENE, SULLIVAN and VIGO COUNTIES
+
+
+                                  Rates          Fringes
+
+BRICKLAYER
+     BRICKLAYERS, STONE MASONS
+     and POINTER/
+     CLEANER/CAULKER.............$ 38.16            18.22
+     CEMENT MASON (Greene and
+     Sullivan Counties)..........$ 27.78            11.02
+     CEMENT MASON (REMAINING
+     COUNTIES)...................$ 37.16            18.22
+----------------------------------------------------------------
+''')
+    assert [sorted(row.counties) for row in rows] == [
+        ['Clay', 'Daviess', 'Greene', 'Sullivan', 'Vigo'], ['Greene', 'Sullivan'], ['Clay', 'Daviess', 'Vigo']]
+
+
 def test_area_rows_take_their_area_definition():
     # CA20260018.3, with one county the block doesn't name
     rows = parse_rows('CA', 'Alameda, Contra Costa, Fresno, Monterey, San Benito, San Francisco, San Mateo, Santa '
