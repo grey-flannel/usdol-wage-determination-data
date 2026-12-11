@@ -1111,17 +1111,19 @@ def get_construction_type_scope(classification, construction_types):
 
 
 def get_unscoped_classification(classification, counties):
-    """The classification up to where its county scope starts: 'FORM WORKER' for both 'FORM WORKER (WASHITA
-    COUNTY)' and 'FORM WORKER (REMAINING COUNTIES)'."""
+    """The classification up to where its county scope starts, in letters only, to compare rows by: 'FORMWORKER'
+    for both 'FORM WORKER (WASHITA COUNTY)' and 'FORM WORKER (REMAINING COUNTIES)'."""
     text = classification.upper()
     positions = [start for _, start, _ in find_county_mentions(text, counties)]
     remaining = re.search(REMAINING_COUNTIES, text)
     if remaining:
         positions.append(remaining.start())
     unscoped = re.sub(r'[\s(,:;-]+$', '', text[:min(positions)]) if positions else text
-    # Rows of one classification for different zones, 'LABORER (DISTRIBUTION WORK) (Zone 1)', 'ZONE 1 (THE COUNTIES
-    # OF' and '... ZONE 5 - REMAINING COUNTIES', are the same classification
-    return re.sub(r'[\s(,:;-]*(?<![A-Z])(?:ZONE|AREA)\s+["\']?[A-Z0-9]{1,3}(?![A-Z0-9]).*$', '', unscoped)
+    # Rows of one classification for different zones, 'LABORER (DISTRIBUTION WORK) (Zone 1)', 'ZONES 1, 2, & 3 (ZONE 1
+    # THE COUNTIES OF' and '... ZONE 5 - REMAINING COUNTIES', are the same classification
+    unscoped = re.sub(r'[\s(,:;-]*(?<![A-Z])(?:ZONE|AREA)S?\s+["\']?[A-Z0-9]{1,3}(?![A-Z0-9]).*$', '', unscoped)
+    # Spacing and punctuation vary between rows of one classification: 'EXCAVATOR (OVER1/2 CU. YD.)'
+    return re.sub(r'[^A-Z]', '', unscoped)
 
 
 def get_partial_counties(areas):
