@@ -94,7 +94,7 @@ either way, and the status is only in the manifest. The checks are:
 set from the manifest and `documents.tar.gz` of the latest release tagged `data-*`, runs
 `refresh.py`, and when `changes.json` shows a change publishes a release tagged
 `data-YYYY-MM-DD` (with `-2`, `-3` and so on for further runs that day) holding the record
-files, the manifest, `changes.json`, `failures.json` and the documents archive, with
+files, the manifest, `index.json`, `changes.json`, `failures.json` and the documents archive, with
 `changes.md` as the notes. It then runs `file_issues.py`, which files or updates one issue
 labelled `parse-failure` per decision and error, matched to open issues by a hidden marker
 so none is duplicated. More than 25 newly failing documents in one run get a single "format
@@ -107,6 +107,79 @@ uv run tools/file_issues.py data/dataset/failures.json --dry-run
 The workflow uses only the built-in `GITHUB_TOKEN`. GitHub disables scheduled workflows in
 a repository with no activity for 60 days; re-enable it from the Actions tab if that
 happens.
+
+## Automatic Fixes
+
+`.github/workflows/fix-parse-failures.yml` has a coding agent (Claude Code, run by
+Anthropic's [claude-code-action](https://github.com/anthropics/claude-code-action)) attempt
+the parser fix for one `parse-failure` issue. It starts:
+
+- after each successful refresh run, on the oldest open `parse-failure` issue the refresh
+  workflow filed that no run has attempted, so at most one issue per refresh. Issues filed
+  with the built-in `GITHUB_TOKEN` start no workflows, which is why it follows the refresh
+  run rather than the label.
+- when someone with write, maintain or admin access adds the `parse-failure` label to an
+  issue that the bot or another such person opened.
+- when dispatched by hand with an issue number.
+
+Each issue is attempted once: the workflow labels it `autofix-attempted` before the agent
+starts. Dispatch with `retry` set to attempt it again. Runs queue one behind another.
+
+The workflow has four jobs:
+
+1. `guard` picks the issue, checks who asked, checks the API key secret is set and labels
+   the issue.
+2. `agent` restores the latest `data-*` release (`tools/restore-dataset.bash`), runs the
+   current parser over it as a baseline, and runs the agent with a read-only token, a turn
+   limit, a spend limit (`MAX_TURNS` and `MAX_BUDGET_USD` at the top of the workflow) and a
+   60 minute timeout. Its changes leave the job only as a patch file.
+3. `verify` applies the patch to a clean checkout, refuses it if it touches anything outside
+   the paths below, then runs `ruff`, `pytest` and `refresh.py --offline-index` over the
+   restored data set. It has a read-only token, no secrets and no cache.
+4. `land`, the only job that can write, applies the patch again, reruns the path and code
+   checks (`tools/autofix.py`), and never runs the patched code. It lands the fix, opens a
+   pull request, or comments.
+
+A fix may change only `tools/parse_document.py`, `tools/build_records.py`, `README.md`,
+`CLAUDE.md` and `.py` or `.txt` files under `tests/`, other than `tests/documents/`,
+`tests/test_published_records.py` and any `conftest.py`. It may not delete files or change
+file modes. Anything else rejects the patch.
+
+The fix lands on the default branch without review, as a commit by `github-actions[bot]`,
+and the issue is closed, when all of these hold:
+
+- `ruff check tools/ tests/` and `pytest` pass, with no test skipped or lost.
+- Every document the issue names now parses.
+- No published record in `wage-determinations/` changes (`test_published_records.py` passes).
+- No other document newly fails to parse.
+- `CLAUDE.md` is unchanged.
+- The changed Python uses no import, attribute name, dunder name or builtin such as `open`
+  or `getattr` that its file didn't already use. A new test file may use what the existing
+  tests use, apart from the HTTP client and the pipeline's I/O modules.
+- The default branch hasn't moved since the run started.
+
+When the checks pass but one of the others doesn't, the workflow pushes a branch
+`autofix/issue-N-...` and opens a pull request that closes the issue when merged, and the
+issue stays open until then. When the agent reports a gap in the record model or an error in
+the source document, can't fix it, or the fix fails the checks, the workflow comments with
+what it found and labels the issue `needs-human`. Comments quote the agent's own report as
+unverified text.
+
+Pushes and pull requests made with `GITHUB_TOKEN` don't start `test.yml`, so the checks run
+inside this workflow. To run CI on one of its pull requests, close and reopen it.
+
+Before turning it on:
+
+1. Add a repository secret `ANTHROPIC_API_KEY`, ideally a key from its own Anthropic
+   workspace with a spend limit. Without it, the run fails at `guard` with an error and the
+   issue isn't marked attempted.
+2. Under Settings, Actions, General, allow GitHub Actions to create pull requests. Without
+   it, the review path comments a link to compare the branch instead.
+3. Leave the default branch open to pushes from `github-actions[bot]`. If branch protection
+   or a ruleset blocks them (required reviews, status checks or signed commits), every fix
+   goes to a pull request instead.
+4. Let the refresh workflow publish a release with `index.json`; releases made before it
+   was added lack one, and the workflow stops without it.
 
 ## Manual Pipeline
 

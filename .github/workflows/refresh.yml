@@ -57,7 +57,8 @@ jobs:
           done
           tar -czf documents.tar.gz -C "$DATASET" documents
           gh release create "$tag" --title "$tag" --target "$GITHUB_SHA" --notes-file "$DATASET/changes.md" \
-            "$DATASET/manifest.json" "$DATASET/changes.json" "$DATASET/failures.json" documents.tar.gz \
+            "$DATASET/manifest.json" "$DATASET/index.json" "$DATASET/changes.json" "$DATASET/failures.json" \
+            documents.tar.gz \
             "$DATASET"/records/*
 
       - name: File or update issues for documents that fail to parse
