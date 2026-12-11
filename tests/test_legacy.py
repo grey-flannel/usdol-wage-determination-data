@@ -166,8 +166,8 @@ the line, ""Second Guide Meridian East""]
 ELECTRICIAN......................$ 34.50      9.75+13.25%
 ----------------------------------------------------------------
 ''')
-    # The model holds a percentage to three places
-    assert row.wage == {'rate': '34.50', 'fringe': {'fixed': '9.75', 'percentage': '0.133'}}
+    # The model holds a percentage to four places
+    assert row.wage == {'rate': '34.50', 'fringe': {'fixed': '9.75', 'percentage': '0.1325'}}
 
 
 def test_amount_with_a_dollar_sign():
@@ -183,8 +183,8 @@ Line Construction:
      Lineman and Welder..........$ 61.36     24.25%+$8.50
 ----------------------------------------------------------------
 ''')
-    assert fringes(rows) == [{'fixed': '8.50', 'percentage': '0.212'}, {'fixed': '8.50', 'percentage': '0.212'},
-                             {'fixed': '8.50', 'percentage': '0.242'}]
+    assert fringes(rows) == [{'fixed': '8.50', 'percentage': '0.2125'}, {'fixed': '8.50', 'percentage': '0.2125'},
+                             {'fixed': '8.50', 'percentage': '0.2425'}]
 
 
 def test_two_amounts_are_added():

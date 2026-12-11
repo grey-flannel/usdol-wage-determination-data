@@ -1089,6 +1089,14 @@ LEGACY_PERCENTAGE_TERM = r'([0-9]*\.?[0-9]+)%'
 LEGACY_FOOTNOTE_TERM = r'[A-Za-z](?:&[A-Za-z])*'
 
 
+def format_percentage(percent):
+    """A percentage as the fraction the model holds, to three places as the parser has always written it ('0.085'),
+    or four when the source gives that much ('0.5925' for 59.25%), the most the model holds."""
+    fraction = decimal.Decimal(percent) / 100
+    places = 3 if fraction == round(fraction, 3) else 4
+    return str(fraction.quantize(decimal.Decimal(1).scaleb(-places), rounding=decimal.ROUND_HALF_UP))
+
+
 def parse_legacy_fringe(fringe_string):
     """Read a legacy fringe, a '+' list of amounts, percentages of the rate, weekly amounts and footnote letters, in any
     order.
@@ -1117,7 +1125,7 @@ def parse_legacy_fringe(fringe_string):
     elif not percentage:
         fringe['fixed'] = '0.0'
     if percentage:
-        fringe['percentage'] = f'{float(sum(percentage)) / 100.0:0.03f}'
+        fringe['percentage'] = format_percentage(sum(percentage))
     if periodic:
         fringe['periodic'] = periodic
     return fringe, letters

@@ -25,7 +25,7 @@
         "rate": "31.90",
         "fringe": {
           "fixed": "8.00",
-          "percentage": "0.092"
+          "percentage": "0.0925"
         }
       }
     },
@@ -54,7 +54,7 @@
         "rate": "31.90",
         "fringe": {
           "fixed": "8.00",
-          "percentage": "0.092"
+          "percentage": "0.0925"
         }
       }
     },
