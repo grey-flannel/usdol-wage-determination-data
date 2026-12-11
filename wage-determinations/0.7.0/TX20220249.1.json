@@ -26,7 +26,25 @@
         "fringe": {
           "fixed": "7.23"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -54,7 +72,25 @@
         "fringe": {
           "fixed": "24.10"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -82,7 +118,25 @@
         "fringe": {
           "fixed": "13.10"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -110,7 +164,25 @@
         "fringe": {
           "fixed": "10.60"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -138,7 +210,25 @@
         "fringe": {
           "fixed": "13.10"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -166,7 +256,25 @@
         "fringe": {
           "fixed": "7.43"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -194,7 +302,25 @@
         "fringe": {
           "fixed": "13.07"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -222,7 +348,25 @@
         "fringe": {
           "fixed": "13.07"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -250,7 +394,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -278,7 +440,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -306,7 +486,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -334,7 +532,25 @@
         "fringe": {
           "fixed": "3.36"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -362,7 +578,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -390,7 +624,25 @@
         "fringe": {
           "fixed": "4.58"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -418,7 +670,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -446,7 +716,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -474,7 +762,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -502,7 +808,25 @@
         "fringe": {
           "fixed": "0.35"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -530,7 +854,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -558,7 +900,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -586,7 +946,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -614,7 +992,25 @@
         "fringe": {
           "fixed": "1.31"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -642,7 +1038,25 @@
         "fringe": {
           "fixed": "0.50"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -670,7 +1084,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -698,7 +1130,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -726,7 +1176,25 @@
         "fringe": {
           "fixed": "0.90"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -754,7 +1222,25 @@
         "fringe": {
           "fixed": "3.33"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -782,7 +1268,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -810,7 +1314,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -838,7 +1360,25 @@
         "fringe": {
           "fixed": "2.49"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -866,7 +1406,25 @@
         "fringe": {
           "fixed": "4.81"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -894,7 +1452,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -922,7 +1498,25 @@
         "fringe": {
           "fixed": "5.28"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -950,7 +1544,25 @@
         "fringe": {
           "fixed": "4.66"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -978,7 +1590,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -1006,7 +1636,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -1034,7 +1682,25 @@
         "fringe": {
           "fixed": "1.18"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -1062,7 +1728,25 @@
         "fringe": {
           "fixed": "8.57"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -1090,7 +1774,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -1118,7 +1820,25 @@
         "fringe": {
           "fixed": "4.11"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "TX20220249",
@@ -1139,7 +1859,25 @@
       "survey_date": "2022-02-25",
       "job": {
         "classification": "WELDER"
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     }
   ]
 }

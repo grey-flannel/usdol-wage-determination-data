@@ -26,7 +26,17 @@
         "fringe": {
           "fixed": "29.75"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "10.80",
+          "effective": {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NH20200021",
@@ -54,7 +64,17 @@
         "fringe": {
           "fixed": "24.92"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "10.80",
+          "effective": {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NH20200021",
@@ -82,7 +102,17 @@
         "fringe": {
           "fixed": "28.02"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "10.80",
+          "effective": {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NH20200021",
@@ -110,7 +140,17 @@
         "fringe": {
           "fixed": "20.60"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "10.80",
+          "effective": {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NH20200021",
@@ -149,7 +189,17 @@
             "Christmas Day"
           ]
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "10.80",
+          "effective": {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NH20200021",
@@ -188,7 +238,17 @@
             "Christmas Day"
           ]
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "10.80",
+          "effective": {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NH20200021",
@@ -216,7 +276,17 @@
         "fringe": {
           "fixed": "6.49"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "10.80",
+          "effective": {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NH20200021",
@@ -244,7 +314,17 @@
         "fringe": {
           "fixed": "2.61"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "10.80",
+          "effective": {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NH20200021",
@@ -272,7 +352,17 @@
         "fringe": {
           "fixed": "11.69"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "10.80",
+          "effective": {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NH20200021",
@@ -300,7 +390,17 @@
         "fringe": {
           "fixed": "3.74"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "10.80",
+          "effective": {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NH20200021",
@@ -328,7 +428,17 @@
         "fringe": {
           "fixed": "19.89"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "10.80",
+          "effective": {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NH20200021",
@@ -356,7 +466,17 @@
         "fringe": {
           "fixed": "12.75"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "10.80",
+          "effective": {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NH20200021",
@@ -384,7 +504,17 @@
         "fringe": {
           "fixed": "9.86"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "10.80",
+          "effective": {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NH20200021",
@@ -412,7 +542,17 @@
         "fringe": {
           "fixed": "4.43"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "10.80",
+          "effective": {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NH20200021",
@@ -440,7 +580,17 @@
         "fringe": {
           "fixed": "4.75"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "10.80",
+          "effective": {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NH20200021",
@@ -468,7 +618,17 @@
         "fringe": {
           "fixed": "3.83"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "10.80",
+          "effective": {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NH20200021",
@@ -496,7 +656,17 @@
         "fringe": {
           "fixed": "2.29"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "10.80",
+          "effective": {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NH20200021",
@@ -524,7 +694,17 @@
         "fringe": {
           "fixed": "3.28"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "10.80",
+          "effective": {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NH20200021",
@@ -552,7 +732,17 @@
         "fringe": {
           "fixed": "3.28"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "10.80",
+          "effective": {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NH20200021",
@@ -580,7 +770,17 @@
         "fringe": {
           "fixed": "3.28"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "10.80",
+          "effective": {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NH20200021",
@@ -608,7 +808,17 @@
         "fringe": {
           "fixed": "11.87"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "10.80",
+          "effective": {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NH20200021",
@@ -636,7 +846,17 @@
         "fringe": {
           "fixed": "9.68"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "10.80",
+          "effective": {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NH20200021",
@@ -664,7 +884,17 @@
         "fringe": {
           "fixed": "3.25"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "10.80",
+          "effective": {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NH20200021",
@@ -692,7 +922,17 @@
         "fringe": {
           "fixed": "10.09"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "10.80",
+          "effective": {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NH20200021",
@@ -720,7 +960,17 @@
         "fringe": {
           "fixed": "9.78"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "10.80",
+          "effective": {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NH20200021",
@@ -748,7 +998,17 @@
         "fringe": {
           "fixed": "3.70"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "10.80",
+          "effective": {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NH20200021",
@@ -769,7 +1029,17 @@
       "survey_date": "2020-07-10",
       "job": {
         "classification": "WELDER"
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "10.80",
+          "effective": {
+            "start_date": "2020-01-01",
+            "end_date": "2020-12-31"
+          }
+        }
+      ]
     }
   ]
 }

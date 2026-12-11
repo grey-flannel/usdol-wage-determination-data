@@ -19,6 +19,7 @@ from refresh import refresh
 
 repo_path = Path(__file__).parent.parent
 documents_path = Path(__file__).parent / 'documents'
+exports_path = Path(__file__).parent / 'exports'
 
 
 def test_csv_header_and_rows_follow_the_model(tmp_path):
@@ -48,11 +49,13 @@ def same_value(parquet_value, tuple_value):
 
 
 def test_parquet_columns_follow_the_model_and_agree_with_it(tmp_path):
-    for key in ('NY20260002.2', 'VA20240162.1'):
+    # MI20260017.1 has fringes paid by the week and the day, and all three have a minimum wage
+    sources = (('NY20260002.2', documents_path), ('VA20240162.1', documents_path), ('MI20260017.1', exports_path))
+    for key, path in sources:
         (tmp_path / 'documents' / key[:2]).mkdir(parents=True, exist_ok=True)
-        shutil.copy(documents_path / f'{key}.txt', tmp_path / 'documents' / key[:2] / f'{key}.txt')
+        shutil.copy(path / f'{key}.txt', tmp_path / 'documents' / key[:2] / f'{key}.txt')
     refresh(tmp_path, index=[], log=lambda _: None)
-    for state in ('NY', 'VA'):
+    for state in ('NY', 'VA', 'MI'):
         table = pyarrow.parquet.read_table(tmp_path / 'records' / f'{state}.parquet')
         assert table.column_names == [name.replace('.', '_') for name in TUPLE_COLUMNS]
         with gzip.open(tmp_path / 'records' / f'{state}.jsonl.gz') as records_file:
@@ -62,3 +65,7 @@ def test_parquet_columns_follow_the_model_and_agree_with_it(tmp_path):
         for row, record in zip(rows, records):
             for (name, parquet_value), tuple_value in zip(row.items(), record.model_dump_tuple(), strict=True):
                 assert same_value(parquet_value, tuple_value), (name, parquet_value, tuple_value)
+        assert all(row['minimum_wages'] for row in rows)
+    rows = pyarrow.parquet.read_table(tmp_path / 'records' / 'MI.parquet').to_pylist()
+    assert {(row['wage_fringe_periodic_week'], row['wage_fringe_periodic_day']) for row in rows
+            if row['wage_fringe_periodic_week'] is not None} == {(decimal.Decimal('456.70'), decimal.Decimal('67.10'))}

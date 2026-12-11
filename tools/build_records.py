@@ -8,7 +8,7 @@ from usdol_wage_determination_model import WageDetermination
 
 from dataset import get_county_fips
 from parse_document import get_construction_types, get_excluded_scopes, get_header_counties, get_independent_cities
-from parse_document import get_job_wages, get_publication_date, name_independent_cities
+from parse_document import get_job_wages, get_minimum_wages, get_publication_date, name_independent_cities
 
 
 # Decision number prefixes that aren't the USPS code of their state or territory
@@ -44,6 +44,7 @@ def create_wage_determinations(decision_number, modification_number, active, doc
     construction_types = get_construction_types(document)
     excluded_scopes = get_excluded_scopes(document, counties)
     job_wages = get_job_wages(state, document, counties)
+    minimum_wages = get_minimum_wages(document)
     effective = {'start_date': publication_date}
     if end_date is not None:
         effective['end_date'] = end_date
@@ -68,6 +69,8 @@ def create_wage_determinations(decision_number, modification_number, active, doc
         }
         if job_wage.wage is not None:
             wage_determination['wage'] = job_wage.wage
+        if minimum_wages:
+            wage_determination['minimum_wages'] = minimum_wages
         if job_wage.notes is not None:
             wage_determination['notes'] = job_wage.notes
         wage_determinations.append(WageDetermination(**wage_determination))

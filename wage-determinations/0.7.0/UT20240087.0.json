@@ -26,7 +26,25 @@
         "fringe": {
           "fixed": "13.97"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "UT20240087",
@@ -55,7 +73,25 @@
           "fixed": "16.55",
           "percentage": "0.013"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "UT20240087",
@@ -95,6 +131,24 @@
           ]
         }
       },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ],
       "notes": "FOOTNOTE: a: Vacation Pay: 8% with 5 or more years based on regular hourly rate for all hours worked, 6% under 5 years based on regular hourly rate for all hours worked. b: Paid holidays: New Year's Day; Memorial Day; Independence Day; Labor Day; Veteran's Day; Thanksgiving Day; Friday after Thanksgiving and Christmas Day"
     },
     {
@@ -135,6 +189,24 @@
           ]
         }
       },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ],
       "notes": "FOOTNOTE: a: Vacation Pay: 8% with 5 or more years based on regular hourly rate for all hours worked, 6% under 5 years based on regular hourly rate for all hours worked. b: Paid holidays: New Year's Day; Memorial Day; Independence Day; Labor Day; Veteran's Day; Thanksgiving Day; Friday after Thanksgiving and Christmas Day"
     },
     {
@@ -163,7 +235,25 @@
         "fringe": {
           "fixed": "8.93"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "UT20240087",
@@ -191,7 +281,25 @@
         "fringe": {
           "fixed": "15.02"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "UT20240087",
@@ -219,7 +327,25 @@
         "fringe": {
           "fixed": "11.67"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "UT20240087",
@@ -247,7 +373,25 @@
         "fringe": {
           "fixed": "1.95"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "UT20240087",
@@ -275,7 +419,25 @@
         "fringe": {
           "fixed": "5.18"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "UT20240087",
@@ -303,7 +465,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "UT20240087",
@@ -331,7 +511,25 @@
         "fringe": {
           "fixed": "4.85"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "UT20240087",
@@ -359,7 +557,25 @@
         "fringe": {
           "fixed": "3.22"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "UT20240087",
@@ -387,7 +603,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "UT20240087",
@@ -415,7 +649,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "UT20240087",
@@ -443,7 +695,25 @@
         "fringe": {
           "fixed": "1.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "UT20240087",
@@ -471,7 +741,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "UT20240087",
@@ -499,7 +787,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "UT20240087",
@@ -527,7 +833,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "UT20240087",
@@ -555,7 +879,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "UT20240087",
@@ -583,7 +925,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "UT20240087",
@@ -611,7 +971,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "UT20240087",
@@ -639,7 +1017,25 @@
         "fringe": {
           "fixed": "7.83"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "UT20240087",
@@ -667,7 +1063,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "UT20240087",
@@ -695,7 +1109,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "UT20240087",
@@ -723,7 +1155,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "UT20240087",
@@ -744,7 +1194,25 @@
       "survey_date": "2024-01-05",
       "job": {
         "classification": "WELDER"
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     }
   ]
 }

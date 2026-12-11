@@ -26,7 +26,25 @@
         "fringe": {
           "fixed": "29.81"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -54,7 +72,25 @@
         "fringe": {
           "fixed": "35.38"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -82,7 +118,25 @@
         "fringe": {
           "fixed": "17.78"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -110,7 +164,25 @@
         "fringe": {
           "fixed": "17.78"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -138,7 +210,25 @@
         "fringe": {
           "fixed": "16.41"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -166,7 +256,25 @@
         "fringe": {
           "fixed": "19.31"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -194,7 +302,25 @@
         "fringe": {
           "fixed": "27.27"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -222,7 +348,25 @@
         "fringe": {
           "fixed": "33.95"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -250,7 +394,25 @@
         "fringe": {
           "fixed": "28.22"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -278,7 +440,25 @@
         "fringe": {
           "fixed": "24.03"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -318,6 +498,24 @@
           ]
         }
       },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ],
       "notes": "FOOTNOTES: A. VACATION CREDIT: Employer contributes 8% basic hourly rate for 5 years or more of service as vacation pay credit, and 6% for 6 months to 5 years of service. B. Eight Paid Holidays (provided employee has worked 5 consecutive days before and the working day after the holiday): New Years's Day; Memorial Day; Independence Day; Labor Day; Veteran's Day; Thanksgiving Day and the Friday after Thanksgiving Day, and Christmas Day."
     },
     {
@@ -358,6 +556,24 @@
           ]
         }
       },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ],
       "notes": "FOOTNOTES: A. VACATION CREDIT: Employer contributes 8% basic hourly rate for 5 years or more of service as vacation pay credit, and 6% for 6 months to 5 years of service. B. Eight Paid Holidays (provided employee has worked 5 consecutive days before and the working day after the holiday): New Years's Day; Memorial Day; Independence Day; Labor Day; Veteran's Day; Thanksgiving Day and the Friday after Thanksgiving Day, and Christmas Day."
     },
     {
@@ -386,7 +602,25 @@
         "fringe": {
           "fixed": "18.10"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -414,7 +648,25 @@
         "fringe": {
           "fixed": "23.48"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -442,7 +694,25 @@
         "fringe": {
           "fixed": "22.35"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -470,7 +740,25 @@
         "fringe": {
           "fixed": "24.23"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -498,7 +786,25 @@
         "fringe": {
           "fixed": "22.68"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -526,7 +832,25 @@
         "fringe": {
           "fixed": "21.95"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -554,7 +878,25 @@
         "fringe": {
           "fixed": "22.35"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -582,7 +924,25 @@
         "fringe": {
           "fixed": "32.63"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -610,7 +970,25 @@
         "fringe": {
           "fixed": "17.34"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -638,7 +1016,25 @@
         "fringe": {
           "fixed": "17.34"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -666,7 +1062,25 @@
         "fringe": {
           "fixed": "16.30"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -694,7 +1108,25 @@
         "fringe": {
           "fixed": "16.30"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -722,7 +1154,25 @@
         "fringe": {
           "fixed": "42.78"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -750,7 +1200,25 @@
         "fringe": {
           "fixed": "42.78"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -778,7 +1246,25 @@
         "fringe": {
           "fixed": "34.16"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -806,7 +1292,25 @@
         "fringe": {
           "fixed": "32.62"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -834,7 +1338,25 @@
         "fringe": {
           "fixed": "28.37"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -862,7 +1384,25 @@
         "fringe": {
           "fixed": "42.52"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -890,7 +1430,25 @@
         "fringe": {
           "fixed": "19.81"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -918,7 +1476,25 @@
         "fringe": {
           "fixed": "16.19"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -946,7 +1522,25 @@
         "fringe": {
           "fixed": "15.73"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -974,7 +1568,25 @@
         "fringe": {
           "fixed": "14.49"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -1002,7 +1614,25 @@
         "fringe": {
           "fixed": "15.78"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -1030,7 +1660,25 @@
         "fringe": {
           "fixed": "18.43"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -1058,7 +1706,25 @@
         "fringe": {
           "fixed": "17.98"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -1086,7 +1752,25 @@
         "fringe": {
           "fixed": "18.37"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -1114,7 +1798,25 @@
         "fringe": {
           "fixed": "18.02"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -1142,7 +1844,25 @@
         "fringe": {
           "fixed": "7.60"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "PA20240101",
@@ -1163,7 +1883,25 @@
       "survey_date": "2024-11-01",
       "job": {
         "classification": "WELDER"
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     }
   ]
 }

@@ -26,7 +26,17 @@
         "fringe": {
           "fixed": "11.83"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "13.65",
+          "effective": {
+            "start_date": "2026-05-11",
+            "end_date": "2026-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NM20260044",
@@ -54,7 +64,17 @@
         "fringe": {
           "fixed": "10.79"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "13.65",
+          "effective": {
+            "start_date": "2026-05-11",
+            "end_date": "2026-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NM20260044",
@@ -82,7 +102,17 @@
         "fringe": {
           "fixed": "13.41"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "13.65",
+          "effective": {
+            "start_date": "2026-05-11",
+            "end_date": "2026-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NM20260044",
@@ -122,6 +152,16 @@
           ]
         }
       },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "13.65",
+          "effective": {
+            "start_date": "2026-05-11",
+            "end_date": "2026-12-31"
+          }
+        }
+      ],
       "notes": "PAID HOLIDAYS: A. NEW YEAR'S DAY, MEMORIAL DAY, INDEPENDENCE DAY, LABOR DAY, VETERAN'S DAY, THANKSGIVING DAY, THE FRIDAY AFTER THANKSGIVING, AND CHRISTMAS DAY. B. EMPLOYER CONTRIBUTES 8% OF REGULAR HOURLY RATE TO VACATION PAY CREDIT FOR EMPLOYEE WHO HAS WORKED IN BUSINESS MORE THAN 5 YEARS; 6% FOR LESS THAN 5 YEARS' SERVICE"
     },
     {
@@ -162,6 +202,16 @@
           ]
         }
       },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "13.65",
+          "effective": {
+            "start_date": "2026-05-11",
+            "end_date": "2026-12-31"
+          }
+        }
+      ],
       "notes": "PAID HOLIDAYS: A. NEW YEAR'S DAY, MEMORIAL DAY, INDEPENDENCE DAY, LABOR DAY, VETERAN'S DAY, THANKSGIVING DAY, THE FRIDAY AFTER THANKSGIVING, AND CHRISTMAS DAY. B. EMPLOYER CONTRIBUTES 8% OF REGULAR HOURLY RATE TO VACATION PAY CREDIT FOR EMPLOYEE WHO HAS WORKED IN BUSINESS MORE THAN 5 YEARS; 6% FOR LESS THAN 5 YEARS' SERVICE"
     },
     {
@@ -190,7 +240,17 @@
         "fringe": {
           "fixed": "18.11"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "13.65",
+          "effective": {
+            "start_date": "2026-05-11",
+            "end_date": "2026-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NM20260044",
@@ -218,7 +278,17 @@
         "fringe": {
           "fixed": "7.89"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "13.65",
+          "effective": {
+            "start_date": "2026-05-11",
+            "end_date": "2026-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NM20260044",
@@ -246,7 +316,17 @@
         "fringe": {
           "fixed": "11.19"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "13.65",
+          "effective": {
+            "start_date": "2026-05-11",
+            "end_date": "2026-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NM20260044",
@@ -274,7 +354,17 @@
         "fringe": {
           "fixed": "16.60"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "13.65",
+          "effective": {
+            "start_date": "2026-05-11",
+            "end_date": "2026-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NM20260044",
@@ -302,7 +392,17 @@
         "fringe": {
           "fixed": "16.60"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "13.65",
+          "effective": {
+            "start_date": "2026-05-11",
+            "end_date": "2026-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NM20260044",
@@ -330,7 +430,17 @@
         "fringe": {
           "fixed": "25.48"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "13.65",
+          "effective": {
+            "start_date": "2026-05-11",
+            "end_date": "2026-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NM20260044",
@@ -358,7 +468,17 @@
         "fringe": {
           "fixed": "18.51"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "13.65",
+          "effective": {
+            "start_date": "2026-05-11",
+            "end_date": "2026-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NM20260044",
@@ -386,7 +506,17 @@
         "fringe": {
           "fixed": "2.14"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "13.65",
+          "effective": {
+            "start_date": "2026-05-11",
+            "end_date": "2026-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NM20260044",
@@ -414,7 +544,17 @@
         "fringe": {
           "fixed": "2.14"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "13.65",
+          "effective": {
+            "start_date": "2026-05-11",
+            "end_date": "2026-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NM20260044",
@@ -442,7 +582,17 @@
         "fringe": {
           "fixed": "5.15"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "13.65",
+          "effective": {
+            "start_date": "2026-05-11",
+            "end_date": "2026-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NM20260044",
@@ -470,7 +620,17 @@
         "fringe": {
           "fixed": "4.86"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "13.65",
+          "effective": {
+            "start_date": "2026-05-11",
+            "end_date": "2026-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NM20260044",
@@ -498,7 +658,17 @@
         "fringe": {
           "fixed": "3.48"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "13.65",
+          "effective": {
+            "start_date": "2026-05-11",
+            "end_date": "2026-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NM20260044",
@@ -526,7 +696,17 @@
         "fringe": {
           "fixed": "7.45"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "13.65",
+          "effective": {
+            "start_date": "2026-05-11",
+            "end_date": "2026-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NM20260044",
@@ -554,7 +734,17 @@
         "fringe": {
           "fixed": "6.25"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "13.65",
+          "effective": {
+            "start_date": "2026-05-11",
+            "end_date": "2026-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "NM20260044",
@@ -575,7 +765,17 @@
       "survey_date": "2026-05-18",
       "job": {
         "classification": "WELDER"
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 13658",
+          "rate": "13.65",
+          "effective": {
+            "start_date": "2026-05-11",
+            "end_date": "2026-12-31"
+          }
+        }
+      ]
     }
   ]
 }

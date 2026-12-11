@@ -26,7 +26,25 @@
         "fringe": {
           "fixed": "9.52"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "AZ20240039",
@@ -54,7 +72,25 @@
         "fringe": {
           "fixed": "14.93"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "AZ20240039",
@@ -82,7 +118,25 @@
         "fringe": {
           "fixed": "15.16"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "AZ20240039",
@@ -110,7 +164,25 @@
         "fringe": {
           "fixed": "13.52"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "AZ20240039",
@@ -138,7 +210,25 @@
         "fringe": {
           "fixed": "13.52"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "AZ20240039",
@@ -166,7 +256,25 @@
         "fringe": {
           "fixed": "18.91"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "AZ20240039",
@@ -194,7 +302,25 @@
         "fringe": {
           "fixed": "15.75"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "AZ20240039",
@@ -222,7 +348,25 @@
         "fringe": {
           "fixed": "19.50"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "AZ20240039",
@@ -250,7 +394,25 @@
         "fringe": {
           "fixed": "19.52"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "AZ20240039",
@@ -278,7 +440,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "AZ20240039",
@@ -306,7 +486,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "AZ20240039",
@@ -334,7 +532,25 @@
         "fringe": {
           "fixed": "3.97"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "AZ20240039",
@@ -362,7 +578,25 @@
         "fringe": {
           "fixed": "3.64"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "AZ20240039",
@@ -390,7 +624,25 @@
         "fringe": {
           "fixed": "1.05"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "AZ20240039",
@@ -418,7 +670,25 @@
         "fringe": {
           "fixed": "3.42"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "AZ20240039",
@@ -446,7 +716,25 @@
         "fringe": {
           "fixed": "5.08"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "AZ20240039",
@@ -474,7 +762,25 @@
         "fringe": {
           "fixed": "6.44"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "AZ20240039",
@@ -502,7 +808,25 @@
         "fringe": {
           "fixed": "3.54"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "AZ20240039",
@@ -530,7 +854,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "AZ20240039",
@@ -551,7 +893,25 @@
       "survey_date": "2024-09-06",
       "job": {
         "classification": "WELDER"
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
     }
   ]
 }

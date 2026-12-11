@@ -26,7 +26,25 @@
         "fringe": {
           "fixed": "20.19"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -54,7 +72,25 @@
         "fringe": {
           "fixed": "19.21"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -82,7 +118,25 @@
         "fringe": {
           "fixed": "9.50"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -110,7 +164,25 @@
         "fringe": {
           "fixed": "19.21"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -138,7 +210,25 @@
         "fringe": {
           "fixed": "19.68"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -166,7 +256,25 @@
         "fringe": {
           "fixed": "22.75"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -194,7 +302,25 @@
         "fringe": {
           "fixed": "21.99"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -233,7 +359,25 @@
             "Christmas Day"
           ]
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -272,7 +416,25 @@
             "Christmas Day"
           ]
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -300,7 +462,25 @@
         "fringe": {
           "fixed": "15.20"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -328,7 +508,25 @@
         "fringe": {
           "fixed": "15.20"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -356,7 +554,25 @@
         "fringe": {
           "fixed": "15.20"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -384,7 +600,25 @@
         "fringe": {
           "fixed": "19.66"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -412,7 +646,25 @@
         "fringe": {
           "fixed": "19.66"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -440,7 +692,25 @@
         "fringe": {
           "fixed": "21.20"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -468,7 +738,25 @@
         "fringe": {
           "fixed": "21.69"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -496,7 +784,25 @@
         "fringe": {
           "fixed": "11.80"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -524,7 +830,25 @@
         "fringe": {
           "fixed": "14.20"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -552,7 +876,25 @@
         "fringe": {
           "fixed": "16.98"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -580,7 +922,25 @@
         "fringe": {
           "fixed": "25.81"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -608,7 +968,25 @@
         "fringe": {
           "fixed": "26.31"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -636,7 +1014,25 @@
         "fringe": {
           "fixed": "9.25"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -664,7 +1060,25 @@
         "fringe": {
           "fixed": "8.61"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -692,7 +1106,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -720,7 +1152,25 @@
         "fringe": {
           "fixed": "12.34"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -748,7 +1198,25 @@
         "fringe": {
           "fixed": "4.75"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -776,7 +1244,25 @@
         "fringe": {
           "fixed": "3.75"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -804,7 +1290,25 @@
         "fringe": {
           "fixed": "11.24"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -832,7 +1336,25 @@
         "fringe": {
           "fixed": "11.02"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -860,7 +1382,25 @@
         "fringe": {
           "fixed": "16.23"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -888,7 +1428,25 @@
         "fringe": {
           "fixed": "1.71"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -916,7 +1474,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -944,7 +1520,25 @@
         "fringe": {
           "fixed": "8.58"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -972,7 +1566,25 @@
         "fringe": {
           "fixed": "9.80"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -1000,7 +1612,25 @@
         "fringe": {
           "fixed": "12.76"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -1028,7 +1658,25 @@
         "fringe": {
           "fixed": "12.61"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -1056,7 +1704,25 @@
         "fringe": {
           "fixed": "13.29"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -1084,7 +1750,25 @@
         "fringe": {
           "fixed": "12.72"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -1112,7 +1796,25 @@
         "fringe": {
           "fixed": "9.42"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -1140,7 +1842,25 @@
         "fringe": {
           "fixed": "6.87"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -1168,7 +1888,25 @@
         "fringe": {
           "fixed": "11.38"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -1196,7 +1934,25 @@
         "fringe": {
           "fixed": "15.77"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -1224,7 +1980,25 @@
         "fringe": {
           "fixed": "11.73"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "OH20220086",
@@ -1245,7 +2019,25 @@
       "survey_date": "2022-06-10",
       "job": {
         "classification": "WELDER"
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "15.00",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "11.25",
+          "effective": {
+            "start_date": "2022-01-01",
+            "end_date": "2022-12-31"
+          }
+        }
+      ]
     }
   ]
 }

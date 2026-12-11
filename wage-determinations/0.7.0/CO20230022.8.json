@@ -26,7 +26,25 @@
         "fringe": {
           "fixed": "15.47"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "16.20",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.15",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "CO20230022",
@@ -54,7 +72,25 @@
         "fringe": {
           "fixed": "17.52"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "16.20",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.15",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "CO20230022",
@@ -93,7 +129,25 @@
             "Christmas Day"
           ]
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "16.20",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.15",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "CO20230022",
@@ -132,7 +186,25 @@
             "Christmas Day"
           ]
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "16.20",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.15",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "CO20230022",
@@ -160,7 +232,25 @@
         "fringe": {
           "fixed": "14.25"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "16.20",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.15",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "CO20230022",
@@ -188,7 +278,25 @@
         "fringe": {
           "fixed": "14.25"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "16.20",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.15",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "CO20230022",
@@ -216,7 +324,25 @@
         "fringe": {
           "fixed": "14.25"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "16.20",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.15",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "CO20230022",
@@ -244,7 +370,25 @@
         "fringe": {
           "fixed": "14.25"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "16.20",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.15",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "CO20230022",
@@ -272,7 +416,25 @@
         "fringe": {
           "fixed": "12.50"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "16.20",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.15",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "CO20230022",
@@ -300,7 +462,25 @@
         "fringe": {
           "fixed": "12.50"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "16.20",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.15",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "CO20230022",
@@ -328,7 +508,25 @@
         "fringe": {
           "fixed": "10.95"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "16.20",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.15",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "CO20230022",
@@ -356,7 +554,25 @@
         "fringe": {
           "fixed": "13.50"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "16.20",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.15",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "CO20230022",
@@ -384,7 +600,25 @@
         "fringe": {
           "fixed": "16.83"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "16.20",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.15",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "CO20230022",
@@ -412,7 +646,25 @@
         "fringe": {
           "fixed": "16.83"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "16.20",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.15",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "CO20230022",
@@ -440,7 +692,25 @@
         "fringe": {
           "fixed": "26.40"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "16.20",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.15",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "CO20230022",
@@ -468,7 +738,25 @@
         "fringe": {
           "fixed": "20.83"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "16.20",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.15",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "CO20230022",
@@ -496,7 +784,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "16.20",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.15",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "CO20230022",
@@ -524,7 +830,25 @@
         "fringe": {
           "fixed": "6.98"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "16.20",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.15",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "CO20230022",
@@ -552,7 +876,25 @@
         "fringe": {
           "fixed": "1.40"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "16.20",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.15",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "CO20230022",
@@ -580,7 +922,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "16.20",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.15",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "CO20230022",
@@ -608,7 +968,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "16.20",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.15",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "CO20230022",
@@ -636,7 +1014,25 @@
         "fringe": {
           "fixed": "3.68"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "16.20",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.15",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "CO20230022",
@@ -664,7 +1060,25 @@
         "fringe": {
           "fixed": "8.62"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "16.20",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.15",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "CO20230022",
@@ -692,7 +1106,25 @@
         "fringe": {
           "fixed": "2.42"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "16.20",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.15",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "CO20230022",
@@ -720,7 +1152,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "16.20",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.15",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "CO20230022",
@@ -748,7 +1198,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "16.20",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.15",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "CO20230022",
@@ -776,7 +1244,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "16.20",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.15",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "CO20230022",
@@ -804,7 +1290,25 @@
         "fringe": {
           "fixed": "2.18"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "16.20",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.15",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "CO20230022",
@@ -832,7 +1336,25 @@
         "fringe": {
           "fixed": "0.00"
         }
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "16.20",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.15",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        }
+      ]
     },
     {
       "decision_number": "CO20230022",
@@ -853,7 +1375,25 @@
       "survey_date": "2023-08-25",
       "job": {
         "classification": "WELDER"
-      }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "16.20",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.15",
+          "effective": {
+            "start_date": "2023-01-01",
+            "end_date": "2023-12-31"
+          }
+        }
+      ]
     }
   ]
 }

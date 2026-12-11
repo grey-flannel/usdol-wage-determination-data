@@ -186,6 +186,57 @@ def get_legacy_header_exclusions(header, counties):
     return excluded_scopes
 
 
+# Executive Order minimum wage notices. The current form: 'If a contract is subject to Executive Order 13658, the
+# contractor must pay all covered workers at least $13.65 per hour (or the applicable wage rate listed on this wage
+# determination, if it is higher) for all hours spent performing on the contract from May 11, 2026, through December
+# 31, 2026.' Earlier modifications say 'in 2025', and 2020 and 2021 ones 'in calendar year 2020'. From 2022 to 2025 the
+# notice gave Executive Order 14026's rate and 13658's, in prose or in a boxed table whose right-hand column holds them,
+# sometimes without the word 'spent'.
+MINIMUM_WAGE = (r'AT LEAST \$\s*([0-9]+\.[0-9]{2}) PER HOUR \(OR THE APPLICABLE WAGE RATE LISTED ON THIS WAGE '
+                r'DETERMINATION, IF IT IS HIGHER\) FOR ALL HOURS (?:SPENT )?PERFORMING ON (?:THAT|THE) CONTRACT '
+                r'(?:IN (?:CALENDAR YEAR )?([0-9]{4})|FROM ([A-Z]+ [0-9]{1,2}, [0-9]{4}),? THROUGH ([A-Z]+ [0-9]{1,2}, '
+                r'[0-9]{4}))(?![0-9])')
+EXECUTIVE_ORDER = r'EXECUTIVE ORDER (?:\(EO\) )?([0-9]{5})(?![0-9])'
+
+
+def unbox_tables(document):
+    """The document with each row of a boxed two-column table replaced by its right-hand cell, which is where the
+    minimum wage notice's table puts the order and its rate."""
+    lines = []
+    for line in document.splitlines():
+        if re.fullmatch(r'\s*\|?_{5,}(?:\|_+)*\|?\s*', line):
+            lines.append('')
+        elif cells := re.fullmatch(r'\s*\|[^|]*\|([^|]*)\|\s*', line):
+            lines.append(cells[1])
+        else:
+            lines.append(line)
+    return '\n'.join(lines)
+
+
+def get_minimum_wages(document):
+    """The minimum wages the document's Executive Order notices state, in document order, as model MinimumWage dicts:
+    each rate with the order named last before it and the dates it gives. None if there is no notice with a rate."""
+    text = collapse_whitespace(unbox_tables(document)).upper()
+    minimum_wages = []
+    for match in re.finditer(MINIMUM_WAGE, text):
+        orders = re.findall(EXECUTIVE_ORDER, text[:match.start()])
+        if not orders:
+            continue
+        rate, year, start, end = match.groups()
+        if year:
+            effective = {'start_date': f'{year}-01-01', 'end_date': f'{year}-12-31'}
+        else:
+            effective = {'start_date': to_long_iso_date(start), 'end_date': to_long_iso_date(end)}
+        minimum_wage = {'order': f'Executive Order {orders[-1]}', 'rate': rate, 'effective': effective}
+        if minimum_wage not in minimum_wages:
+            minimum_wages.append(minimum_wage)
+    return minimum_wages or None
+
+
+def to_long_iso_date(text):
+    return datetime.datetime.strptime(text.title(), '%B %d, %Y').date().isoformat()
+
+
 def welders_present(document):
     return 'WELDERS - Receive rate prescribed for craft' in document
 
