@@ -1745,6 +1745,27 @@ def narrow_legacy_scope(job_wage, row_text, header, counties, own_counties, own_
     job_wage.areas = areas or None
 
 
+# Places named inside one county, as its part of a block: 'the Townships of Warren & Mt. Pleasant and the Village of
+# Dillonvale in JEFFERSON COUNTY'
+LEGACY_PLACES_IN_COUNTY = (r"(?<![A-Z])((?:THE\s+)?(?:TOWNSHIPS?|TWPS?\.?|VILLAGES?|TOWNS?|BOROUGHS?|CIT(?:Y|IES))"
+                           r"\s+OF\s[^;:()]+?)\s+IN\s+([A-Z.' ]+?)\s+COUNTY(?![A-Z])")
+
+
+def add_legacy_place_areas(job_wage, text, counties):
+    """Give a county of the row that the text names only as the home of some places the places as its area."""
+    if not job_wage.counties:
+        return
+    upper = text.upper()
+    mentions = find_county_mentions(upper, counties)
+    for match in re.finditer(LEGACY_PLACES_IN_COUNTY, upper):
+        named = [county for county, start, _ in mentions if start == match.start(2)]
+        if len(named) != 1 or named[0] not in job_wage.counties or (job_wage.areas or {}).get(named[0]):
+            continue
+        if sum(county == named[0] for county, _, _ in mentions) == 1:
+            places = collapse_whitespace(text[match.start(1):match.end(1)])
+            job_wage.areas = {**(job_wage.areas or {}), named[0]: places}
+
+
 def set_legacy_scope(job_wage, row_text, header, footnotes, counties, construction_types):
     """Scope a legacy row by the counties and construction types its text and block header name, read as the flat
     layout's row text, which puts the header in parentheses after the classification. The row text keeps the
@@ -1757,6 +1778,7 @@ def set_legacy_scope(job_wage, row_text, header, footnotes, counties, constructi
     own_counties, own_remaining = get_county_scope(row_text, counties)
     if own_counties is not None or own_remaining:
         narrow_legacy_scope(job_wage, row_text, header, counties, own_counties, own_remaining)
+    add_legacy_place_areas(job_wage, text, counties)
     if re.search(LEGACY_UNNAMED_COUNTIES, text.upper()):
         job_wage.counties = job_wage.areas = None
     # Construction types given county by county are left to the header lines that exclude them

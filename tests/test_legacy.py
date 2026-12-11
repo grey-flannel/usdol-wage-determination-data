@@ -739,6 +739,24 @@ ELECTRICIAN......................$ 44.00     30.38%+24.31
         ['Belmont', 'Jefferson', 'Monroe'], ['Erie', 'Hancock'], ['Carroll', 'Jefferson']]
 
 
+def test_places_in_a_county_are_its_area():
+    # OH20260001.0
+    (row,) = parse_rows('OH', 'Belmont, Jefferson and Monroe', '''
+ BROH0009-002 06/01/2024
+
+BELMONT & MONROE COUNTIES and the Townships of Warren & Mt.
+Pleasant and the Village  of Dillonvale in JEFFERSON COUNTY
+
+
+                                  Rates          Fringes
+
+Bricklayer, Stonemason...........$ 33.39            20.06
+----------------------------------------------------------------
+''')
+    assert sorted(row.counties) == ['Belmont', 'Jefferson', 'Monroe']
+    assert row.areas == {'Jefferson': 'the Townships of Warren & Mt. Pleasant and the Village of Dillonvale'}
+
+
 def test_misspelled_state_after_a_county_list_is_the_decisions_own():
     # CO20260002.0
     document = legacy_document('CO', 'Adams, Mesa and Weld', '''

@@ -345,7 +345,9 @@ Four more scripts support bulk work and exploration:
     (Heavy and Highway)`) are left to the header, whose `BUILDING CONSTRUCTION PROJECTS FOR
     BROOME COUNTY ONLY` takes building out of the other counties. Counties the paragraph
     places in another state (`Brooke and Hancock Counties in West Virginia` in an Ohio
-    decision) are left out. Counties placed by
+    decision) are left out. A county named only as the home of some places (`the Townships
+    of Warren & Mt. Pleasant and the Village of Dillonvale in JEFFERSON COUNTY`) gets those
+    places as its `location.area`. Counties placed by
     where they lie (`COUNTIES OR PARTS OF COUNTIES EAST OF THE 120TH MERIDIAN`) keep the
     row in every county. Anything else unclear leaves the row in every county and
     construction type of the document.
