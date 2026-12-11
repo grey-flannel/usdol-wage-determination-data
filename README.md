@@ -343,7 +343,9 @@ Four more scripts support bulk work and exploration:
     Michigan`, which are those the other zones of the classification don't name). Construction
     types given county by county (`BROOME (Building, Heavy, and Highway) and CHENANGO
     (Heavy and Highway)`) are left to the header, whose `BUILDING CONSTRUCTION PROJECTS FOR
-    BROOME COUNTY ONLY` takes building out of the other counties. Counties placed by
+    BROOME COUNTY ONLY` takes building out of the other counties. Counties the paragraph
+    places in another state (`Brooke and Hancock Counties in West Virginia` in an Ohio
+    decision) are left out. Counties placed by
     where they lie (`COUNTIES OR PARTS OF COUNTIES EAST OF THE 120TH MERIDIAN`) keep the
     row in every county. Anything else unclear leaves the row in every county and
     construction type of the document.
@@ -415,7 +417,7 @@ Four more scripts support bulk work and exploration:
     county list (`PAINTERS: BRUSH (JEFFERSON, ...` in a decision with Rusk) don't count. County names used
     as landmarks (`THE EL PASO/PUEBLO COUNTY LINE`, a boundary description in
     parentheses) or as part of a place name (`THE CITIES OF ... FORT MADISON`, `THE
-    STATE OF IOWA`) don't limit anything, and nor do names inside job text (`JACKSON OR
+    TOWNSHIPS OF WARREN & MT. PLEASANT`, `THE ISLANDS OF LAKE ERIE`, `THE STATE OF IOWA`) don't limit anything, and nor do names inside job text (`JACKSON OR
     ANY OTHER SIMILAR TAMP`, `BARBER-GREENE`, `CEMENT MASON`, `MASON TENDER`), zone pay schedules, an item-level limit in
     a job list (`ASPHALT RAKER (ONLY IN MONMOUTH COUNTY);`, or on the last item at the end of
     the row) or an excluded kind of work

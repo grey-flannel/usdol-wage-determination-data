@@ -629,6 +629,60 @@ CARPENTER (Piledriver)...........$ 41.37            28.69
         ['Kent', 'Livingston'], ['Livingston', 'Macomb', 'Monroe', 'Wayne']]
 
 
+def test_lakes_townships_and_counties_of_another_state_are_not_counties():
+    # OH20260001.0, under a header that names the state as documents do
+    document = legacy_document('OH', 'Belmont, Carroll, Erie, Hancock, Jefferson, Lake, Monroe and Warren', '''
+ BROH0009-002 06/01/2024
+
+BELMONT & MONROE COUNTIES and the Townships of Warren & Mt.
+Pleasant and the Village  of Dillonvale in JEFFERSON COUNTY
+
+
+                                  Rates          Fringes
+
+Bricklayer, Stonemason...........$ 33.39            20.06
+----------------------------------------------------------------
+ BROH0046-002 06/01/2024
+
+ERIE, HANCOCK and WYANDOT (Tymochtee, Crawford, Ridge &
+Richland Townships) COUNTIES & the Islands of Lake Erie north
+of Sandusky
+
+
+                                  Rates          Fringes
+
+Bricklayer, Stonemason...........$ 33.39            20.06
+----------------------------------------------------------------
+ ELEC0246-001 10/28/2024
+
+Carroll, Columbiana, Harrison and Jefferson Counties in Ohio;
+Brooke and Hancock Counties in West Virginia.
+
+
+                                  Rates          Fringes
+
+ELECTRICIAN......................$ 44.00     30.38%+24.31
+----------------------------------------------------------------
+''').replace('State: Somewhere', 'State: Ohio')
+    assert [sorted(row.counties) for row in get_job_wages('OH', document)] == [
+        ['Belmont', 'Jefferson', 'Monroe'], ['Erie', 'Hancock'], ['Carroll', 'Jefferson']]
+
+
+def test_misspelled_state_after_a_county_list_is_the_decisions_own():
+    # CO20260002.0
+    document = legacy_document('CO', 'Adams, Mesa and Weld', '''
+ ELEC0111-007 01/01/2025
+
+MESA COUNTY in COLRADO.
+
+                                  Rates          Fringes
+
+ELECTRICIAN......................$ 31.75            13.25
+----------------------------------------------------------------
+''').replace('State: Somewhere', 'State: Colorado')
+    assert [sorted(row.counties) for row in get_job_wages('CO', document)] == [['Mesa']]
+
+
 def test_rate_lines_name_the_counties_and_cement_mason_is_not_mason_county():
     # WA20260085.0
     rows = parse_rows('WA', 'Grays Harbor, Island, Jefferson, Mason and San Juan', '''

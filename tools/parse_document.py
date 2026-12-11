@@ -733,11 +733,14 @@ def get_reference_spans(text):
     spans = []
     for match in re.finditer(r'(?<![A-Z])ZONE \w+\s*:\s*(?:BASE|\$)', text):
         spans.append((match.start(), find_enclosing_end(text, match.start())))
-    for match in re.finditer(r'(?<![A-Z])(?:CIT(?:Y|IES) OF |FOLLOWING CITIES\s*:)', text):
+    for match in re.finditer(r'(?<![A-Z])(?:CIT(?:Y|IES) OF |FOLLOWING CITIES\s*:|(?:THE )?TOWNSHIPS? OF )', text):
         end = find_list_end(text, match.end())
         # The list goes back to counties at the first item that says so: 'THE CITY OF COUNCIL BLUFFS, LEE COUNTY'
         county_item = re.search(r"(?:,|\bAND)\s+[A-Z.' ]+?\s+" + COUNTY_WORD + r'(?![A-Z])', text[match.end():end])
         spans.append((match.start(), match.end() + county_item.start() if county_item else end))
+    # Lakes named after counties: 'THE ISLANDS OF LAKE ERIE', 'LAKE ST. CLAIR'
+    great_lake = r'(?<![A-Z])LAKES?\s+(?:ERIE|HURON|MICHIGAN|ONTARIO|SUPERIOR|ST\.?\s*CLAIR)(?![A-Z])'
+    spans.extend(match.span() for match in re.finditer(great_lake, text))
     name = r"[A-Z.']+(?: [A-Z.']+){0,2}"
     county_line = (r'(?<![A-Z])' + name + r'(?:\s*[/&-]\s*' + name + r')?\s+' + COUNTY_WORD +
                    r'\s+(?:LINES?|BOUNDAR(?:Y|IES)|BORDERS?)(?![A-Z])')
@@ -1674,6 +1677,20 @@ def find_legacy_area_definition(text, area):
     return None
 
 
+def drop_other_state_counties(header, state_name):
+    """A block header without the counties it names in another state: 'Carroll, Columbiana, Harrison and Jefferson
+    Counties in Ohio; Brooke and Hancock Counties in West Virginia.' in an Ohio decision keeps only the Ohio list,
+    so West Virginia's Hancock isn't read as Ohio's. A misspelling of the decision's state ('MESA COUNTY in COLRADO')
+    isn't another state."""
+    if not state_name:
+        return header
+    other_state = r'\bCOUNT(?:Y|IES)\s+IN\s+(?:THE\s+STATE\s+OF\s+)?([A-Z][A-Z ]*?)\s*[.;]?\s*$'
+    parts = [part for part in re.split(r'(?<=;)', header)
+             if not ((match := re.search(other_state, part.upper())) and
+                     edit_distance(match[1], state_name.upper()) > 2)]
+    return ' '.join(part.strip() for part in parts).strip(' ;')
+
+
 def get_legacy_area_header(header, footnotes, row_text, counties):
     """The block header for a row that names one area, with the definition of that area in place of all of them:
     'AREA 3: SACRAMENTO, ... & YOLO' for 'Drywall Installers/Lathers (Area 3)'. The definitions are in the header or
@@ -1809,13 +1826,16 @@ def process_legacy_classification_lines(state, rate_identifier, survey_date, cla
 def get_legacy_job_wages(state, document, counties=None):
     counties = counties or get_counties(state, document)
     construction_types = get_construction_types(document)
+    state_name = re.search(r'^State: (.+?)\s*$', document, re.MULTILINE)
+    state_name = state_name[1] if state_name else None
     job_wages = []
     num_rows = 0
     for wage_group in get_legacy_wage_groups(document):
         rate_identifier, survey_date, classification_groups = parse_legacy_wage_group(wage_group)
         vacation_footnote = has_vacation_footnote(wage_group)
         footnotes = get_legacy_footnotes(classification_groups)
-        scope = (get_legacy_block_header(classification_groups), footnotes, counties, construction_types)
+        header = drop_other_state_counties(get_legacy_block_header(classification_groups), state_name)
+        scope = (header, footnotes, counties, construction_types)
         block_start = len(job_wages)
         for classification_group in classification_groups:
             num_rows += process_legacy_classification_lines(state, rate_identifier, survey_date,
