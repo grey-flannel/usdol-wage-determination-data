@@ -408,7 +408,9 @@ Four more scripts support bulk work and exploration:
   - Rates the block says are per day (`AMOUNTS IN "RATES' COLUMN ARE PER DAY`, California's
     divers) get `wage.unit` `day`, in either layout. Massachusetts' `GROUP 8 AND GROUP 9
     ARE PER DAY WAGES`, over rates that look hourly, and Washington's sandhog rate per
-    shift are left as they are.
+    shift are left as they are. A legacy rate written under the block's rows without a
+    dotted leader or fringe (`DIVERS - $250.00 per day`) is a row of its own, per day, with
+    no fringe.
   - Counties (or Louisiana parishes) named in the classification limit the records to
     those counties, as do `EXCLUDING ... COUNTY`, `REMAINING COUNTIES` and `ALL AREAS OF
     THE STATE NOT LISTED`. Misspelled county names, including swapped letters (`TOULMNE`)

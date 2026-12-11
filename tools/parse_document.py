@@ -1644,7 +1644,10 @@ def get_legacy_footnotes(classification_groups):
     first_rate = next((i for i, group in enumerate(classification_groups) if '.$ ' in group), None)
     if first_rate is None:
         return None
-    paragraphs = [group for group in classification_groups[first_rate + 1:] if '.$ ' not in group]
+    # A rate without a dotted leader ('DIVERS - $250.00 per day') is a row of its own, not a note
+    paragraphs = [line for group in classification_groups[first_rate + 1:] if '.$ ' not in group
+                  for line in group.splitlines()
+                  if not re.fullmatch(LEGACY_DAILY_RATE_LINE, line.strip(), re.IGNORECASE)]
     return collapse_whitespace(' '.join(paragraphs)) or None
 
 
@@ -1761,6 +1764,10 @@ def set_legacy_scope(job_wage, row_text, header, footnotes, counties, constructi
         job_wage.construction_types = get_construction_type_scope(text, construction_types)
 
 
+# A rate written without a dotted leader or fringe, under a block's rate rows: 'DIVERS - $250.00 per day'
+LEGACY_DAILY_RATE_LINE = r"([A-Z][A-Z'&/, ]*[A-Z])\s+-\s+\$\s*([0-9]+\.[0-9]{2})\s+PER\s+DAY"
+
+
 def process_legacy_classification_lines(state, rate_identifier, survey_date, classification_lines, vacation_footnote,
                                         footnotes, job_wages, scope, block_lettered=False):
     num_rows = 0
@@ -1773,6 +1780,13 @@ def process_legacy_classification_lines(state, rate_identifier, survey_date, cla
         if not classification_line.strip():
             continue  # Survey blocks separate rows with lines of spaces
         indentation = len(classification_line) - len(classification_line.lstrip(' '))
+        if not indentation and not classification.strip() and (
+                daily := re.fullmatch(LEGACY_DAILY_RATE_LINE, classification_line.strip(), re.IGNORECASE)):
+            job_wage = JobWage(rate_identifier, survey_date, get_legacy_job(daily[1]),
+                               {'rate': daily[2], 'unit': 'day', 'fringe': {'fixed': '0.00'}})
+            set_legacy_scope(job_wage, daily[1], *scope)
+            job_wages.append(job_wage)
+            continue
         has_wage = '.$ ' in classification_line
         if row_seen and not indentation:
             # A line back at the margin after rows starts a new classification, as 'BRICKLAYER (HEAVY CONSTRUCTION)'

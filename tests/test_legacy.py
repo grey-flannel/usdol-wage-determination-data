@@ -466,6 +466,26 @@ Amounts in ""Rates' column are per day
         ('901.92', 'day'), ('450.96', 'day'), ('442.96', 'day'), ('418.96', 'day')]
 
 
+def test_daily_rate_without_a_dotted_leader_is_a_row():
+    # OH20260001.0
+    rows = parse_rows('OH', 'Allen, Hardin and Wyandot', '''
+ CARP1090-002 05/01/2025
+
+ALLEN, HARDIN & WYANDOT
+
+                                  Rates          Fringes
+
+Piledrivermen & Diver's Tender...$ 35.94            28.39
+
+DIVERS - $250.00 per day
+----------------------------------------------------------------
+''')
+    assert [(row.job['classification'], row.wage, row.notes) for row in rows] == [
+        ("Piledrivermen & Diver's Tender", {'rate': '35.94', 'fringe': {'fixed': '28.39'}}, None),
+        ('DIVERS', {'rate': '250.00', 'unit': 'day', 'fringe': {'fixed': '0.00'}}, None)]
+    assert all(sorted(row.counties) == ['Allen', 'Hardin', 'Wyandot'] for row in rows)
+
+
 def test_per_day_wages_note_over_hourly_amounts_sets_no_unit():
     # MA20260002.0, two of the fifteen rows: the footnote calls groups 8 and 9 per day wages, but their rates are
     # hourly amounts
