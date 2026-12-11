@@ -294,9 +294,22 @@ Four more scripts support bulk work and exploration:
 ## Document Layouts
 
 - Legacy layout, through early 2026: footnotes, zone differentials and group definitions
-  sit in their own paragraphs under each rate block. The parser doesn't read them, so
-  the ones in the published decisions are hard-coded by state in `parse_document.py`,
-  and every rate goes to every county and construction type in the document.
+  sit in their own paragraphs under each rate block, and every rate goes to every county
+  and construction type in the document, since the county paragraphs that scope a block
+  aren't read.
+  - A fringe is a `+` list of amounts and percentages of the rate, in either order and
+    with or without a dollar sign (`9.75+13.25%`, `21.25%+$8.50`, `.80+8 1/2%`). Amounts
+    are added up, as are percentages. A weekly fringe (`838.45/WK`) fails the document,
+    since the record can't hold it. Fringes mistyped in the source (`30..93`, `1148`) are
+    corrected from a table, each with the evidence for its one reading.
+  - A fringe that refers to a footnote (`32.23+A`, `13.40+a`, or just `A`) carries the
+    block's text below its rates in `notes`, with the paid holidays and any vacation
+    contribution on every hour worked read from it as for the flat layout. Footnotes that
+    add money the record can't hold, like `A: $36.40 PER DAY & 450.00 PER WEEK`, stay in
+    the notes.
+  - The footnotes in the published decisions (elevator vacation splits and holidays,
+    zone pay, Virginia and Missouri holidays) are hard-coded by state in
+    `parse_document.py`, and those rows keep that reading instead of the notes.
 - Flat layout, from the 2026-05-18 modifications on: everything about a rate is folded
   into the classification text ahead of it, in upper case. The parser takes it apart:
   - Footnote text moves to the record's `notes`, from the first footnote, holiday,
@@ -335,7 +348,7 @@ Four more scripts support bulk work and exploration:
     COLUMBIA, FULTON, GREENE & MONTGOMERY Counties`, `Building Construction Projects
     (excluding Amador County only)` and `Except Scott County` take construction types
     or whole counties out.
-  - An independent city marked `*` in the header county list loses the asterisk, or is
+  - An independent city marked `*` in the header county list (in either layout) loses the asterisk, or is
     named `Roanoke City` when a county of the same name is also listed. A county list
     with something that can't be a county name, or the same county twice, fails the
     document.
@@ -354,6 +367,11 @@ Four more scripts support bulk work and exploration:
   fringes into the dollar amount.
 - Legacy-layout statewide decisions (`Counties: New York Statewide.`) list no counties
   and are skipped.
+- The record holds a fringe percentage to three places, so a legacy `59.25%` is written
+  as 0.593.
+- Flat-layout documents drop the dollar amount of a legacy `21.25%+$8.50` fringe, and
+  print 0.00 for a legacy fringe SAM.gov couldn't read (`30..93`, `l.70`,
+  `838.45/WK`), so the legacy modification is the better source for those rates.
 - The scope rules are heuristics over free text. Check new decisions against the source
   before publishing them.
 

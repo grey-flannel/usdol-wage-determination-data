@@ -69,28 +69,47 @@ def check_counties(counties):
     return counties
 
 
+def name_independent_cities(names):
+    # An asterisk marks an independent city listed among the counties. A city that shares its name with a county in
+    # the list (Virginia's Fairfax, Roanoke) is called '... City' to keep the two apart.
+    return [f'{name[:-1]} City' if name.endswith('*') and name[:-1] in names else name.rstrip('*') for name in names]
+
+
+# Legacy header county names written differently from the flat layout and the index, by state
+LEGACY_COUNTY_NAMES = {
+    ('PR', 'Bayam\ufffdn'): "Bayamo'n",  # The legacy text lost the accent of Bayamón; the flat layout writes Bayamo'n
+}
+
+
+def is_statewide(document):
+    return re.search(r'^Count(?:y|ies): [^\n]*\bStatewide\b', document, re.MULTILINE) is not None
+
+
 def get_counties(state, document):
     if is_flat_layout(document):
         match = re.search(r'^Count(?:y|ies): [^\n]*Count(?:y|ies) of\s*\n(.+?)\n\s*\n', document,
                           re.MULTILINE | re.DOTALL)
         if not match:
             return []
-        # An asterisk marks an independent city listed among the counties. A city that shares its name with a
-        # county in the list (Virginia's Fairfax, Roanoke) is called '... City' to keep the two apart.
-        names = split_text_list(collapse_whitespace(match[1]))
-        return check_counties([f'{name[:-1]} City' if name.endswith('*') and name[:-1] in names else
-                               name.rstrip('*') for name in names])
+        return check_counties(name_independent_cities(split_text_list(collapse_whitespace(match[1]))))
+    # A legacy statewide decision names no counties
+    if is_statewide(document):
+        return []
     match = re.search(r'Count(?:y|ies): (.+?) Count(?:y|ies) in', collapse_whitespace(document))
     if not match:
         return []
-    counties = split_text_list(match[1])
+    counties = [LEGACY_COUNTY_NAMES.get((state, name), name)
+                for name in name_independent_cities(split_text_list(match[1]))]
+    # Prince William County decisions cover the independent cities inside it, which only some of them list
     if state == 'VA' and 'Prince William' in counties:
-        counties.extend(['Manassas', 'Manassas Park'])
+        counties.extend(name for name in ('Manassas', 'Manassas Park') if name not in counties)
     return check_counties(counties)
 
 
 def get_construction_types(document):
-    match = re.search(r'^Construction Types?:[ \t]*(.+(?:(?:,|\band)[ \t]*\n.+)*)$', document, re.MULTILINE)
+    # The list runs on to the next line after a line ending in a comma or 'and', as in 'Building, Heavy (Heavy and
+    # Dredging) and' followed by 'Highway'
+    match = re.search(r'^Construction Types?:[ \t]*(.*?(?:(?:,|\band)[ \t]*\n.*?)*)[ \t]*$', document, re.MULTILINE)
     if not match:
         return []
     construction_types = re.findall(r'\b(?:' + '|'.join(CONSTRUCTION_TYPES) + r')\b', match[1].lower())
@@ -133,7 +152,9 @@ def get_welder_job_wage(document):
 
 
 def num_rate_rows(document):
-    return len(re.findall(r'\.+\$', document))
+    # A rate row's dotted leader ends '.$ '. Footnote text like 'a.$500.00 per week pension' or 'over 101ft.$.50 per
+    # each additional 50 feet' isn't a row.
+    return len(re.findall(r'\.\$ ', document))
 
 
 # Holidays and footnotes
@@ -848,8 +869,47 @@ def get_legacy_job(classification, subclassification=''):
     return {'classification': classification}
 
 
+LEGACY_FIXED_TERM = r'\$?([0-9]*\.?[0-9]+)'
+LEGACY_PERCENTAGE_TERM = r'([0-9]*\.?[0-9]+)%'
+LEGACY_FOOTNOTE_TERM = r'[A-Za-z](?:&[A-Za-z])*'
+
+
+def parse_legacy_fringe(fringe_string):
+    """Read a legacy fringe, a '+' list of amounts, percentages of the rate and footnote letters, in any order.
+
+    Returns the fringe and whether it refers to a footnote. Amounts are added up, as are percentages, so
+    '15.725+10.10' is 25.825 and '3%+12%+1/2%+8.60' is 15.5% plus 8.60.
+    """
+    fixed, percentage, refers_to_footnote = [], [], False
+    for term in fringe_string.split('+'):
+        if match := re.fullmatch(LEGACY_FIXED_TERM, term):
+            fixed.append(match[1])
+        elif match := re.fullmatch(LEGACY_PERCENTAGE_TERM, term):
+            percentage.append(decimal.Decimal(match[1]))
+        elif re.fullmatch(LEGACY_FOOTNOTE_TERM, term):
+            refers_to_footnote = True
+        elif re.fullmatch(r'[0-9.]+/WK', term):
+            raise ValueError(f'Weekly fringe, which the record model cannot hold: {fringe_string}')
+        else:
+            raise ValueError(f'Unrecognized fringe: {fringe_string}')
+    fringe = {}
+    if len(fixed) == 1:
+        fringe['fixed'] = fixed[0]  # As written
+    elif fixed:
+        fringe['fixed'] = str(sum(map(decimal.Decimal, fixed)))
+    elif not percentage:
+        fringe['fixed'] = '0.0'
+    if percentage:
+        fringe['percentage'] = f'{float(sum(percentage)) / 100.0:0.03f}'
+    return fringe, refers_to_footnote
+
+
 def get_legacy_wage(wage_text):
-    wage_items = re.sub(r'\s*\+\s*', '+', collapse_whitespace(wage_text)).split()
+    text = re.sub(r'\s*\+\s*', '+', collapse_whitespace(wage_text))
+    # A fraction of a percent, as in '.80+8 1/2%' or '3%+12%+1/2%+8.60'
+    text = re.sub(r'(?:(?<![0-9.])([0-9]+) )?(?<![0-9.])([0-9]+)/([0-9]+)%',
+                  lambda m: f'{int(m[1] or 0) + decimal.Decimal(m[2]) / decimal.Decimal(m[3])}%', text)
+    wage_items = text.split()
     num_wage_items = len(wage_items)
     if num_wage_items == 0:
         rate = '0.00'
@@ -865,20 +925,8 @@ def get_legacy_wage(wage_text):
         fringe_string = wage_items[2]
     else:
         raise ValueError(f'Unrecognized rate and fringe: {wage_text.strip()}')
-    if re.match(r'[a-z](?:\+|$)', fringe_string):
-        fringe_string = f'+{fringe_string}'  # The fringe starts with a footnote marker
-    fringe_string = re.sub(r'\+[a-z]', '', fringe_string)
-    if '%+' in fringe_string:
-        percentage, fixed = fringe_string.split('%+')
-        percentage = float(percentage) / 100.0
-        fringe = {'fixed': fixed, 'percentage': f'{percentage:0.03f}'}
-    elif fringe_string.endswith('%'):
-        percentage = float(fringe_string[:-1]) / 100.0
-        fringe = {'percentage': f'{percentage:0.03f}'}
-    else:
-        fixed = fringe_string if fringe_string else '0.0'
-        fringe = {'fixed': fixed}
-    return {'rate': rate, 'fringe': fringe}
+    fringe, refers_to_footnote = parse_legacy_fringe(fringe_string)
+    return {'rate': rate, 'fringe': fringe}, refers_to_footnote
 
 
 # Legacy documents keep zone differentials and holidays in free-form footnotes, so the ones that have been
@@ -909,6 +957,32 @@ LEGACY_ZONE_NOTES = {
     },
 }
 
+# Fringes mistyped in the source, by state, rate identifier and the fringe as written. Each has one reading,
+# confirmed by the same rate in a sibling block or by a later modification of the same decision.
+LEGACY_FRINGE_CORRECTIONS = {
+    ('ID', 'SUID1989-001', 'l.70'): '1.70',  # PLUMBER: a letter l for the digit 1
+    ('IN', 'BRIN0005-001', '1315'): '13.15',  # TERRAZZO FINISHER: 13.15 in BRIN0003-001, BRIN0011-001 and BRIN0019-001
+    ('IN', 'PLUM0172-006', '23.23.03'): '23.03',  # Steamfitter: 23.03 in PLUM0172-001 and -002 at the same rate
+    ('MI', 'ASBE0075-002', '30..93'): '30.93',  # INSULATOR: a doubled decimal point
+    # Alarms and Computers: 6.25%+11.36 in ELEC0233-010 at the same rate
+    ('MT', 'ELEC0233-011', '11.36+625%'): '11.36+6.25%',
+    ('MT', 'ELEC0233-014', '11.36+625%'): '11.36+6.25%',
+    ('MT', 'ELEC0233-016', '11.36+625%'): '11.36+6.25%',
+    # Electricians on homes and small apartments: 40.5% in ELEC0102-016 at the same rate, and 5.52 (40.5% of 13.63)
+    # in the flat-layout modifications
+    ('NJ', 'ELEC0102-017', '40.5'): '40.5%',
+    ('NJ', 'ELEC0102-018', '40.5'): '40.5%',
+    # Plumber: 11.48 in modification 1 and in PLUM0142-002, -003 and -005 to -007
+    ('TX', 'PLUM0142-004', '1148'): '11.48',
+}
+
+
+def correct_legacy_fringe(state, rate_identifier, wage_text):
+    items = wage_text.split()
+    correction = LEGACY_FRINGE_CORRECTIONS.get((state, rate_identifier, items[-1])) if len(items) == 2 else None
+    return f'{items[0]} {correction}' if correction else wage_text
+
+
 FEDERAL_HOLIDAYS = ['New Year\'s Day', 'Memorial Day', 'Independence Day', 'Labor Day', 'Thanksgiving Day',
                     'Christmas Day']
 VA_HOLIDAYS = ELEVATOR_HOLIDAYS + ['Martin Luther King Jr. Day']
@@ -927,7 +1001,25 @@ LEGACY_HOLIDAYS = {
 LEGACY_VACATION_STATES_WITHOUT_FOOTNOTE = ('NH',)
 
 
-def apply_legacy_special_cases(state, job_wage, vacation_footnote):
+def add_legacy_footnotes(job_wage, footnotes):
+    """Carry the block's footnote text in the notes of a row whose fringe refers to a footnote, with its holidays and
+    any vacation contribution on every hour worked, as for a flat-layout row.
+
+    A footnote can add pay the record can't hold, like 'A: $36.40 PER DAY & 450.00 PER WEEK', so the text goes with
+    the fringe. Some blocks mark a fringe '+a+b' with no footnote text at all, as the flat layout then prints them.
+    """
+    job_wage.notes = footnotes
+    fringe = job_wage.wage['fringe']
+    holidays = get_holidays(footnotes)
+    if holidays:
+        fringe['holidays'] = holidays
+    percentage = get_vacation_percentage(footnotes)
+    if percentage and 'percentage' not in fringe:
+        fringe['percentage'] = percentage
+
+
+def apply_legacy_special_cases(state, job_wage, vacation_footnote, footnotes=None):
+    """Apply the hand-checked tables, which read a row's footnotes for it, or else carry the footnotes given."""
     classification = job_wage.job['classification']
     rate_increases = LEGACY_RATE_INCREASES.get((state, job_wage.rate_identifier))
     if rate_increases:
@@ -949,12 +1041,24 @@ def apply_legacy_special_cases(state, job_wage, vacation_footnote):
     for (holiday_state, prefix), holidays in LEGACY_HOLIDAYS.items():
         if state == holiday_state and classification.startswith(prefix):
             job_wage.wage['fringe']['holidays'] = holidays
-            break
+            return [job_wage]
+    if footnotes:
+        add_legacy_footnotes(job_wage, footnotes)
     return [job_wage]
 
 
+def get_legacy_footnotes(classification_groups):
+    """The text of a rate block after its first rate row that isn't itself a rate row: footnotes, holidays, zone and
+    group definitions. The flat layout folds this same text into each of the block's rows."""
+    first_rate = next((i for i, group in enumerate(classification_groups) if '.$ ' in group), None)
+    if first_rate is None:
+        return None
+    paragraphs = [group for group in classification_groups[first_rate + 1:] if '.$ ' not in group]
+    return collapse_whitespace(' '.join(paragraphs)) or None
+
+
 def process_legacy_classification_lines(state, rate_identifier, survey_date, classification_lines, vacation_footnote,
-                                        job_wages):
+                                        footnotes, job_wages):
     num_rows = 0
     classification = ''
     subclassification = ''
@@ -968,15 +1072,17 @@ def process_legacy_classification_lines(state, rate_identifier, survey_date, cla
         if not has_wage:
             continue
         if is_indented:
-            subclassification, wage_text = subclassification.split('.$')
+            subclassification, wage_text = subclassification.split('.$ ', 1)
             job = get_legacy_job(classification, subclassification)
         else:
-            classification, wage_text = classification.split('.$')
+            classification, wage_text = classification.split('.$ ', 1)
             job = get_legacy_job(classification)
             classification = ''
         subclassification = ''
-        job_wage = JobWage(rate_identifier, survey_date, job, get_legacy_wage(wage_text))
-        job_wages.extend(apply_legacy_special_cases(state, job_wage, vacation_footnote))
+        wage, refers_to_footnote = get_legacy_wage(correct_legacy_fringe(state, rate_identifier, wage_text))
+        job_wage = JobWage(rate_identifier, survey_date, job, wage)
+        job_wages.extend(apply_legacy_special_cases(state, job_wage, vacation_footnote,
+                                                    footnotes if refers_to_footnote else None))
         num_rows += 1
     return num_rows
 
@@ -987,10 +1093,11 @@ def get_legacy_job_wages(state, document):
     for wage_group in get_legacy_wage_groups(document):
         rate_identifier, survey_date, classification_groups = parse_legacy_wage_group(wage_group)
         vacation_footnote = has_vacation_footnote(wage_group)
+        footnotes = get_legacy_footnotes(classification_groups)
         for classification_group in classification_groups:
             num_rows += process_legacy_classification_lines(state, rate_identifier, survey_date,
                                                             classification_group.splitlines(), vacation_footnote,
-                                                            job_wages)
+                                                            footnotes, job_wages)
     if num_rows != num_rate_rows(document):
         raise ValueError(f'Parsed {num_rows} rate rows but expected {num_rate_rows(document)}')
     return job_wages
