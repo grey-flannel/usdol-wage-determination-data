@@ -921,8 +921,9 @@ def get_flat_row_job_wages(state, counties, construction_types, rate_identifier,
 
 
 def normalize_rate_identifier(rate_identifier):
-    # The flat layout writes union average identifiers without their hyphens: UAVGNY0002 for UAVG-NY-0002
-    return re.sub(r'^UAVG([A-Z]{2})([0-9]{4})$', r'UAVG-\1-\2', rate_identifier)
+    # The flat layout writes union average identifiers without their hyphens: UAVGNY0002 for UAVG-NY-0002, and
+    # SUUAVGAZ0006 for SUUAVG-AZ-0006, a survey from a union average
+    return re.sub(r'^((?:SU)?UAVG)([A-Z]{2})([0-9]{4})$', r'\1-\2-\3', rate_identifier)
 
 
 def get_flat_job_wages(state, document):
