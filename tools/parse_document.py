@@ -930,10 +930,15 @@ def get_enclosing_parenthetical(text, start):
 
 def qualifies_job_list_item(text, mention):
     """Whether a county is in an 'ONLY' parenthetical on one item of a semicolon-separated job list, like 'ASPHALT
-    RAKER (ONLY IN MONMOUTH COUNTY); WALK-BEHIND SAW CUTTER', which limits that item rather than the row."""
+    RAKER (ONLY IN MONMOUTH COUNTY); WALK-BEHIND SAW CUTTER', which limits that item rather than the row. The last
+    item counts too: '...; MANHOLE; CATCH BASIN AND INLET BUILDER; ASPHALT SCREEDPERSON (ONLY IN BERGEN, ...
+    COUNTIES)' at the end of the row."""
     parenthetical = get_enclosing_parenthetical(text, mention[1])
-    return (parenthetical is not None and re.search(r'(?<![A-Z])ONLY(?![A-Z])', text[slice(*parenthetical)]) is not None
-            and is_job_list_item(text, *parenthetical))
+    if parenthetical is None or not re.search(r'(?<![A-Z])ONLY(?![A-Z])', text[slice(*parenthetical)]):
+        return False
+    is_last_item = (re.match(r'\(\s*ONLY(?![A-Z])', text[parenthetical[0]:]) and text[parenthetical[1] - 1] == ')' and
+                    ';' in text[:parenthetical[0]].rsplit(':', 1)[-1] and not text[parenthetical[1]:].strip(' .;:'))
+    return is_last_item or is_job_list_item(text, *parenthetical)
 
 
 def get_county_scope(classification, counties):
@@ -968,27 +973,37 @@ def get_county_scope(classification, counties):
 
 # Details after a county that don't limit the row to part of it
 NOT_AN_AREA = r'(?:CITY\s*(?:AND|&)\s*COUNTY|ALL OF (?:THE )?COUNTY|ENTIRE COUNTY|INCLUD)'
+# A detail that only names construction types, as in 'BROOME COUNTY (BUILDING, HEAVY, AND HIGHWAY)'
+CONSTRUCTION_TYPES_ONLY = r'(?:(?:BUILDING|HEAVY|HIGHWAY|RESIDENTIAL|CONSTRUCTION|AND|ONLY|[,&/\s])+)$'
 
 
 def get_county_areas(classification, counties, included):
     """The parts of the row's counties it is limited to, as the parenthetical after each county words it: 'AMADOR
     (SOUTH OF SAN JOAQUIN RIVER)' gives Amador 'SOUTH OF SAN JOAQUIN RIVER'. A county named twice with different
-    details, or once with and once without, gets none, and so does a parenthetical cut off by the end of the row."""
+    details, or once with and once without, gets none, and so does a parenthetical cut off by the end of the row, one
+    that only names construction types, and one after a county the text excludes ('EXCLUDES: ALLEGAN COUNTY
+    (TOWNSHIPS OF ...)')."""
     if not included:
         return None
     text = classification.upper()
-    details = {}
-    for county, _, end in find_county_mentions(text, counties):
-        if county not in included:
-            continue
+    mentions = find_county_mentions(text, counties)
+    found = []
+    for county, start, end in mentions:
         span = get_detail_span(text, end, counties)
         detail = None
         if span and classification[span[1] - 1] == ')':
             inside = classification[span[0]:span[1] - 1]
             detail = collapse_whitespace(inside[inside.index('(') + 1:]) or None
-        details.setdefault(county, set()).add(detail)
-    areas = {county: next(iter(found)) for county, found in details.items()
-             if len(found) == 1 and None not in found and not re.match(NOT_AN_AREA, next(iter(found)).upper())}
+        if detail and re.search(EXCLUSION + r'[\s:,;]*(?:THE\s+)?$', text[:start]):
+            detail = None
+        found.append((county, detail))
+    details = {}
+    for county, detail in found:
+        if county in included:
+            details.setdefault(county, set()).add(detail)
+    areas = {county: next(iter(options)) for county, options in details.items()
+             if len(options) == 1 and None not in options and not re.match(NOT_AN_AREA, next(iter(options)).upper())
+             and not re.match(CONSTRUCTION_TYPES_ONLY, next(iter(options)).upper())}
     return areas or None
 
 

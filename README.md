@@ -408,7 +408,8 @@ Four more scripts support bulk work and exploration:
     parentheses) or as part of a place name (`THE CITIES OF ... FORT MADISON`, `THE
     STATE OF IOWA`) don't limit anything, and nor do names inside job text (`JACKSON OR
     ANY OTHER SIMILAR TAMP`, `BARBER-GREENE`, `CEMENT MASON`, `MASON TENDER`), zone pay schedules, an item-level limit in
-    a job list (`ASPHALT RAKER (ONLY IN MONMOUTH COUNTY);`) or an excluded kind of work
+    a job list (`ASPHALT RAKER (ONLY IN MONMOUTH COUNTY);`, or on the last item at the end of
+    the row) or an excluded kind of work
     (`DOES NOT INCLUDE BUILDING CONSTRUCTION IN MERCER COUNTY`). `ST. LOUIS (CITY AND
     COUNTY)` names both St Louis and St Louis City. `REMAINING COUNTIES` means the
     counties the same classification's other rows in the block don't name, or failing
@@ -440,7 +441,9 @@ Four more scripts support bulk work and exploration:
   (`AMADOR (SOUTH OF SAN JOAQUIN RIVER)`, `ORANGE (Excluding the town of Tuxedo)`) goes to
   that county's `location.area`, as written. A county named twice with different
   details, or once with and once without, gets no area, and nor does a detail cut off at
-  the end of the row, `(CITY AND COUNTY)` or one that says what the county includes.
+  the end of the row, `(CITY AND COUNTY)`, one that says what the county includes, one that only
+  names construction types (`BROOME COUNTY (BUILDING, HEAVY, AND HIGHWAY)`) and one after a
+  county the row excludes (`EXCLUDES: ALLEGAN COUNTY (TOWNSHIPS OF ...)`).
   A detail the source never closes ends at a semicolon followed by another of the
   decision's counties (`BRISTOL (PORTION WITHIN 35 MILE RADIUS FROM BOSTON CITY HALL;
   MIDDLESEX (...); NORFOLK; ... SUFFOLK)`), so the counties after it stay in the row's scope;

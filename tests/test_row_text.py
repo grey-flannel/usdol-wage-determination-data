@@ -4,7 +4,7 @@ Each rate block is copied from the source document named in the test, under a he
 '''
 
 
-from parse_document import get_holidays, get_job_wages
+from parse_document import get_county_areas, get_holidays, get_job_wages
 
 
 def flat_document(state, counties, block):
@@ -1045,6 +1045,62 @@ JOHNSON COUNTY).....................................$ 35.73                  14.
     assert rows[0].counties == {'Dubuque', 'Johnson'}
     assert rows[0].areas is None
 
+
+def test_county_limit_on_the_last_item_of_a_job_list_is_not_scope_or_an_area():
+    # NJ20260002.2: only the asphalt screedperson is limited to Middlesex north of the Raritan, not the whole group
+    rows = parse_rows('NJ', 'Bergen, Essex, Hudson, Hunterdon, Middlesex, Morris, Passaic, Somerset, Sussex, Union and '
+                            'Warren', '''
+ LABO0172-005 03/01/2025
+                                                     Rates                  Fringes
+LABORERS: GROUP 3 FINISHER; RAMMER; SETTER OF BRICK 
+OR STONE PAVERS; HARDSCAPING; GUNITE NOZZLE PERSON; 
+STONECUTTER; FORM SETTER; MANHOLE; CATCH BASIN AND 
+INLET BUILDER; ASPHALT SCREEDPERSON (ONLY IN 
+BERGEN, ESSEX, HUDSON AND HUNTERDON COUNTIES; 
+MIDDLESEX COUNTY (NORTH OF THE RARITAN RIVER); 
+MORRIS, PASSAIC, SOMERSET, SUSSEX, UNION AND WARREN 
+COUNTIES)  HAZARDOUS WASTE REMOVAL WORK:  WORK ON  
+A STATE OR FEDERALLY DESIGNATED HAZARDOUS WASTE 
+SITE, WHERE THE WORKER IS REQUIRED TO WEAR LEVEL A, 
+B OR C PERSONAL PROTECTION: $3.00 PER HOUR 
+ADDITIONAL.  WORK ON A STATE OR FEDERALLY 
+DESIGNATED HAZARDOUS WASTE SITE, WHERE THE WORKER 
+IS NOT REQUIRED TO WEAR LEVEL A, B, OR C PERSONAL 
+PROTECTION: $1.00 PER HOUR ADDITIONAL.  PAID 
+HOLIDAYS:  NEW YEAR'S DAY, PRESIDENT'S DAY, 
+MEMORIAL DAY, INDEPENDENCE DAY, LABOR DAY, 
+PRESIDENTIAL ELECTION DAY, VETERAN'S DAY, 
+THANKSGIVING DAY AND CHRISTMAS DAY; PROVIDED THAT 
+THE WORKER WORKS THREE DAYS FOR THE SAME EMPLOYER 
+WITHIN A PERIOD OF TEN WORKING DAYS CONSISTING OF 
+FIVE WORKING DAYS BEFORE AND FIVE WORKING DAYS 
+AFTER THE DAY UPON WHICH THE HOLIDAY FALLS OR IS 
+OBSERVED............................................$ 51.90                  38.53
+----------------------------------------------------------------
+''')
+    assert rows[0].counties is None and rows[0].areas is None
+
+
+def test_detail_of_an_excluded_county_is_not_an_area():
+    # MI20260001.3: the townships are what the row leaves out of Allegan
+    rows = parse_rows('MI', 'Allegan, Barry, Berrien and Branch', '''
+ PAIN0312-001 06/01/2018
+                                                     Rates                  Fringes
+PAINTER: BRUSH AND ROLLER (EXCLUDES: ALLEGAN COUNTY 
+(TOWNSHIPS OF DORR, FILLMORE, HEATH, HOPKINS, 
+LAKETOWN, LEIGHTON, MANLIUS, MONTEREY, OVERISEL, 
+SALEM, SAUGATUCK AND WAYLAND);  INCLUDES: BARRY, 
+BERRIEN, BRANCH, CALHOUN, CASS, HILLSDALE, 
+KALAMAZOO, ST. JOSEPH, VAN BUREN)...................$ 23.74                  13.35
+----------------------------------------------------------------
+''')
+    assert rows[0].areas is None
+
+def test_detail_naming_only_construction_types_is_not_an_area():
+    # NY20260007.0, LABO0017 as the legacy parser builds its row text
+    text = 'LABORER (ORANGE, ULSTER, AND SULLIVAN COUNTIES (HEAVY & HIGHWAY)) (GROUP 1)'
+    counties = ['Orange', 'Sullivan', 'Ulster']
+    assert get_county_areas(text, counties, frozenset(counties)) is None
 
 def test_text_between_rate_and_fringe_is_a_note():
     # KY20260054.1 and MN20260047.2
