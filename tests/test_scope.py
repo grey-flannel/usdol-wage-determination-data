@@ -138,6 +138,10 @@ def test_misspelled_parish_in_a_list_is_matched():
 def test_misspelled_county_with_another_first_letter_or_two_edits_in_a_list_is_matched():
     # 'LA SALLE, MARSHALL (EXCEPT THE SOUTHWESTERN PART), AND PUTNMAN COUNTIES'
     assert row('IL20260013.3', 'IRONWORKER').counties == {'La Salle', 'Marshall', 'Putnam'}
+    # 'LASALLE' run together, with the county named again around its detail
+    electrician = rows('IL20260013.3', 'ELECTRICIAN (KANKAKEE')[0]
+    assert electrician.counties == {'Kankakee', 'La Salle'}
+    assert electrician.areas == {'La Salle': 'Deer Park, Eden, La Salle, Peru, Utica, & Vermilion'}
     # 'GUERNSEY, HOCKING, KNOX, KICKING, MORGAN'
     assert 'Licking' in row('OH20260001.6', 'BRICKLAYER').counties
     # '(SANALIC COUNTY)'

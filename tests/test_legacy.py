@@ -1196,6 +1196,41 @@ CONSTRUCTION)
     ]
 
 
+def test_county_names_run_together_or_spaced_apart_keep_their_detail():
+    # IL20260001.0: 'MC LEAN' for McLean and 'DEKALB' for De Kalb, each followed by its part of the county
+    rows = parse_rows('IL', 'Boone, Carroll, De Kalb, Jo Daviess, Lee, McLean, Ogle, Stephenson, Whiteside, Winnebago '
+                      'and Woodford', '''
+ ELEC0197-001 06/01/2024
+
+MC LEAN (Except Anchor, Belleflower, Cropsey, Cheney Grove
+TWPS) and  WOODFORD (Palestine, El Paso & Kansas TWPS) COUNTIES
+
+
+                                  Rates          Fringes
+
+ELECTRICIAN......................$ 43.86            23.72
+----------------------------------------------------------------
+ IRON0498-001 06/01/2021
+
+BOONE, CARROLL (Except Thompson, Savanna & vicinity.), DEKALB
+(Except Southeastern 2/3), JO DAVIESS (Except  East Dubuque,
+Galena, Hanover & vicinity), LEE, OGLE, STEPHENSON, WHITESIDE
+(Cities of Rock Falls, Sterling, West Sterling), and  WINNEBAGO
+COUNTIES
+
+
+                                  Rates          Fringes
+
+IRONWORKER.......................$ 41.37            44.41
+----------------------------------------------------------------
+''')
+    assert rows[0].counties == {'McLean', 'Woodford'}
+    assert rows[0].areas['McLean'] == 'Except Anchor, Belleflower, Cropsey, Cheney Grove TWPS'
+    assert rows[1].counties == {'Boone', 'Carroll', 'De Kalb', 'Jo Daviess', 'Lee', 'Ogle', 'Stephenson', 'Whiteside',
+                                'Winnebago'}
+    assert rows[1].areas['De Kalb'] == 'Except Southeastern 2/3'
+
+
 # Holidays
 
 

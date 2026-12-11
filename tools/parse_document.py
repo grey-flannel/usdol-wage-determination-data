@@ -615,8 +615,10 @@ SAINTE = r'(?:STE\.\s*|STE\s+|SAINTE\s+)'
 SAINT_WORDS = {'ST': SAINT, 'SAINT': SAINT, 'STE': SAINTE, 'SAINTE': SAINTE}
 
 
-def county_pattern(county):
-    # 'St Clair' is written 'ST. CLAIR', 'ST.CLAIR', 'ST CLAIR' or 'SAINT CLAIR', and 'Ste Genevieve' 'STE. GENEVIEVE'
+def county_pattern(county, separator=r'\s*'):
+    # 'St Clair' is written 'ST. CLAIR', 'ST.CLAIR', 'ST CLAIR' or 'SAINT CLAIR', and 'Ste Genevieve' 'STE. GENEVIEVE'.
+    # The words of other names may run together or come apart: 'DEKALB' and 'LASALLE' for De Kalb and La Salle, 'MC
+    # LEAN' for McLean. separator goes between the first two words of a name of more than one.
     words = county.upper().split()
     pattern = ''
     for index, word in enumerate(words):
@@ -624,7 +626,11 @@ def county_pattern(county):
         if saint and index < len(words) - 1:
             pattern += saint
         else:
-            pattern += re.escape(word) + (r'\s+' if index < len(words) - 1 else '')
+            if re.fullmatch(r'MC[A-Z]{2,}', word):
+                word = re.escape(word[:2]) + r'\s?' + re.escape(word[2:])
+            else:
+                word = re.escape(word)
+            pattern += word + ((separator if index == 0 else r'\s*') if index < len(words) - 1 else '')
     # Not a county in a place name like 'FORT WAYNE', 'THE STATE OF IOWA' or 'ST. CLARE' (St Clair misspelled, not
     # Clare), in a make like 'BARBER-GREENE', or in a job like 'CEMENT MASON' or 'MASON TENDER'
     return (r'(?<![A-Z])(?<![A-Z]-)(?<!FORT )(?<!STATE OF )(?<!CEMENT )(?<!\bST\. )(?<!\bST )(?<!\bSAINT )' + pattern +
@@ -767,7 +773,7 @@ def find_county_mentions(text, counties):
         # half isn't a county itself
         first, _, rest = county.upper().partition(' ')
         if rest and rest not in upper_counties and first not in SAINT_WORDS:
-            pattern = county_pattern(county).replace(r'\s+', r',\s*', 1)
+            pattern = county_pattern(county, r',\s*')
             candidates.extend((m.start(), m.end(), county) for m in re.finditer(pattern, text))
     candidates.sort(key=lambda c: (c[0], c[0] - c[1]))
     mentions = []
@@ -997,6 +1003,10 @@ def get_county_areas(classification, counties, included):
         if span and classification[span[1] - 1] == ')':
             inside = classification[span[0]:span[1] - 1]
             detail = collapse_whitespace(inside[inside.index('(') + 1:]) or None
+        # The county named again around its detail: 'KANKAKEE AND LASALLE COUNTIES (LA SALLE (DEER PARK, ...))'
+        restated = detail and re.fullmatch(county_pattern(county) + r'\s*\((.*)\)', detail, re.IGNORECASE)
+        if restated:
+            detail = restated[1].strip() or None
         if detail and re.search(EXCLUSION + r'[\s:,;]*(?:THE\s+)?$', text[:start]):
             detail = None
         found.append((county, detail))
@@ -1064,9 +1074,9 @@ def names_only_other_counties(classification, counties, state_counties):
     # Every explicit county list says 'COUNTY' or 'COUNTIES' somewhere
     if not re.search(COUNTY_WORD, text) or re.search(REMAINING_COUNTIES, text) or find_county_mentions(text, counties):
         return False
-    # A decision county written without its space, like DEWITT for De Witt
+    # A decision county written without its apostrophe or period, like OBRIEN for O'Brien
     if any(re.search(r'(?<![A-Z])' + re.sub(r"[\s.']+", '', county.upper()) + r'(?![A-Z])', text)
-           for county in counties if re.search(r"[\s.']", county)):
+           for county in counties if re.search(r"[.']", county)):
         return False
     mentions = find_county_mentions(text, [county for county in state_counties if county not in counties])
     mentions = [mention for mention in mentions if is_listed_county(text, mention, mentions) and
