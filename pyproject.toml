@@ -9,8 +9,12 @@ dependencies = [
     "jsonschema>=4.24.0",
     "orjson>=3.10.18",
     "us>=3.2.0",
-    "usdol-wage-determination-model>=0.5.0",
+    "usdol-wage-determination-model>=0.6.0",
 ]
+
+# Temporary: 0.6.0 isn't on PyPI yet. Remove this table and run `uv lock` once it is published.
+[tool.uv.sources]
+usdol-wage-determination-model = { path = "../usdol-wage-determination-model", editable = true }
 
 [dependency-groups]
 dev = [

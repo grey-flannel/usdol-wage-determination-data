@@ -84,7 +84,7 @@
               "type": "number"
             },
             {
-              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,3}|(?=[\\d.]{1,7}0*$)\\d{0,3}\\.\\d{0,3}0*$)",
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,3}|(?=[\\d.]{1,8}0*$)\\d{0,3}\\.\\d{0,4}0*$)",
               "type": "string"
             }
           ],
@@ -126,13 +126,21 @@
       "enum": [
         "New Year's Day",
         "Martin Luther King Jr. Day",
+        "Lincoln's Birthday",
+        "Washington's Birthday",
+        "Good Friday",
         "Memorial Day",
+        "Juneteenth National Independence Day",
         "Independence Day",
         "Labor Day",
+        "Columbus Day",
+        "Election Day",
         "Veterans Day",
         "Thanksgiving Day",
         "Day After Thanksgiving",
-        "Christmas Day"
+        "Christmas Eve",
+        "Christmas Day",
+        "New Year's Eve"
       ],
       "title": "Holiday",
       "type": "string"
