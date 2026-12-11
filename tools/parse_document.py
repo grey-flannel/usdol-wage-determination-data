@@ -213,13 +213,12 @@ NOTES_MARKER = '|'.join((
     r'(?<![A-Z])EMPLOYER CONTRIBUTES(?![A-Z])',
     # Premium, zone and travel pay schedules
     r'(?<![A-Z])(?:(?:(?:HOURLY )?(?:TRAVEL(?: OR ZONE)?|ZONE)|PREMI(?:UM|MUM)|INCENTIVE|SPECIALTY|HAZARDOUS'
-    r'|(?:LONG )?BOOM(?: LENGTH)?|HEIGHT)\s+PAY|PREMI(?:UM|MUM) RATE|HEIGHT RATES?|ZONE DIFFERENTIALS?'
+    r'|(?:LONG )?BOOM(?: LENGTH)?|HEIGHT|DEPTH)\s+PAY|PREMI(?:UM|MUM) RATE|HEIGHT RATES?|ZONE DIFFERENTIALS?'
     r'(?: FOR [A-Z ]+?)?|TRAVEL ZONES|BOOM LENG?THS?, INCLUDING JIBS?)\s*(?:\([^()]*\)\s*)?(?::|-(?= ))',
     r'(?<![A-Z])ZONE PAY(?=\s*(?:\(|ZONE|\$|-))',
-    # Qualified premium headings. A bare 'PREMIUMS:' and 'CRANE PREMIUMS:' are left out until the published records
-    # that carry them are republished.
     r'(?<![A-Z])(?:HOURLY|HAZARDOUS WASTE|HAZMAT) PREMIUMS?(?: FOR BOOM LENGTHS?)?\s*(?:\([^()]*\)\s*)?'
     r'(?::|-(?= )|(?=\$)|(?= (?:THE )?FOLLOWING ))',
+    r'(?<![A-Z])(?:CRANE )?PREMIUMS?\s*(?:\([^()]*\)\s*)?:',
     r'(?<![A-Z])(?:ZONE|AREA) DEFINITIONS?(?![A-Z])',
     r'(?<![A-Z])HAZARDOUS WASTE REMOVAL WORK\s*:',
     r'(?<![A-Z])AREA DESCRIPTIONS?(?![A-Z])',
@@ -780,7 +779,7 @@ def get_flat_row_job_wages(state, counties, construction_types, rate_identifier,
     classification, notes = split_notes(text, counties)
     if fringe_note:
         notes = f'{notes} {fringe_note}' if notes else fringe_note
-    classification = re.sub(r'[\s.]+$', '', classification)
+    classification = re.sub(r'[\s.:;,]+$', '', classification)
     wage = {'rate': rate, 'fringe': {'fixed': fringe}}
     holidays = get_holidays(notes) if notes else None
     if holidays:

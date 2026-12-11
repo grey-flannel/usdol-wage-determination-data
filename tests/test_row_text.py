@@ -230,6 +230,97 @@ LABOR DAY, THANKSGIVING DAY AND CHRISTMAS DAY.......$ 53.44                  29.
     assert len(rows[2].wage['fringe']['holidays']) == 7
 
 
+def test_bare_premium_and_depth_pay_headings_start_the_notes():
+    # CA20260018.5 and NY20260002.2
+    rows = parse_rows('CA', 'Alameda, Contra Costa and Monterey', '''
+ CARP0034-001 07/01/2021
+                                                     Rates                  Fringes
+DIVER: DIVER WET    DEPTH PAY (SURFACE DIVING):
+050 TO 100 FT    $2.00 PER FOOT     101 TO 150 FT
+ $3.00 PER FOOT     151 TO 220 FT    $4.00 PER FOOT
+ 221 FT.-DEEPER   $5.00 PER FOOT  SATURATION
+DIVING:  THE STANDBY RATE SHALL APPLY UNTIL
+SATURATION STARTS.  THE SATURATION DIVING RATE
+APPLIES WHEN DIVERS ARE UNDER PRESSURE CONTINUOUSLY
+UNTIL WORK TASK AND DECOMPRESSION ARE COMPLETE. THE
+DIVER RATE SHALL BE PAID FOR ALL SATURATION HOURS.
+  DIVING IN ENCLOSURES:  WHERE IT IS NECESSARY FOR
+DIVERS TO ENTER PIPES OR TUNNELS, OR OTHER
+ENCLOSURES WHERE THERE IS NO VERTICAL ASCENT, THE
+FOLLOWING PREMIUM SHALL BE PAID:  DISTANCE TRAVELED
+FROM ENTRANCE 26 FEET TO 300 FEET:  $1.00 PER FOOT.
+ WHEN IT IS NECESSARY FOR A DIVER TO ENTER ANY
+PIPE, TUNNEL OR OTHER ENCLOSURE LESS THAN 48"" IN
+HEIGHT, THE PREMIUM WILL BE $1.00 PER FOOT.    WORK
+IN COMBINATION OF CLASSIFICATIONS:  EMPLOYEES
+WORKING IN ANY COMBINATION OF CLASSIFICATIONS
+WITHIN THE DIVING CREW (EXCEPT DIVE SUPERVISOR) IN
+A SHIFT ARE PAID IN THE CLASSIFICATION WITH THE
+HIGHEST RATE FOR THAT SHIFT.........................$ 103.62                  34.69
+----------------------------------------------------------------
+
+ PAIN0016-001 01/01/2025
+                                                     Rates                  Fringes
+PAINTERS:   ALAMEDA, CONTRA COSTA, MONTEREY, SAN
+BENITO, SAN MATEO, SANTA CLARA, AND SANTA CRUZ
+COUNTIES)    PREMIUMS:  EXOTIC MATERIALS - $1.25
+ADDITIONAL PER HOUR.  SPRAY WORK: - $0.50
+ADDITIONAL PER HOUR.  INDUSTRIAL PAINTING - $0.25
+ADDITIONAL PER HOUR  [WORK ON INDUSTRIAL BUILDINGS
+USED FOR THE MANUFACTURE AND PROCESSING OF GOODS
+FOR SALE OR SERVICE; STEEL CONSTRUCTION (BRIDGES),
+STACKS, TOWERS, TANKS, AND SIMILAR STRUCTURES]
+HIGH WORK:  OVER 50 FEET - $2.00 PER HOUR
+ADDITIONAL  100 TO 180 FEET - $4.00 PER HOUR
+ADDITIONAL  OVER 180 FEET - $6.00 PER HOUIR
+ADDITIONAL..........................................$ 53.38                  28.04
+----------------------------------------------------------------
+''') + parse_rows('NY', 'Albany, Montgomery and Saratoga', '''
+ ENGI0158-008 07/01/2025
+                                                     Rates                  Fringes
+POWER EQUIPMENT OPERATOR: GROUP A(1)  CRANE,
+HYDRAULIC CRANES, TOWER CRANE, LOCOMOTIVE CRANE,
+PILEDRIVER, CABLEWAY, DERRICKS, WHIRLIES, DRAGLINE,
+BOOM TRUCK (OVER 5 TONS)      EXCLUDING MONTGOMERY
+COUNTY    GROUP A(1):  CRANE PREMIUMS:   1  OVER
+150'- $1.00   2  OVER 200'- $2.00    HAZARDOUS WORK
+- ANYTIME OPERATING ENGINEERS ARE INVOLVED WITH
+LEVEL C OR ABOVE, $2.50 PER HOUR OVER REGULAR RATE.
+ FOOTNOTE:   A. PAID HOLIDAYS:  NEW YEARS DAY,
+MEMORIAL DAY, INDEPENDENCE DAY, LABOR DAY,
+THANKSGIVING DAY, CHRISTMAS DAY.....................$ 55.42                  33.20
+----------------------------------------------------------------
+''')
+    # The colon that led into the heading doesn't stay on the end of the classification
+    assert [(row.job['classification'], row.notes[:30]) for row in rows] == [
+        ('DIVER: DIVER WET', 'DEPTH PAY (SURFACE DIVING): 05'),
+        ('PAINTERS: ALAMEDA, CONTRA COSTA, MONTEREY, SAN BENITO, SAN MATEO, SANTA CLARA, AND SANTA CRUZ COUNTIES)',
+         'PREMIUMS: EXOTIC MATERIALS - $'),
+        ('POWER EQUIPMENT OPERATOR: GROUP A(1) CRANE, HYDRAULIC CRANES, TOWER CRANE, LOCOMOTIVE CRANE, PILEDRIVER, '
+         'CABLEWAY, DERRICKS, WHIRLIES, DRAGLINE, BOOM TRUCK (OVER 5 TONS) EXCLUDING MONTGOMERY COUNTY GROUP A(1)',
+         "CRANE PREMIUMS: 1 OVER 150'- $"),
+    ]
+    assert rows[2].counties == {'Albany', 'Saratoga'}
+    assert len(rows[2].wage['fringe']['holidays']) == 6
+
+
+def test_classification_ending_in_a_colon_loses_it():
+    # CA20260018.5
+    rows = parse_rows('CA', 'Alameda, Contra Costa and Monterey', '''
+ SHEE0104-015 07/01/2024
+                                                     Rates                  Fringes
+SHEET METAL WORKER: METAL DECKING AND SIDING ONLY
+ALAMEDA, CONTRA COSTA, MONTEREY, SAN BENITO, SAN
+FRANCISCO, SAN MATEO, SANTA CLARA AND SANTA CRUZ
+COUNTIES:...........................................$ 56.23                  37.52
+----------------------------------------------------------------
+''')
+    assert rows[0].job['classification'] == ('SHEET METAL WORKER: METAL DECKING AND SIDING ONLY ALAMEDA, CONTRA COSTA, '
+                                             'MONTEREY, SAN BENITO, SAN FRANCISCO, SAN MATEO, SANTA CLARA AND SANTA '
+                                             'CRUZ COUNTIES')
+    assert rows[0].notes is None
+
+
 def test_hourly_premiums_paragraph_without_a_colon():
     # MO20260001.5: "(HOURLY PREMIUMS FOLLOWING CLASSIFICATIONS ..." after the county list
     rows = parse_rows('MO', 'Cass, Clay, Jackson, Platte and Ray', '''

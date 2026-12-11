@@ -314,8 +314,9 @@ Four more scripts support bulk work and exploration:
   into the classification text ahead of it, in upper case. The parser takes it apart:
   - Footnote text moves to the record's `notes`, from the first footnote, holiday,
     vacation, premium pay or zone pay heading on (`FOOTNOTE A -`, `A. PAID HOLIDAYS:`,
-    `HOLIDAY PAY:`, `ZONE PAY:` and the like), together with the list letter in front
-    of it. The paid holidays it names go to `wage.fringe.holidays`, allowing for common
+    `HOLIDAY PAY:`, `ZONE PAY:`, `CRANE PREMIUMS:`, `DEPTH PAY (SURFACE DIVING):` and the
+    like), together with the list letter in front of it. A colon or semicolon left on the
+    end of the classification is dropped. The paid holidays it names go to `wage.fringe.holidays`, allowing for common
     misspellings such as `VETERN'S DAY`. The list never overstates what is certainly
     paid: part days (`THE AFTERNOON OF THE DAY BEFORE CHRISTMAS`) and holidays offered as a
     choice (`VETERAN'S DAY (OR THE DAY AFTER THANKSGIVING ...)`) are left out, and where a
