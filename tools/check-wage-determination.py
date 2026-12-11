@@ -1,4 +1,5 @@
 import os
+import subprocess
 import sys
 
 import orjson
@@ -16,14 +17,16 @@ for decision_number in decision_numbers:
     state = decision_number[:2]
     wage_determination_path = os.path.join('data', 'wage-determinations', state)
     for modification_number in range(9999):
-        wage_determination_filename = os.path.join(wage_determination_path, f'{decision_number}.{modification_number}.json')
+        record_name = f'{decision_number}.{modification_number}'
+        wage_determination_filename = os.path.join(wage_determination_path, f'{record_name}.json')
         try:
             with open(wage_determination_filename) as wage_determination_file:
-                print(wage_determination_filename)
                 wage_determination_records = orjson.loads(wage_determination_file.read())
-                for dm, records in wage_determination_records.items():
-                    for w in records:
-                        print(w['rate_identifier'], w['survey_date'], w.get('wage'), w['job'])
-            os.system(f'subl data/documents/{state}/{decision_number}.{modification_number}.txt')
         except FileNotFoundError:
             break
+        print(wage_determination_filename)
+        for dm, records in wage_determination_records.items():
+            for w in records:
+                print(w['rate_identifier'], w['survey_date'], w.get('wage'), w['job'])
+        document_filename = os.path.join('data', 'documents', state, f'{record_name}.txt')
+        subprocess.run(['subl', document_filename], check=False)  # noqa: S603, S607 - local editor on PATH, no shell
