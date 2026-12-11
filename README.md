@@ -121,7 +121,7 @@ Check the code with:
 uv run ruff check tools/ tests/
 ```
 
-Four more scripts support bulk work and exploration:
+Five more scripts support bulk work and exploration:
 
 - `get-index.py` downloads the full SAM.gov search index to `data/index.json` (about
   76 MB) and takes no arguments.
@@ -131,6 +131,12 @@ Four more scripts support bulk work and exploration:
   `uv run tools/download-documents.py TX20220249,AZ20240039`.
 - `get-records.py` and `get-summaries.py` are ad-hoc exploration scripts with hard-coded
   inputs.
+- `survey-active.py` measures the parser against every active decision on SAM.gov.
+  `uv run tools/survey-active.py download` fetches the active index and the latest
+  modification of each decision (about 4,200 requests, throttled).
+  `uv run tools/survey-active.py parse` then parses them all, writes the records to
+  `data/wage-determinations/` and one outcome per document to
+  `data/survey/results.jsonl`.
 
 ## Document Layouts
 
