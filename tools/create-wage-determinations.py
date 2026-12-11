@@ -194,6 +194,13 @@ def add_welders_if_present(document, job_wages):
         job_wages.append((rate_identifier, survey_date, job, None))
 
 
+def has_vacation_footnote(wage_group):
+    # Elevator rate blocks may footnote a 6%/8% vacation credit split at 5 years of service. The rate line
+    # doesn't reliably carry a +a+b marker for it, so look for the footnote text itself.
+    text = re.sub(r'\s+', ' ', wage_group)
+    return '6%' in text and '8%' in text and '5 years' in text
+
+
 def parse_wage_group(wage_group):
     wage_group_items = wage_group.split('\n\n')
     rate_identifier, survey_date = wage_group_items[0].split()
@@ -215,7 +222,7 @@ def get_job(classification, subclassification=''):
     return {'classification': classification}
 
 
-def apply_special_case_modifications(state, rate_identifier, survey_date, job, wage, footnotes):
+def apply_special_case_modifications(state, rate_identifier, survey_date, job, wage, vacation_footnote):
     job_wages = [(rate_identifier, survey_date, job, wage)]
     if state == 'AZ' and rate_identifier == 'BRAZ0003-009':
         location = 'miles from the intersection of Central Ave, and Washington St., Phoenix, AZ'
@@ -257,7 +264,7 @@ def apply_special_case_modifications(state, rate_identifier, survey_date, job, w
             zone_b_note = 'ZONE B: A distance of 101 miles and over from the old Phoenix courthouse'
             job['classification'] = job['classification'].replace('ZONE B', zone_b_note)
         job_wages.append((rate_identifier, survey_date, job, wage))
-    if state == 'CO' and job['classification'].startswith('ELEVATOR MECHANIC') and footnotes:
+    if state == 'CO' and job['classification'].startswith('ELEVATOR MECHANIC') and vacation_footnote:
         modifications = [
             (' (Under 5 years)', '0.06'),
             (' (Over 5 years)', '0.08'),
@@ -292,7 +299,7 @@ def apply_special_case_modifications(state, rate_identifier, survey_date, job, w
             modified_job['classification'] += classification_suffix
             modified_wage['rate'] = str(decimal.Decimal(modified_wage['rate']) + rate_increase)
             job_wages.append((rate_identifier, survey_date, modified_job, modified_wage))
-    if state == 'MO' and job['classification'].startswith('ELEVATOR MECHANIC') and footnotes:
+    if state == 'MO' and job['classification'].startswith('ELEVATOR MECHANIC') and vacation_footnote:
         modifications = [
             (' (6 months to 5 years)', '0.06'),
             (' (5 years or more)', '0.08'),
@@ -348,7 +355,7 @@ def apply_special_case_modifications(state, rate_identifier, survey_date, job, w
                 'Christmas Day',
             }
             job_wages.append((rate_identifier, survey_date, modified_job, modified_wage))
-    if state == 'NM' and job['classification'].startswith('ELEVATOR MECHANIC') and footnotes:
+    if state == 'NM' and job['classification'].startswith('ELEVATOR MECHANIC') and vacation_footnote:
         modifications = [
             (' (Less than 5 years)', '0.06'),
             (' (More than 5 years)', '0.08'),
@@ -370,7 +377,7 @@ def apply_special_case_modifications(state, rate_identifier, survey_date, job, w
                 'Christmas Day',
             }
             job_wages.append((rate_identifier, survey_date, modified_job, modified_wage))
-    if state == 'OH' and job['classification'].startswith('ELEVATOR MECHANIC') and footnotes:
+    if state == 'OH' and job['classification'].startswith('ELEVATOR MECHANIC') and vacation_footnote:
         modifications = [
             (' (Less than 5 years)', '0.06'),
             (' (More than 5 years)', '0.08'),
@@ -392,7 +399,7 @@ def apply_special_case_modifications(state, rate_identifier, survey_date, job, w
                 'Christmas Day',
             }
             job_wages.append((rate_identifier, survey_date, modified_job, modified_wage))
-    if state == 'PA' and job['classification'].startswith('ELEVATOR MECHANIC') and footnotes:
+    if state == 'PA' and job['classification'].startswith('ELEVATOR MECHANIC') and vacation_footnote:
         modifications = [
             (' (6 months to 5 years)', '0.06'),
             (' (5 years or more)', '0.08'),
@@ -414,7 +421,7 @@ def apply_special_case_modifications(state, rate_identifier, survey_date, job, w
                 'Christmas Day',
             }
             job_wages.append((rate_identifier, survey_date, modified_job, modified_wage))
-    if state == 'TX' and job['classification'].startswith('ELEVATOR MECHANIC') and footnotes:
+    if state == 'TX' and job['classification'].startswith('ELEVATOR MECHANIC') and vacation_footnote:
         modifications = [
             (' (Under 5 years)', '0.06'),
             (' (Over 5 years)', '0.08'),
@@ -436,7 +443,7 @@ def apply_special_case_modifications(state, rate_identifier, survey_date, job, w
                 'Christmas Day',
             }
             job_wages.append((rate_identifier, survey_date, modified_job, modified_wage))
-    if state == 'UT' and job['classification'].startswith('ELEVATOR MECHANIC') and footnotes:
+    if state == 'UT' and job['classification'].startswith('ELEVATOR MECHANIC') and vacation_footnote:
         modifications = [
             (' (Under 5 years)', '0.06'),
             (' (5 or more years)', '0.08'),
@@ -536,7 +543,7 @@ def apply_special_case_modifications(state, rate_identifier, survey_date, job, w
     return job_wages
 
 
-def get_new_job_wages(state, rate_identifier, survey_date, job, wage_group):
+def get_new_job_wages(state, rate_identifier, survey_date, job, wage_group, vacation_footnote):
     wage_group = re.sub(r'\s+', ' ', wage_group).strip()
     wage_items = wage_group.split()
     num_wage_items = len(wage_items)
@@ -556,7 +563,6 @@ def get_new_job_wages(state, rate_identifier, survey_date, job, wage_group):
         raise ValueError
     if fringe_string.startswith('a'):
         fringe_string = f'+{fringe_string}'
-    footnotes = re.findall(r'\+[a-z]', fringe_string)
     fringe_string = re.sub(r'\+[a-z]', '', fringe_string)
     if '%+' in fringe_string:
         percentage, fixed = fringe_string.split('%+')
@@ -569,10 +575,11 @@ def get_new_job_wages(state, rate_identifier, survey_date, job, wage_group):
         fixed = fringe_string if fringe_string else '0.0'
         fringe = {'fixed': fixed}
     wage = {'rate': rate, 'fringe': fringe}
-    return apply_special_case_modifications(state, rate_identifier, survey_date, job, wage, footnotes)
+    return apply_special_case_modifications(state, rate_identifier, survey_date, job, wage, vacation_footnote)
 
 
-def process_classification_lines(state, rate_identifier, survey_date, classification_lines, job_wages):
+def process_classification_lines(state, rate_identifier, survey_date, classification_lines, vacation_footnote,
+                                 job_wages):
     classification = ''
     subclassification = ''
     for classification_line in classification_lines:
@@ -592,7 +599,7 @@ def process_classification_lines(state, rate_identifier, survey_date, classifica
             job = get_job(classification)
             classification = ''
         subclassification = ''
-        new_job_wages = get_new_job_wages(state, rate_identifier, survey_date, job, wage_group)
+        new_job_wages = get_new_job_wages(state, rate_identifier, survey_date, job, wage_group, vacation_footnote)
         job_wages.extend(new_job_wages)
 
 
@@ -601,9 +608,11 @@ def get_job_wages(state, document):
     job_wages = []
     for wage_group in wage_groups:
         rate_identifier, survey_date, classification_groups = parse_wage_group(wage_group)
+        vacation_footnote = has_vacation_footnote(wage_group)
         for classifiction_group in classification_groups:
             classification_lines = classifiction_group.splitlines()
-            process_classification_lines(state, rate_identifier, survey_date, classification_lines, job_wages)
+            process_classification_lines(state, rate_identifier, survey_date, classification_lines, vacation_footnote,
+                                         job_wages)
     add_welders_if_present(document, job_wages)
     validate_job_wages(state, document, job_wages)
     return job_wages

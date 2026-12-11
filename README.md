@@ -78,6 +78,16 @@ Validate a record file against the model, which prints `Validated` or the error:
 uv run tools/validate-record.py data/wage-determinations/TX/TX20220249.1.json
 ```
 
+Check for parser regressions by regenerating every record in the newest published folder
+(or a folder you name) and comparing byte for byte. It reports records that fail to
+parse or that change, and exits nonzero if any do. Run it after any parser change and
+before publishing:
+
+```bash
+uv run tools/check-regressions.py
+uv run tools/check-regressions.py wage-determinations/0.4.1
+```
+
 Promote verified records to the published folder. This script has no arguments: it
 names the folder after the installed model version and copies a hard-coded list of
 files, so edit the list to publish more decisions:

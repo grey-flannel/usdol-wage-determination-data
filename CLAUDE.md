@@ -13,7 +13,8 @@ All tools are standalone scripts run from the repo root (paths like `data/...` a
 ```bash
 uv sync
 uv run ruff check tools/
-uv run tools/create-wage-determinations.py TX20220249,TX20230238   # comma list or a file of decision numbers
+uv run tools/create-wage-determinations.py TX20220249,TX20230249   # comma list or a file of decision numbers
+uv run tools/check-regressions.py      # regenerates the newest published folder's records and diffs them; run after any parser change
 uv run tools/validate-record.py <file.json>
 uv run tools/write-json-schema.py      # regenerates schema/wage-determination.json from the model
 uv run tools/write-to-csv.py <in.json> <out.csv>
@@ -35,6 +36,7 @@ Less-used helpers: `get-index.py` (pulls the full SAM.gov search index into `dat
 - `data/` is gitignored, except for the handmade documents that aren't on SAM.gov (listed under Data Issues in `README.md`). Force-add new ones with `git add -f`.
 - Per-document quirks are hard-coded by state and rate identifier in `apply_special_case_modifications` (zone pay differentials, holiday footnotes and similar) and `get_counties`. Add new special cases there rather than generalizing the parser.
 - `validate_job_wages` compares the parsed row count to the number of `....$` rate lines in the document. When a special case turns one line into several rows, add the extra count to `num_experience_splits` for that decision number or parsing fails.
+- Footnote markers like `+a+b` on a rate line are unreliable: the same footnote can appear under a line with no marker. Trigger special cases on the footnote text in the rate block (as `has_vacation_footnote` does), not on the markers.
 - A document that fails to parse is logged and skipped, so read the console output.
 - `write-to-csv.py` hard-codes a header that has to match the column order of the model's `model_dump_tuple`. When the model is upgraded, check both, and rerun `write-json-schema.py`.
 - `to-do.md` (untracked) holds working notes on unsolved cases (OR, MI, IN, CA, NY group and county complexity, minimum wage executive order tables). `data/decision-numbers.txt` and `data/project-data.csv` list the target decisions.
