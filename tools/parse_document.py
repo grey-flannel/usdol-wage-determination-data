@@ -67,14 +67,15 @@ def unquote_document(document):
     dropped and each doubled quote inside it read as one, so 'AREA ""A""' is 'AREA "A"'. Every line stays where it
     is, so line numbers still count lines of the stored document. A text that doesn't open with a quote isn't quoted
     and comes back as it is, and an excerpt cut off before the closing quote (an odd run of quotes at the end) keeps
-    its last line. A few documents were quoted twice ('3""""' for 3 inches) and keep one level."""
+    its last line. A few documents quote some text twice (four quotes after the 3 of 3 inches), so a run of quotes
+    of any length is read as one."""
     if not document.startswith('"'):
         return document
     document = document[1:]
     closing = re.search(r'("+)(\s*)$', document)
     if closing and len(closing[1]) % 2:
         document = document[:closing.end(1) - 1] + closing[2]
-    return document.replace('""', '"')
+    return re.sub(r'"{2,}', '"', document)
 
 
 # Header

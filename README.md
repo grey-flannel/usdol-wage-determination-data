@@ -636,8 +636,8 @@ Four more scripts support bulk work and exploration:
   doubled (`""AREA 1"" WAGE RATES`). The documents are kept as stored, and
   `unquote_document` undoes the quoting before parsing, so records read `"AREA 1"`; line
   numbers in `provenance.source_lines` still count lines of the stored document. 183
-  documents were quoted twice (`""""SU""""`, `water pumps (under 3"""")`) and keep one
-  level of doubling.
+  documents quote some text twice (`""""SU""""`, `water pumps (under 3"""")`); a run of
+  quotes of any length is read as one.
 - AZ20240039 modifications 6 and 7 and CO20230022.3 are not on SAM.gov. Handmade copies
   are committed under `data/documents/` and used when SAM.gov has no document.
 - Flat-layout documents no longer define their numbered areas (`TILE LAYER AREA 2`), so

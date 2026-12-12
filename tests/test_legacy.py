@@ -2920,8 +2920,8 @@ def test_a_heading_naming_a_type_the_decision_lacks_is_a_label(construction_type
     # A wrapped document with Windows line ends, as SAM.gov stores it (CA20260018.3's area heading)
     ('"Rates\r\n""AREA 1"" WAGE RATES ARE LISTED BELOW\r\n"\r\n',
      'Rates\r\n"AREA 1" WAGE RATES ARE LISTED BELOW\r\n\r\n'),
-    # Quoted twice in the source ('water pumps (under 3""""),'): one level comes off
-    ('"water pumps (under 3""""), \n"\n', 'water pumps (under 3""), \n\n'),
+    # Quoted twice in the source ('water pumps (under 3""""),'): a run of quotes is one quote
+    ('"water pumps (under 3""""), \n"\n', 'water pumps (under 3"), \n\n'),
     # An excerpt cut off before the closing quote keeps its last line, quotes and all
     ('"EPA LEVEL ""A""\n', 'EPA LEVEL "A"\n'),
     # A text that doesn't open with a quote isn't quoted
