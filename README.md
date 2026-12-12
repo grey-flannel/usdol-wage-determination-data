@@ -352,7 +352,9 @@ Four more scripts support bulk work and exploration:
     county list) from the paragraph, the classification over the rows or the footnotes, when
     it names a county of the document or the remaining counties (`Zone 5 - Remaining
     Counties in Michigan`, which are those the other zones of the classification don't
-    name). An area defined in several places is the sum of them, and a definition under a
+    name). A row for a list of areas (`Area 1, 2, and 3`, `ZONES 1, 2, & 3`) takes every
+    listed area defined by county, and a county split between them is covered whole. An area
+    defined in several places is the sum of them, and a definition under a
     county's own heading (`ELDORADO COUNTY: Area 1: North Central part Area 2: Remainder`)
     is that county's part, which becomes its `location.area`. A county none of the
     definitions places keeps every area's rows, with no area, when the paragraph names it

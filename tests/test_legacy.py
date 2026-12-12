@@ -2318,3 +2318,108 @@ PAINTER
     assert [row.job['classification'] for row in rows] == [
         'LABORER ((1)Flagger)', 'LABORER ((3)Mason Tender (Cement/Concrete), Hand Held Saw, Jackhammer, Power Saw)',
         'PAINTER (GROUP 1)']
+
+
+def test_county_left_out_of_plain_area_lists_keeps_the_rows_no_other_block_gives_it():
+    # CA20260019.4: PAIN0016-011's area lists name neither Marin nor Yolo, and no other block gives them a drywall
+    # taper rate, so they keep both areas' rows with no area rather than have no rate at all
+    rows = parse_rows('CA', 'Alameda, Contra Costa, El Dorado, Marin, Monterey, Napa, Placer, Sacramento, San Benito, '
+                      'San Francisco, San Mateo, Santa Clara, Santa Cruz, Solano, Sonoma, Sutter, Yolo and Yuba', '''
+ PAIN0016-011 01/01/2025
+
+AREA 1: ALAMEDA, CONTRA COSTA, NAPA, SAN FRANCISCO, SAN MATEO,
+SANTA CLARA, SOLANO AND SONOMA COUNTIES
+
+AREA 2:  EL DORADO COUNTY, MONTEREY, PLACER, SACRAMENTO, SAN
+BENITO, SANTA CRUZ, SIERRA, SUTTER AND YUBA COUNTIES
+
+
+                                  Rates          Fringes
+
+Drywall Finisher/Taper  
+     AREA 1......................$ 63.76            32.69
+     AREA 2......................$ 59.63            31.29
+----------------------------------------------------------------
+''')
+    assert [sorted(row.counties) for row in rows] == [
+        ['Alameda', 'Contra Costa', 'Marin', 'Napa', 'San Francisco', 'San Mateo', 'Santa Clara', 'Solano', 'Sonoma',
+         'Yolo'],
+        ['El Dorado', 'Marin', 'Monterey', 'Placer', 'Sacramento', 'San Benito', 'Santa Cruz', 'Sutter', 'Yolo',
+         'Yuba']]
+    assert all('Marin' not in (row.areas or {}) for row in rows)
+
+
+def test_row_for_a_list_of_areas_covers_each_area():
+    # WI20260011.0: the hazardous material remover is priced for 'Area 1, 2, and 3', so it covers all three areas, and
+    # Clark and Taylor, split between areas 1 and 2, are covered whole; Columbia, which no area names and no other block
+    # of this excerpt prices, keeps every row
+    rows = parse_rows('WI', 'Barron, Burnett, Clark, Columbia, Dunn, Iron, Langlade, Lincoln, Oneida, Pepin, Polk, '
+                            'Price, Rusk, Sawyer, Taylor, Vilas, Washburn and Wood', '''
+ LABO0268-005 06/02/2025
+
+AREA 1:  BARRON, CLARK (West 1/3), DUNN, PEPIN, POLK, RUSK
+TAYLOR (West 1/3)
+
+AREA 2:  CLARK (East 2/3), LANGLADE,  LINCOLN,  ONEIDA, PRICE,
+TAYLOR (East 2/3), VILAS, WOOD
+
+AREA 3:  BURNETT, IRON, SAWYER, WASHBURN
+
+
+                                  Rates          Fringes
+
+Laborer, General  
+     Area 1......................$ 37.70            19.97
+     Area 2......................$ 37.05            19.97
+     Area 3......................$ 36.35            19.97
+Laborer: Asbestos/hazardous   
+material remover   
+(Preparation, Removal,   
+Encapsulation of Hazardous   
+materials from Non-mechanical   
+Systems)  
+     Area 1, 2, and 3............$ 36.65            19.97
+----------------------------------------------------------------
+''')
+    assert rows[0].areas == {'Clark': 'West 1/3', 'Taylor': 'West 1/3'}
+    assert sorted(rows[3].counties) == ['Barron', 'Burnett', 'Clark', 'Columbia', 'Dunn', 'Iron', 'Langlade',
+                                        'Lincoln', 'Oneida', 'Pepin', 'Polk', 'Price', 'Rusk', 'Sawyer', 'Taylor',
+                                        'Vilas', 'Washburn', 'Wood']
+    assert rows[3].areas is None
+
+
+def test_area_list_takes_the_areas_defined_by_county():
+    # IA20260028.0: zones 1 and 2 are counties, zone 3 is cities, and zone 4 has its own rows, so 'ZONE 1, 2, AND 3'
+    # and 'ZONES 1, 2, & 3' cover the counties of zones 1 and 2
+    rows = parse_rows('IA', 'Black Hawk, Dallas, Dubuque, Linn, Polk, Story and Warren', '''
+  SAIA2025-001 12/26/2024
+
+                                  Rates          Fringes
+
+ELECTRICIAN (STREET AND   
+HIGHWAY LIGHTING AND TRAFFIC   
+SIGNALS)  
+     ZONE 1, 2, AND 3............$ 41.40            18.80
+     ZONE 4......................$ 40.10            17.80
+  
+LABORER  
+     ZONE 4
+      GROUP A....................$ 25.42            13.42
+     ZONES 1, 2, & 3
+      GROUP A....................$ 26.29            13.64
+
+ZONE DEFINITIONS
+  ZONE 1 The Counties of Polk, Warren, and Dallas for all
+  Crafts, and Linn County Carpenters only.
+  ZONE 2 The Counties of Dubuque for all Crafts and Linn County
+  for all Crafts except Carpenters.
+  ZONE 3 The Cities of Burlington (including West Burlington),
+  Clinton, Fort Madison, Keokuk, and Middleton (including the
+  Iowa Army Ammunition Plant) and Muscatine (and abutting
+  municipalities of any such cities).
+  ZONE 4 Story, Black Hawk, Cedar, Jasper, Jones, Jackson,
+  Louisa, Madison, and Marion Counties.
+----------------------------------------------------------------
+''')
+    zones = ['Dallas', 'Dubuque', 'Linn', 'Polk', 'Warren']
+    assert [sorted(row.counties) for row in rows] == [zones, ['Black Hawk', 'Story'], ['Black Hawk', 'Story'], zones]

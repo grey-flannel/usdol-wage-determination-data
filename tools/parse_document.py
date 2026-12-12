@@ -1888,8 +1888,9 @@ def add_legacy_block_label(job_wages, label, counties):
 LEGACY_AREA_DEFINITION = (r'(?<![A-Z])(?:AREA|ZONE)\s+(?:([A-Z0-9]{1,3})\s*:|"+([A-Z0-9]{1,3})"+\s*-|'
                           r'([A-Z0-9]{1,3})\s+-\s|([A-Z0-9]{1,3})\s+(?=[A-Z]))|'
                           r'(?<![A-Z0-9-])([A-Z]-[0-9]{1,2})\s+(?:AREA|ZONE)\s*:')
-# 'AREA 2', 'Zone 1', and '(A-1)' for an area defined as 'A-1 AREA:'
-LEGACY_AREA_NAME = r'(?<![A-Z])(?:AREA|ZONE)\s+["\']?([A-Z0-9]{1,3})(?![A-Z0-9])|\(\s*([A-Z]-[0-9]{1,2})\s*\)'
+# 'AREA 2', 'Zone 1', the first of 'ZONES 1, 2, & 3', and '(A-1)' for an area defined as 'A-1 AREA:'
+LEGACY_AREA_NAME = (r'(?<![A-Z])(?:AREA|ZONE)(?:S(?=\s+[0-9]{1,3}\s*[,&]))?\s+["\']?([A-Z0-9]{1,3})(?![A-Z0-9])|'
+                    r'\(\s*([A-Z]-[0-9]{1,2})\s*\)')
 # A county's heading over its part in each area, in capitals after a sentence or another definition: 'ELDORADO
 # COUNTY:' over 'Area 1: North Central part', but not '... border with Shasta County' or 'MONTEREY & SAN BENITO COUNTY'
 LEGACY_AREA_COUNTY_HEADING = r"(?<![A-Za-z.'])([A-Z][A-Z.']*(?: [A-Z][A-Z.']*){0,2})\s+(?:COUNTY|PARISH)\s*[:;]?\s*$"
@@ -1972,10 +1973,24 @@ def resolve_legacy_area(definitions, area, counties):
     return found, areas, remaining
 
 
-def get_legacy_area_names(text, counties):
-    """The areas a text names, other than in definitions that say what they cover."""
-    return {next(group for group in match.groups() if group).upper()
-            for match in re.finditer(LEGACY_AREA_NAME, strip_legacy_area_definitions(text, counties), re.IGNORECASE)}
+# The rest of a list of areas after the first: 'Area 1, 2, and 3', 'ZONE 1, 2, AND 3'
+LEGACY_AREA_LIST_REST = r'(?:\s*(?:,\s*(?:AND\s+|&\s*)?|&\s*|AND\s+)(?:[0-9]{1,3}|[A-Z])(?![A-Z0-9]))+'
+
+
+def get_legacy_area_names(text, counties, listed=None):
+    """The areas a text names, other than in definitions that say what they cover, with every area of a list ('Area
+    1, 2, and 3'). A set passed as listed gets the names that came in a list."""
+    stripped = strip_legacy_area_definitions(text, counties)
+    names = set()
+    for match in re.finditer(LEGACY_AREA_NAME, stripped, re.IGNORECASE):
+        names.add(next(group for group in match.groups() if group).upper())
+        rest = match[1] and re.match(LEGACY_AREA_LIST_REST, stripped[match.end():], re.IGNORECASE)
+        if rest:
+            items = re.findall(r'(?<![A-Z0-9])([0-9]{1,3}|[A-Z])(?![A-Z0-9])', re.sub(r'(?i)\bAND\b', ' ', rest[0]))
+            names |= {item.upper() for item in items}
+            if listed is not None:
+                listed |= {match[1].upper(), *(item.upper() for item in items)}
+    return names
 
 
 def drop_other_state_counties(header, state_name):
@@ -2015,10 +2030,21 @@ def set_legacy_area_scope(job_wage, row_text, scope):
     definitions = scope.area_definitions
     if re.search(LEGACY_AREA_DEFINITION, row_text, re.IGNORECASE):
         definitions = definitions + find_legacy_area_definitions(row_text, counties)
-    areas = get_legacy_area_names(row_text, counties)
-    if len(areas) != 1 or not (resolved := resolve_legacy_area(definitions, areas.pop(), counties)):
+    listed = set()
+    areas = get_legacy_area_names(row_text, counties, listed)
+    # A row for one area, or for a list of them ('Area 1, 2, and 3'), which covers each area's counties. A listed area
+    # defined by no county (Iowa's 'ZONE 3 The Cities of Burlington ...') adds none.
+    if not areas or len(areas) > 1 and areas != listed:
         return
-    area_counties, area_details, remaining = resolved
+    resolved = [found for area in sorted(areas) if (found := resolve_legacy_area(definitions, area, counties))]
+    if not resolved:
+        return
+    area_counties = set().union(*(found for found, _, _ in resolved))
+    # A county split between the listed areas is covered whole
+    split = {county for county in area_counties if sum(county in found for found, _, _ in resolved) > 1}
+    area_details = {county: detail for _, details, _ in resolved for county, detail in details.items()
+                    if county not in split}
+    remaining = any(remaining for _, _, remaining in resolved)
     # The counties the row's text and header give outside the definitions
     header = strip_legacy_area_definitions(scope.header, counties)
     text = strip_legacy_area_definitions(row_text, counties) + (f' ({header})' if header else '')
