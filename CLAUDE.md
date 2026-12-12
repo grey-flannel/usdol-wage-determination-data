@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Scrapes USDOL Davis-Bacon prevailing wage determination documents from SAM.gov, parses the fixed-width text into structured records, and publishes them: a scheduled workflow publishes every modification of every active decision as a GitHub release, and hand-verified records are kept in `wage-determinations/` as a regression baseline. The record shape is defined by the separate `usdol-wage-determination-model` package (Pydantic `WageDetermination`), pinned in `pyproject.toml`. The model lives in [grey-flannel/usdol-wage-determination-model](https://github.com/grey-flannel/usdol-wage-determination-model); change it there, not here.
+Scrapes USDOL Davis-Bacon prevailing wage determination documents from SAM.gov, parses the fixed-width text into structured records, and publishes them: a scheduled workflow publishes every modification of every active decision as a GitHub release, and hand-verified records are kept in `wage-determinations/` as a regression baseline. The code is MIT (`LICENSE.md`) and the published data is CC0 1.0 (`LICENSE-DATA.md`); `describe_changes` ends every release's notes with a footer saying so (`RELEASE_FOOTER` in `tools/dataset.py`). The record shape is defined by the separate `usdol-wage-determination-model` package (Pydantic `WageDetermination`), pinned in `pyproject.toml`. The model lives in [grey-flannel/usdol-wage-determination-model](https://github.com/grey-flannel/usdol-wage-determination-model); change it there, not here.
 
 ## Commands
 

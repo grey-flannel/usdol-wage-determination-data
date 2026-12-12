@@ -344,3 +344,21 @@ print(duckdb.sql("select count(*) from read_json('NM.jsonl.gz')"))
 
 The total counts only the hourly fringe. It leaves out periodic amounts and anything in
 `notes`.
+
+## License and disclaimer
+
+The data in the releases is dedicated to the public domain under
+[CC0 1.0 Universal](../LICENSE-DATA.md). The code is under the MIT License. The source
+documents are U.S. government works.
+
+This is not an official U.S. Department of Labor or SAM.gov publication, and it is not
+affiliated with or endorsed by either. The document on SAM.gov governs. Records are
+machine readings of those documents, and `verification` says how far each has been
+checked. Some readings deliberately favor the worker and may overstate what is owed, the
+holiday rules among them, and corrected source typos are marked in `notes`. The data is
+provided without warranty of any kind.
+
+Credit is requested and not required. Suggested wording: "USDOL wage determination data
+from grey-flannel/usdol-wage-determination-data
+(https://github.com/grey-flannel/usdol-wage-determination-data), parsed from documents
+on SAM.gov."

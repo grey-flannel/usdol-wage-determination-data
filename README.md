@@ -699,5 +699,19 @@ Four more scripts support bulk work and exploration:
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE.md) file
-for details.
+The code in this repository is licensed under the MIT License. See the
+[LICENSE](LICENSE.md) file for details. The published data, meaning the files in the
+`data-*` GitHub releases and the records under `wage-determinations/`, is dedicated to the
+public domain under [CC0 1.0 Universal](LICENSE-DATA.md).
+
+This is not an official U.S. Department of Labor or SAM.gov publication, and it is not
+affiliated with or endorsed by either. The document on SAM.gov governs. Records are
+machine readings of those documents, and `verification` says how far each has been
+checked. Some readings deliberately favor the worker and may overstate what is owed, the
+holiday rules among them, and corrected source typos are marked in `notes`. The data is
+provided without warranty of any kind.
+
+Credit is requested and not required. Suggested wording: "USDOL wage determination data
+from grey-flannel/usdol-wage-determination-data
+(https://github.com/grey-flannel/usdol-wage-determination-data), parsed from documents
+on SAM.gov." The source documents are U.S. government works.

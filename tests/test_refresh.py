@@ -11,6 +11,7 @@ import pytest
 
 from usdol_wage_determination_model import WageDetermination
 
+from dataset import RELEASE_FOOTER
 from file_issues import get_issues, plan_actions
 from parse_document import get_construction_types, get_counties
 from refresh import parse_document_entry, refresh
@@ -138,6 +139,7 @@ def test_second_run_with_nothing_new_changes_nothing(tmp_path, fake):
     assert record_files(tmp_path) == first
     assert not read_json(tmp_path / 'changes.json')['changed']
     assert 'No changes.' in (tmp_path / 'changes.md').read_text()
+    assert (tmp_path / 'changes.md').read_text().endswith(RELEASE_FOOTER)
 
 
 def test_new_modification_supersedes_the_previous_one(tmp_path):
@@ -159,6 +161,7 @@ def test_new_modification_supersedes_the_previous_one(tmp_path):
     assert changes['records_superseded'] == ['NM20260044.0']
     assert changes['records_changed'] == []
     assert '## Modifications added (1)' in (tmp_path / 'changes.md').read_text()
+    assert (tmp_path / 'changes.md').read_text().endswith(RELEASE_FOOTER)
 
 
 def test_a_document_that_fails_to_parse_is_recorded_and_the_run_completes(tmp_path, fake):

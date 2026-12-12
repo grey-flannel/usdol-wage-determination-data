@@ -178,6 +178,13 @@ def check_document(state, document, records, index_entry=None, fallback_counties
 # Changes between runs
 
 
+RELEASE_FOOTER = """---
+
+Released under [CC0 1.0](https://github.com/grey-flannel/usdol-wage-determination-data/blob/main/LICENSE-DATA.md).
+Not an official USDOL or SAM.gov publication; the document on SAM.gov governs.
+See the [data dictionary](https://github.com/grey-flannel/usdol-wage-determination-data/blob/main/docs/data-dictionary.md).
+"""
+
 CHANGE_KINDS = {
     'decisions_added': 'Decisions added',
     'decisions_deactivated': 'Decisions that left the active index',
@@ -233,10 +240,11 @@ def compare_manifests(previous, current):
 
 
 def describe_changes(changes, generated, limit=200):
-    """changes.md: counts, then the keys of each kind, capped so the release notes stay under GitHub's limit."""
+    """changes.md: counts, then the keys of each kind, capped so the release notes stay under GitHub's limit,
+    then the license footer."""
     lines = [f'# Data set changes, {generated}', '']
     if not any(changes.values()):
-        return '\n'.join(lines + ['No changes.', ''])
+        return '\n'.join(lines + ['No changes.', '', RELEASE_FOOTER])
     for kind, title in CHANGE_KINDS.items():
         keys = changes[kind]
         if not keys:
@@ -246,4 +254,4 @@ def describe_changes(changes, generated, limit=200):
         if len(keys) > limit:
             lines.append(f'- and {len(keys) - limit} more, listed in `changes.json`')
         lines.append('')
-    return '\n'.join(lines)
+    return '\n'.join(lines + [RELEASE_FOOTER])
