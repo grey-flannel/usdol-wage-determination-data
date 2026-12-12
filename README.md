@@ -80,7 +80,8 @@ The data set directory holds:
   from the identifier line (`ELEC0011-004 06/01/2025`) through the block's last line
   before the dashed line under it, footnotes included. Records split from one row, like an
   elevator mechanic's two vacation tiers, share its block. The welder record has the lines
-  of the `WELDERS - Receive rate prescribed for craft` note.
+  of the `WELDERS - Receive rate prescribed for craft` note, and the note's sentence, on one
+  line without its `WELDERS - ` lead-in, in `notes`.
 - `records/<STATE>.parquet`: the same rows flattened into the model's `TUPLE_COLUMNS`, as
   `write-to-csv.py` writes them (dots become underscores), with dates, decimals, the
   periodic fringe totals, the holiday list and the two source line numbers typed.

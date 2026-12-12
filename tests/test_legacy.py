@@ -2477,6 +2477,30 @@ operation to which welding is incidental.
         ('Air Tool Operator (WATER & SEWER LINES)', '7.50'), ('WELDER (WATER & SEWER LINES)', '9.85')]
 
 
+def test_welder_row_carries_the_note_on_one_line():
+    # TX20260023.0, with fewer rows: the note is indented in the last rate block, without the period, and again after it
+    rows = parse_rows('TX', 'Grayson', """
+  SUTX1990-003 02/09/1990
+
+                                  Rates          Fringes
+
+CARPENTER........................$  9.00                 
+  
+Utility Laborer..................$  7.25
+
+  WELDERS - Receive rate prescribed for craft performing
+  operation to which welding is incidental
+
+----------------------------------------------------------------
+
+WELDERS - Receive rate prescribed for craft performing
+operation to which welding is incidental.
+""", 'Heavy')
+    welder = rows[-1]
+    assert (welder.job['classification'], welder.wage) == ('WELDER', None)
+    assert welder.notes == 'Receive rate prescribed for craft performing operation to which welding is incidental.'
+
+
 def test_county_portion_after_the_list_is_its_area():
     # WA20260001.1: the asterisk on PACIFIC points to the line naming its part
     rows = parse_rows('WA', 'Clark, Cowlitz, King and Pacific', '''

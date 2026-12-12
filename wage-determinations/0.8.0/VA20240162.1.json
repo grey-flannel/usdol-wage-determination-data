@@ -1660,7 +1660,8 @@
             "end_date": "2024-12-31"
           }
         }
-      ]
+      ],
+      "notes": "Receive rate prescribed for craft performing operation to which welding is incidental."
     },
     {
       "decision_number": "VA20240162",
@@ -3322,7 +3323,8 @@
             "end_date": "2024-12-31"
           }
         }
-      ]
+      ],
+      "notes": "Receive rate prescribed for craft performing operation to which welding is incidental."
     },
     {
       "decision_number": "VA20240162",
@@ -4984,7 +4986,8 @@
             "end_date": "2024-12-31"
           }
         }
-      ]
+      ],
+      "notes": "Receive rate prescribed for craft performing operation to which welding is incidental."
     }
   ]
 }

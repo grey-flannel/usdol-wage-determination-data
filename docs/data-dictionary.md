@@ -164,7 +164,10 @@ are the single holiday `Personal Day`, with the count in `notes`.
 
 A record with no `wage` is the welder row built from the note `WELDERS - Receive rate
 prescribed for craft`: the document gives no rate for it. It has an empty
-`rate_identifier`. Every record without a `wage` in the current data set is a welder.
+`rate_identifier`, and its `notes` carry the note's sentence as the document words it, on
+one line and without the `WELDERS - ` lead-in (`Receive rate prescribed for craft performing
+operation to which welding is incidental.`). Every record without a `wage` in the current
+data set is a welder.
 
 ### Notes and restrictions
 

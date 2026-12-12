@@ -418,15 +418,18 @@ def set_source_lines(job_wages, first, last):
 
 
 def get_welder_job_wage(document):
-    """The welder row, read from the note's paragraph. A few legacy documents print the note in their last rate block
-    as well as after it, so the last copy ahead of the notices is the one taken."""
-    note = 'WELDERS - Receive rate prescribed for craft'
+    """The welder row, read from the note's paragraph, which its notes carry as written on one line without the
+    'WELDERS - ' lead-in. A few legacy documents print the note in their last rate block as well as after it, so the
+    last copy ahead of the notices is the one taken."""
+    lead_in = 'WELDERS - '
+    note = lead_in + 'Receive rate prescribed for craft'
     notices = document.find('=' * 64)
     start = document.rfind(note, 0, notices if notices >= 0 else len(document))
     if start < 0:
         start = document.index(note)
     end = re.compile(r'\n[ \t]*(?:\n|-{10}|={10})|$').search(document, start).start()
     return JobWage('', get_publication_date(document), {'classification': 'WELDER'}, None,
+                   notes=collapse_whitespace(document[start + len(lead_in):end]),
                    source_lines=(get_line_number(document, start), get_line_number(document, end)))
 
 

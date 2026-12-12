@@ -820,7 +820,8 @@
             "end_date": "2023-12-31"
           }
         }
-      ]
+      ],
+      "notes": "Receive rate prescribed for craft performing operation to which welding is incidental."
     },
     {
       "decision_number": "ID20230104",
@@ -1642,7 +1643,8 @@
             "end_date": "2023-12-31"
           }
         }
-      ]
+      ],
+      "notes": "Receive rate prescribed for craft performing operation to which welding is incidental."
     }
   ]
 }
