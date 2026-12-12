@@ -1569,6 +1569,93 @@ IRONWORKER.......................$ 42.63          53.70+a
         "New Year's Day", 'Memorial Day', 'Independence Day', 'Labor Day', 'Thanksgiving Day', 'Christmas Day']
 
 
+def test_part_written_after_a_county_list_is_each_countys_area():
+    # MA20260008.0: the piledriver rates split six counties at I-495 and the Cape Cod Canal
+    counties = 'Barnstable, Bristol, Dukes, Essex, Middlesex, Nantucket, Norfolk, Plymouth and Suffolk'
+    rows = parse_rows('MA', counties, '''
+ CARP0056-001 08/01/2024
+
+All of SUFFOLK COUNTY; and those areas of BARNSTABLE, BRISTOL,
+ESSEX, MIDDLESEX, NORFOLK, and PLYMOUTH COUNTIES situated
+INSIDE Boston Beltway (I-495) and North of Cape Cod Canal. ALL
+of DUKES and NANTUCKET COUNTIES
+
+
+                                  Rates          Fringes
+
+PILEDRIVERMAN....................$ 55.79            35.47
+----------------------------------------------------------------
+ CARP0056-002 08/01/2024
+
+The areas of BARNSTABLE, BRISTOL, PLYMOUTH, and NORFOLK
+COUNTIES situated OUTSIDE Boston Beltway (I-495) and South of
+Cape Cod Canal
+
+
+                                  Rates          Fringes
+
+PILEDRIVERMAN....................$ 51.97            35.47
+----------------------------------------------------------------
+ CARP0056-003 08/01/2024
+
+Those areas of ESSEX and MIDDLESEX COUNTIES situated OUTSIDE
+Boston Beltway (I-495)
+
+
+                                  Rates          Fringes
+
+PILEDRIVERMAN....................$ 49.19            35.47
+----------------------------------------------------------------
+''')
+    inside = 'INSIDE Boston Beltway (I-495) and North of Cape Cod Canal'
+    assert rows[0].areas == {county: inside for county in
+                             ('Barnstable', 'Bristol', 'Essex', 'Middlesex', 'Norfolk', 'Plymouth')}
+    assert sorted(rows[0].counties) == ['Barnstable', 'Bristol', 'Dukes', 'Essex', 'Middlesex', 'Nantucket',
+                                        'Norfolk', 'Plymouth', 'Suffolk']
+    outside = 'OUTSIDE Boston Beltway (I-495) and South of Cape Cod Canal'
+    assert rows[1].areas == {county: outside for county in ('Barnstable', 'Bristol', 'Norfolk', 'Plymouth')}
+    assert rows[2].areas == {'Essex': 'OUTSIDE Boston Beltway (I-495)', 'Middlesex': 'OUTSIDE Boston Beltway (I-495)'}
+
+
+def test_remainder_of_a_county_is_its_area():
+    # NY20260007.0
+    rows = parse_rows('NY', 'Dutchess, Orange, Sullivan and Ulster', '''
+ PLUM0021-005 05/01/2025
+
+ZONE 2
+
+DUTCHESS COUNTY AND THE REMAINDER  OF ULSTER COUNTY
+
+                                  Rates          Fringes
+
+PLUMBER/PIPEFITTER...............$ 60.66            45.35
+----------------------------------------------------------------
+''')
+    assert sorted(rows[0].counties) == ['Dutchess', 'Ulster']
+    assert rows[0].areas == {'Ulster': 'REMAINDER OF ULSTER COUNTY'}
+
+
+def test_kind_of_work_after_a_county_is_not_an_area():
+    # NY20260007.0 LABO0017-002
+    rows = parse_rows('NY', 'Dutchess, Orange, Sullivan and Ulster', '''
+* LABO0017-002 06/01/2023
+
+                                  Rates          Fringes
+
+LABORER  
+     DUTCHESS COUNTY (Asbestos, 
+     lead, toxic and hazardous 
+     waste abatement and any 
+     other environmental 
+     related work): (BUILDING 
+     CONSTRUCTION)
+      GROUP 1....................$ 35.95            27.15
+----------------------------------------------------------------
+''', 'Building, Heavy and Highway')
+    assert rows[0].counties == {'Dutchess'}
+    assert rows[0].areas is None
+
+
 def test_block_for_counties_outside_the_decision_is_left_out():
     # IN20260011.0, for Crawford and Perry: the cement mason block was written for two other counties of the state
     rows = parse_rows('IN', 'Crawford and Perry', '''

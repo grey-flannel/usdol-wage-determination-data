@@ -1099,6 +1099,11 @@ def get_county_areas(classification, counties, included):
             if part and not find_county_mentions(part[1], counties):
                 detail = classification[end + part.start(1):end + part.end(1)]
                 detail = collapse_whitespace(re.sub(r'[\s.,]+$', '', detail))
+        # The rest of a county that other rows cover part of: 'DUTCHESS COUNTY AND THE REMAINDER OF ULSTER COUNTY'
+        remainder = re.search(r'(?<![A-Z])REMAINDER\s+OF\s+$', text[:start])
+        if remainder and not span:
+            word = re.match(r'\s+' + COUNTY_WORD + r'(?![A-Z])', text[end:])
+            detail = collapse_whitespace(classification[remainder.start():end + (word.end() if word else 0)])
         # The county named again around its detail: 'KANKAKEE AND LASALLE COUNTIES (LA SALLE (DEER PARK, ...))'
         restated = detail and re.fullmatch(county_pattern(county) + r'\s*\((.*)\)', detail, re.IGNORECASE)
         if restated:
@@ -1123,8 +1128,41 @@ def get_county_areas(classification, counties, included):
             details.setdefault(county, set()).add(detail)
     areas = {county: next(iter(options)) for county, options in details.items()
              if len(options) == 1 and None not in options and not re.match(NOT_AN_AREA, next(iter(options)).upper())
-             and not re.match(CONSTRUCTION_TYPES_ONLY, next(iter(options)).upper())}
+             and not re.match(CONSTRUCTION_TYPES_ONLY, next(iter(options)).upper())
+             and not is_work_description(next(iter(options)))}
+    for county, part in get_situated_parts(classification, counties).items():
+        if county in included and details.get(county) == {None}:
+            areas[county] = part
     return areas or None
+
+
+# A detail after a county that names a kind of work rather than a part of the county: 'DUTCHESS COUNTY (Asbestos, lead,
+# toxic and hazardous waste abatement and any other environmental related work)'
+WORK_WORD = r'(?<![A-Z])(?:WORK|ABATEMENT|REMEDIATION)(?![A-Z])'
+PLACE_WORD = (r'(?<![A-Z])(?:TOWNS?|TOWNSHIPS?|TWPS?|CIT(?:Y|IES)|VILLAGES?|BOROUGHS?|(?:NORTH|SOUTH|EAST|WEST)\w*|'
+              r'PORTIONS?|PARTS?|REMAINDER|MILES?|RADIUS|LINE|RIVER|ROUTE|HIGHWAY|HWY|EXCEPT\w*|EXCLUD\w*|WITHIN|'
+              r'INSIDE|OUTSIDE|AREAS?|PROPERT(?:Y|IES)|SITES?|PLANTS?|FACILIT(?:Y|IES)|BASES?|RESERVATIONS?)(?![A-Z])')
+
+
+def is_work_description(detail):
+    detail = detail.upper()
+    return bool(re.search(WORK_WORD, detail)) and not re.search(PLACE_WORD, detail)
+
+
+# The part of each county of a list that the list is limited to, written after it: 'those areas of BARNSTABLE,
+# BRISTOL, ... and PLYMOUTH COUNTIES situated INSIDE Boston Beltway (I-495) and North of Cape Cod Canal'
+SITUATED_PARTS = (r'(?<![A-Z])(?:THE|THOSE)\s+(?:AREAS?|PARTS?|PORTIONS?)\s+OF\s+([^.;()]+?)\s+' + COUNTY_WORD +
+                  r'\s+SITUATED\s+((?:\([^()]*\)|[^.;()])+)')
+
+
+def get_situated_parts(classification, counties):
+    """The counties of a list followed by where in them the row applies, with that part as written."""
+    parts = {}
+    for match in re.finditer(SITUATED_PARTS, classification.upper()):
+        part = collapse_whitespace(classification[match.start(2):match.end(2)]).rstrip(' ,')
+        for county, _, _ in find_county_mentions(match[1], counties):
+            parts[county] = part
+    return parts
 
 
 # A county list item, which may carry a detail like 'OGLE (OREGON AND SOUTH THEREOF)'

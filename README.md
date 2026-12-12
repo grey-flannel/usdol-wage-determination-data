@@ -565,7 +565,12 @@ Four more scripts support bulk work and exploration:
   A detail the source never closes ends at a semicolon followed by another of the
   decision's counties (`BRISTOL (PORTION WITHIN 35 MILE RADIUS FROM BOSTON CITY HALL;
   MIDDLESEX (...); NORFOLK; ... SUFFOLK)`), so the counties after it stay in the row's scope;
-  such a detail counts as cut off and gives no area.
+  such a detail counts as cut off and gives no area. A part written after a whole list
+  (`those areas of BARNSTABLE, BRISTOL, ... and PLYMOUTH COUNTIES situated INSIDE Boston
+  Beltway (I-495) and North of Cape Cod Canal`) is the area of each county of the list, and
+  `THE REMAINDER OF ULSTER COUNTY` gives Ulster that phrase as its area. A detail that names a
+  kind of work and no place (`DUTCHESS COUNTY (Asbestos, lead, toxic and hazardous waste
+  abatement and any other environmental related work)`) isn't an area.
 - The header's limits on the whole decision (`Navajo Indian Reservation Only`, `Excludes
   elevated storage tanks`, `Heavy Construction (Does not include work on or pertaining to
   the Mississippi or Missouri Rivers ...)`) go to `restrictions`, as written, with
