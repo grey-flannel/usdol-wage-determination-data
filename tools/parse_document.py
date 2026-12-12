@@ -986,7 +986,7 @@ def get_county_scope(classification, counties):
 
 
 # Details after a county that don't limit the row to part of it
-NOT_AN_AREA = r'(?:CITY\s*(?:AND|&)\s*COUNTY|ALL OF (?:THE )?COUNTY|ENTIRE COUNTY|INCLUD)'
+NOT_AN_AREA = r'(?:CITY\s*(?:AND|&)\s*COUNTY|ALL OF (?:THE )?COUNTY|ENTIRE COUNTY|INCLUD|(?:IN ITS )?ENTIRETY\s*$)'
 # A detail that only names construction types, as in 'BROOME COUNTY (BUILDING, HEAVY, AND HIGHWAY)'
 CONSTRUCTION_TYPES_ONLY = r'(?:(?:BUILDING|HEAVY|HIGHWAY|RESIDENTIAL|CONSTRUCTION|AND|ONLY|[,&/\s])+)$'
 
@@ -1008,12 +1008,30 @@ def get_county_areas(classification, counties, included):
         if span and classification[span[1] - 1] == ')':
             inside = classification[span[0]:span[1] - 1]
             detail = collapse_whitespace(inside[inside.index('(') + 1:]) or None
+        elif not span and re.search(r'(?:^|[(:;])\s*$', text[:start]):
+            # A lone county with its part after a comma: 'NEWTON COUNTY, West of Highway #41', but not the next item
+            # of a list: 'LAPORTE COUNTY, EASTERN PORTION OF PORTER COUNTY'
+            part = re.match(r'\s+' + COUNTY_WORD + r'\s*,\s*((?:NORTH|SOUTH|EAST|WEST)(?:ERN|ERLY)?\s+'
+                            r'(?:OF|PART|PORTION|HALF|SIDE)(?![A-Z])[^();]*)', text[end:])
+            if part and not find_county_mentions(part[1], counties):
+                detail = classification[end + part.start(1):end + part.end(1)]
+                detail = collapse_whitespace(re.sub(r'[\s.,]+$', '', detail))
         # The county named again around its detail: 'KANKAKEE AND LASALLE COUNTIES (LA SALLE (DEER PARK, ...))'
         restated = detail and re.fullmatch(county_pattern(county) + r'\s*\((.*)\)', detail, re.IGNORECASE)
         if restated:
             detail = restated[1].strip() or None
         if detail and re.search(EXCLUSION + r'[\s:,;]*(?:THE\s+)?$', text[:start]):
             detail = None
+        # A detail after the plural ends a list it covers whole: 'EL DORADO AND PLACER COUNTIES (LAKE TAHOE BASIN
+        # ONLY)'. It goes back to the list's items without one of their own, unless it names a county itself.
+        if (detail and re.match(r'\s+(?:COUNTIES|PARISHES)\s*\(', text[end:]) and
+                not find_county_mentions(text[span[0]:span[1]], counties)):
+            for i in range(len(found) - 1, -1, -1):
+                between = text[mentions[i][2]:mentions[i + 1][1]]
+                if not re.fullmatch(r'(?:\s*\([^()]*\))?' + COUNTY_LIST_SEPARATOR, between):
+                    break
+                if found[i][1] is None:
+                    found[i] = (found[i][0], detail)
         found.append((county, detail))
     details = {}
     for county, detail in found:

@@ -480,9 +480,16 @@ Four more scripts support bulk work and exploration:
     document.
 - In either layout, a parenthetical right after a county in a row's scope
   (`AMADOR (SOUTH OF SAN JOAQUIN RIVER)`, `ORANGE (Excluding the town of Tuxedo)`) goes to
-  that county's `location.area`, as written. A county named twice with different
-  details, or once with and once without, gets no area, and nor does a detail cut off at
-  the end of the row, `(CITY AND COUNTY)`, one that says what the county includes, one that only
+  that county's `location.area`, as written. A parenthetical after the plural that ends a
+  list (`EL DORADO AND PLACER COUNTIES (LAKE TAHOE BASIN ONLY)`) goes to every county of
+  that list without a detail of its own, unless it names a county itself; the list goes
+  back only through commas and `AND`, so `PLAQUEMINES PARISH, LAFOURCHE, ... PARISHES
+  (West of ...)` leaves Plaquemines out. A lone county with its part after a comma
+  (`NEWTON COUNTY, West of Highway #41`) gets that part, unless it names another county
+  (`LAPORTE COUNTY, EASTERN PORTION OF PORTER COUNTY` is a list). A county named twice
+  with different details, or once with and once without, gets no area, and nor does a
+  detail cut off at the end of the row, `(CITY AND COUNTY)`, `(ENTIRETY)`, one that says
+  what the county includes, one that only
   names construction types (`BROOME COUNTY (BUILDING, HEAVY, AND HIGHWAY)`) and one after a
   county the row excludes (`EXCLUDES: ALLEGAN COUNTY (TOWNSHIPS OF ...)`).
   A detail the source never closes ends at a semicolon followed by another of the

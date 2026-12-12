@@ -1358,6 +1358,63 @@ Ironworkers:.....................$ 48.00            41.86
     assert [row.wage['rate'] for row in rows] == ['65.54', '48.00']
 
 
+def test_county_parts_after_a_plural_a_comma_or_saying_the_whole_county():
+    # CA20260019.0 PLUM0350-002, IN20260005.0 PAIN0027-005 and PLAS0438-002
+    rows = parse_rows('IN', 'El Dorado, Jasper, Newton, Placer, Pulaski and Starke', '''
+ PLUM0350-002 08/01/2023
+
+EL DORADO AND PLACER COUNTIES (LAKE TAHOE BASIN ONLY)
+
+                                  Rates          Fringes
+
+Plumbers and Pipefitters.........$ 52.14            18.71
+----------------------------------------------------------------
+ PAIN0027-005 06/01/2025
+
+NEWTON COUNTY, West of Highway #41
+
+                                  Rates          Fringes
+
+GLAZIER..........................$ 53.55            44.88
+----------------------------------------------------------------
+ PLAS0438-002 06/01/2018
+
+PULASKI (NORTHERN 2/3), JASPER (N. EASTERN PORTION OF, WEST TO,
+BUT NOT INCLUDING WHEATFIELD), STARKE (ENTIRETY)
+
+
+                                  Rates          Fringes
+
+CEMENT MASON/CONCRETE FINISHER...$ 36.01            25.40
+----------------------------------------------------------------
+''')
+    assert [row.areas for row in rows] == [
+        {'El Dorado': 'LAKE TAHOE BASIN ONLY', 'Placer': 'LAKE TAHOE BASIN ONLY'},
+        {'Newton': 'West of Highway #41'},
+        {'Pulaski': 'NORTHERN 2/3', 'Jasper': 'N. EASTERN PORTION OF, WEST TO, BUT NOT INCLUDING WHEATFIELD'}]
+
+
+def test_detail_after_a_plural_reaches_back_only_through_its_own_list():
+    # LA20260006.0 IRON0623-018: Plaquemines Parish is an item of its own, ahead of the list the line divides
+    rows = parse_rows('LA', 'Lafourche, Livingston, Plaquemines, St. James, Tangipahoa, Terrebonne and Washington', '''
+ IRON0623-018 01/01/2025
+
+PLAQUEMINES PARISH, LAFOURCHE, LIVINGSTON, ST. JAMES,
+TANGIPAHOA, TERREBONNE, and WASHINGTON PARISHES (West of a
+straight line drawn from the Louisiana-Mississippi border, east
+of the city limits of Warrenton, Louisiana, southwest through
+Hammond, Louisiana to the Gulf of Mexico)
+
+
+                                  Rates          Fringes
+
+IRONWORKER.......................$ 34.75            13.86
+----------------------------------------------------------------
+''')
+    assert len(rows[0].counties) == 7
+    assert sorted(rows[0].areas) == ['Lafourche', 'Livingston', 'St. James', 'Tangipahoa', 'Terrebonne', 'Washington']
+
+
 def test_block_for_counties_outside_the_decision_is_left_out():
     # IN20260011.0, for Crawford and Perry: the cement mason block was written for two other counties of the state
     rows = parse_rows('IN', 'Crawford and Perry', '''
