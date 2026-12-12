@@ -470,8 +470,11 @@ Four more scripts support bulk work and exploration:
     (`VETERAN'S DAY (OR THE DAY AFTER THANKSGIVING ...)`) are left out, and where a
     footnote gives two alternative lists only the holidays in both are kept. A list headed
     as observed rather than paid (`6 Observed Holidays: ... Employees who work on a holiday
-    shall be paid at a rate of double ...`, `THE FOLLOWING HOLIDAYS SHALL BE OBSERVED:`)
-    gives no holidays, since an observed day may go unpaid when not worked, and `THE LAST
+    shall be paid at a rate of double ...`, `THE FOLLOWING HOLIDAYS SHALL BE OBSERVED:`,
+    `THE FOLLOWING HOLIDAYS SHALL BE OBSERVED AND WHEN WORK IS PERFORMED THEREON IT SHALL BE
+    PAID FOR AT TWICE THE BASE RATE:`, where the pay is for working the day) gives no
+    holidays, since an observed day may go unpaid when not worked. A holiday the list marks
+    unpaid (`DAY AFTER THANKSGIVING (UNPAID)`) is left out, and `THE LAST
     SCHEDULED WORKDAY PRIOR TO CHRISTMAS` isn't Christmas Eve when December 24 is a
     weekend, so it isn't recorded. Premium
     schedules without a heading stay in the classification.

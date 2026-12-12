@@ -501,6 +501,10 @@ PARTIAL_DAY_CLAUSE = r'[^,;&.]*\b(?:HALF[- ]?DAYS?|1/2 DAY|AFTERNOON|MORNING|(?:
 ALTERNATIVE_HOLIDAYS = '(' + ANY_HOLIDAY + r')\s*\(?\s*OR\s+(?:THE\s+)?(' + ANY_HOLIDAY + ')'
 
 
+# A holiday the list itself says is unpaid: 'THANKSGIVING DAY, DAY AFTER THANKSGIVING (UNPAID), CHRISTMAS DAY'
+UNPAID_HOLIDAY = ANY_HOLIDAY + r'\s*\(\s*(?:UNPAID|NOT PAID)\s*\)'
+
+
 def find_holidays(text):
     return {h for h, pattern in HOLIDAY_PATTERNS.items() if re.search(pattern, text)}
 
@@ -511,6 +515,7 @@ def get_item_holidays(item):
     # TO BE PAID AT THE RATE OF FOUR HOURS PAY'
     item = re.sub(r',\s*(?=(?:TO BE )?PAID\b)', ' ', item)
     item = re.sub(PARTIAL_DAY_CLAUSE, ' ', item)
+    item = re.sub(UNPAID_HOLIDAY, ' ', item)
     return find_holidays(re.sub(ALTERNATIVE_HOLIDAYS,
                                 lambda match: match[0] if find_holidays(match[1]) == find_holidays(match[2]) else ' ',
                                 item))
@@ -530,10 +535,14 @@ def get_lettered_holiday_lists(notes):
 
 def says_observed_only(notes, match):
     """Whether the heading of a holiday list says the days are observed but not that they are paid: '6 OBSERVED
-    HOLIDAYS:', 'THE FOLLOWING HOLIDAYS SHALL BE OBSERVED:'. An observed day may be unpaid when not worked."""
+    HOLIDAYS:', 'THE FOLLOWING HOLIDAYS SHALL BE OBSERVED:', 'THE FOLLOWING HOLIDAYS SHALL BE OBSERVED AND WHEN WORK IS
+    PERFORMED THEREON IT SHALL BE PAID FOR AT TWICE THE BASE RATE:'. An observed day may be unpaid when not worked."""
     before = re.split(r'[.;]', notes[max(match.start() - 60, 0):match.start()])[-1]
     first = re.search(ANY_HOLIDAY, notes[match.start():])
     heading = before + notes[match.start():match.start() + (first.start() if first else 0)]
+    # Pay for working on the day isn't holiday pay: 'SHALL BE OBSERVED AND WHEN WORK IS PERFORMED THEREON IT SHALL BE
+    # PAID FOR AT TWICE THE BASE RATE'
+    heading = re.sub(r'(?<![A-Z])WORK(?:S|ED|ING)?(?![A-Z])[^.;:]*?(?<![A-Z])PAID(?![A-Z])', ' ', heading)
     return bool(re.search(r'OBSERVED', heading)) and not re.search(r'(?<![A-Z])PAID(?![A-Z])', heading)
 
 

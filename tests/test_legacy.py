@@ -1523,6 +1523,52 @@ Election Day, Veteran's Day, Thanksgiving Day and Christmas Day
         'Veterans Day', 'Thanksgiving Day', 'Christmas Day']
 
 
+def test_observed_holidays_with_pay_for_work_on_them_are_not_paid_holidays():
+    # PA20260003.0 IRON0405-002: 'paid' here is pay for working on the day
+    rows = parse_rows('PA', 'Philadelphia', '''
+ IRON0405-002 07/01/2025
+
+                                  Rates          Fringes
+
+IRONWORKER, REINFORCING..........$ 50.39            36.05
+
+  The following holidays shall be observed and when work is
+  performed thereon it shall be paid for at twice the base
+  rate: New Year's Day, Memorial Day, Independence Day, Labor
+  Day, Thanksgiving Day, and Christmas Day.  Employees shall
+  be off Christmas Eve Day and receive four hours pay.
+  Employees who have to work on Christmas Eve Day shall work
+  four hours and be paid for eight hours pay for the holiday.
+  Any time worked beyond fours hours shall be paid at the
+  double time rate plus the four hours holiday pay.  To
+  receive holiday pay, the employee must work the day before
+  Christmas Eve and the first working day after Christmas Day.
+
+----------------------------------------------------------------
+''')
+    assert rows[0].wage['fringe'].get('holidays') is None
+    assert rows[0].notes.startswith('The following holidays shall be observed')
+
+
+def test_holiday_the_list_says_is_unpaid_is_left_out():
+    # NY20260007.0 IRON0417-001
+    rows = parse_rows('NY', 'Dutchess', '''
+ IRON0417-001 07/01/2025
+
+                                  Rates          Fringes
+
+IRONWORKER.......................$ 42.63          53.70+a
+
+  a) Paid Holidays: New Year's Day, Memorial Day, Fourth of
+  July, Labor Day, Thanksgiving Day, Day after Thanksgiving
+  (unpaid), Christmas Day.
+
+----------------------------------------------------------------
+''')
+    assert rows[0].wage['fringe']['holidays'] == [
+        "New Year's Day", 'Memorial Day', 'Independence Day', 'Labor Day', 'Thanksgiving Day', 'Christmas Day']
+
+
 def test_block_for_counties_outside_the_decision_is_left_out():
     # IN20260011.0, for Crawford and Perry: the cement mason block was written for two other counties of the state
     rows = parse_rows('IN', 'Crawford and Perry', '''
