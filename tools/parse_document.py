@@ -34,6 +34,9 @@ class JobWage:
     construction_types: frozenset | None = None
     remaining_counties: bool = False
     areas: dict | None = None  # Part of a county the row is limited to, by county
+    # Legacy: counties no area definition of the row's block places, which keep the row unless another block gives
+    # them its classification (resolve_unplaced_counties)
+    unplaced_counties: frozenset = frozenset()
 
 
 def collapse_whitespace(text):
@@ -1752,6 +1755,7 @@ def get_legacy_block_header(classification_groups):
     return collapse_whitespace(' '.join(classification_groups[:first_rate]))
 
 
+
 # 'AREA 3:', 'AREA ""A"" -' with the doubled quotes of the source, 'Zone 1 - Macomb, Oakland and Wayne', a bare 'ZONE
 # A' heading over a county list, and 'A-1 AREA:' with the name first
 LEGACY_AREA_DEFINITION = (r'(?<![A-Z])(?:AREA|ZONE)\s+(?:([A-Z0-9]{1,3})\s*:|"+([A-Z0-9]{1,3})"+\s*-|'
@@ -1764,6 +1768,7 @@ LEGACY_AREA_NAME = r'(?<![A-Z])(?:AREA|ZONE)\s+["\']?([A-Z0-9]{1,3})(?![A-Z0-9])
 LEGACY_AREA_COUNTY_HEADING = r"(?<![A-Za-z.'])([A-Z][A-Z.']*(?: [A-Z][A-Z.']*){0,2})\s+(?:COUNTY|PARISH)\s*[:;]?\s*$"
 # What a bare 'ZONE 4' heading defines: a list of counties, or the rest of the state
 LEGACY_AREA_LIST_START = r'(?:THE\s+)?(?:COUNTIES|PARISHES)\s+OF\s|' + REMAINING_COUNTIES
+SPLIT_COUNTIES_HEADING = r'(?:THE\s+)?(?:REMAINING|FOLLOWING)\s+(?:COUNTIES|PARISHES)\s+ARE\s+SPLIT(?![A-Z])'
 LegacyAreaDefinition = collections.namedtuple('LegacyAreaDefinition', 'name start end body county')
 
 
@@ -1782,18 +1787,25 @@ def find_legacy_area_definitions(text, counties):
     for index, match in enumerate(starts):
         end = starts[index + 1].start() if index + 1 < len(starts) else len(text)
         heading = re.search(NOTES_MARKER, upper[match.end():end], re.IGNORECASE)
+        # 'THE REMAINING COUNTIES ARE SPLIT BETWEEN AREA 1 AND AREA 2 AS NOTED BELOW' heads the split counties' own
+        # definitions; it says nothing about the area before it, and a county heading after it is the next one's
+        split = re.search(SPLIT_COUNTIES_HEADING, upper[match.end():end])
         next_county = None
-        if heading:
+        if heading and not (split and split.start() < heading.start()):
             end = match.end() + heading.start()
-        elif index + 1 < len(starts) and (
-                county_heading := re.search(LEGACY_AREA_COUNTY_HEADING, text[match.end():end])):
-            before = text[match.end():match.end() + county_heading.start()].upper()
-            if before.strip() and not re.search(r'(?:[,&]|(?<![A-Z])AND|' + PLACE_PREPOSITION + r')\s*$', before):
-                # A misspelled heading ('MONTERREY COUNTY') is the decision county it misspells
-                name = county_heading[1]
-                next_county = next((county for county, start, _ in find_county_mentions(name, counties) if start == 0),
-                                   None) or get_list_misspelling(name, counties, ()) or name
-                end = match.end() + county_heading.start()
+        else:
+            search_start = match.end() + (split.end() if split else 0)
+            if index + 1 < len(starts) and (
+                    county_heading := re.search(LEGACY_AREA_COUNTY_HEADING, text[search_start:end])):
+                before = text[match.end():search_start + county_heading.start()].upper()
+                if before.strip() and not re.search(r'(?:[,&]|(?<![A-Z])AND|' + PLACE_PREPOSITION + r')\s*$', before):
+                    # A misspelled heading ('MONTERREY COUNTY') is the decision county it misspells
+                    name = county_heading[1]
+                    next_county = next((county for county, start, _ in find_county_mentions(name, counties)
+                                        if start == 0), None) or get_list_misspelling(name, counties, ()) or name
+                    end = search_start + county_heading.start()
+            if split:
+                end = match.end() + split.start()
         name = next(group for group in match.groups() if group)
         definitions.append(LegacyAreaDefinition(name, match.start(), end, text[match.end():end].strip(' ;,.'), county))
         county = next_county or county
@@ -1861,9 +1873,13 @@ def set_legacy_area_scope(job_wage, row_text, scope):
 
     A block that prices one area ('""AREA 1"" WAGE RATES ARE LISTED BELOW', with area 2 paid more) covers every county
     it names. An area that names none of the document's counties, and isn't the remaining counties ('Zone 5 -
-    Remaining Counties in Michigan'), leaves the row as it is, rather than lose its scope. A county the block names
-    outside the definitions that no area places stays in every area's rows. A county neither names isn't covered:
-    the definitions are the block's scope."""
+    Remaining Counties in Michigan'), leaves the row as it is, rather than lose its scope. A county that no area
+    places stays in every area's rows, with no area, when the block names it outside the definitions. When the block
+    names no counties outside them, such a county is recorded as unplaced, and resolve_unplaced_counties gives it
+    the rows unless another block gives it the same classification: SAM.gov cuts some definition lists short
+    (Sonoma, Sutter and San Mateo in CA20260019.4's landscape operators), and a wrongly dropped county is worse than
+    an extra record, but a block for one region (CA20260018.3's SHEE0104-001) shouldn't spread over the counties
+    other blocks of the craft cover."""
     counties = scope.counties
     if len(scope.block_areas) < 2:
         return
@@ -1889,6 +1905,8 @@ def set_legacy_area_scope(job_wage, row_text, scope):
     if narrowed:
         job_wage.counties, job_wage.remaining_counties = frozenset(narrowed), False
         job_wage.areas = {county: area for county, area in area_details.items() if county in narrowed} or None
+        if not named:
+            job_wage.unplaced_counties = frozenset(set(counties) - placed)
 
 
 def names_construction_types_by_county(text, counties):
@@ -2102,7 +2120,46 @@ def get_legacy_job_wages(state, document, counties=None):
     if num_rows and not job_wages:
         raise ValueError(f'Every one of the {num_rows} rates names only counties outside the decision')
     resolve_remaining_counties(job_wages, counties)
+    resolve_unplaced_counties(job_wages, counties)
     return job_wages
+
+
+def get_area_free_classifications(classification, counties):
+    """A row's classification compared without its area, as get_unscoped_classification compares it, both cut at
+    the area name ('SHEET METAL WORKER (AREA 1: Mechanical Contracts ...)' is 'SHEETMETALWORKER') and with the area
+    name taken out ('LABORER (A-1) (GROUP 1)' is 'LABORERGROUP'), with plural words made singular, so 'Laborers:
+    (GROUP 1)' compares as 'LABORERGROUP' too."""
+    area = re.search(LEGACY_AREA_NAME, classification, re.IGNORECASE)
+    cut = classification[:area.start()] if area else classification
+    removed = re.sub(LEGACY_AREA_NAME, ' ', classification, flags=re.IGNORECASE)
+    texts = [cut.upper(), removed.upper()]
+    texts += [re.sub(r'(?<=[A-Z])S(?![A-Z])', '', text) for text in texts]
+    return {get_unscoped_classification(text, counties) for text in texts} - {''}
+
+
+def resolve_unplaced_counties(job_wages, counties):
+    """Give the area rows of a block the counties its definitions don't place, other than those another block gives a
+    row of one of the same classifications, compared without the area: the landscape operators of CA20260019.4 keep
+    Sonoma, which no definition places and no other block gives landscape work, while SHEE0104-001 in CA20260018.3
+    doesn't take Fresno, which SHEE0104-007 gives sheet metal workers, and LABO0238-004's eastern Washington
+    laborers don't take King County."""
+    blocks = collections.defaultdict(list)
+    for job_wage in job_wages:
+        blocks[job_wage.rate_identifier].append(job_wage)
+    keys = {rate_identifier: set().union(*(get_area_free_classifications(row.job['classification'], counties)
+                                           for row in rows))
+            for rate_identifier, rows in blocks.items()}
+    for rate_identifier, rows in blocks.items():
+        unplaced = set().union(*(row.unplaced_counties for row in rows))
+        if not unplaced:
+            continue
+        elsewhere = set().union(*(set(counties if row.counties is None else row.counties)
+                                  for other, other_rows in blocks.items()
+                                  if other != rate_identifier and keys[other] & keys[rate_identifier]
+                                  for row in other_rows))
+        for row in rows:
+            if row.unplaced_counties:
+                row.counties = row.counties | (row.unplaced_counties - elsewhere)
 
 
 def get_job_name(classification):

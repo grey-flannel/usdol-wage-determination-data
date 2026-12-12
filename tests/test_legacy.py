@@ -945,9 +945,18 @@ SHEET METAL WORKER
      AREA 2......................$ 58.52            38.67
      AREA 3......................$ 55.16            34.18
 ----------------------------------------------------------------
+ SHEE0104-007 07/01/2021
+
+FRESNO, KINGS, AND MADERA COUNTIES:
+
+                                  Rates          Fringes
+
+SHEET METAL WORKER...............$ 44.07            40.79
+----------------------------------------------------------------
 ''')
+    # Fresno, which no area places, has its sheet metal worker rate in SHEE0104-007, so the area rows leave it out
     area_1 = ['Alameda', 'Contra Costa', 'San Francisco', 'San Mateo', 'Santa Clara']
-    assert [sorted(row.counties) for row in rows] == [area_1, area_1, ['Monterey', 'San Benito'], ['Santa Cruz']]
+    assert [sorted(row.counties) for row in rows[:4]] == [area_1, area_1, ['Monterey', 'San Benito'], ['Santa Cruz']]
 
 
 def test_zone_rows_take_their_zone_definitions_written_with_a_dash():
@@ -1028,9 +1037,13 @@ Area 2: Remainder
 
 ----------------------------------------------------------------
 ''')
+    # Sonoma, which SAM.gov's cut-short descriptions don't place, keeps both areas' rows with no area, since no other
+    # block gives it landscape operators. 'THE REMAINING COUNTIES ARE SPLIT' heads the split counties; it doesn't make
+    # area 1 the remaining counties.
     area_1 = {'Alameda', 'Contra Costa', 'El Dorado', 'Marin', 'Monterey', 'Napa', 'Placer', 'Sacramento', 'San Benito',
-              'San Francisco', 'Santa Clara', 'Santa Cruz', 'Solano', 'Yolo', 'Yuba'}
-    assert [row.counties for row in rows[:2]] == [area_1, {'El Dorado', 'Monterey', 'Placer'}]
+              'San Francisco', 'Santa Clara', 'Santa Cruz', 'Solano', 'Sonoma', 'Yolo', 'Yuba'}
+    assert [row.counties for row in rows[:2]] == [area_1, {'El Dorado', 'Monterey', 'Placer', 'Sonoma'}]
+    assert 'Sonoma' not in rows[0].areas and 'Sonoma' not in rows[1].areas
     assert rows[0].areas['El Dorado'] == 'North Central part'
     assert rows[0].areas['Placer'] == 'All but the Central portion'
     assert rows[1].areas['Monterey'] == 'Southwestern part'
@@ -1064,8 +1077,18 @@ LABORER (A-2)
      GROUP 5.....................$ 41.14            16.90
 
 ----------------------------------------------------------------
+ LABO0242-003 06/01/2025
+
+KING COUNTY
+
+                                  Rates          Fringes
+
+LABORER  
+     GROUP 1.....................$ 36.07            15.79
+----------------------------------------------------------------
 ''')
-    assert [sorted(row.counties) for row in rows[::5]] == [
+    # King, which neither area places, has its laborers in LABO0242-003
+    assert [sorted(row.counties) for row in rows[:10:5]] == [
         ['Asotin', 'Benton', 'Franklin', 'Garfield', 'Lincoln', 'Spokane', 'Walla Walla', 'Whitman'],
         ['Adams', 'Columbia', 'Douglas', 'Ferry', 'Grant', 'Okanogan', 'Pend Oreille', 'Stevens']]
     assert rows[5].areas == {'Douglas': 'East of 120th Meridian'}
@@ -1163,9 +1186,33 @@ ZONE B
   NORFOLK COUNTY (Bellingham, Franklin, Plainville)
 
 ----------------------------------------------------------------
+ ASBE0006-010 09/01/2024
+
+BARNSTABLE (Barnstable, Bourne, Falmouth, Mashpee and
+Sandwich); BRISTOL (Acushnet, Attleboro city, Berkeley,
+Dartmouth, Dighton, Fairhaven, Fall river City, Freetown,
+Marion, Mansfield, New Bedford City, North Attleboro, Norton,
+Raynham, Rehoboth, Seekonk, Somerset, Swansea, Taunton City and
+Westport); DUKES; NANTUCKET; NORFOLK (Bellingham, Franklin,
+Plainville, and Wrentham); PLYMOUTH (Lakeville, Mattapoisett,
+Middleboro, Rochester and Wareham)
+
+
+                                  Rates          Fringes
+
+Insulator/asbestos worker   
+(Includes the application of   
+all insulating materials,   
+protective coverings,   
+coatings and finishes to all   
+types of mechanical systems.)....$ 55.45            36.63
+----------------------------------------------------------------
 ''')
-    assert [sorted(row.counties) for row in rows] == [['Barnstable', 'Bristol', 'Middlesex', 'Norfolk'],
-                                                      ['Barnstable', 'Bristol', 'Norfolk']]
+    # Dukes and Nantucket have their insulators in ASBE0006-010. No block gives Essex or Suffolk insulators, so they
+    # keep both zones' rows, with no area.
+    assert [sorted(row.counties) for row in rows[:2]] == [
+        ['Barnstable', 'Bristol', 'Essex', 'Middlesex', 'Norfolk', 'Suffolk'],
+        ['Barnstable', 'Bristol', 'Essex', 'Norfolk', 'Suffolk']]
     assert rows[0].areas['Bristol'] == 'Easton' and rows[1].areas['Bristol'] == 'All cities except Easton'
 
 

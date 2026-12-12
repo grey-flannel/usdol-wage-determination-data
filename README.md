@@ -349,9 +349,15 @@ Four more scripts support bulk work and exploration:
     Counties in Michigan`, which are those the other zones of the classification don't
     name). An area defined in several places is the sum of them, and a definition under a
     county's own heading (`ELDORADO COUNTY: Area 1: North Central part Area 2: Remainder`)
-    is that county's part, which becomes its `location.area`. The definitions are the
-    block's scope: a county none of them places is left out, unless the paragraph names it
-    outside them. A block that prices one area (`"AREA 1" WAGE RATES ARE LISTED BELOW`,
+    is that county's part, which becomes its `location.area`. A county none of the
+    definitions places keeps every area's rows, with no area, when the paragraph names it
+    outside them, or when the block names no counties outside them and no other block gives
+    the county a row of the same classification (compared without the area name): SAM.gov
+    cuts some definition lists short, as in California's landscape operators, while a block
+    for one region (`SHEE0104-001` beside `SHEE0104-007` for Fresno) doesn't spread over the
+    counties other blocks cover. `THE REMAINING COUNTIES ARE SPLIT BETWEEN AREA 1 AND AREA 2`
+    heads the split counties' own definitions and makes no area the remaining counties. A
+    block that prices one area (`"AREA 1" WAGE RATES ARE LISTED BELOW`,
     with area 2 paid more) covers every county it names. Construction
     types given county by county (`BROOME (Building, Heavy, and Highway) and CHENANGO
     (Heavy and Highway)`) are left to the header, whose `BUILDING CONSTRUCTION PROJECTS FOR
