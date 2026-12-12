@@ -638,6 +638,7 @@ Four more scripts support bulk work and exploration:
   | IN20260003.0 to .3 | BRIN0005-001 | Terrazzo finisher | `1315`, flat `1,315.00` | 13.15 | BRIN0003-001, BRIN0011-001 and BRIN0019-001 pay terrazzo finishers 13.15 at the same \$23.38 rate |
   | IN20260001.0 to .2 | PLUM0172-006 | Steamfitter | `23.23.03` | 23.03 | PLUM0172-001 and -002 pay 23.03 at the same \$44.93 rate; the flat IN20260001.3 prints 0.00 |
   | MI20260078.0, .1, MI20260080.0, .1 | ASBE0075-002 | Insulator | `30..93` | 30.93 | Unconfirmed: a doubled decimal point; the flat modifications print 0.00 |
+  | MO20260031.5 | ROOF0002-014 | Roofer, Pike County | `2,285.00` | 22.85 | Every other ROOF0002 block dated 03/01/2026 (MO20260030, MO20260033, IL20260007 and seven more) pays 22.85 at the same \$41.60 rate |
   | MT20260068.1 | ENGI0400-008 | Power equipment operator group 1 | rate `2,347.00` | 23.47 | Modifications 0, 2 and 3 give 23.47 |
   | MT20260025.0 and ten other MT documents | ELEC0233-011, -014, -016 | Alarms and computers | `11.36+625%` | 11.36+6.25% | ELEC0233-010 gives `6.25%+11.36` at the same \$23.90 rate |
   | NJ20260020.0, NJ20260024.0, .1 | ELEC0102-017, -018 | Electrician, homes and small apartments | `40.5` | 40.5% | ELEC0102-016 gives 40.5% at the same rate, and the flat modifications 5.52, 40.5% of \$13.63 |

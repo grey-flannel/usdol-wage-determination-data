@@ -1736,6 +1736,8 @@ SOURCE_CORRECTIONS = {
     ('IN', 'BRIN0005-001', 'fringe', '1,315.00'): '13.15',
     ('IN', 'PLUM0172-006', 'fringe', '23.23.03'): '23.03',  # Steamfitter: 23.03 in PLUM0172-001 and -002
     ('MI', 'ASBE0075-002', 'fringe', '30..93'): '30.93',  # INSULATOR: a doubled decimal point
+    # ROOFER (PIKE COUNTY): 22.85 in every other ROOF0002 block of 03/01/2026 at the same rate
+    ('MO', 'ROOF0002-014', 'fringe', '2,285.00'): '22.85',
     # Power equipment operator group 1: 23.47 in modifications 0, 2 and 3
     ('MT', 'ENGI0400-008', 'rate', '2,347.00'): '23.47',
     # Alarms and Computers: 6.25%+11.36 in ELEC0233-010 at the same rate

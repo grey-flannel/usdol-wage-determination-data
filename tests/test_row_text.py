@@ -1326,3 +1326,15 @@ ZONE 3:  OVER 60 MILES - BASE PAY + $5.50...........$ 2,347.00                  
 ''')
     assert rows[-1].wage['rate'] == '23.47'
     assert "Corrected source typo: rate written '2,347.00' read as '23.47'." in rows[-1].notes
+
+
+def test_a_fringe_with_a_misplaced_decimal_point_is_corrected_and_noted():
+    # MO20260031.5: a fringe of 2,285.00 on a $41.60 rate, 22.85 in every other ROOF0002 block of 03/01/2026
+    rows = parse_rows('MO', 'Pike', '''
+ ROOF0002-014 03/01/2026
+                                                     Rates                  Fringes
+ROOFER (PIKE COUNTY)................................$ 41.60                  2,285.00
+''')
+    assert rows[0].wage['rate'] == '41.60'
+    assert rows[0].wage['fringe']['fixed'] == '22.85'
+    assert rows[0].notes.endswith("Corrected source typo: fringe written '2,285.00' read as '22.85'.")
