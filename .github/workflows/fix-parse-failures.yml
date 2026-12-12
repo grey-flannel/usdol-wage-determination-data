@@ -138,6 +138,17 @@ jobs:
           uv run tools/refresh.py data/autofix/dataset --offline-index data/autofix/dataset/index.json \
             > data/autofix/baseline.log
 
+      # CLAUDE_CODE_SUBPROCESS_ENV_SCRUB also runs the agent's commands in their own PID namespace on Linux, which needs
+      # bubblewrap and socat: without them no command starts. Ubuntu's AppArmor default blocks the unprivileged user
+      # namespaces bubblewrap uses, so that is lifted on this throwaway runner, as the action's own install step does.
+      - name: Install what isolating the agent's commands needs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap socat
+          if sysctl -n kernel.apparmor_restrict_unprivileged_userns > /dev/null 2>&1; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+
       - name: Attempt the fix
         id: claude
         uses: anthropics/claude-code-action@v1
