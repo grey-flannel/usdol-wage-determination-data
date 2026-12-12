@@ -1589,8 +1589,22 @@ def get_legacy_wage_groups(document):
             last_index = max(i for i, line in enumerate(part_lines)
                              if line.strip() and not re.fullmatch(r'[ \t]*-{10,}[ \t]*', line))
             first = get_line_number(body, part_start + start.start())
-            groups.append((re.sub(r'\s*Rates\s*Fringes\s*', '\n\n', group), (first, first + last_index)))
+            groups.append((dedent_first_rows(group), (first, first + last_index)))
     return groups
+
+
+def dedent_first_rows(group):
+    """The block with its 'Rates Fringes' heading replaced by a blank line, and the paragraph after it moved left by
+    the indentation of its first line, so that rows printed at the same depth as the first ('  Tile finisher....$'
+    over '  Tile setter....$') stay rows of their own rather than reading as indented under it."""
+    heading = re.search(r'\s*Rates\s*Fringes[ \t]*(?:\n[ \t]*)*?(?:\n(?=[ \t]*\S)|$)', group)
+    if not heading:
+        return group
+    paragraph, separator, rest = group[heading.end():].partition('\n\n')
+    lines = paragraph.split('\n')
+    depth = len(lines[0]) - len(lines[0].lstrip(' '))
+    lines = [line[min(depth, len(line) - len(line.lstrip(' '))):] for line in lines]
+    return group[:heading.start()] + '\n\n' + '\n'.join(lines) + separator + rest
 
 
 def parse_legacy_wage_group(wage_group):

@@ -357,7 +357,9 @@ Four more scripts support bulk work and exploration:
     starts a new classification. An indented
     line between two lines at the margin, ahead of the row they make up, is the middle of its
     classification (`HIGHWAY/PARKING LOT STRIPING:` over `Truck Driver (Line Striping`, indented, over
-    `Truck)`). Indented rows
+    `Truck)`). Depth is counted from the block's first line under `Rates Fringes`, so rows
+    printed at the same depth as the first (`  Tile finisher` over `  Tile setter`) are rows
+    of their own. Indented rows
     right under a row at the margin share its classification. An indented row's text goes
     in parentheses after the classification with its own parentheses kept (`POWER
     EQUIPMENT OPERATOR (Hoist (Single Drum), Forklift (under 20 ft, ...))`). Indented text

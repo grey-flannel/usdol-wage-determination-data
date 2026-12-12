@@ -1711,6 +1711,24 @@ LABORER
     assert rows[0].areas is None
 
 
+def test_rows_at_the_first_rows_depth_are_rows_of_their_own():
+    # NJ20260027.1: both rows are indented two spaces, with no heading over them
+    rows = parse_rows('NJ', 'Burlington', '''
+ BRNJ0007-017 06/02/2025
+
+                                  Rates          Fringes
+
+  Tile finisher..................$ 43.63            32.12
+  Tile setter....................$ 52.31            38.01
+
+Tile finisher:
+  Work grouting all epoxy: $10.00 additional per day.
+
+----------------------------------------------------------------
+''')
+    assert [row.job['classification'] for row in rows] == ['Tile finisher', 'Tile setter']
+
+
 def test_block_for_counties_outside_the_decision_is_left_out():
     # IN20260011.0, for Crawford and Perry: the cement mason block was written for two other counties of the state
     rows = parse_rows('IN', 'Crawford and Perry', '''
