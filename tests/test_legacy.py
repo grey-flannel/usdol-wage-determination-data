@@ -1313,6 +1313,51 @@ BOILERMAKER......................$ 43.34            27.66
         ('Chenango', 'highway')]
 
 
+def test_pay_conditions_over_and_right_under_the_rates_and_text_after_short_dash_lines_go_in_the_notes():
+    # CA20260019.4 ENGI0003-009, cut down: the extra pay for area 2 is over the rates, and the crane groups follow a
+    # dashed line shorter than the one between blocks. HI20260001.0 IRON0625-001: the footnote follows the rate with
+    # no blank line.
+    rows = parse_rows('CA', 'El Dorado and Napa', '''
+ ENGI0003-009 06/30/2025
+
+EL DORADO AND NAPA COUNTIES
+
+""AREA 1"" WAGE RATES ARE LISTED BELOW
+
+""AREA 2"" RECEIVES AN ADDITIONAL $2.00 PER HOUR ABOVE AREA 1
+RATES.
+
+
+                                  Rates          Fringes
+
+OPERATOR:  Power Equipment
+(AREA 1:)
+     GROUP 1.....................$ 65.54            34.69
+
+----------------------------------------------------------
+
+     ALL CRANES AND ATTACHMENTS
+
+GROUP 1: Clamshell and dragline over 7 cu. yds.; Crane, over
+100 tons
+-----------------------------------------------------------
+----------------------------------------------------------------
+ IRON0625-001 09/01/2024
+
+                                  Rates          Fringes
+
+Ironworkers:.....................$ 48.00            41.86
+  a. Employees will be paid $.50 per hour more while working in
+  tunnels and coffer dams.
+----------------------------------------------------------------
+''')
+    assert [row.notes for row in rows] == [
+        '""AREA 2"" RECEIVES AN ADDITIONAL $2.00 PER HOUR ABOVE AREA 1 RATES. ALL CRANES AND ATTACHMENTS GROUP 1: '
+        'Clamshell and dragline over 7 cu. yds.; Crane, over 100 tons',
+        'a. Employees will be paid $.50 per hour more while working in tunnels and coffer dams.']
+    assert [row.wage['rate'] for row in rows] == ['65.54', '48.00']
+
+
 def test_block_for_counties_outside_the_decision_is_left_out():
     # IN20260011.0, for Crawford and Perry: the cement mason block was written for two other counties of the state
     rows = parse_rows('IN', 'Crawford and Perry', '''

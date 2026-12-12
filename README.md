@@ -375,7 +375,15 @@ Four more scripts support bulk work and exploration:
     it as notes only. Amounts the footnote pays by the day, week or month (`A: $36.40 PER
     DAY & 450.00 PER WEEK`) go to `wage.fringe.periodic`, but only under a letter the
     fringe names. A footnote that adds money to every hour, like Nevada's savings account,
-    applies to every row of its block even without a letter.
+    applies to every row of its block even without a letter. A block ends only at the
+    full-width line of dashes between blocks, so text set off by a shorter one (California's
+    crane groups and area descriptions) stays in it.
+  - A paragraph over the rates that states an amount or a percentage (`""AREA 2"" RECEIVES
+    AN ADDITIONAL $2.00 PER HOUR ABOVE AREA 1 RATES`, `THE RATE FOR EACH GROUP SHALL BE 90%
+    OF THE BASE RATE`), and a footnote printed on the lines right after the last rate with
+    no blank line between (`a. Employees will be paid $.50 per hour more while working in
+    tunnels`), go in every row's `notes` too. Both are conditional, so nothing is read
+    from them.
   - The footnotes in the published decisions (elevator vacation splits and holidays,
     zone pay, Virginia and Missouri holidays) are hard-coded by state in
     `parse_document.py`. Those rows keep that reading of the holidays and vacation split,

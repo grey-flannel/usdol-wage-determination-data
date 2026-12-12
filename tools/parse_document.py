@@ -1399,13 +1399,19 @@ def get_flat_job_wages(state, document):
 # Legacy layout
 
 
+# The line between rate blocks. Shorter lines of dashes inside a block set off a part of its text, like
+# California's crane group definitions under the rates.
+LEGACY_BLOCK_SEPARATOR = r'^[ \t]*-{64}[ \t]*$|={10}'
+
+
 def get_legacy_wage_groups(document):
     document = document.split('================================================================')[0]
-    document += '=========='
-    wage_group_pattern = r'(?:[A-Z]{4}[0-9]{4}-[0-9]{3}|[A-Z]{4}-[A-Z]{2}-[0-9]{4}).*?(?:----------|==========)'
-    groups = re.findall(wage_group_pattern, document, re.DOTALL)
-    groups = (g.replace('----------', '').replace('==========', '').strip() for g in groups)
-    groups = (re.sub(r'\s*Rates\s*Fringes\s*', '\n\n', g) for g in groups)
+    groups = []
+    for part in re.split(LEGACY_BLOCK_SEPARATOR, document, flags=re.MULTILINE):
+        start = re.search(r'[A-Z]{4}[0-9]{4}-[0-9]{3}|[A-Z]{4}-[A-Z]{2}-[0-9]{4}', part)
+        if start:
+            group = re.sub(r'^[ \t]*-{10,}[ \t]*$', '', part[start.start():], flags=re.MULTILINE).strip()
+            groups.append(re.sub(r'\s*Rates\s*Fringes\s*', '\n\n', group))
     return groups
 
 
@@ -1667,6 +1673,29 @@ def get_legacy_footnotes(classification_groups):
                   for line in group.splitlines()
                   if not re.fullmatch(LEGACY_DAILY_RATE_LINE, line.strip(), re.IGNORECASE)]
     return collapse_whitespace(' '.join(paragraphs)) or None
+
+
+# A footnote item or heading starting a line: 'a. Employees will be paid', 'FOOTNOTE:', 'PAID HOLIDAYS:'
+LEGACY_FOOTNOTE_START = r'\s*(?:[A-Za-z][.)]\s|FOOTE? ?NOTES?(?![A-Z])|(?:PAID\s+)?HOLIDAYS?(?![A-Z]))'
+
+
+def get_legacy_block_notes(classification_groups):
+    """Text of a rate block that changes pay on some condition but that the rows' notes don't otherwise get: a
+    paragraph over the rates stating an amount or a percentage ('AREA 2 RECEIVES AN ADDITIONAL $2.00 PER HOUR ABOVE
+    AREA 1 RATES', 'THE RATE FOR EACH GROUP SHALL BE 90% OF THE BASE RATE'), and a footnote printed on the lines
+    right after the last rate, with no blank line between. Being conditional, it goes in the notes and is not read
+    for pay."""
+    first_rate = next((i for i, group in enumerate(classification_groups) if '.$ ' in group), None)
+    if first_rate is None:
+        return None
+    notes = [group for group in classification_groups[:first_rate] if re.search(r'\$\s*[0-9.]|[0-9]\s*%', group)]
+    lines = [group for group in classification_groups if '.$ ' in group][-1].splitlines()
+    last_rate = max(i for i, line in enumerate(lines) if '.$ ' in line)
+    start = next((i for i in range(last_rate + 1, len(lines))
+                  if re.match(LEGACY_FOOTNOTE_START, lines[i], re.IGNORECASE)), None)
+    if start is not None:
+        notes.append('\n'.join(lines[start:]))
+    return collapse_whitespace(' '.join(notes)) or None
 
 
 def get_legacy_block_header(classification_groups):
@@ -2014,6 +2043,10 @@ def get_legacy_job_wages(state, document, counties=None):
             num_rows += process_legacy_classification_lines(state, rate_identifier, survey_date,
                                                             classification_group.splitlines(), vacation_footnote,
                                                             footnotes, job_wages, scope, block_lettered)
+        block_notes = get_legacy_block_notes(classification_groups)
+        if block_notes:
+            for job_wage in job_wages[block_start:]:
+                job_wage.notes = add_note(block_notes, job_wage.notes) if job_wage.notes else block_notes
         # A statement under the rates that they are per day covers every row of the block
         if states_daily_rates(wage_group):
             for job_wage in job_wages[block_start:]:
