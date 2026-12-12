@@ -612,7 +612,10 @@ Four more scripts support bulk work and exploration:
   the independent city of Alexandria*`, and the exclusions already applied as scope are
   left out. Dredging counts as a construction type name where the header lists it as part
   of heavy (`Heavy (Heavy and Dredging)`); in a `Heavy Dredging` decision `DREDGING` is
-  kept. Older documents' header ends at their first `Note:`.
+  kept. A paragraph headed by a list of the decision's counties (`CRAWFORD, EFFINGHAM &
+  JASPER COUNTIES:` over Illinois' heavy and highway definitions, or `BOONE COUNTY:`
+  printed right under the county list) is kept as written, heading included, since it is
+  written for those counties. Older documents' header ends at their first `Note:`.
 - The Executive Order minimum wages a document's notice states (`Executive Order 13658
   ... at least $13.65 per hour ... from May 11, 2026, through December 31, 2026`, and the
   boxed tables of 2022 to 2025) go on every record of the document as `minimum_wages`,

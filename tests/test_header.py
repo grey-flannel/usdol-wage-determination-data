@@ -356,6 +356,65 @@ Modification Number     Publication Date
 ''') is None
 
 
+def test_paragraph_under_a_county_heading_is_kept_as_written():
+    # IL20260016.0: the heading is written for some of the decision's counties, so the standard definitions under it
+    # are kept with it
+    assert restrictions('''"General Decision Number: IL20260016 01/02/2026
+
+Superseded General Decision Number: IL20250016
+
+State: Illinois
+
+Construction Types: Heavy and Highway
+
+Counties: Alexander, Clay, Crawford, Edwards, Effingham, 
+Fayette, Franklin, Gallatin, Hamilton, Hardin, Jackson, Jasper, 
+Jefferson, Johnson, Lawrence, Marion, Massac, Perry, Pope, 
+Pulaski, Randolph, Richland, Saline, Union, Wabash, Wayne, 
+White and Williamson Counties in Illinois.
+
+CRAWFORD, EFFINGHAM & JASPER COUNTIES:
+
+HEAVY CONSTRUCTION PROJECTS (including Sewer & Water Line
+Construction & Drainage Projects) & HIGHWAY CONSTRUCTION
+PROJECTS (excluding tunnels, building structures in rest area
+projects, and railroad construction; bascule, suspension &
+spandrel arch bridges; bridges designed for commercial
+navigation; bridges involving marine construction, other major
+bridges).
+
+
+Modification Number     Publication Date
+''') == (
+        'CRAWFORD, EFFINGHAM & JASPER COUNTIES: HEAVY CONSTRUCTION PROJECTS (including Sewer & Water Line Construction '
+        '& Drainage Projects) & HIGHWAY CONSTRUCTION PROJECTS (excluding tunnels, building structures in rest area '
+        'projects, and railroad construction; bascule, suspension & spandrel arch bridges; bridges designed for '
+        'commercial navigation; bridges involving marine construction, other major bridges).')
+
+
+def test_county_heading_printed_right_under_the_county_list():
+    # IL20260053.0
+    assert restrictions('''"General Decision Number: IL20260053 01/02/2026
+
+Superseded General Decision Number: IL20250053
+
+State: Illinois
+
+Construction Type: Residential
+
+County: Boone County in Illinois.
+BOONE COUNTY:
+
+RESIDENTIAL CONSTRUCTION PROJECTS (consisting of single family
+homes and apartments up to and including 4 stories)
+
+
+Modification Number     Publication Date
+''') == (
+        'BOONE COUNTY: RESIDENTIAL CONSTRUCTION PROJECTS (consisting of single family homes and apartments up to and '
+        'including 4 stories)')
+
+
 def test_older_documents_end_the_header_at_the_minimum_wage_note():
     # AZ20240039.7 puts the Executive Order notes above the modification table
     assert restrictions((documents_path / 'AZ20240039.7.txt').read_text()) is None

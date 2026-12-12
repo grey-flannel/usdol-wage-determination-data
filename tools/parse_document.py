@@ -247,6 +247,12 @@ def read_header_notes(document):
     header = re.split(r'^\s*Note:', document.split('Modification Number')[0], flags=re.MULTILINE)[0]
     match = re.search(r'^Count(?:y|ies):.*?\n[ \t]*\n(.*)', header, re.MULTILINE | re.DOTALL)
     blocks = re.split(r'\n[ \t]*\n', match[1]) if match else []
+    # A heading over the paragraphs below printed right under a legacy county list: 'County: Boone County in
+    # Illinois.' over 'BOONE COUNTY:'
+    heading = match and re.search(r'\bCount(?:y|ies) in [^\n]*?\.[ \t]*\n((?:[ \t]*\S[^\n]*\n)*?[^\n]*:)'
+                                  r'[ \t]*\n[ \t]*\n', header[:match.start(1)])
+    if heading and not is_flat_layout(document):
+        blocks.insert(0, heading[1])
     types = re.search(CONSTRUCTION_TYPES_LINE, header, re.MULTILINE)
     run_on = types and re.match(r'\n([ \t]*\S.*?)(?:\n[ \t]*\n|$)', header[types.end():], re.DOTALL)
     if run_on and not is_flat_layout(document):
@@ -276,6 +282,18 @@ def read_header_notes(document):
     return [collapse_whitespace(paragraph) for paragraph in paragraphs]
 
 
+def is_county_heading(paragraph, counties):
+    """Whether a header paragraph is a list of the decision's counties heading the paragraph under it: 'CRAWFORD,
+    EFFINGHAM & JASPER COUNTIES:', 'BOONE COUNTY:'."""
+    upper = paragraph.upper()
+    if not upper.endswith(':'):
+        return False
+    mentions = find_county_mentions(upper, counties)
+    for _, start, end in reversed(mentions):
+        upper = upper[:start] + ' ' + upper[end:]
+    return bool(mentions) and re.fullmatch(r'(?:[\s,&:]|AND|' + COUNTY_WORD + r')*', upper) is not None
+
+
 def get_restrictions(document, counties):
     """The header's limits on the whole decision, as written: 'Navajo Indian Reservation Only', 'Excludes elevated
     storage tanks', 'Heavy Construction (Does not include work on or pertaining to the Mississippi or Missouri Rivers
@@ -292,7 +310,15 @@ def get_restrictions(document, counties):
     if types and re.search(r'HEAVY\s+AND\s+DREDGING', types[1], re.IGNORECASE):
         names.append(r'\bdredg\w*')
     restrictions = []
-    for paragraph in read_header_notes(document):
+    paragraphs = read_header_notes(document)
+    for index, paragraph in enumerate(paragraphs):
+        # A paragraph under a heading of the decision's counties ('CRAWFORD, EFFINGHAM & JASPER COUNTIES:') is
+        # written for those counties, so it is kept as written, heading and all
+        if index and is_county_heading(paragraphs[index - 1], counties):
+            restrictions.append(f'{paragraphs[index - 1]} {paragraph}')
+            continue
+        if is_county_heading(paragraph, counties):
+            continue
         for pattern in (*HEADER_EXCLUSION_PATTERNS, *HEADER_BOILERPLATE):
             paragraph = re.sub(pattern, '', paragraph, flags=re.IGNORECASE | re.MULTILINE)
         for pattern, _ in LEGACY_HEADER_SCOPE_PATTERNS:

@@ -177,6 +177,11 @@ beginning `Corrected source typo:` (see Source corrections).
 
 `restrictions` is a limit the document's header puts on the whole decision, as written,
 such as `Navajo Indian Reservation Only`. It is the same for every record of a document.
+The standard construction-type definitions a header prints (the highway `excluding
+tunnels, building structures in rest area projects ...` and the building and residential
+`single family homes and apartments up to and including 4 stories` wording) are not
+carried there, unless the header writes them under a list of its counties (`CRAWFORD,
+EFFINGHAM & JASPER COUNTIES:`), when the paragraph is kept as written.
 
 `minimum_wages` is the minimum wage the document's notice states under an Executive
 Order, with the order, rate and dates, on every record of the document. It is a list of
