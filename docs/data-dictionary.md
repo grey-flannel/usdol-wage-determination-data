@@ -16,17 +16,16 @@ document itself. The `source_lines` of each record point back to the text it was
 
 | File | Format | Contents |
 | --- | --- | --- |
-| `records/<STATE>.parquet`, one per state | Parquet, zstd compressed | One row per record, flattened into typed columns (see Columns). |
-| `records/<STATE>.jsonl.gz`, one per state | Gzipped JSON Lines | The same records as nested JSON objects, one per line. |
+| `<STATE>.parquet`, one per state | Parquet, zstd compressed | One row per record, flattened into typed columns (see Columns). |
+| `<STATE>.jsonl.gz`, one per state | Gzipped JSON Lines | The same records as nested JSON objects, one per line. |
 | `manifest.json` | JSON | The state of every decision and document: outcome, hashes, flags, record counts. |
 | `index.json` | JSON | The list of active decisions as the SAM.gov search API last returned it. |
 | `changes.json` | JSON | What this release changed against the previous one, as lists of keys. |
-| `changes.md` | Markdown | The same changes as readable text. It is also the release notes. |
+| Release notes | Markdown | The same changes as readable text (`changes.md` in the pipeline). Not a file in the release: read them on the release page or with `gh release view`. |
 | `failures.json` | JSON | Documents that failed to parse or were flagged by a check. |
 | `documents.tar.gz` | Gzipped tar | The source text of every modification, under `documents/<STATE>/`. |
 
-In the release the files under `records/` appear as plain assets, for example
-`NM.parquet`. The state in a file name is the prefix of the decision numbers it holds,
+The state in a file name is the prefix of the decision numbers it holds,
 which is SAM.gov's code: `CM` holds the Northern Mariana Islands, whose records have
 `location.state` `MP`. A state with no records has no files. Download one state with the
 GitHub CLI:
@@ -272,7 +271,7 @@ decision numbers or document keys:
 | `newly_flagged` | Documents that a check newly flags. |
 | `newly_validated` | Documents no longer flagged. |
 
-`changes.md` is the same information with a heading per non-empty key. It lists at most
+The release notes are the same information with a heading per non-empty key. It lists at most
 200 keys per heading and points to `changes.json` for the rest. Every run reparses every
 document, so a parser improvement appears as `records_changed` across many documents
 with no new data from SAM.gov. To see what a document's records are now, find its key
@@ -326,13 +325,13 @@ import duckdb
 print(duckdb.sql("""
     select location_state, location_county, construction_type, wage_rate,
            wage_rate + coalesce(wage_fringe_fixed, 0) + coalesce(wage_fringe_percentage, 0) * wage_rate as hourly_total
-    from 'records/*.parquet'
+    from '*.parquet'
     where active and wage_unit = 'hour' and job_classification ilike 'plumber%'
     order by hourly_total desc
     limit 5
 """))
 
-print(duckdb.sql("select count(*) from read_json('records/NM.jsonl.gz')"))
+print(duckdb.sql("select count(*) from read_json('NM.jsonl.gz')"))
 ```
 
 The total counts only the hourly fringe. It leaves out periodic amounts and anything in
