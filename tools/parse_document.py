@@ -431,8 +431,8 @@ HOLIDAY_PATTERNS = {
     'New Year\'s Eve': r'NEW YEAR\'?S\'? EVE',
     'Floating Holiday': r'FLOATING (?:HOLI)?DAY',
     # 'EMPLOYEE'S BIRTHDAY AND 2 PERSONAL DAYS': the model holds a set of holidays, so the count stays in the notes. The
-    # 'FIVE PERSONAL HOLIDAYS' an employee earns over the year aren't a certain day off and aren't matched.
-    'Personal Day': r'PERSONAL DAYS?',
+    # 'FIVE PERSONAL HOLIDAYS' an employee earns over the year are matched too, the reading that favors the worker.
+    'Personal Day': r'PERSONAL (?:HOLI)?DAYS?',
     'Employee\'s Birthday': r'EMPLOYEES? BIRTHDAY',
 }
 

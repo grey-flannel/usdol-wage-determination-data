@@ -659,8 +659,9 @@ BIRTHDAY AND 2 PERSONAL DAYS........................$ 14.15                  2.4
     assert '2 PERSONAL DAYS' in rows[0].notes
 
 
-def test_personal_holidays_earned_over_the_year_are_not_recorded():
-    # PA20260004.8
+def test_personal_holidays_earned_over_the_year_are_recorded_as_one_personal_day():
+    # PA20260004.8: the five personal holidays are earned over the year. The reading that favors the worker records
+    # them, as one Personal Day since the model holds a set, and the count and the earning rule stay in the notes.
     rows = parse_rows('PA', 'Bucks', '''
  TEAM0107-002 05/01/2025
                                                      Rates                  Fringes
@@ -688,7 +689,9 @@ TRAILERS SHALL BE PAID $0.50 HIGHER THAN THE HOURLY
 RATE FOR GROUP 2....................................$ 37.42                  23.32
 ----------------------------------------------------------------
 ''')
-    assert rows[0].wage['fringe']['holidays'] == ['Memorial Day', 'Independence Day', 'Labor Day', 'Thanksgiving Day']
+    assert rows[0].wage['fringe']['holidays'] == ['Memorial Day', 'Independence Day', 'Labor Day', 'Thanksgiving Day',
+                                                  'Personal Day']
+    assert 'UP TO A MAXIMUM OF FIVE PER CALENDAR YEAR' in rows[0].notes
 
 
 def test_holidays_offered_as_alternatives_and_half_days_are_recorded():

@@ -625,7 +625,7 @@ Four more scripts support bulk work and exploration:
 - Paid holidays recorded include Inauguration Day (`INAUGURAL DAY`), Patriots' Day,
   Victory Day (`V-J DAY`), a floating day, personal days and the employee's birthday.
   The model holds a set of holidays, so `2 PERSONAL DAYS` is one Personal Day, with the
-  count in `notes`, and personal holidays earned over the year aren't recorded.
+  count in `notes`, as are personal holidays earned over the year.
 - Rates and fringes mistyped in the source are corrected from `SOURCE_CORRECTIONS` in
   `tools/parse_document.py`, in either layout. Each corrected record's `notes` end with
   `Corrected source typo: fringe written '1315' read as '13.15'.` (or `rate`), and the
