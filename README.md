@@ -313,7 +313,7 @@ Export a record file as CSV. The header is the model's `TUPLE_COLUMNS` and each 
 `model_dump_tuple`:
 
 ```bash
-uv run tools/write-to-csv.py wage-determinations/0.7.0/TX20220249.1.json TX20220249.1.csv
+uv run tools/write-to-csv.py wage-determinations/0.8.0/TX20220249.1.json TX20220249.1.csv
 ```
 
 Regenerate the JSON Schema after upgrading the model:

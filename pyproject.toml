@@ -10,7 +10,7 @@ dependencies = [
     "orjson>=3.10.18",
     "pyarrow>=26.0.1",
     "us>=3.2.0",
-    "usdol-wage-determination-model>=0.7.0",
+    "usdol-wage-determination-model>=0.8.0",
 ]
 
 [dependency-groups]

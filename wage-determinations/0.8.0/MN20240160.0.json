@@ -1,0 +1,2803 @@
+{
+  "MN20240160.0": [
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "ARTICULATED HAULER"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "46.99",
+        "fringe": {
+          "fixed": "25.20"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "ASBESTOS ABATEMENT WORKER"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "39.86",
+        "fringe": {
+          "fixed": "24.11"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "BLASTER"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "35.11",
+        "fringe": {
+          "fixed": "19.64"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "BOILERMAKER"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "46.00",
+        "fringe": {
+          "fixed": "31.93"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "BOOM TRUCK"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "46.51",
+        "fringe": {
+          "fixed": "26.40"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "BRICKLAYER"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "48.51",
+        "fringe": {
+          "fixed": "25.76"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "CARPENTER"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "46.49",
+        "fringe": {
+          "fixed": "27.89"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "CARPET LAYER (LINOLEUM)"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "46.20",
+        "fringe": {
+          "fixed": "25.53"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "CEMENT MASON"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "49.21",
+        "fringe": {
+          "fixed": "23.47"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "Drywall Taper"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "42.86",
+        "fringe": {
+          "fixed": "28.08"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "ELECTRICIAN"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "52.00",
+        "fringe": {
+          "fixed": "32.80"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "ELEVATOR CONSTRUCTORS"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "59.95",
+        "fringe": {
+          "fixed": "44.53"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "FLAG PERSON"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "43.39",
+        "fringe": {
+          "fixed": "24.24"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "GLAZIER"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "49.73",
+        "fringe": {
+          "fixed": "25.50"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "HEATING AND FROST INSULATORS"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "49.04",
+        "fringe": {
+          "fixed": "31.70"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "IRONWORKER"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "46.00",
+        "fringe": {
+          "fixed": "34.11"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "LABORER: Common or General (GENERAL LABOR WORK)"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "43.39",
+        "fringe": {
+          "fixed": "24.24"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "LABORER: Landscape (GARDENER, SOD LAYER AND NURSERY OPERATOR)"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "30.04",
+        "fringe": {
+          "fixed": "21.16"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "LABORER: Skilled (ASSISTING SKILLED CRAFT JOURNEYMAN)"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "43.39",
+        "fringe": {
+          "fixed": "24.24"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "LANDSCAPING EQUIPMENT (INCLUDES HYDRO SEEDER OR MULCHER, SOD ROLLER, FARM TRACTOR WITH ATTACHMENT SPECIFICLLY SEEDING, SODDING, OR PLANT, AND TWO-FRAMED FORKLIFT (EXCLUDING FRONT, POSIT-TRACK, AND SKID STEER LOADERS), NO EARTHWORK OR GRADING FOR ELEVATIONS)"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "30.04",
+        "fringe": {
+          "fixed": "21.16"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "LATHER"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "47.95",
+        "fringe": {
+          "fixed": "25.40"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "MILLWRIGHT"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "41.70",
+        "fringe": {
+          "fixed": "31.81"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "OFF-ROAD TRUCK"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "41.73",
+        "fringe": {
+          "fixed": "22.85"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "PAINTER (INCLUDING HAND BRUSHED, HAND SPRAYED, AND THE TAPING OF PAVEMENT MARKINGS)"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "44.70",
+        "fringe": {
+          "fixed": "26.49"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "PAVEMENT MARKING OR MARKING REMOVAL EQUIPMENT ((ONE OR TWO PERSON OPERATORS); SELF-PROPELLED TRUCK OR TRAILER MOUNTED UNITS.)"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "37.05",
+        "fringe": {
+          "fixed": "19.39"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "Piledriver (INCLUDING VIBRATORY DRIVER OR EXTRACTOR FOR PILING AND SHEETING OPERATIONS)"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "47.03",
+        "fringe": {
+          "fixed": "27.91"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "PIPEFITTER/STEAMFITTER"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "55.68",
+        "fringe": {
+          "fixed": "34.76"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "PIPELAYER (WATER, SEWER AND GAS)"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "45.13",
+        "fringe": {
+          "fixed": "24.24"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "PLASTERER"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "48.78",
+        "fringe": {
+          "fixed": "23.99"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "PLUMBER"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "52.98",
+        "fringe": {
+          "fixed": "30.72"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "POWER EQUIPMENT OPERATOR: (Commercial Group 1) (HELICOPTER PILOT; TOWER CRANE 250 FEET AND OVER; TRUCK CRAWLER CRANE WITH 200 FEET OF BOOM AND OVER, INCLUDING JIB)"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "51.03",
+        "fringe": {
+          "fixed": "26.40"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "POWER EQUIPMENT OPERATOR: (Commercial Group 2) (TOWER CRANE 200 FEET AND OVER; CONCRETE PUMP WITH 50 METERS/164 FEET OF BOOM AND OVER; PILE DRIVING WHEN THREE DRUMS IN USE; TRUCK OR CRAWLER CRANE WITH 150 FEET OF BOOM UP TO AND NOT INCLUDING 200 FEET, INCLUDING JIB)"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "50.64",
+        "fringe": {
+          "fixed": "26.40"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "POWER EQUIPMENT OPERATOR: (Commercial Group 3) (ALL-TERRAIN VEHICLE CRANES; CONCRETE PUMP 32-49 METERS/102-164 FEET; DERRICK (GUY & STIFFLEG); SELF-ERECTING TOWER CRANE 100 FEET AND OVER MEASURED FROM BOOM FOOT PIN; STATIONARY TOWER CRANE UP TO 200 FEET; TRAVELING TOWER CRANE; TRUCK OR CRAWLER CRANE UP TO AND NOT INCLUDING 150 FEET OF BOOM, INCLUDING JIB)"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "49.05",
+        "fringe": {
+          "fixed": "26.40"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "POWER EQUIPMENT OPERATOR: (Commercial Group 4) (CRAWLER BACKHOE INCLUDING ATTACHMENTS; FIREPERSON, CHIEF BOILER LICENSE; HOIST ENGINEER (THREE DRUMS OR MORE); LOCOMOTIVE; OVERHEAD CRANE (INSIDE BUILDING PERIMETER); TRACTOR . BOOM TYPE)"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "48.68",
+        "fringe": {
+          "fixed": "26.40"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "POWER EQUIPMENT OPERATOR: (Commercial Group 5) (AIR COMPRESSOR 450 CFM OR OVER (TWO OR MORE MACHINES); CONCRETE MIXER; CONCRETE PUMP UP TO 31 METERS/101 FEET OF BOOM; DRILL RIGS, HEAVY ROTARY OR CHURN OR CABLE DRILL WHEN USED FOR CAISSON FOR ELEVATOR OR BUILDING CONSTRUCTION; FORKLIFT; FRONT END, SKID STEER 1 C YD AND OVER; HOIST ENGINEER (ONE OR TWO DRUMS); MECHANIC (ON POWER EQUIPMENT); POWER PLANT (100 KW AND OVER OR MULTIPLES EQUAL TO 100KW AND OVER); PUMP OPERATOR AND/OR CONVEYOR (TWO OR MORE MACHINES); SELF-ERECTING TOWER CRANE UNDER 100 FEET MEASURED FROM BOOM FOOT PIN; STRADDLE CARRIER; TRACTOR OVER D2; WELL POINT PUMP)"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "46.51",
+        "fringe": {
+          "fixed": "26.40"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "POWER EQUIPMENT OPERATOR: (Commercial Group 6) (CONCRETE BATCH PLANT; FIREPERSON, FIRST CLASS BOILER LICENSE; FRONT END, SKID STEER UP TO 1 C YD; GUNITE MACHINE; TRACTOR OPERATOR D2 OR SIMILAR SIZE; TRENCHING MACHINE (SEWER, WATER, GAS) EXCLUDES WALK BEHIND TRENCHER)"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "44.82",
+        "fringe": {
+          "fixed": "26.40"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "POWER EQUIPMENT OPERATOR: (Commercial Group 7) (AIR COMPRESSOR 600 CFM OR OVER; BRAKEPERSON; CONCRETE PUMP/PUMPCRETE OR COMPLACO TYPE; FIREPERSON, TEMPORARY HEAT SECOND CLASS BOILER LICENSE; OILER (POWER SHOVEL, CRANE, TRUCK CRANE, DRAGLINE, CRUSHERS AND MILLING MACHINES, OR OTHER SIMILAR POWER EQUIPMENT); PICK UP SWEEPER (ONE CUBIC YARD HOPPER CAPACITY); PUMP AND/OR CONVEYOR)"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "43.55",
+        "fringe": {
+          "fixed": "26.40"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "POWER EQUIPMENT OPERATOR: (Commercial Group 8) (ELEVATOR OPERATOR; GREASER; MECHANICAL SPACE HEATER (TEMPORARY HEAT NO BOILER LICENSE REQUIRED))"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "41.28",
+        "fringe": {
+          "fixed": "26.40"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "POWER EQUIPMENT OPERATOR: (Highway/Heavy Group 2) (GRADER OR MOTOR PATROL; TUGBOAT 100 H.P. AND OVER WHEN LICENSE REQUIRED)"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "45.61",
+        "fringe": {
+          "fixed": "26.40"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "POWER EQUIPMENT OPERATOR: (Highway/Heavy Group 3) (ASPHALT BITUMINOUS STABILIZER PLANT; CABLEWAY; DERRICK (GUY OR STIFFLEG)(POWER)(SKIDS OR STATIONARY); DREDGE OR ENGINEERS, DREDGE (POWER) AND ENGINEER; LOCOMOTIVE CRANE OPERATOR; TANDEM SCRAPER; TUGBOAT 100 H.P AND OVER)"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "45.01",
+        "fringe": {
+          "fixed": "26.40"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "POWER EQUIPMENT OPERATOR: (Highway/Heavy Group 4) (AIR TRACK ROCK DRILL; AUTOMATIC ROAD MACHINE (CMI OR SIMILAR); BACKFILLER OPERATOR; BITUMINOUS ROLLERS, RUBBER TIRED OR STEEL DRUMMED (EIGHT TONS AND OVER); BITUMINOUS SPREADER AND FINISHING MACHINES (POWER), INCLUDING PAVERS, MACRO SURFACING AND MICRO SURFACING, OR SIMILAR TYPES (OPERATOR AND SCREED PERSON); BROKK OR R.T.C. REMOTE CONTROL OR SIMILAR TYPE WITH ALL ATTACHMENTS; CAT CHALLENGER TRACTORS OR SIMILAR TYPES PULLING ROCK WAGONS, BULLDOZERS AND SCRAPERS; CHIP HARVESTER AND TREE CUTTER; CONCRETE DISTRIBUTOR AND SPREADER FINISHING MACHINE, LONGITUDINAL FLOAT, JOINT MACHINE, AND SPRAY MACHINE; CONCRETE MOBIL; CRUSHING PLANT (GRAVEL AND STONE) OR GRAVEL WASHING, CRUSHING AND SCREENING PLANT; CURB MACHINE; DIRECTIONAL BORING MACHINE; DOPE MACHINE (PIPELINE); DUAL TRACTOR; ELEVATING GRADER; GPS REMOTE OPERATING OF EQUIPMENT; HYDRAULIC TREE PLANTER; LAUNCHER PERSON (TANKER PERSON OR PILOT LICENSE); LOCOMOTIVE; MILLING, GRINDING, PLANNING, FINE GRADE, OR TRIMMER MACHINE; PAVEMENT BREAKER OR TAMPING MACHINE (POWER DRIVEN) MIGHTY MITE OR SIMILAR TYPE; PIPELINE WRAPPING, CLEANING OR BENDING MACHINE; POWER ACTUATED HORIZONTAL BORING MACHINE, OVER SIX INCHES; PUGMILL; RUBBER-TIRED FARM TRACTOR WITH BACKHOE INCLUDING ATTACHMENTS; SCRAPER; SELF-PROPELLED SOIL STABILIZER; SLIP FORM (POWER DRIVEN) (PAVING); TIE TAMPER AND BALLAST MACHINE; TRACTOR, WHEEL TYPE, OVER 50 H.P. WITH PTO UNRELATED TO LANDSCAPING; TUB GRINDER, MORBARK, OR SIMILAR TYPE)"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "44.67",
+        "fringe": {
+          "fixed": "26.40"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "POWER EQUIPMENT OPERATOR: (Highway/Heavy Group 5) (BITUMINOUS ROLLER (UNDER EIGHT TONS); CONCRETE SAW (MULTIPLE BLADE) (POWER OPERATED); FORM TRENCH DIGGER (POWER); HYDRAULIC LOG SPLITTER; LOADER (BARBER GREENE OR SIMILAR TYPE); POST HOLE DRIVING MACHINE/POST HOLE AUGER; POWER ACTUATED JACK; SELF-PROPELLED CHIP SPREADER (FLAHERTY OR SIMILAR); SHEEP FOOT COMPACTOR WITH BLADE . 200 H.P. AND OVER; SHOULDERING MACHINE (POWER) APSCO OR SIMILAR TYPE INCLUDING SELF-PROPELLED SAND AND CHIP SPREADER; STUMP CHIPPER AND TREE CHIPPER; TREE FARMER (MACHINE))"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "41.36",
+        "fringe": {
+          "fixed": "26.40"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "POWER EQUIPMENT OPERATOR: (Highway/Heavy Group 6) (CAT, CHALLENGER, OR SIMILAR TYPE OF TRACTORS, WHEN PULLING DISK OR ROLLER; DREDGE DECK HAND; GRAVEL SCREENING PLANT (PORTABLE NOT CRUSHING OR WASHING); LEVER PERSON; POWER SWEEPER; SHEEP FOOT ROLLER AND ROLLERS ON GRAVEL COMPACTION, INCLUDING VIBRATING ROLLERS; TRACTOR, WHEEL TYPE, OVER 50 H.P., UNRELATED TO LANDSCAPING)"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "40.02",
+        "fringe": {
+          "fixed": "26.40"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "ROOFER"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "46.65",
+        "fringe": {
+          "fixed": "21.89"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "SHEET METAL WORKER"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "50.46",
+        "fringe": {
+          "fixed": "33.32"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "SIGN ERECTOR"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "34.12",
+        "fringe": {
+          "fixed": "19.40"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "SPRINKLER FITTER"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "51.26",
+        "fringe": {
+          "fixed": "34.10"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "Survey Field Technician (OPERATE TOTAL STATION, GPS RECEIVER, LEVEL, ROD OR RANGE POLES, STEEL TAPE MEASUREMENT; MARK AND DRIVE STAKES; HAND OR POWER DIGGING FOR AND IDENTIFICATION OF MARKERS OR MONUMENTS; PERFORM AND CHECK CALCULATIONS; REVIEW AND UNDERSTAND CONSTRUCTION PLANS AND LAND SURVEY MATERIALS)"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "43.39",
+        "fringe": {
+          "fixed": "24.24"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "TERRAZZO WORKER"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "45.32",
+        "fringe": {
+          "fixed": "22.29"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "TILE FINISHER"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "35.61",
+        "fringe": {
+          "fixed": "23.32"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "TILE SETTER"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "43.43",
+        "fringe": {
+          "fixed": "29.15"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "TRAFFIC CONTROL PERSON (TEMPORARY SIGNAGE)"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "43.39",
+        "fringe": {
+          "fixed": "24.24"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "TRUCK DRIVER (Group 1) (MECHANIC; TRACTOR TRAILER DRIVER; TRUCK DRIVER (HAULING MACHINERY INCLUDING OPERATION OF HAND AND POWER OPERATED WINCHES))"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "32.85",
+        "fringe": {
+          "fixed": "9.02"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "TRUCK DRIVER (Group 2) (FOUR OR MORE AXLE UNIT, STRAIGHT BODY TRUCK)"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "38.39",
+        "fringe": {
+          "fixed": "23.70"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "TRUCK DRIVER (Group 3) (BITUMINOUS DISTRIBUTOR DRIVER; BITUMINOUS DISTRIBUTOR (ONE PERSON OPERATION); THREE AXLE UNITS)"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "22.50",
+        "fringe": {
+          "fixed": "6.50"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "TRUCK DRIVER (Group 4) (BITUMINOUS DISTRIBUTOR SPRAY OPERATOR (REAR AND OILER); DUMP PERSON; GREASER; PILOT CAR DRIVER; RUBBER-TIRED, SELF- PROPELLED PACKER UNDER 8 TONS; TWO AXLE UNIT; SLURRY OPERATOR; TANK TRUCK HELPER (GAS, OIL, ROAD OIL, AND WATER); TRACTOR OPERATOR, UNDER 50 H.P)"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "25.50",
+        "fringe": {
+          "fixed": "9.42"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "Tunnel Miner"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "38.50",
+        "fringe": {
+          "fixed": "22.39"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "UNDERGROUND AND OPEN DITCH LABORER (EIGHT FEET BELOW STARTING GRADE LEVEL)"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "43.13",
+        "fringe": {
+          "fixed": "24.24"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "WIRING SYSTEM TECHNICIAN"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "44.61",
+        "fringe": {
+          "fixed": "20.16"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "SAMN2023-027",
+      "survey_date": "2023-12-26",
+      "job": {
+        "classification": "WIRING SYSTEMS INSTALLER"
+      },
+      "wage": {
+        "currency": "USD",
+        "rate": "31.25",
+        "fringe": {
+          "fixed": "16.34"
+        }
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "decision_number": "MN20240160",
+      "modification_number": 0,
+      "publication_date": "2024-06-07",
+      "effective": {
+        "start_date": "2024-06-07",
+        "end_date": "2025-01-03"
+      },
+      "active": false,
+      "construction_type": "building",
+      "location": {
+        "state": "MN",
+        "county": "Hennepin",
+        "county_fips": "27053"
+      },
+      "rate_identifier": "",
+      "survey_date": "2024-06-07",
+      "job": {
+        "classification": "WELDER"
+      },
+      "minimum_wages": [
+        {
+          "order": "Executive Order 14026",
+          "rate": "17.20",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        },
+        {
+          "order": "Executive Order 13658",
+          "rate": "12.90",
+          "effective": {
+            "start_date": "2024-01-01",
+            "end_date": "2024-12-31"
+          }
+        }
+      ]
+    }
+  ]
+}

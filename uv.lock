@@ -1142,7 +1142,7 @@ requires-dist = [
     { name = "orjson", specifier = ">=3.10.18" },
     { name = "pyarrow", specifier = ">=26.0.1" },
     { name = "us", specifier = ">=3.2.0" },
-    { name = "usdol-wage-determination-model", specifier = ">=0.7.0" },
+    { name = "usdol-wage-determination-model", specifier = ">=0.8.0" },
 ]
 
 [package.metadata.requires-dev]
@@ -1154,16 +1154,16 @@ dev = [
 
 [[package]]
 name = "usdol-wage-determination-model"
-version = "0.7.0"
+version = "0.8.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pycountry" },
     { name = "pydantic" },
     { name = "pydantic-extra-types" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/dd/0d/6f13125b60cff459ebffa11d1589eb564fe4d3cb1011c863199538d2e2c4/usdol_wage_determination_model-0.7.0.tar.gz", hash = "sha256:b1db073727d75d58e64e7b8fa41044de9d92a06422472874248077f021d2592a", size = 22441, upload-time = "2026-12-12T03:11:03.213Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/48/ad/6799db4d982f667be103b50080455893b2f404485e032476c9bd33c47e3c/usdol_wage_determination_model-0.8.0.tar.gz", hash = "sha256:52030ad6117bd45a5a1a1c59656262ac44f6e208c2d44180c3117ea4d1b11bec", size = 24159, upload-time = "2026-12-12T18:42:55.285Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/94/d4/56f1175def3c990134185ff3ee71d4a9b34d500c68b443dd92426d986021/usdol_wage_determination_model-0.7.0-py3-none-any.whl", hash = "sha256:c58a1e6a8fd4c8e31c7cc35f34ff8596026c7710a4ca5171c0cab4958c8da25a", size = 15459, upload-time = "2026-12-12T03:11:02.155Z" },
+    { url = "https://files.pythonhosted.org/packages/74/ff/175c1d01b94e94e07c8aad153d0d5e959e3ca071d10e8a34f914eaf0b9c7/usdol_wage_determination_model-0.8.0-py3-none-any.whl", hash = "sha256:fa3bca2fbfdb825c9d885990aa6ae10795438860a3eae31e8ab39c80e65b0bcb", size = 16735, upload-time = "2026-12-12T18:42:54.064Z" },
 ]
 
 [[package]]
