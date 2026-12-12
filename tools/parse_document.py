@@ -37,6 +37,8 @@ class JobWage:
     # Legacy: counties no area definition of the row's block places, which keep the row unless another block gives
     # them its classification (resolve_unplaced_counties)
     unplaced_counties: frozenset = frozenset()
+    # Legacy: the block heading put after the classification (add_legacy_block_label), which the welder check leaves out
+    block_label: str = ''
 
 
 def collapse_whitespace(text):
@@ -325,6 +327,11 @@ def to_long_iso_date(text):
 
 def welders_present(document):
     return 'WELDERS - Receive rate prescribed for craft' in document
+
+
+def get_unlabeled_classification(job_wage):
+    """A row's classification without the legacy block heading put after it."""
+    return job_wage.job['classification'].removesuffix(f' ({job_wage.block_label})' if job_wage.block_label else '')
 
 
 def get_welder_job_wage(document):
@@ -1755,6 +1762,75 @@ def get_legacy_block_header(classification_groups):
     return collapse_whitespace(' '.join(classification_groups[:first_rate]))
 
 
+# A paragraph over the rates that points to the area definitions or says which area the rates are for, which the
+# rows' own text and the definitions already carry
+LEGACY_AREA_POINTER = (r'(?:SEE\s+(?:AREA|ZONE)\s+(?:DESCRIPTIONS|DEFINITIONS)\s+BELOW|'
+                       r'"*(?:AREA|ZONE)\s+[A-Z0-9]{1,3}"*\s+WAGE\s+RATES\s+ARE\s+LISTED\s+BELOW)\.?')
+# A paragraph over the rates that says nothing about them that tells them apart: 'STATEWIDE', 'MICHIGAN STATEWIDE',
+# and the notice that survey rates were revised, which the decision's header also gives
+LEGACY_BLOCK_BOILERPLATE = (r'(?:[A-Z]+\s+)?STATEWIDE\.?|THE FOLLOWING RATES WERE REVISED PURSUANT TO 29 CFR .*|' +
+                            LEGACY_AREA_POINTER)
+# A name for the counties of a paragraph, ahead of them: 'NEW ORLEANS AREA - ASCENSION, ...', 'PEORIA DIVISION -
+# MARSHALL ...', 'LOWELL CHAPTER' on a line of its own, 'SOUTHWEST WASHINGTON:  CLARK, ...'
+LEGACY_COUNTY_LIST_NAME = r"\s*([A-Z][A-Z.'/& ]*?)\s*(?:\s-|:|\n)\s*$"
+# Words that make the text ahead of a county list part of the list rather than a name for it
+LEGACY_LIST_LEAD = (r'(?<![A-Z])(?:ALL|THE|THAT|THOSE|PORTIONS?|PARTS?|REMAINDER|STATEWIDE|ENTIRE|AREAS|' +
+                    COUNTY_WORD[3:-1] + r'|(?:OF|IN|TO|FROM)\s*$)(?![A-Z])')
+# A heading that names a part of a place rather than a kind of work: 'TOWNSHIPS OF BRIGHTON', 'WEST OF HWY. M-53',
+# 'REMAINDER OF COUNTY', 'WITHIN 15 MILES BEYOND THE CITY LIMITS OF PHILADELPHIA'
+LEGACY_PLACE_HEADING = (r'(?<![A-Z])(?:TOWNSHIPS?|TWPS?|TOWNS?|CIT(?:Y|IES)|VILLAGES?|BOROUGHS?|PORTION|PART|HALF|'
+                        r'HALVES|THIRD|REMAINDER|RADIUS|MILES?|VICINITY|PARALLEL|MERIDIAN|HWY|THEREOF|' + DIRECTION +
+                        r'\s+(?:OF|HALF|PART|PORTION|THIRD|SIDE))(?![A-Z])|(?<![0-9/])[0-9]/[0-9](?![0-9/])')
+LEGACY_WORK_HEADING = r'(?<![A-Z])(?:CONSTRUC\w*|WORK|PROJECTS?|INCLUD\w*)(?![A-Z])'
+
+
+def get_legacy_block_label(classification_groups, counties, state_counties=()):
+    """The text of a block's header that tells its rows from another block's but that no scope holds: a heading
+    over the rates that names no county of the decision, as 'NORTH OF THE 63RD PARALLEL', 'Line Construction' and
+    'Natural Gas Pipeline Construction Only' do, and a name written ahead of a county list, as in 'NEW ORLEANS AREA
+    - ASCENSION, ... PARISHES'. The flat layout keeps this text in the classification, so the legacy rows get it
+    there too. Headings that only name construction types, area definitions, paragraphs stating an amount (which go
+    to the notes), pointers to the area definitions and notes that tell the rows apart from nothing ('STATEWIDE') are
+    left out, as is a heading naming counties of the state outside the decision."""
+    first_rate = next((i for i, group in enumerate(classification_groups) if '.$ ' in group), 0)
+    labels = []
+    for paragraph in classification_groups[:first_rate]:
+        text = collapse_whitespace(paragraph)
+        upper = text.upper()
+        if not text or re.search(r'\$\s*[0-9.]|[0-9]\s*%', text) or re.fullmatch(LEGACY_BLOCK_BOILERPLATE, upper):
+            continue
+        mentions = find_county_mentions(paragraph.upper(), counties)
+        if mentions or re.search(REMAINING_COUNTIES, upper):
+            # Only a name ahead of the counties, set off by a dash, a colon or a line break
+            name = mentions and re.fullmatch(LEGACY_COUNTY_LIST_NAME, paragraph[:min(m[1] for m in mentions)].upper())
+            if (name and not re.search(LEGACY_LIST_LEAD + '|' + EXCLUSION + '|[,;(]', name[1]) and
+                    not re.search(LEGACY_AREA_NAME, name[1])):
+                labels.append(collapse_whitespace(paragraph[name.start(1):name.end(1)]))
+            continue
+        heading = text.rstrip(' :;.')
+        if (re.fullmatch(CONSTRUCTION_TYPES_ONLY, heading.upper()) or
+                find_legacy_area_definitions(text, counties) or
+                find_county_mentions(upper, state_counties) and re.search(COUNTY_WORD, upper)):
+            continue
+        wrapped = re.fullmatch(r'\((.*)\)', heading)
+        labels.append(wrapped[1].strip() if wrapped and is_balanced(wrapped[1]) else heading)
+    return ' '.join(labels)
+
+
+def add_legacy_block_label(job_wages, label, counties):
+    """Put a block's label after each of its rows' classifications, and make it the area of a row's one county when
+    it names a part of a place and no kind of work ('TOWNSHIPS OF BRIGHTON' over a plumber rate in a decision for
+    Livingston County)."""
+    is_place = re.search(LEGACY_PLACE_HEADING, label.upper()) and not re.search(LEGACY_WORK_HEADING, label.upper())
+    for job_wage in job_wages:
+        classification = job_wage.job['classification']
+        if re.sub(r'[^A-Z0-9]', '', label.upper()) not in re.sub(r'[^A-Z0-9]', '', classification.upper()):
+            job_wage.job['classification'] = f'{classification} ({label})'
+            job_wage.block_label = label
+        row_counties = job_wage.counties if job_wage.counties is not None else frozenset(counties)
+        if is_place and len(row_counties) == 1 and not (job_wage.areas or {}).get(county := next(iter(row_counties))):
+            job_wage.areas = {**(job_wage.areas or {}), county: label}
+
 
 # 'AREA 3:', 'AREA ""A"" -' with the doubled quotes of the source, 'Zone 1 - Macomb, Oakland and Wayne', a bare 'ZONE
 # A' heading over a county list, and 'A-1 AREA:' with the name first
@@ -1881,6 +1957,8 @@ def set_legacy_area_scope(job_wage, row_text, scope):
     an extra record, but a block for one region (CA20260018.3's SHEE0104-001) shouldn't spread over the counties
     other blocks of the craft cover."""
     counties = scope.counties
+    if len(scope.block_areas) == 1:
+        set_single_area_parts(job_wage, scope, next(iter(scope.block_areas)))
     if len(scope.block_areas) < 2:
         return
     definitions = scope.area_definitions
@@ -1907,6 +1985,19 @@ def set_legacy_area_scope(job_wage, row_text, scope):
         job_wage.areas = {county: area for county, area in area_details.items() if county in narrowed} or None
         if not named:
             job_wage.unplaced_counties = frozenset(set(counties) - placed)
+
+
+def set_single_area_parts(job_wage, scope, area):
+    """Give the counties of a row in a block that prices one area ('""AREA 1"" WAGE RATES ARE LISTED BELOW', with area 2
+    paid more) their part in that area, where a definition under the county's heading gives one ('ELDORADO COUNTY:
+    Area 1: North Central part'). The row keeps its counties, since the block's note on the other area covers the
+    rest."""
+    row_counties = job_wage.counties if job_wage.counties is not None else frozenset(scope.counties)
+    for definition in scope.area_definitions:
+        detail = collapse_whitespace(definition.body)
+        if (definition.name == area and definition.county in row_counties and detail and
+                not re.match(NOT_AN_AREA, detail.upper()) and not (job_wage.areas or {}).get(definition.county)):
+            job_wage.areas = {**(job_wage.areas or {}), definition.county: detail}
 
 
 def names_construction_types_by_county(text, counties):
@@ -2090,6 +2181,7 @@ def get_legacy_job_wages(state, document, counties=None):
     state_name = re.search(r'^State: (.+?)\s*$', document, re.MULTILINE)
     state_name = state_name[1] if state_name else None
     job_wages = []
+    labels = []  # (rows, label) of each block with a label, applied once the rows' counties are final
     num_rows = 0
     for wage_group in get_legacy_wage_groups(document):
         rate_identifier, survey_date, classification_groups = parse_legacy_wage_group(wage_group)
@@ -2102,11 +2194,14 @@ def get_legacy_job_wages(state, document, counties=None):
         scope = LegacyScope(header, counties, construction_types, area_definitions,
                             get_legacy_area_names(rate_text, counties), STATE_COUNTIES.get(state, ()))
         block_start = len(job_wages)
+        label = get_legacy_block_label(classification_groups, counties, STATE_COUNTIES.get(state, ()))
         block_lettered = names_footnote_letters(state, rate_identifier, wage_group)
         for classification_group in classification_groups:
             num_rows += process_legacy_classification_lines(state, rate_identifier, survey_date,
                                                             classification_group.splitlines(), vacation_footnote,
                                                             footnotes, job_wages, scope, block_lettered)
+        if label:
+            labels.append((job_wages[block_start:], label))
         block_notes = get_legacy_block_notes(classification_groups)
         if block_notes:
             for job_wage in job_wages[block_start:]:
@@ -2121,6 +2216,8 @@ def get_legacy_job_wages(state, document, counties=None):
         raise ValueError(f'Every one of the {num_rows} rates names only counties outside the decision')
     resolve_remaining_counties(job_wages, counties)
     resolve_unplaced_counties(job_wages, counties)
+    for rows, label in labels:
+        add_legacy_block_label(rows, label, counties)
     return job_wages
 
 
@@ -2189,14 +2286,14 @@ def get_job_wages(state, document, counties=None):
     """Parse every rate row in the document, then add the welder row if the document has the welder note.
 
     counties stands in for the header's county list in a legacy document whose header names none. A document that
-    prices WELDER as a classification of its own doesn't get the welder row, which would give the same classification
-    a second record with no wage.
+    prices WELDER as a classification of its own, under a block heading or not, doesn't get the welder row, which
+    would give the same classification a second record with no wage.
     """
     if is_flat_layout(document):
         job_wages = get_flat_job_wages(state, document)
     else:
         job_wages = get_legacy_job_wages(state, document, counties)
     apply_job_limited_counties(job_wages)
-    if welders_present(document) and not any(w.job['classification'].upper() == 'WELDER' for w in job_wages):
+    if welders_present(document) and not any(get_unlabeled_classification(w).upper() == 'WELDER' for w in job_wages):
         job_wages.append(get_welder_job_wage(document))
     return job_wages

@@ -371,6 +371,18 @@ Four more scripts support bulk work and exploration:
     state (`DAVIESS & MARTIN COUNTIES` in a decision for Crawford and Perry) is dropped, on
     the same terms as a flat-layout row (below). Anything else unclear leaves the row in every county and
     construction type of the document.
+  - A heading over a block's rates that names no county of the decision (`NORTH OF THE 63RD
+    PARALLEL`, `Line Construction`, `Natural Gas Pipeline Construction Only`, `Township of
+    Brighton`), and a name written ahead of a county list (`NEW ORLEANS AREA - ASCENSION, ...
+    PARISHES`, `LOWELL CHAPTER`), goes in parentheses after each row's classification, as
+    the flat layout keeps it, so rows that differ only by their heading can be told apart.
+    Headings that only name construction types, area definitions, paragraphs stating an
+    amount (which go to `notes`), pointers like `SEE AREA DESCRIPTIONS BELOW`, `STATEWIDE` and
+    the survey revision notice are left out. Where the heading names part of a place and no
+    kind of work, and the row covers one county, it is also that county's `location.area`.
+    In a block that prices one area (`""AREA 1"" WAGE RATES ARE LISTED BELOW`, with area 2
+    paid more), a county split between areas gets its part in that area (`ELDORADO COUNTY:
+    Area 1: North Central part`) as its area.
   - A fringe is a `+` list of amounts and percentages of the rate, in either order and
     with or without a dollar sign (`9.75+13.25%`, `21.25%+$8.50`, `.80+8 1/2%`). Amounts
     are added up, as are percentages. A weekly fringe (`838.45/WK`) goes to

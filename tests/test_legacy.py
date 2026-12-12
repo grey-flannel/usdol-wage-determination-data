@@ -1839,3 +1839,203 @@ Zone Pay: Mercury, Forward Areas & NTTR $5.00
 ''')
     assert [row.wage['fringe']['fixed'] for row in rows] == ['30.84', '30.84', '30.84']
     assert 'SAVINGS ACCOUNT OF $4.22' in rows[0].notes.upper()
+
+
+# Block headings that tell rows apart
+
+
+def test_region_heading_over_the_rates_goes_in_the_classification():
+    # AK20260001.0: three plumber rates for the whole state, told apart only by the heading
+    rows = parse_rows('AK', 'Anchorage and Fairbanks North Star', '''
+ PLUM0262-002 01/01/2023
+
+East of the 141st Meridian
+
+                                  Rates          Fringes
+
+Plumber; Steamfitter.............$ 41.50            27.62
+----------------------------------------------------------------
+ PLUM0375-002 07/01/2025
+
+North of the 63rd Parallel
+
+                                  Rates          Fringes
+
+Plumber; Steamfitter.............$ 55.66            34.90
+----------------------------------------------------------------
+ ELEC1547-005 04/01/2025
+
+Line Construction
+
+                                  Rates          Fringes
+
+CABLE SPLICER....................$ 74.34         3%+33.47
+Linemen (Including Equipment   
+Operators, Technician)...........$ 72.59         3%+33.47
+----------------------------------------------------------------
+''')
+    assert [row.job['classification'] for row in rows] == [
+        'Plumber; Steamfitter (East of the 141st Meridian)', 'Plumber; Steamfitter (North of the 63rd Parallel)',
+        'CABLE SPLICER (Line Construction)', 'Linemen (Including Equipment Operators, Technician) (Line Construction)']
+    # A region across several counties is no county's area
+    assert all(row.counties is None and row.areas is None for row in rows)
+
+
+def test_kind_of_work_heading_goes_in_the_classification_beside_zone_definitions():
+    # UT20260011.0
+    rows = parse_rows('UT', 'Summit', '''
+ ENGI0003-056 07/01/2013
+
+Natural Gas Pipeline Construction Only
+
+                                  Rates          Fringes
+
+OPERATOR:  Power Equipment  
+     Backhoe/Excavator/Trackhoe, 
+     Blade/Grader, Boom, 
+     Bulldozer, Mechanic.........$ 35.68            17.57
+     Oiler.......................$ 22.03            11.88
+----------------------------------------------------------------
+ TEAM0222-002 07/01/2025
+
+NATURAL GAS PIPELINE CONSTRUCTION ONLY
+
+ZONE 1 - Summit County (Western Half)
+ZONE 2 - Summit County (Eastern Half)
+
+
+                                  Rates          Fringes
+
+TRUCK DRIVER  
+     ZONE 1:
+         Group 1.................$ 41.39            15.10
+     ZONE 2:
+         Group 1.................$ 46.65            15.75
+----------------------------------------------------------------
+''', 'Heavy')
+    assert [row.job['classification'] for row in rows] == [
+        'OPERATOR: Power Equipment (Backhoe/Excavator/Trackhoe, Blade/Grader, Boom, Bulldozer, Mechanic) (Natural Gas '
+        'Pipeline Construction Only)',
+        'OPERATOR: Power Equipment (Oiler) (Natural Gas Pipeline Construction Only)',
+        'TRUCK DRIVER (ZONE 1: Group 1) (NATURAL GAS PIPELINE CONSTRUCTION ONLY)',
+        'TRUCK DRIVER (ZONE 2: Group 1) (NATURAL GAS PIPELINE CONSTRUCTION ONLY)']
+    # Pipeline work is no part of the county
+    assert [row.areas for row in rows] == [None, None, {'Summit': 'Western Half'}, {'Summit': 'Eastern Half'}]
+
+
+def test_name_ahead_of_a_county_list_goes_in_the_classification():
+    # LA20260006.0, with fewer parishes
+    rows = parse_rows('LA', 'Acadia, Allen, Ascension and Assumption', '''
+ PAIN1244-007 11/01/2019
+
+NEW ORLEANS AREA - ASCENSION, AND ASSUMPTION PARISHES
+
+
+                                  Rates          Fringes
+
+PAINTER..........................$ 21.91             9.73
+----------------------------------------------------------------
+ PAIN1244-008 11/01/2019
+
+LAKE CHARLES AREA - ACADIA, AND ALLEN PARISHES
+
+
+                                  Rates          Fringes
+
+PAINTER..........................$ 21.91             9.73
+----------------------------------------------------------------
+''')
+    assert [(row.job['classification'], sorted(row.counties)) for row in rows] == [
+        ('PAINTER (NEW ORLEANS AREA)', ['Ascension', 'Assumption']),
+        ('PAINTER (LAKE CHARLES AREA)', ['Acadia', 'Allen'])]
+
+
+def test_heading_naming_part_of_the_one_county_is_its_area():
+    # MI20260064.0, a decision for Livingston County
+    rows = parse_rows('MI', 'Livingston', '''
+ PLUM0098-010 06/01/2019
+
+Township of Brighton
+
+                                  Rates          Fringes
+
+PLUMBER..........................$ 35.77            35.13
+----------------------------------------------------------------
+ PLUM0333-023 06/01/2025
+
+Remainder of County
+
+                                  Rates          Fringes
+
+PLUMBER/PIPEFITTER...............$ 42.29            25.36
+----------------------------------------------------------------
+''')
+    assert [(row.job['classification'], row.areas) for row in rows] == [
+        ('PLUMBER (Township of Brighton)', {'Livingston': 'Township of Brighton'}),
+        ('PLUMBER/PIPEFITTER (Remainder of County)', {'Livingston': 'Remainder of County'})]
+
+
+def test_block_pricing_one_area_gives_split_counties_their_part_in_it():
+    # CA20260019.4 ENGI0003-009, with fewer counties and rows
+    rows = parse_rows('CA', 'El Dorado, Napa and Sonoma', '''
+ ENGI0003-009 06/30/2025
+
+EL DORADO, NAPA, AND SONOMA COUNTIES
+
+""AREA 1"" WAGE RATES ARE LISTED BELOW
+
+""AREA 2"" RECEIVES AN ADDITIONAL $2.00 PER HOUR ABOVE AREA 1
+RATES.
+
+SEE AREA DESCRIPTIONS BELOW
+
+                                  Rates          Fringes
+
+OPERATOR:  Power Equipment   
+(AREA 1:)  
+     GROUP 1.....................$ 65.54            34.69
+
+AREA DESCRIPTIONS:
+
+AREA 1: ALAMEDA, CONTRA COSTA, MARIN,  NAPA, SACRAMENTO, SAN
+BENITO, SAN FRANCISCO, SANTA CLARA, SANTA CRUZ, SOLANO, YOLO,
+AND YUBA COUNTIES
+
+
+THE REMAINING COUNTIES ARE SPLIT BETWEEN AREA 1 AND AREA 2 AS
+NOTED BELOW:
+
+ELDORADO COUNTY:
+Area 1: North Central part
+Area 2: Remainder
+
+SONOMA COUNTY:
+Area 1: All but the Northwestern corner
+Area 2: Reaminder
+----------------------------------------------------------------
+''')
+    # The pointers to the area descriptions say nothing the rows don't
+    assert rows[0].job['classification'] == 'OPERATOR: Power Equipment (AREA 1:) (GROUP 1)'
+    assert rows[0].counties == {'El Dorado', 'Napa', 'Sonoma'}
+    assert rows[0].areas == {'El Dorado': 'North Central part', 'Sonoma': 'All but the Northwestern corner'}
+
+
+def test_welder_priced_under_a_block_heading_gets_no_welder_row():
+    # TX20260019.0 prices WELDER under 'WATER & SEWER LINES:' and has the welder note
+    rows = parse_rows('TX', 'Grayson', '''
+  SUTX1992-003 04/10/1992
+
+WATER & SEWER LINES:
+
+                                  Rates          Fringes
+
+Air Tool Operator................$  7.50                 
+  
+WELDER...........................$  9.85                 
+----------------------------------------------------------------
+
+WELDERS - Receive rate prescribed for craft performing
+operation to which welding is incidental.
+''', 'Heavy')
+    assert [(row.job['classification'], row.wage['rate']) for row in rows] == [
+        ('Air Tool Operator (WATER & SEWER LINES)', '7.50'), ('WELDER (WATER & SEWER LINES)', '9.85')]
