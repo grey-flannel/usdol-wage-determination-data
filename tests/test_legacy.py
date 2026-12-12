@@ -2123,6 +2123,72 @@ metal deck and siding)...........$ 41.28            45.41
         area_1, area_1, ['Monterey', 'San Benito'], ['Santa Cruz'], ['Mariposa', 'Merced', 'Stanislaus', 'Tuolumne']]
 
 
+def test_text_indented_under_a_rate_at_the_margin_is_its_classification():
+    # WY20260043.0's group job lists and TX20260240.0's limit on plumbing work, which the flat successors keep in
+    # the classification; the pipefitter's line runs straight into the next row, so it isn't read as the pipefitter's
+    rows = parse_rows('WY', 'Natrona', '''
+  SAWY2025-003 05/01/2025
+
+                                  Rates          Fringes
+
+Ironworker.......................$ 35.24            28.33
+  
+Laborers (Group 1)...............$ 20.99             4.08
+  Erector & Installer (fences, guardrail & barrier); Flag 
+  persons (traffic control); Form stripper; General laborer; 
+  Heater tender; Material checker; Pick-up truck driver; Pilot 
+  car driver; Pre-watering, presetting & pre-irrigation (all 
+  work); Riprap man; Tar & asphalt pot tender
+  
+Power Equipment Operators   
+(Group 1)........................$ 25.00             6.28
+  Skid Steer (all attachments); Air Compressor (all types); 
+  Tractor Operator (farm with/without power attachments); Tugger (all types)
+----------------------------------------------------------------
+ PLUM0142-009 06/01/2025
+
+                                  Rates          Fringes
+
+PIPEFITTER (Including HVAC   
+Pipe Installation)...............$ 38.97            11.48
+  Including HVAC Pipe Installation
+PLUMBER..........................$ 38.97            11.48
+  Excludes HVAC Pipe Installation
+----------------------------------------------------------------
+''', 'Heavy and Highway')
+    assert [row.job['classification'] for row in rows] == [
+        'Ironworker',
+        'Laborers (Group 1) (Erector & Installer (fences, guardrail & barrier); Flag persons (traffic control); Form '
+        'stripper; General laborer; Heater tender; Material checker; Pick-up truck driver; Pilot car driver; '
+        'Pre-watering, presetting & pre-irrigation (all work); Riprap man; Tar & asphalt pot tender)',
+        'Power Equipment Operators (Group 1) (Skid Steer (all attachments); Air Compressor (all types); Tractor '
+        'Operator (farm with/without power attachments); Tugger (all types))',
+        'PIPEFITTER (Including HVAC Pipe Installation)',
+        'PLUMBER (Excludes HVAC Pipe Installation)']
+    assert all(row.counties is None and row.construction_types is None for row in rows)
+    assert all(row.notes is None for row in rows)
+
+
+def test_text_indented_under_a_margin_rate_stays_a_heading_over_indented_rows():
+    # MI20260081.0: indented lines under a row at the margin head the indented row after them, not the row
+    rows = parse_rows('MI', 'Clinton', '''
+ ELEC0665-001 05/31/2023
+
+                                  Rates          Fringes
+
+ELECTRICIAN......................$ 32.30            20.22
+     Alarm Installation & Low 
+     Voltage Wiring..............$ 30.43       18.61+5.5%
+     Excludes Alarm 
+     Installation & Low Voltage 
+     Wiring......................$ 40.50       5.5%+26.07
+----------------------------------------------------------------
+''')
+    assert [row.job['classification'] for row in rows] == [
+        'ELECTRICIAN', 'ELECTRICIAN (Alarm Installation & Low Voltage Wiring)',
+        'ELECTRICIAN (Excludes Alarm Installation & Low Voltage Wiring)']
+
+
 def test_line_indented_between_two_at_the_margin_is_the_middle_of_the_classification():
     # AL20260150.0, whose flat successor reads 'HIGHWAY/PARKING LOT STRIPING:  TRUCK DRIVER (LINE STRIPING TRUCK)'
     rows = parse_rows('AL', 'Chilton', '''
@@ -2145,3 +2211,26 @@ INSTALLER - GUARDRAIL............$ 17.24             0.00
         'HIGHWAY/PARKING LOT STRIPING: Truck Driver (Line Striping Truck)',
         'INSTALLER - GUARDRAIL']
 
+
+def test_county_headings_indented_under_a_rate_limit_its_counties():
+    # CT20260001.0: the towns of each county under ELEC0090-002's rate, with Middlesex misspelled 'MIIDDLESEX'
+    counties = 'Fairfield, Hartford, Litchfield, Middlesex, New Haven, New London, Tolland and Windham'
+    rows = parse_rows('CT', counties, '''
+ ELEC0090-002 06/01/2025
+
+                                  Rates          Fringes
+
+Electricians:....................$ 46.48         3%+36.66
+  LITCHFIELD COUNTY
+  Plymouth Township;
+  MIIDDLESEX COUNTY
+  Chester, Clinton, Deep River, Durham, East Haddam, East 
+  Hampton, Essex, Haddam, Killingworth, Old Saybrook, Westbrook;
+  NEW HAVEN COUNTY 
+  All Townships excluding Beacon Falls, Middlebury,Milford, 
+  Naugatuck, Oxford, Prospect, Seymour, Southbury, Waterbury and 
+  Wolcott.
+----------------------------------------------------------------
+''')
+    assert [sorted(row.counties) for row in rows] == [['Litchfield', 'Middlesex', 'New Haven']]
+    assert rows[0].job['classification'].startswith('Electricians: (LITCHFIELD COUNTY Plymouth Township; MIIDDLESEX')

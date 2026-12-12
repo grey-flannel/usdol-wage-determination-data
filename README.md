@@ -332,7 +332,15 @@ Four more scripts support bulk work and exploration:
     `Truck)`). Indented rows
     right under a row at the margin share its classification. An indented row's text goes
     in parentheses after the classification with its own parentheses kept (`POWER
-    EQUIPMENT OPERATOR (Hoist (Single Drum), Forklift (under 20 ft, ...))`). A row that names counties of
+    EQUIPMENT OPERATOR (Hoist (Single Drum), Forklift (under 20 ft, ...))`). Indented text
+    printed right under a row at the margin, up to a blank line, a footnote or the end of the
+    block, belongs to that row and goes in parentheses after its classification, as the flat
+    layout keeps it: a group's jobs (`Laborers (Group 1)` over `Erector & Installer (fences,
+    guardrail & barrier); Flag persons ...`) or a limit on its work (`PLUMBER` over `Excludes
+    HVAC Pipe Installation`). It is read for scope like the rest of the row, so county
+    headings over town lists (`LITCHFIELD COUNTY Plymouth Township; MIIDDLESEX COUNTY Chester,
+    ...`) limit the row to those counties. Text that runs straight into a rate row or a line
+    at the margin is a heading over that row or the start of its classification instead. A row that names counties of
     its own (`LABORER (Jefferson County)` under `Jefferson and Washington Counties`) covers
     those counties rather than every county the paragraph names, even counties the
     paragraph leaves out, since a paragraph is sometimes written for the block's other rows
@@ -462,7 +470,7 @@ Four more scripts support bulk work and exploration:
     county name cut off at the end of a row. A worse misspelling (`KICKING` for Licking,
     `YANDOT` for Wyandot, `PUTNMAN` for Putnam) is matched when the list leaves no doubt: it
     is joined to a county by list punctuation alone, or ends a list in `COUNTIES`, or stands
-    alone before `COUNTY`; it names no county of any state; and one decision county is closer
+    alone before `COUNTY` (`CHOCKTAW COUNTY ONLY`, `MIIDDLESEX COUNTY Chester, Clinton`); it names no county of any state; and one decision county is closer
     to it than any other, within two edits (one for a four-letter name). Job words beside a
     county list (`PAINTERS: BRUSH (JEFFERSON, ...` in a decision with Rusk) don't count. County names used
     as landmarks (`THE EL PASO/PUEBLO COUNTY LINE`, a boundary description in

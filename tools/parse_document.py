@@ -853,9 +853,11 @@ def find_county_mentions(text, counties):
     def overlaps(start, end, spans):
         return any(start < span_end and end > span_start for span_start, span_end in spans)
 
-    # Blank out the list words, keeping offsets, so each run of letters is one list item
+    # Blank out the list words, keeping offsets, so each run of letters is one list item, which ends at a county word
+    # ('MIIDDLESEX COUNTY' over the towns 'CHESTER, CLINTON, ...')
     items_text = re.sub(r' (?:AND|OF) ', lambda m: ' ' * len(m[0]), text)
-    items = [(m.start(), m.end(), m[0]) for m in re.finditer(r'(?:STE?\.\s*)?[A-Z\']+(?: [A-Z\']+)*', items_text)]
+    item_pattern = r"(?:STE?\.\s*)?[A-Z']+(?: (?!" + COUNTY_WORD + r"(?![A-Z']))[A-Z']+)*(?: " + COUNTY_WORD + ')?'
+    items = [(m.start(), m.end(), m[0]) for m in re.finditer(item_pattern, items_text)]
     exact_spans = [(start, end) for _, start, end in mentions]
     is_exact = [overlaps(start, end, exact_spans) for start, end, _ in items]
     for index, (start, end, item) in enumerate(items):
@@ -2149,16 +2151,44 @@ def set_legacy_scope(job_wage, row_text, scope):
 LEGACY_DAILY_RATE_LINE = r"([A-Z][A-Z'&/, ]*[A-Z])\s+-\s+\$\s*([0-9]+\.[0-9]{2})\s+PER\s+DAY"
 
 
+def get_margin_row_text(classification_lines):
+    """The indented lines printed under a rate row at the margin that belong to it, by line index of the row: the
+    jobs of a group ('Laborers (Group 1)....$ 20.99' over 'Erector & Installer (fences, guardrail & barrier); Flag
+    persons ...') or a limit on its work ('PLUMBER....$ 38.97' over 'Excludes HVAC Pipe Installation'). They start
+    on the line right after the row and end at a blank line, a footnote item or heading ('a. Employees will be paid
+    ...') or the end of the block. Lines that run straight into a rate row or another line at the margin are a
+    heading over that row or the start of its classification instead (' Cement mason/concrete' over
+    'finisher....$ 11.37'). The flat layout puts this text in the row's classification."""
+    texts = {}
+    for index, line in enumerate(classification_lines):
+        if '.$ ' not in line or line[:1] == ' ':
+            continue
+        trailing = []
+        for following in classification_lines[index + 1:]:
+            if not following.strip() or re.match(LEGACY_FOOTNOTE_START, following, re.IGNORECASE) or re.fullmatch(
+                    LEGACY_DAILY_RATE_LINE, following.strip(), re.IGNORECASE):
+                break
+            if following[:1] != ' ' or '.$ ' in following:
+                trailing = []
+                break
+            trailing.append(following)
+        if text := collapse_whitespace(' '.join(trailing)):
+            texts[index] = (text, index + 1 + len(trailing))
+    return texts
+
+
 def process_legacy_classification_lines(state, rate_identifier, survey_date, classification_lines, vacation_footnote,
                                         footnotes, job_wages, scope, block_lettered=False):
+    margin_row_texts = get_margin_row_text(classification_lines)
+    skip_to = 0
     num_rows = 0
     classification = ''
     headings = []  # Indented lines over the rows below them, as (indentation, text), like 'BUILDING:' over 'GROUP 1'
     row_lines = []
     after_row = row_seen = False
     margin_row = ''  # The classification of a row at the margin, which indented rows right under it share
-    for classification_line in classification_lines:
-        if not classification_line.strip():
+    for line_index, classification_line in enumerate(classification_lines):
+        if not classification_line.strip() or line_index < skip_to:
             continue  # Survey blocks separate rows with lines of spaces
         indentation = len(classification_line) - len(classification_line.lstrip(' '))
         if not indentation and not classification.strip() and (
@@ -2205,8 +2235,14 @@ def process_legacy_classification_lines(state, rate_identifier, survey_date, cla
             row_text = ' '.join([craft] + [f'({part.strip()})' for part in parts + [own_text]])
         else:
             classification, wage_text = classification.split('.$ ', 1)
-            job = get_legacy_job(classification)
+            own_text, skip_to = margin_row_texts.get(line_index, ('', 0))
+            # 'IRONWORKER, STRUCTURAL' over 'Structural' says it once
+            if re.sub(r'[^A-Z0-9]', '', own_text.upper()) in re.sub(r'[^A-Z0-9]', '', classification.upper()):
+                own_text = ''
+            job = get_legacy_job(classification, own_text)
             row_text = margin_row = re.sub(r'[\s.]+$', '', classification)
+            if own_text:
+                row_text = f'{row_text} ({own_text})'
             classification = ''
         row_lines = []
         after_row = row_seen = True
