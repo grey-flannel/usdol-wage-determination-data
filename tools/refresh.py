@@ -211,6 +211,11 @@ def hash_records(records):
     return sha256(b''.join(orjson.dumps(record) + b'\n' for record in records))
 
 
+# Legacy rows take their counties from block paragraphs, headings and area definitions, which independent audits
+# still find misread in states they haven't covered. Raise this to 'validated' when a fresh audit comes back clean.
+LEGACY_VERIFICATION = 'parsed'
+
+
 def get_corrections(records):
     """The source typo corrections the parser applied to a document, as its records' notes word them."""
     notes = (record.get('notes') or '' for record in records)
@@ -220,9 +225,12 @@ def get_corrections(records):
 def parse_document_entry(key, text, active, end_date, index_entry, fallback_counties=None, parser_version=None):
     """Parse one document into its records and manifest entry.
 
-    Every record gets the document's verification level, validated when it passes the structural checks and parsed
-    when they flag it, and its provenance. The entry's records hash leaves out both, so it changes only when what the
-    parser read from the document does, not with the parser's commit or the checks' verdict, which the flags record.
+    Every record gets the document's verification level and its provenance. A flat-layout document is validated
+    when it passes the structural checks and parsed when they flag it. A legacy-layout document stays parsed either
+    way (LEGACY_VERIFICATION) until audits of its row scope come back clean.
+
+    The entry's records hash leaves out both, so it changes only when what the parser read from the document does,
+    not with the parser's commit or the checks' verdict, which the flags record.
     """
     decision_number, modification_number = split_document_key(key)
     entry = {'decision_number': decision_number, 'modification_number': modification_number, 'state': key[:2],
@@ -237,12 +245,13 @@ def parse_document_entry(key, text, active, end_date, index_entry, fallback_coun
                                        fallback_counties))
     except Exception as error:  # noqa: BLE001 - any parse error is an outcome to record, not a crash
         entry.update(outcome='failed', error={'type': type(error).__name__, 'message': str(error)[:1000]},
-                     record_count=0, records_sha256=None, flags=[], verification=None, corrections=[])
+                     record_count=0, records_sha256=None, flags=[], layout=None, verification=None, corrections=[])
         return entry, []
     flags = check_document(key[:2], text, records, index_entry, fallback_counties)
-    verification = 'parsed' if flags else 'validated'
+    layout = 'flat' if is_flat_layout(text) else 'legacy'
+    verification = 'parsed' if flags else 'validated' if layout == 'flat' else LEGACY_VERIFICATION
     entry.update(outcome='parsed', error=None, record_count=len(records), records_sha256=hash_records(records),
-                 flags=flags, verification=verification, corrections=get_corrections(records))
+                 flags=flags, layout=layout, verification=verification, corrections=get_corrections(records))
     provenance = {'source_sha256': entry['source_sha256'],
                   'source_url': DOCUMENT_URL.format(decision_number=decision_number,
                                                     modification_number=modification_number)}

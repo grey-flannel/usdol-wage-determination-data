@@ -189,6 +189,16 @@ def test_a_statewide_legacy_modification_takes_the_counties_of_its_flat_successo
     assert [r['modification_number'] for r in records] == sorted(r['modification_number'] for r in records)
 
 
+def test_a_legacy_document_stays_parsed_with_no_flags(tmp_path):
+    fake = FakeSam([index_entry('AL20260001', 1, AL_MOD_1)], {'AL20260001.0': AL_MOD_0, 'AL20260001.1': AL_MOD_1})
+    documents = run(tmp_path, fake)['documents']
+    legacy, flat = documents['AL20260001.0'], documents['AL20260001.1']
+    assert (legacy['layout'], legacy['flags'], legacy['verification']) == ('legacy', [], 'parsed')
+    assert (flat['layout'], flat['flags'], flat['verification']) == ('flat', [], 'validated')
+    levels = {(r['modification_number'], r['verification']) for r in read_records(tmp_path, 'AL')}
+    assert levels == {(0, 'parsed'), (1, 'validated')}
+
+
 def test_a_statewide_legacy_modification_without_a_flat_successor_takes_the_index_counties(tmp_path):
     flat_counties = get_counties('AL', AL_MOD_1)
     fake = FakeSam([index_entry('AL20260001', 0, AL_MOD_1, drop_county=flat_counties[0])],

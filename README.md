@@ -89,8 +89,11 @@ The data set directory holds:
 - `failures.json`: every document that fails or is flagged, with the error or flags and its
   source URL.
 
-A parsed document with no flags is `validated`; with any, it stays `parsed`, the model's
-lowest verification level. Records are published either way, each carrying the level as
+A parsed flat-layout document with no flags is `validated`; with any, it stays `parsed`, the
+model's lowest verification level. A legacy-layout document (published before 2026-05-18)
+stays `parsed` whatever the checks say: its rows take their counties from block paragraphs
+and area definitions, and audits against the sources still find misreadings in states they
+had not covered. The manifest gives each document's `layout`. Records are published either way, each carrying the level as
 `verification`. The records in `wage-determinations/` carry neither `verification` nor
 `provenance`, since a commit hash there would change on every commit. The checks are:
 
