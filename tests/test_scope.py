@@ -8,14 +8,14 @@ from pathlib import Path
 import pytest
 
 from build_records import create_wage_determinations
-from parse_document import get_counties, get_job_wages
+from parse_document import get_counties, get_job_wages, unquote_document
 
 
 scope_path = Path(__file__).parent / 'scope'
 
 
 def read(name):
-    return (scope_path / f'{name}.txt').read_text()
+    return unquote_document((scope_path / f'{name}.txt').read_text())
 
 
 def build(name):

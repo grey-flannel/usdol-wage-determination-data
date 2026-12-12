@@ -62,6 +62,21 @@ def to_iso_date(text):
     return datetime.datetime.strptime(text, '%m/%d/%Y').date().isoformat()
 
 
+def unquote_document(document):
+    """The document's text with SAM.gov's CSV quoting undone: the quote opening the text and the one closing it
+    dropped and each doubled quote inside it read as one, so 'AREA ""A""' is 'AREA "A"'. Every line stays where it
+    is, so line numbers still count lines of the stored document. A text that doesn't open with a quote isn't quoted
+    and comes back as it is, and an excerpt cut off before the closing quote (an odd run of quotes at the end) keeps
+    its last line. A few documents were quoted twice ('3""""' for 3 inches) and keep one level."""
+    if not document.startswith('"'):
+        return document
+    document = document[1:]
+    closing = re.search(r'("+)(\s*)$', document)
+    if closing and len(closing[1]) % 2:
+        document = document[:closing.end(1) - 1] + closing[2]
+    return document.replace('""', '"')
+
+
 # Header
 
 
@@ -690,7 +705,7 @@ def get_periodic_fringes(text, letters=None):
 
 
 # A statement that the rates are per day rather than per hour, as under California's diver rates: 'AMOUNTS IN
-# ""RATES' COLUMN ARE PER DAY'. Massachusetts' 'GROUP 8 AND GROUP 9 ARE PER DAY WAGES' sits over rates of $44 that
+# "RATES' COLUMN ARE PER DAY'. Massachusetts' 'GROUP 8 AND GROUP 9 ARE PER DAY WAGES' sits over rates of $44 that
 # can't be daily wages, so it stays in the notes.
 DAILY_RATES = r'(?<![A-Z])AMOUNTS\s+IN\W+RATES\W*\s*COLUMN\s+ARE\s+PER\s+DAY(?![A-Z])'
 
@@ -1498,7 +1513,6 @@ VACATION_HIGH_WORDINGS = ((r'MORE THAN 5 YEARS', ' (More than 5 years)'), (r'OVE
 
 def clean_flat_text(lines):
     text = ''.join(line if line.endswith(' ') else f'{line} ' for line in lines)
-    text = text.replace('""', '"')
     while html.unescape(text) != text:
         text = html.unescape(text)
     return collapse_whitespace(text)
@@ -2057,7 +2071,7 @@ def get_legacy_block_header(classification_groups):
 # A paragraph over the rates that points to the area definitions or says which area the rates are for, which the
 # rows' own text and the definitions already carry
 LEGACY_AREA_POINTER = (r'(?:SEE\s+(?:AREA|ZONE)\s+(?:DESCRIPTIONS|DEFINITIONS)\s+BELOW|'
-                       r'"*(?:AREA|ZONE)\s+[A-Z0-9]{1,3}"*\s+WAGE\s+RATES\s+ARE\s+LISTED\s+BELOW)\.?')
+                       r'"?(?:AREA|ZONE)\s+[A-Z0-9]{1,3}"?\s+WAGE\s+RATES\s+ARE\s+LISTED\s+BELOW)\.?')
 # A paragraph over the rates that says nothing about them that tells them apart: 'STATEWIDE', 'MICHIGAN STATEWIDE',
 # and the notice that survey rates were revised, which the decision's header also gives
 LEGACY_BLOCK_BOILERPLATE = (r'(?:[A-Z]+\s+)?STATEWIDE\.?|THE FOLLOWING RATES WERE REVISED PURSUANT TO 29 CFR .*|' +
@@ -2137,9 +2151,9 @@ def add_legacy_block_label(job_wages, label, counties):
             job_wage.areas = {**(job_wage.areas or {}), county: label}
 
 
-# 'AREA 3:', 'AREA ""A"" -' with the doubled quotes of the source, 'Zone 1 - Macomb, Oakland and Wayne', a bare 'ZONE
-# A' heading over a county list, and 'A-1 AREA:' with the name first
-LEGACY_AREA_DEFINITION = (r'(?<![A-Z])(?:AREA|ZONE)\s+(?:([A-Z0-9]{1,3})\s*:|"+([A-Z0-9]{1,3})"+\s*-|'
+# 'AREA 3:', 'AREA "A" -', 'Zone 1 - Macomb, Oakland and Wayne', a bare 'ZONE A' heading over a county list, and
+# 'A-1 AREA:' with the name first
+LEGACY_AREA_DEFINITION = (r'(?<![A-Z])(?:AREA|ZONE)\s+(?:([A-Z0-9]{1,3})\s*:|"([A-Z0-9]{1,3})"\s*-|'
                           r'([A-Z0-9]{1,3})\s+-\s|([A-Z0-9]{1,3})\s+(?=[A-Z]))|'
                           r'(?<![A-Z0-9-])([A-Z]-[0-9]{1,2})\s+(?:AREA|ZONE)\s*:')
 # 'AREA 2', 'Zone 1', the first of 'ZONES 1, 2, & 3', and '(A-1)' for an area defined as 'A-1 AREA:'
@@ -2267,7 +2281,7 @@ def set_legacy_area_scope(job_wage, row_text, scope):
     classification over the rows or the footnotes below the rates; the flat layout folds the row's own one into its
     text. The definition narrows the counties the rest of the row's text and header give, and sets their areas.
 
-    A block that prices one area ('""AREA 1"" WAGE RATES ARE LISTED BELOW', with area 2 paid more) covers every county
+    A block that prices one area ('"AREA 1" WAGE RATES ARE LISTED BELOW', with area 2 paid more) covers every county
     it names. An area that names none of the document's counties, and isn't the remaining counties ('Zone 5 -
     Remaining Counties in Michigan'), leaves the row as it is, rather than lose its scope. A county that no area
     places stays in every area's rows, with no area, when the block names it outside the definitions. When the block
@@ -2319,7 +2333,7 @@ def set_legacy_area_scope(job_wage, row_text, scope):
 
 
 def set_single_area_parts(job_wage, scope, area):
-    """Give the counties of a row in a block that prices one area ('""AREA 1"" WAGE RATES ARE LISTED BELOW', with area 2
+    """Give the counties of a row in a block that prices one area ('"AREA 1" WAGE RATES ARE LISTED BELOW', with area 2
     paid more) their part in that area, where a definition under the county's heading gives one ('ELDORADO COUNTY:
     Area 1: North Central part'). The row keeps its counties, since the block's note on the other area covers the
     rest."""

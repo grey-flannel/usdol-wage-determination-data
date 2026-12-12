@@ -458,7 +458,7 @@ Four more scripts support bulk work and exploration:
     applies to every row of its block even without a letter. A block ends only at the
     full-width line of dashes between blocks, so text set off by a shorter one (California's
     crane groups and area descriptions) stays in it.
-  - A paragraph over the rates that states an amount or a percentage (`""AREA 2"" RECEIVES
+  - A paragraph over the rates that states an amount or a percentage (`"AREA 2" RECEIVES
     AN ADDITIONAL $2.00 PER HOUR ABOVE AREA 1 RATES`, `THE RATE FOR EACH GROUP SHALL BE 90%
     OF THE BASE RATE`), and a footnote or the group definitions printed on the lines right
     after the last rate with no blank line between (`a. Employees will be paid $.50 per hour
@@ -631,6 +631,12 @@ Four more scripts support bulk work and exploration:
 
 ## Data Issues
 
+- SAM.gov stores each document as a CSV field, wrapped in quotes with every quote inside
+  doubled (`""AREA 1"" WAGE RATES`). The documents are kept as stored, and
+  `unquote_document` undoes the quoting before parsing, so records read `"AREA 1"`; line
+  numbers in `provenance.source_lines` still count lines of the stored document. 183
+  documents were quoted twice (`""""SU""""`, `water pumps (under 3"""")`) and keep one
+  level of doubling.
 - AZ20240039 modifications 6 and 7 and CO20230022.3 are not on SAM.gov. Handmade copies
   are committed under `data/documents/` and used when SAM.gov has no document.
 - Flat-layout documents no longer define their numbered areas (`TILE LAYER AREA 2`), so

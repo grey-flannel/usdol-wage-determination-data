@@ -7,7 +7,7 @@ header with the counties they need.
 import pytest
 
 from build_records import create_wage_determinations
-from parse_document import get_construction_types, get_counties, get_job_wages
+from parse_document import get_construction_types, get_counties, get_job_wages, unquote_document
 
 
 def legacy_document(state, counties, blocks, construction_types='Building'):
@@ -18,7 +18,7 @@ def legacy_document(state, counties, blocks, construction_types='Building'):
 
 
 def parse_rows(state, counties, blocks, construction_types='Building'):
-    return get_job_wages(state, legacy_document(state, counties, blocks, construction_types))
+    return get_job_wages(state, unquote_document(legacy_document(state, counties, blocks, construction_types)))
 
 
 def scopes(rows):
@@ -1589,7 +1589,7 @@ Ironworkers:.....................$ 48.00            41.86
 ----------------------------------------------------------------
 ''')
     assert [row.notes for row in rows] == [
-        '""AREA 2"" RECEIVES AN ADDITIONAL $2.00 PER HOUR ABOVE AREA 1 RATES. ALL CRANES AND ATTACHMENTS GROUP 1: '
+        '"AREA 2" RECEIVES AN ADDITIONAL $2.00 PER HOUR ABOVE AREA 1 RATES. ALL CRANES AND ATTACHMENTS GROUP 1: '
         'Clamshell and dragline over 7 cu. yds.; Crane, over 100 tons',
         'a. Employees will be paid $.50 per hour more while working in tunnels and coffer dams.']
     assert [row.wage['rate'] for row in rows] == ['65.54', '48.00']
@@ -2891,3 +2891,18 @@ def test_a_heading_naming_a_type_the_decision_lacks_is_a_label(construction_type
     rows = parse_rows('IL', 'Effingham and Jefferson', LOW_VOLTAGE_BUILDING, construction_types)
     assert [row.job['classification'] for row in rows] == [classification]
 
+
+@pytest.mark.parametrize(('stored', 'text'), [
+    # A wrapped document with Windows line ends, as SAM.gov stores it (CA20260018.3's area heading)
+    ('"Rates\r\n""AREA 1"" WAGE RATES ARE LISTED BELOW\r\n"\r\n',
+     'Rates\r\n"AREA 1" WAGE RATES ARE LISTED BELOW\r\n\r\n'),
+    # Quoted twice in the source ('water pumps (under 3""""),'): one level comes off
+    ('"water pumps (under 3""""), \n"\n', 'water pumps (under 3""), \n\n'),
+    # An excerpt cut off before the closing quote keeps its last line, quotes and all
+    ('"EPA LEVEL ""A""\n', 'EPA LEVEL "A"\n'),
+    # A text that doesn't open with a quote isn't quoted
+    ('EPA LEVEL ""A""\n', 'EPA LEVEL ""A""\n'),
+])
+def test_unquoting_a_document_keeps_its_lines(stored, text):
+    assert unquote_document(stored) == text
+    assert unquote_document(stored).count('\n') == stored.count('\n')

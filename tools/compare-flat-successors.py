@@ -21,6 +21,7 @@ import orjson
 
 from build_records import covers_scope
 from parse_document import get_construction_types, get_counties, get_excluded_scopes, get_job_wages, is_flat_layout
+from parse_document import unquote_document
 
 
 def read_documents(documents_path):
@@ -29,7 +30,7 @@ def read_documents(documents_path):
     for path in documents_path.glob('*/*.txt'):
         decision_number, modification_number = path.stem.split('.')
         with open(path) as document_file:
-            decisions[decision_number][int(modification_number)] = document_file.read()
+            decisions[decision_number][int(modification_number)] = unquote_document(document_file.read())
     return decisions
 
 

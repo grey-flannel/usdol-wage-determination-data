@@ -8,6 +8,7 @@ read whole.
 from pathlib import Path
 
 from parse_document import get_construction_types, get_counties, get_minimum_wages, get_restrictions
+from parse_document import unquote_document
 
 
 documents_path = Path(__file__).parent / 'documents'
@@ -126,7 +127,8 @@ def test_document_without_a_notice_has_no_minimum_wage():
 
 
 def restrictions(document):
-    return get_restrictions(document, get_counties(document[26:28], document))
+    state, document = document[26:28], unquote_document(document)
+    return get_restrictions(document, get_counties(state, document))
 
 
 def test_legacy_limit_running_on_from_the_construction_type_line():

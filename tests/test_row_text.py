@@ -4,7 +4,7 @@ Each rate block is copied from the source document named in the test, under a he
 '''
 
 
-from parse_document import get_county_areas, get_holidays, get_job_wages
+from parse_document import get_county_areas, get_holidays, get_job_wages, unquote_document
 
 
 def flat_document(state, counties, block):
@@ -14,7 +14,7 @@ def flat_document(state, counties, block):
 
 
 def parse_rows(state, counties, block):
-    return get_job_wages(state, flat_document(state, counties, block))
+    return get_job_wages(state, unquote_document(flat_document(state, counties, block)))
 
 
 # Footnote headings

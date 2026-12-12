@@ -6,6 +6,7 @@ import unicodedata
 
 from county_fips import CENSUS_COUNTIES
 from parse_document import get_construction_types, get_counties, get_excluded_scopes, name_independent_cities
+from parse_document import unquote_document
 
 
 # Classifications in the active corpus run to 1,028 characters at the 99th percentile, 2,059 at the 99.9th and 4,117
@@ -134,6 +135,7 @@ def check_document(state, document, records, index_entry=None, fallback_counties
     with when its header names none.
     """
     flags = []
+    document = unquote_document(document)
     counties = get_counties(state, document) or name_independent_cities(list(fallback_counties or []))
     construction_types = get_construction_types(document)
     if index_entry is not None:

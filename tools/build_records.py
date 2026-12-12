@@ -9,7 +9,7 @@ from usdol_wage_determination_model import WageDetermination
 from dataset import get_county_fips
 from parse_document import get_construction_types, get_excluded_scopes, get_header_counties, get_independent_cities
 from parse_document import get_job_wages, get_minimum_wages, get_publication_date, get_restrictions
-from parse_document import name_independent_cities
+from parse_document import name_independent_cities, unquote_document
 
 
 # Decision number prefixes that aren't the USPS code of their state or territory
@@ -38,6 +38,7 @@ def create_located_wage_determinations(decision_number, modification_number, act
     """The document's records, as create_wage_determinations makes them, each paired with the first and last line of
     the document it was read from, for its provenance."""
     state = decision_number[0:2]
+    document = unquote_document(document)
     publication_date = get_publication_date(document)
     counties, independent_cities = get_header_counties(state, document)
     if not counties and fallback_counties:
