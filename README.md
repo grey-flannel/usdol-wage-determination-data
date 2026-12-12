@@ -326,7 +326,10 @@ Four more scripts support bulk work and exploration:
     identifier and its rates, as if the paragraph were folded into the row the way the flat
     layout folds it, with the same county and construction type rules (below). Indented
     lines over a group of rows (`BUILDING CONSTRUCTION:` over `GROUP 1`) count for each
-    row under them, and a row back at the margin starts a new classification. Indented rows
+    row under them, and a row back at the margin starts a new classification. An indented
+    line between two lines at the margin, ahead of the row they make up, is the middle of its
+    classification (`HIGHWAY/PARKING LOT STRIPING:` over `Truck Driver (Line Striping`, indented, over
+    `Truck)`). Indented rows
     right under a row at the margin share its classification. An indented row's text goes
     in parentheses after the classification with its own parentheses kept (`POWER
     EQUIPMENT OPERATOR (Hoist (Single Drum), Forklift (under 20 ft, ...))`). A row that names counties of

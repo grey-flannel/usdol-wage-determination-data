@@ -2121,3 +2121,27 @@ metal deck and siding)...........$ 41.28            45.41
     area_1 = ['Alameda', 'Contra Costa', 'San Francisco', 'San Mateo', 'Santa Clara']
     assert [sorted(row.counties) for row in rows] == [
         area_1, area_1, ['Monterey', 'San Benito'], ['Santa Cruz'], ['Mariposa', 'Merced', 'Stanislaus', 'Tuolumne']]
+
+
+def test_line_indented_between_two_at_the_margin_is_the_middle_of_the_classification():
+    # AL20260150.0, whose flat successor reads 'HIGHWAY/PARKING LOT STRIPING:  TRUCK DRIVER (LINE STRIPING TRUCK)'
+    rows = parse_rows('AL', 'Chilton', '''
+  SUAL2019-029 11/13/2019
+
+                                  Rates          Fringes
+
+HIGHWAY/PARKING LOT STRIPING:   
+ Operator (Striping Machine).....$ 20.32             0.00
+  
+HIGHWAY/PARKING LOT STRIPING:   
+ Truck Driver (Line Striping   
+Truck)...........................$ 14.62             0.00
+  
+INSTALLER - GUARDRAIL............$ 17.24             0.00
+----------------------------------------------------------------
+''', 'Highway')
+    assert [row.job['classification'] for row in rows] == [
+        'HIGHWAY/PARKING LOT STRIPING: (Operator (Striping Machine))',
+        'HIGHWAY/PARKING LOT STRIPING: Truck Driver (Line Striping Truck)',
+        'INSTALLER - GUARDRAIL']
+

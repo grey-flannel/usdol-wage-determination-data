@@ -2181,6 +2181,11 @@ def process_legacy_classification_lines(state, rate_identifier, survey_date, cla
         if indentation:
             row_lines.append((indentation, classification_line))
         else:
+            # An indented line between two at the margin is the middle of the classification they make up:
+            # 'HIGHWAY/PARKING LOT STRIPING:' over ' Truck Driver (Line Striping' over 'Truck)....$ 14.62'
+            if row_lines and not row_seen:
+                classification += ''.join(text for _, text in row_lines)
+                row_lines = []
             classification += classification_line
         if not has_wage:
             continue
