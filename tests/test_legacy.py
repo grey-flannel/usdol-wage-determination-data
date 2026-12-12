@@ -2859,3 +2859,35 @@ ZONE DEFINITIONS
 ''')
     zones = ['Dallas', 'Dubuque', 'Linn', 'Polk', 'Warren']
     assert [sorted(row.counties) for row in rows] == [zones, ['Black Hawk', 'Story'], ['Black Hawk', 'Story'], zones]
+
+
+LOW_VOLTAGE_BUILDING = '''
+ ELEC0702-016 09/01/2024
+
+BUILDING
+
+ALEXANDER, BOND (Eastside), CLAY, CLINTON (Eastside), EDWARDS,
+EFFINGHAM (Southwestern side), FAYETTE (Southside), FRANKLIN,
+GALLATIN, HAMILTON, HARDIN, JACKSON, JEFFERSON, JOHNSON,
+MARION, MASSAC, PULASKI, PERRY, POPE, RANDOLPH (Southeastern
+side), SALINE, UNION, WASHINGTON (Southeastern side), WAYNE,
+WHITE, and WILLIAMSON COUNTIES
+
+
+                                  Rates          Fringes
+
+ELECTRICAL LOW VOLTAGE WIRING   
+INSTALLER........................$ 38.44            19.37
+'''
+
+
+@pytest.mark.parametrize(('construction_types', 'classification'), [
+    # IL20260016.0, a heavy and highway decision: the heading scopes nothing, so it stays with the row
+    ('Heavy and Highway', 'ELECTRICAL LOW VOLTAGE WIRING INSTALLER (BUILDING)'),
+    # In a decision with building construction it is a construction type heading, not a label
+    ('Building and Heavy', 'ELECTRICAL LOW VOLTAGE WIRING INSTALLER'),
+])
+def test_a_heading_naming_a_type_the_decision_lacks_is_a_label(construction_types, classification):
+    rows = parse_rows('IL', 'Effingham and Jefferson', LOW_VOLTAGE_BUILDING, construction_types)
+    assert [row.job['classification'] for row in rows] == [classification]
+

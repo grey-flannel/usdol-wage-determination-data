@@ -429,7 +429,10 @@ Four more scripts support bulk work and exploration:
     Brighton`), and a name written ahead of a county list (`NEW ORLEANS AREA - ASCENSION, ...
     PARISHES`, `LOWELL CHAPTER`), goes in parentheses after each row's classification, as
     the flat layout keeps it, so rows that differ only by their heading can be told apart.
-    Headings that only name construction types, area definitions, paragraphs stating an
+    A heading naming only construction types the decision doesn't have (`BUILDING` over an
+    electrician rate in a heavy and highway decision) is kept the same way, and the rows keep
+    every construction type of the document. Headings that only name the decision's
+    construction types, area definitions, paragraphs stating an
     amount (which go to `notes`), pointers like `SEE AREA DESCRIPTIONS BELOW`, `STATEWIDE` and
     the survey revision notice are left out. Where the heading names part of a place and no
     kind of work, and the row covers one county, it is also that county's `location.area`; a

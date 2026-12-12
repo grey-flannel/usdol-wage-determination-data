@@ -2076,14 +2076,16 @@ LEGACY_PLACE_HEADING = (r'(?<![A-Z])(?:TOWNSHIPS?|TWPS?|TOWNS?|CIT(?:Y|IES)|VILL
 LEGACY_WORK_HEADING = r'(?<![A-Z])(?:CONSTRUC\w*|WORK|PROJECTS?|INCLUD\w*)(?![A-Z])'
 
 
-def get_legacy_block_label(classification_groups, counties, state_counties=()):
+def get_legacy_block_label(classification_groups, counties, state_counties=(), construction_types=()):
     """The text of a block's header that tells its rows from another block's but that no scope holds: a heading
     over the rates that names no county of the decision, as 'NORTH OF THE 63RD PARALLEL', 'Line Construction' and
     'Natural Gas Pipeline Construction Only' do, and a name written ahead of a county list, as in 'NEW ORLEANS AREA
     - ASCENSION, ... PARISHES'. The flat layout keeps this text in the classification, so the legacy rows get it
     there too. Headings that only name construction types, area definitions, paragraphs stating an amount (which go
     to the notes), pointers to the area definitions and notes that tell the rows apart from nothing ('STATEWIDE') are
-    left out, as is a heading naming counties of the state outside the decision."""
+    left out, as is a heading naming counties of the state outside the decision. A heading naming only construction
+    types the decision doesn't have ('BUILDING CONSTRUCTION' in a heavy and highway decision) scopes nothing, so it is
+    kept as a label, as the flat layout keeps it, and the rows keep every type."""
     first_rate = next((i for i, group in enumerate(classification_groups) if '.$ ' in group), 0)
     labels = []
     for paragraph in classification_groups[:first_rate]:
@@ -2100,13 +2102,20 @@ def get_legacy_block_label(classification_groups, counties, state_counties=()):
                 labels.append(collapse_whitespace(paragraph[name.start(1):name.end(1)]))
             continue
         heading = text.rstrip(' :;.')
-        if (re.fullmatch(CONSTRUCTION_TYPES_ONLY, heading.upper()) or
+        if (re.fullmatch(CONSTRUCTION_TYPES_ONLY, heading.upper()) and
+                names_decision_type(heading, construction_types) or
                 find_legacy_area_definitions(text, counties) or
                 find_county_mentions(upper, state_counties) and re.search(COUNTY_WORD, upper)):
             continue
         wrapped = re.fullmatch(r'\((.*)\)', heading)
         labels.append(wrapped[1].strip() if wrapped and is_balanced(wrapped[1]) else heading)
     return ' '.join(labels)
+
+
+def names_decision_type(heading, construction_types):
+    """Whether a heading naming only construction types names one the decision has, or none at all."""
+    named = re.findall(r'(?<![a-z])(?:' + '|'.join(CONSTRUCTION_TYPES) + r')(?![a-z])', heading.lower())
+    return not named or bool(set(named) & set(construction_types))
 
 
 def add_legacy_block_label(job_wages, label, counties):
@@ -2584,7 +2593,8 @@ def get_legacy_job_wages(state, document, counties=None):
         scope = LegacyScope(header, counties, construction_types, area_definitions,
                             get_legacy_area_names(rate_text, counties), STATE_COUNTIES.get(state, ()))
         block_start = len(job_wages)
-        label = get_legacy_block_label(classification_groups, counties, STATE_COUNTIES.get(state, ()))
+        label = get_legacy_block_label(classification_groups, counties, STATE_COUNTIES.get(state, ()),
+                                       construction_types)
         block_lettered = names_footnote_letters(state, rate_identifier, wage_group)
         for classification_group in classification_groups:
             num_rows += process_legacy_classification_lines(state, rate_identifier, survey_date,
