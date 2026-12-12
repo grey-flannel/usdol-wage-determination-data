@@ -1865,8 +1865,12 @@ def get_legacy_block_label(classification_groups, counties, state_counties=()):
 def add_legacy_block_label(job_wages, label, counties):
     """Put a block's label after each of its rows' classifications, and make it the area of a row's one county when
     it names a part of a place and no kind of work ('TOWNSHIPS OF BRIGHTON' over a plumber rate in a decision for
-    Livingston County)."""
-    is_place = re.search(LEGACY_PLACE_HEADING, label.upper()) and not re.search(LEGACY_WORK_HEADING, label.upper())
+    Livingston County). A pay zone measured in miles ('Zone 1 (0-25 radius miles)', from base points) isn't part of a
+    county, so it stays in the classification only; a zone of places ('ZONE 2 MIDDLETOWN AND ROXBERRY TOWNSHIPS') is."""
+    upper = label.upper()
+    is_distance_zone = re.search(LEGACY_AREA_NAME, upper) and re.search(r'(?<![A-Z])(?:RADIUS|MILES?)(?![A-Z])', upper)
+    is_place = (re.search(LEGACY_PLACE_HEADING, upper) and not re.search(LEGACY_WORK_HEADING, upper) and
+                not is_distance_zone)
     for job_wage in job_wages:
         classification = job_wage.job['classification']
         if re.sub(r'[^A-Z0-9]', '', label.upper()) not in re.sub(r'[^A-Z0-9]', '', classification.upper()):

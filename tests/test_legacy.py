@@ -2234,3 +2234,60 @@ Electricians:....................$ 46.48         3%+36.66
 ''')
     assert [sorted(row.counties) for row in rows] == [['Litchfield', 'Middlesex', 'New Haven']]
     assert rows[0].job['classification'].startswith('Electricians: (LITCHFIELD COUNTY Plymouth Township; MIIDDLESEX')
+
+
+def test_area_rows_keep_unplaced_counties_when_zones_are_distances():
+    # NE20260079.0: zones measured from Lincoln's post office place no county, so every county keeps every zone's row
+    rows = parse_rows('NE', 'Arthur, Chase, Keith and Lincoln', '''
+ ELEC0265-003 09/01/2025
+
+                                  Rates          Fringes
+
+ELECTRICIAN  
+     Zone 1......................$ 35.00            18.88
+     Zone 2......................$ 35.30            18.91
+     Zone 3......................$ 35.60            18.94
+     Zone 4......................$ 36.00            18.99
+
+ZONE DEFINITIONS:
+  Zone 1: 0 to 35 miles from the main Post Office in Lincoln
+  Zone 2: 36 to 50 miles from the main Post Office in Lincoln
+  Zone 3: 51 to 75 miles from the main Post Office in Lincoln
+  Zone 4: 76 miles and over from the main Post Office in
+  Lincoln
+
+----------------------------------------------------------------
+''')
+    assert all(row.counties == {'Arthur', 'Chase', 'Keith', 'Lincoln'} for row in rows)
+
+
+def test_pay_zone_heading_over_a_one_county_block_is_not_its_area():
+    # WA20260001.1: zone 1 is a radius from base points, not a part of Pierce County
+    rows = parse_rows('WA', 'Lewis, Pierce and Thurston', '''
+ ENGI0612-001 06/01/2025
+
+PIERCE County  
+
+ON PROJECTS DESCRIBED IN FOOTNOTE A BELOW, THE RATE FOR EACH
+GROUP SHALL BE 90% OF THE BASE RATE PLUS FULL FRINGE BENEFITS.
+ON ALL OTHER WORK, THE FOLLOWING RATES APPLY.
+
+Zone 1 (0-25 radius miles):
+
+
+                                  Rates          Fringes
+
+POWER EQUIPMENT OPERATOR  
+     GROUP  1A...................$ 62.32            27.32
+     GROUP 4.....................$ 56.15            27.32
+
+Zone Differential (Add to Zone 1 rates):
+Zone 2 (26-45 radius miles) = $1.00
+Zone 3 (Over 45 radius miles) - $1.30   
+
+BASEPOINTS:  CENTRALIA, OLYMPIA, TACOMA        
+----------------------------------------------------------------
+''')
+    assert [(row.job['classification'], row.counties, row.areas) for row in rows] == [
+        ('POWER EQUIPMENT OPERATOR (GROUP 1A) (Zone 1 (0-25 radius miles))', {'Pierce'}, None),
+        ('POWER EQUIPMENT OPERATOR (GROUP 4) (Zone 1 (0-25 radius miles))', {'Pierce'}, None)]
