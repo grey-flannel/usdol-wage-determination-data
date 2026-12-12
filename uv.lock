@@ -1142,7 +1142,7 @@ requires-dist = [
     { name = "orjson", specifier = ">=3.10.18" },
     { name = "pyarrow", specifier = ">=26.0.1" },
     { name = "us", specifier = ">=3.2.0" },
-    { name = "usdol-wage-determination-model", editable = "../usdol-wage-determination-model" },
+    { name = "usdol-wage-determination-model", specifier = ">=0.7.0" },
 ]
 
 [package.metadata.requires-dev]
@@ -1155,30 +1155,15 @@ dev = [
 [[package]]
 name = "usdol-wage-determination-model"
 version = "0.7.0"
-source = { editable = "../usdol-wage-determination-model" }
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pycountry" },
     { name = "pydantic" },
     { name = "pydantic-extra-types" },
 ]
-
-[package.metadata]
-requires-dist = [
-    { name = "pycountry", specifier = ">=24.6.1" },
-    { name = "pydantic", specifier = ">=2.12" },
-    { name = "pydantic-extra-types", specifier = ">=2.10.5" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "bandit", specifier = ">=1.8.6" },
-    { name = "flake8", specifier = ">=7.3.0" },
-    { name = "holidays", specifier = ">=0.110" },
-    { name = "keyring", specifier = ">=25.6.0" },
-    { name = "pytest", specifier = ">=8.4.1" },
-    { name = "pytest-cov", specifier = ">=6.2.1" },
-    { name = "ruff", specifier = ">=0.12.0" },
-    { name = "safety", specifier = ">=3.2.9" },
+sdist = { url = "https://files.pythonhosted.org/packages/dd/0d/6f13125b60cff459ebffa11d1589eb564fe4d3cb1011c863199538d2e2c4/usdol_wage_determination_model-0.7.0.tar.gz", hash = "sha256:b1db073727d75d58e64e7b8fa41044de9d92a06422472874248077f021d2592a", size = 22441, upload-time = "2026-12-12T03:11:03.213Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/94/d4/56f1175def3c990134185ff3ee71d4a9b34d500c68b443dd92426d986021/usdol_wage_determination_model-0.7.0-py3-none-any.whl", hash = "sha256:c58a1e6a8fd4c8e31c7cc35f34ff8596026c7710a4ca5171c0cab4958c8da25a", size = 15459, upload-time = "2026-12-12T03:11:02.155Z" },
 ]
 
 [[package]]

@@ -311,6 +311,24 @@
           "title": "Source Url",
           "type": "string"
         },
+        "source_lines": {
+          "default": null,
+          "description": "First and last line of the source document, counted from 1, that the record was read from: its rate block, with the block's footnotes",
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            }
+          ],
+          "title": "Source Lines",
+          "type": "array"
+        },
         "parser_version": {
           "default": null,
           "description": "Name or version of the parser that produced the record",

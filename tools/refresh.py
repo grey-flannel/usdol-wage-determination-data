@@ -57,6 +57,8 @@ PARQUET_TYPES = {
     'wage.fringe.periodic.week': pyarrow.decimal128(12, 4),
     'wage.fringe.periodic.month': pyarrow.decimal128(12, 4),
     'wage.fringe.holidays': pyarrow.list_(pyarrow.string()),
+    'provenance.source_lines.first': pyarrow.int32(),
+    'provenance.source_lines.last': pyarrow.int32(),
 }
 # Every other column, including minimum_wages as a JSON array, is a string, as in the model's model_dump_tuple
 PARQUET_SCHEMA = pyarrow.schema([(name.replace('.', '_'), PARQUET_TYPES.get(name, pyarrow.string()))
@@ -171,6 +173,9 @@ def get_field(record, name):
         amounts = [decimal.Decimal(p['amount']) for p in get_field(record, 'wage.fringe.periodic') or ()
                    if p['period'] == period]
         return sum(amounts, decimal.Decimal(0)) if amounts else None
+    if name.startswith('provenance.source_lines.'):
+        lines = get_field(record, 'provenance.source_lines')
+        return lines[name.endswith('.last')] if lines else None
     value = record
     for part in name.split('.'):
         if value is None:
