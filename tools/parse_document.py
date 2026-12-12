@@ -132,8 +132,9 @@ def get_counties(state, document):
 
 
 # The construction type line, which runs on to the next line after a line ending in a comma or 'and', as in
-# 'Building, Heavy (Heavy and Dredging) and' followed by 'Highway'
-CONSTRUCTION_TYPES_LINE = r'^Construction Types?:[ \t]*(.*?(?:(?:,|\band)[ \t]*\n.*?)*)[ \t]*$'
+# 'Building, Heavy (Heavy and Dredging) and' followed by 'Highway', or before a line starting with 'and', as in
+# 'Heavy (Heavy and Sewer and Water Line)' followed by 'and Highway'
+CONSTRUCTION_TYPES_LINE = r'^Construction Types?:[ \t]*(.*?(?:(?:(?:,|\band)[ \t]*\n|[ \t]*\n(?=and\b)).*?)*)[ \t]*$'
 
 
 def get_construction_types(document):

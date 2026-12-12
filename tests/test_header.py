@@ -1,5 +1,5 @@
-'''Fields read from a document's header and notices rather than its rate rows: Executive Order minimum wages and the
-header's restrictions.
+'''Fields read from a document's header and notices rather than its rate rows: construction types, Executive Order
+minimum wages and the header's restrictions.
 
 Excerpts are copied from the source document named in each test; the published fixtures under tests/documents are
 read whole.
@@ -7,7 +7,7 @@ read whole.
 
 from pathlib import Path
 
-from parse_document import get_counties, get_minimum_wages, get_restrictions
+from parse_document import get_construction_types, get_counties, get_minimum_wages, get_restrictions
 
 
 documents_path = Path(__file__).parent / 'documents'
@@ -16,6 +16,48 @@ documents_path = Path(__file__).parent / 'documents'
 def minimum_wage(order, rate, start_date, end_date):
     return {'order': f'Executive Order {order}', 'rate': rate,
             'effective': {'start_date': start_date, 'end_date': end_date}}
+
+
+# Construction types
+
+
+DC_HEADER = '''"General Decision Number: DC20260001 01/09/2026
+
+Superseded General Decision Number: DC20250001
+
+State: District of Columbia
+
+Construction Types: Heavy (Heavy and Sewer and Water Line) 
+and Highway
+
+
+County: District of Columbia Statewide.
+
+HEAVY CONSTRUCTION PROJECTS (Including Sewer and Water Lines);
+HIGHWAY CONSTRUCTION PROJECTS
+
+
+Modification Number     Publication Date
+          0              01/02/2026
+'''
+
+
+def test_construction_type_list_continued_on_a_line_starting_with_and():
+    # DC20260001.1
+    assert get_construction_types(DC_HEADER) == ['heavy', 'highway']
+    assert restrictions(DC_HEADER) is None
+
+
+def test_continuation_naming_no_construction_type_adds_none():
+    # MI20260001.0 continues inside the parenthetical, naming no further type
+    assert get_construction_types('''State: Michigan
+
+Construction Types: Highway (Highway, Airport & Bridge xxxxx 
+and Sewer/Incid. to Hwy.)
+
+
+Counties: Michigan Statewide.
+''') == ['highway']
 
 
 # Minimum wages
