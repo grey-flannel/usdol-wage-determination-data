@@ -480,18 +480,20 @@ Four more scripts support bulk work and exploration:
     notes with it. A colon or semicolon left on the end of the classification is dropped.
     The paid holidays it names go to `wage.fringe.holidays`, allowing for common
     misspellings such as `VETERN'S DAY`, and a heading closed by a semicolon (`FOOTNOTE;
-    PAID HOLIDAY; ELECTION DAY`). The list never overstates what is certainly paid: part
-    days (`THE AFTERNOON OF THE DAY BEFORE CHRISTMAS`) and holidays offered as a choice
-    (`VETERAN'S DAY (OR THE DAY AFTER THANKSGIVING ...)`) are left out, and where a
-    footnote gives two alternative lists only the holidays in both are kept. A list headed
-    as observed rather than paid (`6 Observed Holidays: ... Employees who work on a holiday
-    shall be paid at a rate of double ...`, `THE FOLLOWING HOLIDAYS SHALL BE OBSERVED:`,
-    `THE FOLLOWING HOLIDAYS SHALL BE OBSERVED AND WHEN WORK IS PERFORMED THEREON IT SHALL BE
-    PAID FOR AT TWICE THE BASE RATE:`, where the pay is for working the day) gives no
-    holidays, since an observed day may go unpaid when not worked. A holiday the list marks
-    unpaid (`DAY AFTER THANKSGIVING (UNPAID)`) is left out, and `THE LAST
-    SCHEDULED WORKDAY PRIOR TO CHRISTMAS` isn't Christmas Eve when December 24 is a
-    weekend, so it isn't recorded. Premium
+    PAID HOLIDAY; ELECTION DAY`). Where a holiday list could be read either way, the
+    reading that favors the worker is taken, so that underpayment is flagged even at the
+    cost of a false positive, and the limit stays in `notes`: a list headed as observed
+    (`THE FOLLOWING HOLIDAYS SHALL BE OBSERVED:`, `6 Observed Holidays: ... Employees who
+    work on a holiday shall be paid at a rate of double ...`) or whose pay carries an
+    attendance condition (`TO RECEIVE HOLIDAY PAY, THE EMPLOYEE MUST WORK THE DAY BEFORE
+    CHRISTMAS EVE ...`) is recorded as paid, a part day (`THE AFTERNOON OF THE DAY BEFORE
+    CHRISTMAS`, `4 HOURS ON GOOD FRIDAY`) is recorded as its holiday, both holidays of a
+    choice (`VETERAN'S DAY (OR THE DAY AFTER THANKSGIVING ...)`) are recorded, and where a
+    footnote gives alternative lists with nothing saying which applies the holidays of
+    every list are kept. `THE LAST SCHEDULED WORKDAY PRIOR TO CHRISTMAS` is recorded as
+    Christmas Eve, the model's closest value, and the last day before Christmas and New
+    Year's Day as the two eves. A holiday the list marks unpaid (`DAY AFTER THANKSGIVING
+    (UNPAID)`) is left out. Premium
     schedules without a heading stay in the classification.
   - A footnote giving a 6%/8% vacation credit split at 5 years of service produces two
     records, as it does for the legacy elevator mechanics, labelled with the footnote's

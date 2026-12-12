@@ -424,9 +424,10 @@ HOLIDAY_PATTERNS = {
     'Thanksgiving Day': r'(?<!AFTER )(?<!BEFORE )THANKSGIVING',
     'Day After Thanksgiving': (r'(?:DAY|FRIDAY) AFTER THANKSGIVING|'
                                r'THANKSGIVING(?: DAY)?\s*(?:,|AND|&)\s*(?:THE )?FRIDAY AFTER'),
-    # 'THE LAST SCHEDULED WORKDAY PRIOR TO CHRISTMAS' falls earlier when December 24 is a weekend, so isn't matched
-    'Christmas Eve': r'(?<!BEFORE )CHRISTMAS EVE|(?<!WORK)(?<!WORKING )DAY (?:BEFORE|PRIOR TO) CHRISTMAS(?! EVE)',
-    'Christmas Day': r'(?<!AFTER )(?<!BEFORE )(?<!PRIOR TO )CHRISTMAS(?! EVE)',
+    # 'THE LAST SCHEDULED WORKDAY PRIOR TO CHRISTMAS' is recorded as Christmas Eve, though it falls earlier when
+    # December 24 is a weekend, since the model has no closer value and leaving it out would understate what is paid
+    'Christmas Eve': r'(?<!BEFORE )CHRISTMAS EVE|DAY (?:BEFORE|PRIOR TO) (?:THE )?CHRISTMAS(?! EVE)',
+    'Christmas Day': r'(?<!AFTER )(?<!BEFORE )(?<!PRIOR TO )(?<!BEFORE THE )(?<!PRIOR TO THE )CHRISTMAS(?! EVE)',
     'New Year\'s Eve': r'NEW YEAR\'?S\'? EVE',
     'Floating Holiday': r'FLOATING (?:HOLI)?DAY',
     # 'EMPLOYEE'S BIRTHDAY AND 2 PERSONAL DAYS': the model holds a set of holidays, so the count stays in the notes. The
@@ -493,16 +494,12 @@ def correct_holiday_spelling(text):
     return re.sub(r'[A-Z]{6,}', correct, text)
 
 
-# A holiday named in the same clause as one of these is only part of a day, like 'THE AFTERNOON OF THE DAY BEFORE
-# CHRISTMAS', 'RECEIVE FOUR HOURS PAY' or '4 HRS. PAY', and isn't recorded
-PARTIAL_DAY_CLAUSE = r'[^,;&.]*\b(?:HALF[- ]?DAYS?|1/2 DAY|AFTERNOON|MORNING|(?:4|FOUR) (?:HOURS?|HRS?))\b[^,;&.]*'
-# Two holidays offered as alternatives, like 'VETERANS DAY (OR THE DAY AFTER THANKSGIVING, AT THE OPTION OF THE
-# CONTRACTOR)', where neither is certain
-ALTERNATIVE_HOLIDAYS = '(' + ANY_HOLIDAY + r')\s*\(?\s*OR\s+(?:THE\s+)?(' + ANY_HOLIDAY + ')'
-
-
 # A holiday the list itself says is unpaid: 'THANKSGIVING DAY, DAY AFTER THANKSGIVING (UNPAID), CHRISTMAS DAY'
 UNPAID_HOLIDAY = ANY_HOLIDAY + r'\s*\(\s*(?:UNPAID|NOT PAID)\s*\)'
+# The days before two holidays at once, as in 'THE LAST DAY PRIOR TO THE CHRISTMAS AND NEW YEARS DAY OBSERVED HOLIDAY: 4
+# HRS. PAY' and 'THE LAST 4 HOURS OF THE WORKDAY PRIOR TO CHRISTMAS OR NEW YEARS DAY', which are the two eves
+DAYS_BEFORE_CHRISTMAS_AND_NEW_YEAR = (r'DAYS? (?:BEFORE|PRIOR TO) (?:THE )?CHRISTMAS(?: DAY)?\s*(?:AND|&|OR)\s*'
+                                      r'(?:THE )?NEW YEARS?(?: DAY)?')
 
 
 def find_holidays(text):
@@ -510,15 +507,16 @@ def find_holidays(text):
 
 
 def get_item_holidays(item):
-    """The holidays a list item grants for certain: whole days, and not one of a choice of two."""
-    # A clause saying how the day is paid belongs with the one before, as in 'THE LAST WORKING DAY BEFORE CHRISTMAS,
-    # TO BE PAID AT THE RATE OF FOUR HOURS PAY'
-    item = re.sub(r',\s*(?=(?:TO BE )?PAID\b)', ' ', item)
-    item = re.sub(PARTIAL_DAY_CLAUSE, ' ', item)
+    """The holidays a list item names, other than those it says are unpaid.
+
+    Where the text could be read either way, the reading that favors the worker is taken, so that underpayment is
+    flagged even at the cost of a false positive: a part day ('THE AFTERNOON OF THE DAY BEFORE CHRISTMAS', '4 HOURS ON
+    GOOD FRIDAY') is recorded as the holiday, and so is each holiday of a choice ('VETERANS DAY (OR THE DAY AFTER
+    THANKSGIVING, AT THE OPTION OF THE CONTRACTOR)'). The limit or choice stays in the notes.
+    """
     item = re.sub(UNPAID_HOLIDAY, ' ', item)
-    return find_holidays(re.sub(ALTERNATIVE_HOLIDAYS,
-                                lambda match: match[0] if find_holidays(match[1]) == find_holidays(match[2]) else ' ',
-                                item))
+    item = re.sub(DAYS_BEFORE_CHRISTMAS_AND_NEW_YEAR, ' CHRISTMAS EVE AND NEW YEARS EVE ', item)
+    return find_holidays(item)
 
 
 def get_lettered_holiday_lists(notes):
@@ -533,25 +531,13 @@ def get_lettered_holiday_lists(notes):
     return lists
 
 
-def says_observed_only(notes, match):
-    """Whether the heading of a holiday list says the days are observed but not that they are paid: '6 OBSERVED
-    HOLIDAYS:', 'THE FOLLOWING HOLIDAYS SHALL BE OBSERVED:', 'THE FOLLOWING HOLIDAYS SHALL BE OBSERVED AND WHEN WORK IS
-    PERFORMED THEREON IT SHALL BE PAID FOR AT TWICE THE BASE RATE:'. An observed day may be unpaid when not worked."""
-    before = re.split(r'[.;]', notes[max(match.start() - 60, 0):match.start()])[-1]
-    first = re.search(ANY_HOLIDAY, notes[match.start():])
-    heading = before + notes[match.start():match.start() + (first.start() if first else 0)]
-    # Pay for working on the day isn't holiday pay: 'SHALL BE OBSERVED AND WHEN WORK IS PERFORMED THEREON IT SHALL BE
-    # PAID FOR AT TWICE THE BASE RATE'
-    heading = re.sub(r'(?<![A-Z])WORK(?:S|ED|ING)?(?![A-Z])[^.;:]*?(?<![A-Z])PAID(?![A-Z])', ' ', heading)
-    return bool(re.search(r'OBSERVED', heading)) and not re.search(r'(?<![A-Z])PAID(?![A-Z])', heading)
-
-
 def get_holidays(notes, letters=None):
     """Read the paid holidays named in a footnote, or None if it doesn't list any.
 
     letters are the footnote letters a legacy fringe refers to, in lower case. When the footnote gives holiday lists
     under several letters, as SC's 'a.' with Good Friday and 'b.' without, the fringe's letters say which apply:
-    '+a+b' has both, so the holidays of either. Without letters the lists are alternatives (see below).
+    '+a+b' has both, so the holidays of either, and '+b' only b's. Without letters nothing says which list applies,
+    and the holidays of every list are kept, the reading that favors the worker.
     """
     notes = notes.upper()
     if letters:
@@ -561,7 +547,9 @@ def get_holidays(notes, letters=None):
             holidays = set().union(*named)
             return [h for h in HOLIDAY_PATTERNS if h in holidays]
     match = re.search(HOLIDAYS_MARKER, notes)
-    if not match or says_observed_only(notes, match):
+    # A list headed as observed ('THE FOLLOWING HOLIDAYS SHALL BE OBSERVED') is read as paid, as a list whose pay
+    # carries a condition ('TO RECEIVE HOLIDAY PAY, THE EMPLOYEE MUST WORK THE DAY BEFORE ...') is
+    if not match:
         return None
     holidays = set()
     # The list may run over several lettered items; it ends at the first one that names no holiday
@@ -569,13 +557,9 @@ def get_holidays(notes, letters=None):
         item = correct_holiday_spelling(item)
         if not find_holidays(item):
             break
-        item_holidays = get_item_holidays(item)
-        # Two full lists that share holidays are alternatives, like NC's lists with and without Good Friday with
-        # nothing on the rate line saying which applies, so only the holidays in both are certain
-        if len(holidays) >= 3 and len(item_holidays) >= 3 and holidays & item_holidays:
-            holidays &= item_holidays
-        else:
-            holidays |= item_holidays
+        # Two full lists may be alternatives, like NC's lists with and without Good Friday with nothing on the rate
+        # line saying which applies; the holidays of either are kept
+        holidays |= get_item_holidays(item)
     return [h for h in HOLIDAY_PATTERNS if h in holidays] or None
 
 

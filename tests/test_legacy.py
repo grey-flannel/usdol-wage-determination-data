@@ -1489,7 +1489,7 @@ IRONWORKER.......................$ 34.75            13.86
     assert sorted(rows[0].areas) == ['Lafourche', 'Livingston', 'St. James', 'Tangipahoa', 'Terrebonne', 'Washington']
 
 
-def test_observed_holidays_with_double_time_for_work_are_not_paid_holidays():
+def test_observed_holidays_with_double_time_for_work_are_recorded():
     # KY20260064.0 ELEC0245-005, and NJ20260001.0's paid list with an observed day in it
     rows = parse_rows('KY', 'Boone', '''
  ELEC0245-005 08/28/2017
@@ -1516,15 +1516,18 @@ Memorial Day, Independence Day, Labor Day, Presidential
 Election Day, Veteran's Day, Thanksgiving Day and Christmas Day
 ----------------------------------------------------------------
 ''')
-    assert rows[0].wage['fringe'].get('holidays') is None
+    # An observed list is read as paid, the reading that favors the worker
+    assert rows[0].wage['fringe']['holidays'] == [
+        "New Year's Day", 'Memorial Day', 'Independence Day', 'Labor Day', 'Thanksgiving Day', 'Christmas Day']
     assert '6 Observed Holidays' in rows[0].notes
     assert rows[1].wage['fringe']['holidays'] == [
         "New Year's Day", "Washington's Birthday", 'Memorial Day', 'Independence Day', 'Labor Day', 'Election Day',
         'Veterans Day', 'Thanksgiving Day', 'Christmas Day']
 
 
-def test_observed_holidays_with_pay_for_work_on_them_are_not_paid_holidays():
-    # PA20260003.0 IRON0405-002: 'paid' here is pay for working on the day
+def test_observed_holidays_with_an_attendance_condition_on_holiday_pay_are_recorded():
+    # PA20260003.0 IRON0405-002 (issue #33): holiday pay subject to working the days around Christmas is still holiday
+    # pay, and Christmas Eve's four hours are recorded as Christmas Eve
     rows = parse_rows('PA', 'Philadelphia', '''
  IRON0405-002 07/01/2025
 
@@ -1546,8 +1549,11 @@ IRONWORKER, REINFORCING..........$ 50.39            36.05
 
 ----------------------------------------------------------------
 ''')
-    assert rows[0].wage['fringe'].get('holidays') is None
+    assert rows[0].wage['fringe']['holidays'] == [
+        "New Year's Day", 'Memorial Day', 'Independence Day', 'Labor Day', 'Thanksgiving Day', 'Christmas Eve',
+        'Christmas Day']
     assert rows[0].notes.startswith('The following holidays shall be observed')
+    assert 'To receive holiday pay, the employee must work the day before Christmas Eve' in rows[0].notes
 
 
 def test_holiday_the_list_says_is_unpaid_is_left_out():

@@ -546,7 +546,7 @@ THANKSGIVING AND CHRISTMAS DAY......................$ 31.64                  15.
                                                   'Thanksgiving Day', 'Day After Thanksgiving', 'Christmas Day']
 
 
-def test_holidays_listed_as_observed_are_not_paid_holidays():
+def test_holidays_listed_as_observed_are_recorded():
     # IN20260002.3, with the county list shortened
     rows = parse_rows('IN', 'Boone, Hamilton and White', '''
  IRON0022-004 06/01/2025
@@ -561,10 +561,41 @@ MONDAY, UNLESS THE LEGAL OBSERVANCE OF THESE
 HOLIDAYS IS CHANGED BY LAW..........................$ 38.00                  26.39
 ----------------------------------------------------------------
 ''')
-    # An observed day may go unpaid when not worked, so the list stays in the notes only
+    # An observed day may go unpaid when not worked, but the reading that favors the worker is that it is paid
     assert rows[0].job['classification'] == 'IRONWORKER (BOONE; HAMILTON; WHITE COUNTIES)'
-    assert 'holidays' not in rows[0].wage['fringe']
+    assert rows[0].wage['fringe']['holidays'] == ["New Year's Day", 'Memorial Day', 'Independence Day', 'Labor Day',
+                                                  'Thanksgiving Day', 'Day After Thanksgiving', 'Christmas Day']
     assert rows[0].notes.startswith('THE FOLLOWING HOLIDAYS SHALL BE OBSERVED')
+
+
+def test_observed_holidays_whose_pay_needs_attendance_are_recorded():
+    # PA20260004.9 IRON0405-001 (issue #33): holiday pay subject to working the days around Christmas is holiday pay,
+    # Christmas Eve's four hours are recorded as Christmas Eve, and the condition stays in the notes
+    rows = parse_rows('PA', 'Bucks, Chester, Delaware and Montgomery', '''
+ IRON0405-001 07/01/2025
+                                                     Rates                  Fringes
+IRONWORKER: REINFORCING (BUCKS, CHESTER, DELAWARE
+AND MONTGOMERY COUNTIES)   THE FOLLOWING HOLIDAYS
+SHALL BE OBSERVED AND WHEN WORK IS PERFORMED
+THEREON IT SHALL BE PAID FOR AT TWICE THE BASE
+RATE: NEW YEAR'S DAY, MEMORIAL DAY, INDEPENDENCE
+DAY, LABOR DAY, THANKSGIVING DAY, AND CHRISTMAS
+DAY.  EMPLOYEES SHALL BE OFF CHRISTMAS EVE DAY AND
+RECEIVE FOUR HOURS PAY.  EMPLOYEES WHO HAVE TO WORK
+ON CHRISTMAS EVE DAY SHALL WORK FOUR HOURS AND BE
+PAID FOR EIGHT HOURS PAY FOR THE HOLIDAY.  ANY TIME
+WORKED BEYOND FOURS HOURS SHALL BE PAID AT THE
+DOUBLE TIME RATE PLUS THE FOUR HOURS HOLIDAY PAY.
+TO RECEIVE HOLIDAY PAY, THE EMPLOYEE MUST WORK THE
+DAY BEFORE CHRISTMAS EVE AND THE FIRST WORKING DAY
+AFTER CHRISTMAS DAY.................................$ 47.80                  36.05
+----------------------------------------------------------------
+''')
+    assert rows[0].job['classification'] == 'IRONWORKER: REINFORCING (BUCKS, CHESTER, DELAWARE AND MONTGOMERY COUNTIES)'
+    assert rows[0].wage['fringe']['holidays'] == ["New Year's Day", 'Memorial Day', 'Independence Day', 'Labor Day',
+                                                  'Thanksgiving Day', 'Christmas Eve', 'Christmas Day']
+    assert rows[0].notes.endswith('TO RECEIVE HOLIDAY PAY, THE EMPLOYEE MUST WORK THE DAY BEFORE CHRISTMAS EVE AND THE '
+                                  'FIRST WORKING DAY AFTER CHRISTMAS DAY')
 
 
 def test_comma_possessive_holiday():
@@ -660,8 +691,9 @@ RATE FOR GROUP 2....................................$ 37.42                  23.
     assert rows[0].wage['fringe']['holidays'] == ['Memorial Day', 'Independence Day', 'Labor Day', 'Thanksgiving Day']
 
 
-def test_holidays_offered_as_alternatives_and_half_days_are_not_recorded():
-    # NJ20260062.1: the source grants ten holidays, one of them a choice and one a half day
+def test_holidays_offered_as_alternatives_and_half_days_are_recorded():
+    # NJ20260062.1: the source grants ten holidays, one of them a choice and one a half day. Both holidays of the
+    # choice and the half day are recorded, the reading that favors the worker, and the limits stay in the notes.
     rows = parse_rows('NJ', 'Atlantic', '''
  TEAM0676-005 05/01/2025
                                                      Rates                  Fringes
@@ -682,12 +714,14 @@ IN WHICH THE HOLIDAY OCCURS.........................$ 44.65                  34.
 ----------------------------------------------------------------
 ''')
     assert rows[0].wage['fringe']['holidays'] == ["New Year's Day", "Washington's Birthday", 'Memorial Day',
-                                                  'Independence Day', 'Labor Day', 'Election Day',
-                                                  'Thanksgiving Day', 'Christmas Day']
+                                                  'Independence Day', 'Labor Day', 'Election Day', 'Veterans Day',
+                                                  'Thanksgiving Day', 'Day After Thanksgiving', 'Christmas Eve',
+                                                  'Christmas Day']
     assert 'VETERAN\'S DAY (OR THE DAY AFTER THANKSGIVING' in rows[0].notes
+    assert 'THE AFTERNOON OF THE DAY BEFORE CHRISTMAS' in rows[0].notes
 
 
-def test_part_day_holidays_are_not_recorded():
+def test_part_day_holidays_are_recorded():
     # OH20260001.6 and NJ20260036.1
     rows = parse_rows('OH', 'Allen, Carroll, Columbiana, Harrison and Jefferson', '''
  ELEC0245-001 08/26/2024
@@ -719,13 +753,19 @@ THE LAST WORKING DAY BEFORE CHRISTMAS, TO BE PAID
 AT THE RATE OF FOUR HOURS PAY.......................$ 38.95                  21.85
 ----------------------------------------------------------------
 ''')
-    # The last scheduled workday before Christmas isn't December 24 when that is a weekend, so it isn't Christmas Eve
-    assert [row.wage['fringe'].get('holidays') for row in rows] == [None, None, None]
-    assert 'THE LAST SCHEDULED WORKDAY PRIOR TO CHRISTMAS' in rows[1].notes
+    # A part day is recorded as its holiday, and the workday before two holidays as their eves, the reading that favors
+    # the worker; the last workday before Christmas is Christmas Eve, the model's closest value. The hours stay in the
+    # notes.
+    assert [row.wage['fringe'].get('holidays') for row in rows] == [
+        ['Christmas Eve', "New Year's Eve"], ['Good Friday', 'Christmas Eve'], ['Christmas Eve']]
+    assert 'THE LAST 4 HOURS OF THE WORKDAY PRIOR TO' in rows[0].notes
+    assert 'THE LAST SCHEDULED WORKDAY PRIOR TO CHRISTMAS & 4 HOURS ON GOOD FRIDAY' in rows[1].notes
+    assert 'TO BE PAID AT THE RATE OF FOUR HOURS PAY' in rows[2].notes
 
 
-def test_four_hours_pay_before_a_holiday_is_not_a_holiday():
-    # NJ20260048.3: half a day before Christmas and New Year's Day, written '4 HRS. PAY'
+def test_four_hours_pay_on_the_days_before_two_holidays_is_their_eves():
+    # NJ20260048.3: half a day before Christmas and New Year's Day, written '4 HRS. PAY', which are the two eves and
+    # not the holidays themselves
     rows = parse_rows('NJ', 'Burlington', '''
  ASBE0089-003 07/01/2025
                                                      Rates                  Fringes
@@ -745,10 +785,12 @@ OBSERVED HOLIDAY: 4 HRS. PAY........................$ 55.80                  40.
 ----------------------------------------------------------------
 ''')
     assert rows[0].notes.startswith('PAID HOLIDAYS:THE LAST DAY PRIOR TO THE CHRISTMAS')
-    assert 'holidays' not in rows[0].wage['fringe']
+    assert rows[0].wage['fringe']['holidays'] == ['Christmas Eve', "New Year's Eve"]
 
-def test_alternative_holiday_lists_record_only_the_holidays_in_both():
-    # NC20260019.2: list A has Good Friday, list B doesn't, and nothing says which applies
+
+def test_alternative_holiday_lists_record_the_holidays_of_either():
+    # NC20260019.2: list A has Good Friday, list B doesn't, and nothing says which applies, so the holidays of either
+    # are recorded, the reading that favors the worker
     rows = parse_rows('NC', 'Brunswick', '''
  ENGI0025-002 10/01/2025
                                                      Rates                  Fringes
@@ -769,8 +811,8 @@ LICENSE/CERTIFICATION) $1.80........................$ 9.79                  1.73
 ''')
     assert rows[0].wage == {'rate': '9.79', 'fringe': {
         'fixed': '1.73', 'percentage': '0.08',
-        'holidays': ["New Year's Day", 'Memorial Day', 'Independence Day', 'Labor Day', 'Thanksgiving Day',
-                     'Christmas Day']}}
+        'holidays': ["New Year's Day", 'Good Friday', 'Memorial Day', 'Independence Day', 'Labor Day',
+                     'Thanksgiving Day', 'Christmas Day']}}
 
 
 def test_paid_holiday_heading_ending_in_a_semicolon():
@@ -789,7 +831,7 @@ FOOTNOTE; PAID HOLIDAY; ELECTION DAY................$ 45.02                  44.
 
 def test_lettered_holiday_lists_named_by_a_legacy_fringe_both_apply():
     # SC20260004.1 marks the dredges over 20" '14.66+a+b' and those under '1.73+b', so a row naming both letters
-    # gets Good Friday from list a and a row naming b alone doesn't
+    # gets Good Friday from list a and a row naming b alone doesn't. A row naming no letter gets both lists.
     footnote = '''FOOTNOTE APPLICABLE TO ABOVE CRAFTS:
 
   a. New Year's Day, Good Friday, Memorial Day, Independence
@@ -804,7 +846,7 @@ def test_lettered_holiday_lists_named_by_a_legacy_fringe_both_apply():
     both = ["New Year's Day", 'Memorial Day', 'Independence Day', 'Labor Day', 'Thanksgiving Day', 'Christmas Day']
     assert get_holidays(footnote, {'a', 'b'}) == both[:1] + ['Good Friday'] + both[1:]
     assert get_holidays(footnote, {'b'}) == both
-    assert get_holidays(footnote) == both
+    assert get_holidays(footnote) == both[:1] + ['Good Friday'] + both[1:]
 
 
 # Vacation credit
