@@ -85,16 +85,11 @@ jobs:
           echo "issue=$issue" >> "$GITHUB_OUTPUT"
           echo "base=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
-      - name: Check the API key and mark the issue attempted
+      - name: Mark the issue attempted
         if: steps.pick.outputs.eligible == 'true'
         env:
-          HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
           ISSUE: ${{ steps.pick.outputs.issue }}
         run: |
-          if [ "$HAS_KEY" != true ]; then
-            echo "::error::The ANTHROPIC_API_KEY repository secret is not set, so no fix can be attempted"
-            exit 1
-          fi
           gh label create autofix-attempted --force --color c5def5 \
             --description 'The fix-parse-failures workflow has attempted this issue'
           gh issue edit "$ISSUE" --add-label autofix-attempted
@@ -104,10 +99,13 @@ jobs:
     if: needs.guard.outputs.eligible == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    # Read-only: nothing this job produces is trusted, so it needs no write access to anything
+    # Read-only: nothing this job produces is trusted, so it needs no write access to anything. id-token lets the
+    # action exchange the job's GitHub OIDC token for a short-lived Anthropic access token (workload identity
+    # federation), so there is no API key to store; it grants nothing in this repository.
     permissions:
       contents: read
       issues: read
+      id-token: write
     outputs:
       outcome: ${{ steps.save.outputs.outcome }}
       changed: ${{ steps.save.outputs.changed }}
@@ -116,7 +114,7 @@ jobs:
       ISSUE: ${{ needs.guard.outputs.issue }}
       KEYS: ${{ needs.guard.outputs.keys }}
       BASE: ${{ needs.guard.outputs.base }}
-      # Strip credentials, the Anthropic key included, from the environment of commands the agent runs
+      # Strip credentials from the environment of commands the agent runs
       CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: '1'
     steps:
       - uses: actions/checkout@v7
@@ -144,7 +142,11 @@ jobs:
         id: claude
         uses: anthropics/claude-code-action@v1
         with:
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Identifiers of the Anthropic federation rule that trusts this repository's OIDC tokens, not secrets
+          anthropic_federation_rule_id: fdrl_01TdtpGNWi2i4AKtGYEz8sWa
+          anthropic_organization_id: cefd809d-268d-4d9b-be6f-ca5f0f5bfbb4
+          anthropic_service_account_id: svac_013SwWW8ETMvh6Y1pigjreku
+          anthropic_workspace_id: wrkspc_01GHqpC7iuK4uUtJbxg1vcop
           # The workflow token, read-only here, rather than the Claude GitHub App's read-write one
           github_token: ${{ github.token }}
           prompt: |

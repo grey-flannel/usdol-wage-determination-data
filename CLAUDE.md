@@ -43,7 +43,7 @@ Less-used helpers: `get-index.py` (pulls the full SAM.gov search index into `dat
 
 `.github/workflows/fix-parse-failures.yml` runs Claude Code on a `parse-failure` issue; README.md's Automatic Fixes section covers triggers, what it may change, when it lands and the owner's setup. Its prompt is in the workflow.
 
-- The agent job has a read-only token and its patch is untrusted data. `verify` runs the patched code with no secrets and no cache; `land` can write but never runs it. Keep it that way: don't give the agent or verify jobs write permissions, secrets or the uv cache.
+- The agent job has a read-only token and its patch is untrusted data. `verify` runs the patched code with no secrets and no cache; `land` can write but never runs it. Keep it that way: don't give the agent or verify jobs write permissions, secrets or the uv cache. The agent job authenticates to Anthropic by workload identity federation (`id-token: write` and the federation IDs in the action's inputs), so there is no API key secret.
 - `tools/autofix.py` holds the decisions (issue selection, eligibility, the path allowlist, the vocabulary check on changed Python, the verdict, comments) and uses only the standard library, so the workflow can run a copy taken before the patch with `python3 -I`. `tests/test_autofix.py` covers it.
 - The vocabulary check sends a change to review when changed Python uses an import, attribute, dunder or risky builtin its file didn't use. It is a tripwire for code that reaches outside parsing, not a sandbox; when it misfires on a legitimate fix the result is only a pull request.
 

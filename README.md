@@ -167,12 +167,12 @@ starts. Dispatch with `retry` set to attempt it again. Runs queue one behind ano
 
 The workflow has four jobs:
 
-1. `guard` picks the issue, checks who asked, checks the API key secret is set and labels
-   the issue.
+1. `guard` picks the issue, checks who asked and labels the issue.
 2. `agent` restores the latest `data-*` release (`tools/restore-dataset.bash`), runs the
    current parser over it as a baseline, and runs the agent with a read-only token, a turn
    limit, a spend limit (`MAX_TURNS` and `MAX_BUDGET_USD` at the top of the workflow) and a
-   60 minute timeout. Its changes leave the job only as a patch file.
+   60 minute timeout. It holds no API key: the action exchanges the job's GitHub OIDC token
+   for a short-lived Anthropic access token. Its changes leave the job only as a patch file.
 3. `verify` applies the patch to a clean checkout, refuses it if it touches anything outside
    the paths below, then runs `ruff`, `pytest` and `refresh.py --offline-index` over the
    restored data set. It has a read-only token, no secrets and no cache.
@@ -210,9 +210,14 @@ inside this workflow. To run CI on one of its pull requests, close and reopen it
 
 Before turning it on:
 
-1. Add a repository secret `ANTHROPIC_API_KEY`, ideally a key from its own Anthropic
-   workspace with a spend limit. Without it, the run fails at `guard` with an error and the
-   issue isn't marked attempted.
+1. In the Claude Console, set up
+   [workload identity federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation):
+   a GitHub Actions issuer, a service account, ideally in its own workspace with a spend
+   limit, and a federation rule matching this repository's default branch
+   (`repo:grey-flannel/usdol-wage-determination-data:ref:refs/heads/main`). Put the rule,
+   organization, service account and workspace IDs in the workflow's `Attempt the fix`
+   step; they are identifiers, not secrets. If the exchange is refused, the `agent` job
+   fails, and the issue, already marked attempted, is labelled `needs-human`.
 2. Under Settings, Actions, General, allow GitHub Actions to create pull requests. Without
    it, the review path comments a link to compare the branch instead.
 3. Leave the default branch open to pushes from `github-actions[bot]`. If branch protection
