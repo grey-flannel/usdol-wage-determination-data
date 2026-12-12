@@ -153,10 +153,13 @@ source order. The Parquet file sums them by period into three columns. The parse
 such an amount only where a footnote states it flatly, with no condition, so amounts
 that apply to some work or some days stay in `notes`.
 
-`wage.fringe.holidays` lists the holidays certainly paid in full, by the names in the
-model. The parser leaves out part days, holidays offered as a choice, lists headed as
-observed rather than paid, holidays marked unpaid, and the last workday before Christmas.
-An empty value therefore means no holiday was recorded, and does not mean none is paid.
+`wage.fringe.holidays` lists the holidays the document names for the row, by the names in
+the model. Where the text can be read more than one way, the reading that favors the worker
+is recorded: a list headed as observed counts as paid, a part day counts as the holiday,
+each holiday of an either/or choice is listed, holiday pay that depends on working the days
+around it counts, and the last workday before Christmas is `Christmas Eve`. Only a holiday
+the document marks unpaid is left out. The list can therefore overstate what a worker is
+owed, and an empty value means no holiday was recorded, not that none is paid.
 Read `notes` for the document's own wording. The model holds a set, so two personal days
 are the single holiday `Personal Day`, with the count in `notes`.
 
@@ -227,7 +230,7 @@ JSON and the two `first` and `last` columns in Parquet.
 | `wage.fringe.periodic.day` | decimal(12,4) | Fringe paid per day, summed. Parquet only. | No such amount. |
 | `wage.fringe.periodic.week` | decimal(12,4) | Fringe paid per week, summed. Parquet only. | No such amount. |
 | `wage.fringe.periodic.month` | decimal(12,4) | Fringe paid per month, summed. Parquet only. | No such amount. |
-| `wage.fringe.holidays` | list of string | Holidays certainly paid in full, in calendar order. | None recorded. |
+| `wage.fringe.holidays` | list of string | Holidays the document names for the row, read in the worker's favor, in calendar order. | None recorded. |
 | `minimum_wages` | string (JSON array) | Executive Order minimum wages the document states. A list of objects in JSON. | The document has no notice. |
 | `notes` | string | Document text the other fields do not hold. | The row has no such text. |
 | `verification` | string | `parsed` or `validated`. | Never in a release. |
