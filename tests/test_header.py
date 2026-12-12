@@ -87,6 +87,44 @@ def restrictions(document):
     return get_restrictions(document, get_counties(document[26:28], document))
 
 
+def test_legacy_limit_running_on_from_the_construction_type_line():
+    # NV20260001.0, whose limit sits above the county list, and ID20260036.0, whose line says what Heavy takes in
+    assert restrictions('''"General Decision Number: NV20260001 01/02/2026
+
+Superseded General Decision Number: NV20250001
+
+State: Nevada
+
+Construction Types: Building, Heavy and Highway
+DEPARTMENT OF DEFENSE - TONOPAH TEST RANGE (TTR) AND NATIONAL 
+TEST AND TRAINING RANGE (NTTR)    
+
+
+Counties: Clark, Lincoln and Nye Counties in Nevada.
+
+Modification Number     Publication Date
+          0             01/02/2026
+''') == 'DEPARTMENT OF DEFENSE - TONOPAH TEST RANGE (TTR) AND NATIONAL TEST AND TRAINING RANGE (NTTR)'
+    assert restrictions('''"General Decision Number: ID20260036 01/02/2026
+
+Superseded General Decision Number: ID20250036
+
+State: Idaho
+
+Construction Type: Heavy
+HEAVY CONSTRUCTION, Including water and sewer line construction 
+and heavy construction projects on treatment plants and 
+industrial (power plants, manufacturing plants, processing 
+plants, etc.) sites
+
+
+County: Adams County in Idaho.
+
+Modification Number     Publication Date
+          0             01/02/2026
+''') is None
+
+
 def test_flat_header_line_limiting_the_decision():
     # AZ20260005.1
     assert restrictions('''"General Decision Number: AZ20260005 05/18/2026

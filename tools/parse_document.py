@@ -129,10 +129,13 @@ def get_counties(state, document):
     return get_header_counties(state, document)[0]
 
 
+# The construction type line, which runs on to the next line after a line ending in a comma or 'and', as in
+# 'Building, Heavy (Heavy and Dredging) and' followed by 'Highway'
+CONSTRUCTION_TYPES_LINE = r'^Construction Types?:[ \t]*(.*?(?:(?:,|\band)[ \t]*\n.*?)*)[ \t]*$'
+
+
 def get_construction_types(document):
-    # The list runs on to the next line after a line ending in a comma or 'and', as in 'Building, Heavy (Heavy and
-    # Dredging) and' followed by 'Highway'
-    match = re.search(r'^Construction Types?:[ \t]*(.*?(?:(?:,|\band)[ \t]*\n.*?)*)[ \t]*$', document, re.MULTILINE)
+    match = re.search(CONSTRUCTION_TYPES_LINE, document, re.MULTILINE)
     if not match:
         return []
     construction_types = re.findall(r'\b(?:' + '|'.join(CONSTRUCTION_TYPES) + r')\b', match[1].lower())
@@ -218,18 +221,40 @@ CONSTRUCTION_TYPE_WORDS = (r'\b(?:build\w*|re+side?n\w*|heavy|highway|marine|con
                            r'count(?:y|ies))\b')
 
 
+RUN_ON_TYPE = r'(?:Building|Heavy|Highway|Residential) Construction'
+
+
+def run_on_key(text):
+    """A header line as compared with another, by its letters with '&' as 'and'."""
+    return re.sub(r'[^A-Z]', '', text.upper().replace('&', 'AND'))
+
+
 def read_header_notes(document):
-    """The header's paragraphs between the county list and the modification table, each collapsed onto one line.
-    A flat-layout block whose lines each name a construction type, as California's 'Building Construction Projects',
-    'Heavy Construction Projects (excludes water well drilling)', is a paragraph per line; a line continuing an open
-    parenthesis or starting in lower case belongs to the line before."""
+    """The header's paragraphs between the county list and the modification table, each collapsed onto one line,
+    after any paragraph a legacy header runs on from its construction type line ('Construction Types: Building, Heavy
+    and Highway' over 'DEPARTMENT OF DEFENSE - TONOPAH TEST RANGE (TTR) ...'), which the flat layout prints among the
+    others. A flat-layout block whose lines each name a construction type, as California's 'Building Construction
+    Projects', 'Heavy Construction Projects (excludes water well drilling)', is a paragraph per line; a line
+    continuing an open parenthesis or starting in lower case belongs to the line before."""
     # Notes, as on the Executive Order minimum wages, end the header in documents that put them above the table
     header = re.split(r'^\s*Note:', document.split('Modification Number')[0], flags=re.MULTILINE)[0]
     match = re.search(r'^Count(?:y|ies):.*?\n[ \t]*\n(.*)', header, re.MULTILINE | re.DOTALL)
-    if not match:
-        return []
+    blocks = re.split(r'\n[ \t]*\n', match[1]) if match else []
+    types = re.search(CONSTRUCTION_TYPES_LINE, header, re.MULTILINE)
+    run_on = types and re.match(r'\n([ \t]*\S.*?)(?:\n[ \t]*\n|$)', header[types.end():], re.DOTALL)
+    if run_on and not is_flat_layout(document):
+        text = ' '.join(run_on[1].split())
+        # 'Highway Construction (Applies only to ...)' is a limit; 'HEAVY CONSTRUCTION, Including ...' says what the
+        # type takes in, and a line starting in lower case is the rest of a type list the pattern didn't follow
+        wrapped = re.fullmatch(RUN_ON_TYPE + r' \((.*)\)', text, re.IGNORECASE)
+        text = wrapped[1] if wrapped else text
+        inclusion = re.match(RUN_ON_TYPE + r',? Includ', text, re.IGNORECASE)
+        # Some headers print the same line again below the county list
+        repeated = run_on_key(text) in (run_on_key(' '.join(block.split())) for block in blocks)
+        if not (inclusion or repeated or text[0].islower()):
+            blocks.insert(0, text)
     paragraphs = []
-    for block in re.split(r'\n[ \t]*\n', match[1]):
+    for block in blocks:
         lines = []
         for line in (line.strip() for line in block.splitlines()):
             if lines and line and (lines[-1].count('(') > lines[-1].count(')') or line[0].islower()):
