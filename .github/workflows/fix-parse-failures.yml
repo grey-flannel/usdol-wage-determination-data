@@ -166,21 +166,29 @@ jobs:
             Do this:
             1. Read the issue and the failing documents, and find why they fail.
             2. If the failure is a gap in the record model (usdol-wage-determination-model, which is not in this
-               repository) or an error in the source document itself, change no files. Report outcome
-               model-gap or source-error and explain what you found.
-            3. Otherwise fix tools/parse_document.py (or tools/build_records.py if the problem is there). For the
+               repository), change no files. Report outcome model-gap and explain what you found.
+            3. If the failure is a typo in a rate or fringe of the source document (a misplaced or doubled decimal
+               point, a letter for a digit, a missing percent sign), look in data/autofix/dataset/documents for
+               what was meant: the same rate identifier in other modifications of the decision or in other
+               decisions, or other blocks of the same craft and date at the same rate. When that evidence settles
+               the value, add an entry to SOURCE_CORRECTIONS in tools/parse_document.py (keyed by state, rate
+               identifier, column and the text as written), add a row to the Data Issues table in README.md
+               naming the documents and the evidence, and go on from step 5; quote the evidence in your summary.
+               When nothing in the data set backs a reading, or the source error is anything other than such a
+               typo, change no files and report outcome source-error.
+            4. Otherwise fix tools/parse_document.py (or tools/build_records.py if the problem is there). For the
                flat layout, fix the pattern rather than adding a per-decision exception. Legacy-layout quirks go
                in the special-case tables CLAUDE.md describes.
-            4. Add a test built from the real source text of a failing document, in the existing test files or a
+            5. Add a test built from the real source text of a failing document, in the existing test files or a
                new tests/test_*.py, with any excerpt under tests/scope/.
-            5. Keep `uv run pytest` and `uv run ruff check tools/ tests/` passing. A test in
+            6. Keep `uv run pytest` and `uv run ruff check tools/ tests/` passing. A test in
                tests/test_published_records.py failing means a published record changed: avoid that if you can,
                and explain it if you cannot.
-            6. Run `uv run tools/refresh.py data/autofix/dataset --offline-index data/autofix/dataset/index.json`
+            7. Run `uv run tools/refresh.py data/autofix/dataset --offline-index data/autofix/dataset/index.json`
                and read data/autofix/dataset/changes.json, which lists what your change moved against the
                baseline. Report the documents that now parse, the documents whose records changed, and any that
                newly fail.
-            7. Update README.md if the change alters documented parser behavior.
+            8. Update README.md if the change alters documented parser behavior.
 
             Rules: change only tools/parse_document.py, tools/build_records.py, files under tests/ (not
             tests/documents/, tests/test_published_records.py or any conftest.py), README.md and CLAUDE.md. Do not

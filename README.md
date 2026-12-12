@@ -203,8 +203,11 @@ and the issue is closed, when all of these hold:
 
 When the checks pass but one of the others doesn't, the workflow pushes a branch
 `autofix/issue-N-...` and opens a pull request that closes the issue when merged, and the
-issue stays open until then. When the agent reports a gap in the record model or an error in
-the source document, can't fix it, or the fix fails the checks, the workflow comments with
+issue stays open until then. A typo in a rate or fringe of the source document counts as
+fixable when other documents in the data set show what was meant: the agent adds the
+correction to `SOURCE_CORRECTIONS` with its row in the Data Issues table, and it lands like
+any other fix. When the agent reports a gap in the record model or a source error nothing
+backs a reading of, can't fix it, or the fix fails the checks, the workflow comments with
 what it found and labels the issue `needs-human`. Comments quote the agent's own report as
 unverified text.
 
