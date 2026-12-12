@@ -1048,9 +1048,10 @@ def get_county_areas(classification, counties, included):
         if detail and re.search(EXCLUSION + r'[\s:,;]*(?:THE\s+)?$', text[:start]):
             detail = None
         # A detail after the plural ends a list it covers whole: 'EL DORADO AND PLACER COUNTIES (LAKE TAHOE BASIN
-        # ONLY)'. It goes back to the list's items without one of their own, unless it names a county itself.
+        # ONLY)'. It goes back to the list's items without one of their own, unless it names a county other than as
+        # a landmark ('FROM THE N.E. CORNER OF COOS COUNTY').
         if (detail and re.match(r'\s+(?:COUNTIES|PARISHES)\s*\(', text[end:]) and
-                not find_county_mentions(text[span[0]:span[1]], counties)):
+                names_counties_only_as_landmarks(text[span[0]:span[1]], counties)):
             for i in range(len(found) - 1, -1, -1):
                 between = text[mentions[i][2]:mentions[i + 1][1]]
                 if not re.fullmatch(r'(?:\s*\([^()]*\))?' + COUNTY_LIST_SEPARATOR, between):
@@ -1080,6 +1081,23 @@ COUNTY_LIST_HEADING = r'(?<![A-Z])' + COUNTY_WORD + r'\s*(?:OF\s+|:\s*)$'
 # A list after one of these places something relative to the counties: 'THE CORNER OF HIGHLANDS COUNTY', 'NORTH TO
 # GENESEE COUNTY', 'TOWNSHIPS IN IOSCO COUNTY'
 PLACE_PREPOSITION = r'(?<![A-Z])(?:OF|TO|IN|FROM|NEAR|AT|WITH|WITHIN|BEYOND|ADJOINING|BETWEEN)\s*$'
+
+
+def names_counties_only_as_landmarks(detail, counties):
+    """Whether every county a detail names follows a preposition, directly or as a later item of a list after one:
+    'THE N.E. CORNER OF COOS COUNTY', 'A LINE DRAWN FROM NATCHITOCHES TO ANACOCO', 'THE WESTERNMOST BORDER BETWEEN
+    RAPIDES & EVANGELINE'. True for a detail naming no county."""
+    mentions = find_county_mentions(detail, counties)
+    for i, (_, start, _) in enumerate(mentions):
+        first = i
+        while first and re.fullmatch(r'(?:\s+' + COUNTY_WORD + r')?' + COUNTY_LIST_SEPARATOR,
+                                     detail[mentions[first - 1][2]:mentions[first][1]]):
+            first -= 1
+        if not re.search(PLACE_PREPOSITION, detail[:mentions[first][1]]):
+            return False
+    return True
+
+
 # A list of these is a list of places inside a county, even when it ends in 'COUNTIES', as in '(TOWNS OF ADDISON,
 # ... URBANA AND WAYNE COUNTIES)'
 PLACE_LIST_HEADING = r'(?<![A-Z])(?:TOWNS?|TOWNSHIPS?|TWPS?|BOROUGHS?|CIT(?:Y|IES)|VILLAGES?)(?![A-Z])'
@@ -2032,11 +2050,27 @@ LEGACY_PLACES_IN_COUNTY = (r"(?<![A-Z])((?:THE\s+)?(?:TOWNSHIPS?|TWPS?\.?|VILLAG
                            r"\s+OF\s[^;:()]+?)\s+IN\s+([A-Z.' ]+?)\s+COUNTY(?![A-Z])")
 
 
+# A county's part named after the county list, as Washington's '*PACIFIC' is: '*PORTION OF PACIFIC COUNTY SOUTH OF A
+# STRAIGHT LINE ...', up to the end or SAM.gov's run-on 'COUNTIES OR PARTS OF COUNTIES EAST OF THE 120TH MERIDIAN'
+LEGACY_COUNTY_PORTION = (r"(?<![A-Z])PORTIONS?\s+OF\s+([A-Z][A-Z.' ]*?)\s+COUNTY\s+(" + DIRECTION +
+                         r"\s+OF\s(?:(?!COUNTIES\s+OR\s+PARTS)(?:\([^()]*\)|[^;()]))*)")
+
+
 def add_legacy_place_areas(job_wage, text, counties):
-    """Give a county of the row that the text names only as the home of some places the places as its area."""
+    """Give a county of the row that the text names only as the home of some places the places as its area, and a
+    county whose part the text names on its own ('*PORTION OF PACIFIC COUNTY NORTH OF ...') that part."""
     if not job_wage.counties:
         return
     upper = text.upper()
+    portions = {}
+    for match in re.finditer(LEGACY_COUNTY_PORTION, upper):
+        named = [county for county, start, _ in find_county_mentions(match[1], counties) if start == 0]
+        if len(named) == 1:
+            part = collapse_whitespace(text[match.start(2):match.end(2)]).rstrip(' ,.')
+            portions.setdefault(named[0], []).append(part)
+    for county, parts in portions.items():
+        if len(parts) == 1 and county in job_wage.counties and not (job_wage.areas or {}).get(county):
+            job_wage.areas = {**(job_wage.areas or {}), county: parts[0]}
     mentions = find_county_mentions(upper, counties)
     for match in re.finditer(LEGACY_PLACES_IN_COUNTY, upper):
         named = [county for county, start, _ in mentions if start == match.start(2)]
@@ -2225,11 +2259,13 @@ def get_area_free_classifications(classification, counties):
     """A row's classification compared without its area, as get_unscoped_classification compares it, both cut at
     the area name ('SHEET METAL WORKER (AREA 1: Mechanical Contracts ...)' is 'SHEETMETALWORKER') and with the area
     name taken out ('LABORER (A-1) (GROUP 1)' is 'LABORERGROUP'), with plural words made singular, so 'Laborers:
-    (GROUP 1)' compares as 'LABORERGROUP' too."""
+    (GROUP 1)' compares as 'LABORERGROUP' too, and without a parenthesis that only excludes work, since 'SHEET METAL
+    WORKER (Excluding metal deck and siding)' is still the trade's general rate."""
     area = re.search(LEGACY_AREA_NAME, classification, re.IGNORECASE)
     cut = classification[:area.start()] if area else classification
     removed = re.sub(LEGACY_AREA_NAME, ' ', classification, flags=re.IGNORECASE)
     texts = [cut.upper(), removed.upper()]
+    texts += [re.sub(r'\(\s*' + EXCLUSION + r'[^()]*\)', ' ', text) for text in texts]
     texts += [re.sub(r'(?<=[A-Z])S(?![A-Z])', '', text) for text in texts]
     return {get_unscoped_classification(text, counties) for text in texts} - {''}
 

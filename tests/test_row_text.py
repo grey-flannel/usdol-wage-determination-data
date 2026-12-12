@@ -1128,6 +1128,16 @@ def test_detail_naming_only_construction_types_is_not_an_area():
     counties = ['Orange', 'Sullivan', 'Ulster']
     assert get_county_areas(text, counties, frozenset(counties)) is None
 
+def test_detail_after_a_plural_list_reaches_every_county_when_it_names_counties_only_as_landmarks():
+    # OR20260001.5 ELEC0932-004: the line runs between corners of Coos and Lincoln, which aren't list items there
+    line = 'AREA LYING WEST OF A LINE NORTH AND SOUTH FROM THE N.E. CORNER OF COOS COUNTY TO THE S.E. CORNER OF ' \
+           'LINCOLN COUNTY'
+    text = f'ELECTRICIAN (COOS, CURRY, LINCOLN, DOUGLAS AND LANE COUNTIES ({line}))'
+    counties = ['Coos', 'Curry', 'Douglas', 'Harney', 'Lane', 'Lincoln']
+    areas = get_county_areas(text, counties, frozenset(counties))
+    assert areas == dict.fromkeys(['Coos', 'Curry', 'Douglas', 'Lane', 'Lincoln'], line)
+
+
 def test_text_between_rate_and_fringe_is_a_note():
     # KY20260054.1 and MN20260047.2
     rows = parse_rows('KY', 'Boone', '''

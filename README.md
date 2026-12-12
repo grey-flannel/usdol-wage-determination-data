@@ -358,14 +358,17 @@ Four more scripts support bulk work and exploration:
     counties other blocks cover. `THE REMAINING COUNTIES ARE SPLIT BETWEEN AREA 1 AND AREA 2`
     heads the split counties' own definitions and makes no area the remaining counties. A
     block that prices one area (`"AREA 1" WAGE RATES ARE LISTED BELOW`,
-    with area 2 paid more) covers every county it names. Construction
+    with area 2 paid more) covers every county it names, and a county split between areas
+    gets its part in that area (`ELDORADO COUNTY: Area 1: North Central part`) as its
+    `location.area`. Construction
     types given county by county (`BROOME (Building, Heavy, and Highway) and CHENANGO
     (Heavy and Highway)`) are left to the header, whose `BUILDING CONSTRUCTION PROJECTS FOR
     BROOME COUNTY ONLY` takes building out of the other counties. Counties the paragraph
     places in another state (`Brooke and Hancock Counties in West Virginia` in an Ohio
     decision) are left out. A county named only as the home of some places (`the Townships
     of Warren & Mt. Pleasant and the Village of Dillonvale in JEFFERSON COUNTY`) gets those
-    places as its `location.area`. A list of counties stands even when the paragraph goes
+    places as its `location.area`, and a county whose part the paragraph names after the
+    list (`*PORTION OF PACIFIC COUNTY NORTH OF A STRAIGHT LINE ...`) gets that part. A list of counties stands even when the paragraph goes
     on to counties placed only by where they lie (`COUNTIES OR PARTS OF COUNTIES EAST OF
     THE 120TH MERIDIAN`). A row whose text and paragraph name only other counties of the
     state (`DAVIESS & MARTIN COUNTIES` in a decision for Crawford and Perry) is dropped, on
@@ -380,9 +383,6 @@ Four more scripts support bulk work and exploration:
     amount (which go to `notes`), pointers like `SEE AREA DESCRIPTIONS BELOW`, `STATEWIDE` and
     the survey revision notice are left out. Where the heading names part of a place and no
     kind of work, and the row covers one county, it is also that county's `location.area`.
-    In a block that prices one area (`""AREA 1"" WAGE RATES ARE LISTED BELOW`, with area 2
-    paid more), a county split between areas gets its part in that area (`ELDORADO COUNTY:
-    Area 1: North Central part`) as its area.
   - A fringe is a `+` list of amounts and percentages of the rate, in either order and
     with or without a dollar sign (`9.75+13.25%`, `21.25%+$8.50`, `.80+8 1/2%`). Amounts
     are added up, as are percentages. A weekly fringe (`838.45/WK`) goes to

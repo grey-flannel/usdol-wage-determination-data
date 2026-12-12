@@ -2039,3 +2039,85 @@ operation to which welding is incidental.
 ''', 'Heavy')
     assert [(row.job['classification'], row.wage['rate']) for row in rows] == [
         ('Air Tool Operator (WATER & SEWER LINES)', '7.50'), ('WELDER (WATER & SEWER LINES)', '9.85')]
+
+
+def test_county_portion_after_the_list_is_its_area():
+    # WA20260001.1: the asterisk on PACIFIC points to the line naming its part
+    rows = parse_rows('WA', 'Clark, Cowlitz, King and Pacific', '''
+* CARP0196-004 06/01/2025
+
+CLARK, COWLITZ, *PACIFIC, SKAMANIA, AND WAHKIAKUM COUNTIES
+*PORTION OF PACIFIC COUNTY SOUTH OF A STRAIGHT LINE MADE BY
+EXTENDING THE NORTH BOUNDARY LINE OF WAHKIAKUM COUNTY WEST TO
+WILLAPA BAY TO THE PACIFIC OCEAN, AND THENCE NORTH THROUGH THE
+NATURAL WATERWAY TO THE PACIFIC OCEAN (THIS INCLUDES THE ENTIRE
+PENINSULA WEST OF WILLAPA BAY)
+
+
+                                  Rates          Fringes
+
+Piledriver.......................$ 56.06            16.81
+----------------------------------------------------------------
+* CARP0196-006 06/01/2025
+
+CLALLAM, GRAYS HARBOR, ISLAND, JEFFERSON, KING, KITSAP, LEWIS,
+MASON, *PACIFIC, PIERCE, SAN JUAN, SKAGIT, SNOHOMISH, THURSTON
+AND WHATCOM COUNTIES
+* PORTION OF PACIFIC COUNTY NORTH OF A STRAIGHT LINE MADE BY
+EXTENDING THE NORTH BOUNDARY LINE OF WAHKIAKUM COUNTY WEST TO
+THE PACIFIC OCEAN COUNTIES OR PARTS OF COUNTIES EAST OF THE
+120TH MERIDIAN
+
+
+                                  Rates          Fringes
+
+Piledriver.......................$ 65.53            19.13
+----------------------------------------------------------------
+''')
+    south = ('SOUTH OF A STRAIGHT LINE MADE BY EXTENDING THE NORTH BOUNDARY LINE OF WAHKIAKUM COUNTY WEST TO WILLAPA '
+             'BAY TO THE PACIFIC OCEAN, AND THENCE NORTH THROUGH THE NATURAL WATERWAY TO THE PACIFIC OCEAN (THIS '
+             'INCLUDES THE ENTIRE PENINSULA WEST OF WILLAPA BAY)')
+    north = ('NORTH OF A STRAIGHT LINE MADE BY EXTENDING THE NORTH BOUNDARY LINE OF WAHKIAKUM COUNTY WEST TO THE '
+             'PACIFIC OCEAN')
+    assert [(sorted(row.counties), row.areas) for row in rows] == [
+        (['Clark', 'Cowlitz', 'Pacific'], {'Pacific': south}), (['King', 'Pacific'], {'Pacific': north})]
+
+
+def test_area_rows_skip_counties_a_block_excluding_some_work_covers():
+    # CA20260018.4: SHEE0104-005's general sheet metal rate, written with what it excludes, covers Merced and its
+    # neighbors, so SHEE0104-001's areas, which don't place them, don't spread to them
+    rows = parse_rows('CA', 'Alameda, Contra Costa, Mariposa, Merced, Monterey, San Benito, San Francisco, San Mateo, '
+                            'Santa Clara, Santa Cruz, Stanislaus and Tuolumne', '''
+* SHEE0104-001 07/01/2025
+
+AREA 1: ALAMEDA, CONTRA COSTA, SAN FRANCISCO, SAN MATEO, SANTA
+CLARA
+
+AREA 2: MONTEREY & SAN BENITO
+
+AREA 3: SANTA CRUZ
+
+
+                                  Rates          Fringes
+
+SHEET METAL WORKER  
+     AREA 1:
+      Mechanical Contracts 
+      under $200,000.............$ 55.92            45.29
+      All Other Work.............$ 64.06            46.83
+     AREA 2......................$ 64.23            39.65
+     AREA 3......................$ 55.16            34.18
+----------------------------------------------------------------
+ SHEE0104-005 07/01/2021
+
+MARIPOSA, MERCED, STANISLAUS AND TUOLUMNE COUNTIES:
+
+                                  Rates          Fringes
+
+SHEET METAL WORKER (Excluding   
+metal deck and siding)...........$ 41.28            45.41
+----------------------------------------------------------------
+''')
+    area_1 = ['Alameda', 'Contra Costa', 'San Francisco', 'San Mateo', 'Santa Clara']
+    assert [sorted(row.counties) for row in rows] == [
+        area_1, area_1, ['Monterey', 'San Benito'], ['Santa Cruz'], ['Mariposa', 'Merced', 'Stanislaus', 'Tuolumne']]
