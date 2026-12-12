@@ -1415,6 +1415,40 @@ IRONWORKER.......................$ 34.75            13.86
     assert sorted(rows[0].areas) == ['Lafourche', 'Livingston', 'St. James', 'Tangipahoa', 'Terrebonne', 'Washington']
 
 
+def test_observed_holidays_with_double_time_for_work_are_not_paid_holidays():
+    # KY20260064.0 ELEC0245-005, and NJ20260001.0's paid list with an observed day in it
+    rows = parse_rows('KY', 'Boone', '''
+ ELEC0245-005 08/28/2017
+
+                                  Rates          Fringes
+
+LINE CONSTRUCTION
+     Truck Driver................$ 16.93     25.2%+5.50+A
+
+  FOOTNOTE:  a. 6 Observed Holidays: New Year's Day; Memorial
+  Day; Independence Day; Labor Day; Thanksgiving Day; &
+  Christmas Day. Employees who work on a holiday shall be
+  paid at a rate of double their applicable classified
+  straight-time rates for the work performed on such holiday.
+----------------------------------------------------------------
+ ENGI0825-003 05/01/2025
+
+                                  Rates          Fringes
+
+POWER EQUIPMENT OPERATOR.........$ 56.59            37.50
+
+PAID HOLIDAYS: New Year's Day, Washington's Birthday Observed,
+Memorial Day, Independence Day, Labor Day, Presidential
+Election Day, Veteran's Day, Thanksgiving Day and Christmas Day
+----------------------------------------------------------------
+''')
+    assert rows[0].wage['fringe'].get('holidays') is None
+    assert '6 Observed Holidays' in rows[0].notes
+    assert rows[1].wage['fringe']['holidays'] == [
+        "New Year's Day", "Washington's Birthday", 'Memorial Day', 'Independence Day', 'Labor Day', 'Election Day',
+        'Veterans Day', 'Thanksgiving Day', 'Christmas Day']
+
+
 def test_block_for_counties_outside_the_decision_is_left_out():
     # IN20260011.0, for Crawford and Perry: the cement mason block was written for two other counties of the state
     rows = parse_rows('IN', 'Crawford and Perry', '''

@@ -367,7 +367,8 @@ HOLIDAY_PATTERNS = {
     'Thanksgiving Day': r'(?<!AFTER )(?<!BEFORE )THANKSGIVING',
     'Day After Thanksgiving': (r'(?:DAY|FRIDAY) AFTER THANKSGIVING|'
                                r'THANKSGIVING(?: DAY)?\s*(?:,|AND|&)\s*(?:THE )?FRIDAY AFTER'),
-    'Christmas Eve': r'(?<!BEFORE )CHRISTMAS EVE|DAY (?:BEFORE|PRIOR TO) CHRISTMAS(?! EVE)',
+    # 'THE LAST SCHEDULED WORKDAY PRIOR TO CHRISTMAS' falls earlier when December 24 is a weekend, so isn't matched
+    'Christmas Eve': r'(?<!BEFORE )CHRISTMAS EVE|(?<!WORK)(?<!WORKING )DAY (?:BEFORE|PRIOR TO) CHRISTMAS(?! EVE)',
     'Christmas Day': r'(?<!AFTER )(?<!BEFORE )(?<!PRIOR TO )CHRISTMAS(?! EVE)',
     'New Year\'s Eve': r'NEW YEAR\'?S\'? EVE',
     'Floating Holiday': r'FLOATING (?:HOLI)?DAY',
@@ -470,6 +471,15 @@ def get_lettered_holiday_lists(notes):
     return lists
 
 
+def says_observed_only(notes, match):
+    """Whether the heading of a holiday list says the days are observed but not that they are paid: '6 OBSERVED
+    HOLIDAYS:', 'THE FOLLOWING HOLIDAYS SHALL BE OBSERVED:'. An observed day may be unpaid when not worked."""
+    before = re.split(r'[.;]', notes[max(match.start() - 60, 0):match.start()])[-1]
+    first = re.search(ANY_HOLIDAY, notes[match.start():])
+    heading = before + notes[match.start():match.start() + (first.start() if first else 0)]
+    return bool(re.search(r'OBSERVED', heading)) and not re.search(r'(?<![A-Z])PAID(?![A-Z])', heading)
+
+
 def get_holidays(notes, letters=None):
     """Read the paid holidays named in a footnote, or None if it doesn't list any.
 
@@ -485,7 +495,7 @@ def get_holidays(notes, letters=None):
             holidays = set().union(*named)
             return [h for h in HOLIDAY_PATTERNS if h in holidays]
     match = re.search(HOLIDAYS_MARKER, notes)
-    if not match:
+    if not match or says_observed_only(notes, match):
         return None
     holidays = set()
     # The list may run over several lettered items; it ends at the first one that names no holiday

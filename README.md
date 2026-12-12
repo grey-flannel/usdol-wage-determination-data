@@ -408,7 +408,12 @@ Four more scripts support bulk work and exploration:
     PAID HOLIDAY; ELECTION DAY`). The list never overstates what is certainly paid: part
     days (`THE AFTERNOON OF THE DAY BEFORE CHRISTMAS`) and holidays offered as a choice
     (`VETERAN'S DAY (OR THE DAY AFTER THANKSGIVING ...)`) are left out, and where a
-    footnote gives two alternative lists only the holidays in both are kept. Premium
+    footnote gives two alternative lists only the holidays in both are kept. A list headed
+    as observed rather than paid (`6 Observed Holidays: ... Employees who work on a holiday
+    shall be paid at a rate of double ...`, `THE FOLLOWING HOLIDAYS SHALL BE OBSERVED:`)
+    gives no holidays, since an observed day may go unpaid when not worked, and `THE LAST
+    SCHEDULED WORKDAY PRIOR TO CHRISTMAS` isn't Christmas Eve when December 24 is a
+    weekend, so it isn't recorded. Premium
     schedules without a heading stay in the classification.
   - A footnote giving a 6%/8% vacation credit split at 5 years of service produces two
     records, as it does for the legacy elevator mechanics, labelled with the footnote's

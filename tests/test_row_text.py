@@ -546,7 +546,7 @@ THANKSGIVING AND CHRISTMAS DAY......................$ 31.64                  15.
                                                   'Thanksgiving Day', 'Day After Thanksgiving', 'Christmas Day']
 
 
-def test_holidays_shall_be_observed_heading():
+def test_holidays_listed_as_observed_are_not_paid_holidays():
     # IN20260002.3, with the county list shortened
     rows = parse_rows('IN', 'Boone, Hamilton and White', '''
  IRON0022-004 06/01/2025
@@ -561,9 +561,10 @@ MONDAY, UNLESS THE LEGAL OBSERVANCE OF THESE
 HOLIDAYS IS CHANGED BY LAW..........................$ 38.00                  26.39
 ----------------------------------------------------------------
 ''')
+    # An observed day may go unpaid when not worked, so the list stays in the notes only
     assert rows[0].job['classification'] == 'IRONWORKER (BOONE; HAMILTON; WHITE COUNTIES)'
-    assert rows[0].wage['fringe']['holidays'] == ["New Year's Day", 'Memorial Day', 'Independence Day', 'Labor Day',
-                                                  'Thanksgiving Day', 'Day After Thanksgiving', 'Christmas Day']
+    assert 'holidays' not in rows[0].wage['fringe']
+    assert rows[0].notes.startswith('THE FOLLOWING HOLIDAYS SHALL BE OBSERVED')
 
 
 def test_comma_possessive_holiday():
@@ -718,7 +719,9 @@ THE LAST WORKING DAY BEFORE CHRISTMAS, TO BE PAID
 AT THE RATE OF FOUR HOURS PAY.......................$ 38.95                  21.85
 ----------------------------------------------------------------
 ''')
-    assert [row.wage['fringe'].get('holidays') for row in rows] == [None, ['Christmas Eve'], None]
+    # The last scheduled workday before Christmas isn't December 24 when that is a weekend, so it isn't Christmas Eve
+    assert [row.wage['fringe'].get('holidays') for row in rows] == [None, None, None]
+    assert 'THE LAST SCHEDULED WORKDAY PRIOR TO CHRISTMAS' in rows[1].notes
 
 
 def test_four_hours_pay_before_a_holiday_is_not_a_holiday():
