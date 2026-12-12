@@ -71,17 +71,43 @@ The data set directory holds:
 - `records/<STATE>.jsonl.gz`: the records, one JSON object per line, each valid against the
   model, in decision and modification order. Unchanged data parsed by the same commit gives
   byte-identical files. Each record carries its document's `verification` level and its
-  `provenance`: the source document's SHA-256, its SAM.gov URL and the parser commit as
-  `parser_version`.
+  `provenance`: the source document's SHA-256, its SAM.gov URL, the lines of the document
+  it was read from as `source_lines` and the parser commit as `parser_version`.
+  `source_lines` is the first and last line, counted from 1, of the record's rate block:
+  from the identifier line (`ELEC0011-004 06/01/2025`) through the block's last line
+  before the dashed line under it, footnotes included. Records split from one row, like an
+  elevator mechanic's two vacation tiers, share its block. The welder record has the lines
+  of the `WELDERS - Receive rate prescribed for craft` note.
 - `records/<STATE>.parquet`: the same rows flattened into the model's `TUPLE_COLUMNS`, as
   `write-to-csv.py` writes them (dots become underscores), with dates, decimals, the
-  periodic fringe totals and the holiday list typed. `minimum_wages` is a JSON array.
+  periodic fringe totals, the holiday list and the two source line numbers typed.
+  `minimum_wages` is a JSON array.
 - `changes.json` and `changes.md`: what this run changed against the previous manifest:
   decisions added or gone from the index, modifications added or missing, documents whose
   records changed with the parser or model, documents whose `active` flag or end date
   changed, and documents that newly fail, parse, or are flagged or cleared.
 - `failures.json`: every document that fails or is flagged, with the error or flags and its
   source URL.
+
+To read the source text of a record, take the lines `source_lines` names from the document
+in `documents/`. Lines are counted in the text as Python's text mode reads the file, which is
+also the text `source_sha256` is the hash of; the `\r\n` that ends each document reads as
+one line break either way:
+
+```python
+import gzip
+import pathlib
+
+import orjson
+
+dataset = pathlib.Path('data/dataset')
+with gzip.open(dataset / 'records' / 'NM.jsonl.gz') as records_file:
+    record = orjson.loads(next(records_file))
+key = f"{record['decision_number']}.{record['modification_number']}"
+lines = (dataset / 'documents' / key[:2] / f'{key}.txt').read_text().split('\n')
+first, last = record['provenance']['source_lines']
+print('\n'.join(lines[first - 1:last]))
+```
 
 A parsed flat-layout document with no flags is `validated`; with any, it stays `parsed`, the
 model's lowest verification level. A legacy-layout document (published before 2026-05-18)

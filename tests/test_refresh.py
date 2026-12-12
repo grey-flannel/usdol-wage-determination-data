@@ -254,10 +254,56 @@ def test_records_carry_their_verification_and_provenance(tmp_path, fake):
     provenance = {'source_sha256': entry['source_sha256'],
                   'source_url': 'https://sam.gov/api/prod/wdol/v1/wd/NM20260044/1',
                   'parser_version': manifest['parser_commit']}
-    assert manifest['parser_commit'] and all(r['provenance'] == provenance for r in records)
+    assert manifest['parser_commit']
+    assert all({k: v for k, v in r['provenance'].items() if k != 'source_lines'} == provenance for r in records)
     # The records are written as the model writes them
     for record in records:
         assert orjson.loads(WageDetermination(**record).model_dump_json()) == record
+
+
+def get_source_text(document, record):
+    first, last = record['provenance']['source_lines']
+    return '\n'.join(document.split('\n')[first - 1:last])
+
+
+def test_records_carry_the_lines_of_their_rate_block(tmp_path, fake):
+    run(tmp_path, fake)
+    records = [r for r in read_records(tmp_path, 'NM') if r['modification_number'] == 1]
+    document = (tmp_path / 'documents' / 'NM' / 'NM20260044.1.txt').read_text()
+    lines = {}
+    for record in records:
+        lines.setdefault(record['provenance']['source_lines'][0], set()).add(record['job']['classification'])
+        text = get_source_text(document, record)
+        if record['rate_identifier']:
+            assert text.split('\n')[0].strip().startswith(record['rate_identifier'])
+            assert f"$ {record['wage']['rate']} " in text
+            # The block runs to the line before the dashed line under it
+            assert document.split('\n')[record['provenance']['source_lines'][1]].startswith('-' * 64)
+    # The two elevator records split from one row share its block, footnote and all
+    elevator = [r for r in records if r['rate_identifier'] == 'ELEV0131-002']
+    assert {tuple(r['provenance']['source_lines']) for r in elevator} == {(41, 50)}
+    assert get_source_text(document, elevator[0]).endswith('$ 53.35                  38.44')
+    welder = next(r for r in records if r['job']['classification'] == 'WELDER')
+    assert get_source_text(document, welder) == ('WELDERS - Receive rate prescribed for craft performing\n'
+                                                  'operation to which welding is incidental.')
+    survey = next(r for r in records if r['rate_identifier'] == 'SUNM2016-001')
+    assert survey['provenance']['source_lines'] == [85, 93]
+    assert len(lines[85]) == 7
+
+
+def test_legacy_records_carry_the_lines_of_their_rate_block():
+    _, records = parse_document_entry('TX20220249.1', TX_2022_MOD_1, False, None, None)
+    by_identifier = {}
+    for record in records:
+        by_identifier.setdefault(record['rate_identifier'], set()).add(tuple(record['provenance']['source_lines']))
+    assert by_identifier['ENGI0178-005'] == {(80, 91)}
+    assert by_identifier['PLUM0100-009'] == {(99, 106)}
+    # A survey block whose identifier is marked with an asterisk, up to its last row
+    assert by_identifier['SUTX2014-025'] == {(108, 183)}
+    assert by_identifier[''] == {(186, 187)}
+    tower_crane = next(r for r in records if r['rate_identifier'] == 'ENGI0178-005' and r['wage']['rate'] == '32.85')
+    assert get_source_text(TX_2022_MOD_1, tower_crane).split('\n')[5] == \
+        '     (1) Tower Crane.............$ 32.85            13.10'
 
 
 def test_the_records_hash_does_not_change_with_the_parser_version():

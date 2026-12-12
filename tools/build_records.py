@@ -29,6 +29,14 @@ def create_wage_determinations(decision_number, modification_number, active, doc
                                fallback_counties=None):
     """The document's records. fallback_counties stands in for the header's county list when it names none, as a
     legacy statewide decision's doesn't, written as a header writes it, with an asterisk on each independent city."""
+    return [wage_determination for wage_determination, _ in create_located_wage_determinations(
+        decision_number, modification_number, active, document, end_date, fallback_counties)]
+
+
+def create_located_wage_determinations(decision_number, modification_number, active, document, end_date=None,
+                                       fallback_counties=None):
+    """The document's records, as create_wage_determinations makes them, each paired with the first and last line of
+    the document it was read from, for its provenance."""
     state = decision_number[0:2]
     publication_date = get_publication_date(document)
     counties, independent_cities = get_header_counties(state, document)
@@ -80,7 +88,7 @@ def create_wage_determinations(decision_number, modification_number, active, doc
             wage_determination['minimum_wages'] = minimum_wages
         if job_wage.notes is not None:
             wage_determination['notes'] = job_wage.notes
-        wage_determinations.append(WageDetermination(**wage_determination))
+        wage_determinations.append((WageDetermination(**wage_determination), job_wage.source_lines))
     if not wage_determinations:
         raise ValueError('No wage determinations found')
     return wage_determinations

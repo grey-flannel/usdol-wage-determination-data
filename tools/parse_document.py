@@ -39,6 +39,8 @@ class JobWage:
     unplaced_counties: frozenset = frozenset()
     # Legacy: the block heading put after the classification (add_legacy_block_label), which the welder check leaves out
     block_label: str = ''
+    # The first and last line of the document, counted from 1, that the row was read from: its rate block
+    source_lines: tuple | None = None
 
 
 def collapse_whitespace(text):
@@ -359,8 +361,27 @@ def get_unlabeled_classification(job_wage):
     return job_wage.job['classification'].removesuffix(f' ({job_wage.block_label})' if job_wage.block_label else '')
 
 
+def get_line_number(document, position):
+    """The line, counted from 1, that a position in the document falls on."""
+    return document.count('\n', 0, position) + 1
+
+
+def set_source_lines(job_wages, first, last):
+    for job_wage in job_wages:
+        job_wage.source_lines = (first, last)
+
+
 def get_welder_job_wage(document):
-    return JobWage('', get_publication_date(document), {'classification': 'WELDER'}, None)
+    """The welder row, read from the note's paragraph. A few legacy documents print the note in their last rate block
+    as well as after it, so the last copy ahead of the notices is the one taken."""
+    note = 'WELDERS - Receive rate prescribed for craft'
+    notices = document.find('=' * 64)
+    start = document.rfind(note, 0, notices if notices >= 0 else len(document))
+    if start < 0:
+        start = document.index(note)
+    end = re.compile(r'\n[ \t]*(?:\n|-{10}|={10})|$').search(document, start).start()
+    return JobWage('', get_publication_date(document), {'classification': 'WELDER'}, None,
+                   source_lines=(get_line_number(document, start), get_line_number(document, end)))
 
 
 def num_rate_rows(document):
@@ -1448,13 +1469,19 @@ def get_flat_job_wages(state, document):
     num_rows = 0
     rate_identifier = None
     text_lines = []
-    for line in body.splitlines():
+    block = None  # (index of the block's first row, line of its identifier, line of its last rate)
+    line_number = 1
+    for line, raw_line in zip(body.splitlines(), body.splitlines(keepends=True), strict=True):
         identifier_match = FLAT_RATE_IDENTIFIER_LINE.match(line)
         rate_match = FLAT_RATE_LINE.match(line) or FLAT_RATE_ONLY_LINE.match(line)
+        if (identifier_match or line.startswith('-' * 20)) and block:
+            set_source_lines(job_wages[block[0]:], block[1], block[2])
+            block = None
         if identifier_match:
             rate_identifier = normalize_rate_identifier(identifier_match[1])
             survey_date = to_iso_date(identifier_match[2])
             text_lines = []
+            block = (len(job_wages), line_number, line_number)
         elif line.startswith('-' * 20):
             if text_lines:
                 raise ValueError(f'Text without a rate at the end of {rate_identifier}: {text_lines[0]}')
@@ -1472,10 +1499,14 @@ def get_flat_job_wages(state, document):
                                                     text, rate, fringe, fringe_note))
             num_rows += 1
             text_lines = []
+            block = (block[0], block[1], line_number)
         elif re.search(r'\.{3,}\s*\$', line):
             raise ValueError(f'Unrecognized rate: {line}')
         elif rate_identifier is not None and line.strip() and not re.fullmatch(r'\s*Rates\s+Fringes\s*', line):
             text_lines.append(line)
+        line_number += raw_line.count('\n')
+    if block:
+        set_source_lines(job_wages[block[0]:], block[1], block[2])
     if not num_rows:
         raise ValueError('No rates found')
     if not job_wages:
@@ -1493,13 +1524,23 @@ LEGACY_BLOCK_SEPARATOR = r'^[ \t]*-{64}[ \t]*$|={10}'
 
 
 def get_legacy_wage_groups(document):
-    document = document.split('================================================================')[0]
+    """Each rate block's text, with the first and last line of the document, counted from 1, it was read from: the
+    block's identifier line through its last line of text."""
+    body = document.split('================================================================')[0]
+    part_starts = [0] + [match.end() for match in re.finditer(LEGACY_BLOCK_SEPARATOR, body, flags=re.MULTILINE)]
+    part_ends = [match.start() for match in re.finditer(LEGACY_BLOCK_SEPARATOR, body, flags=re.MULTILINE)]
     groups = []
-    for part in re.split(LEGACY_BLOCK_SEPARATOR, document, flags=re.MULTILINE):
+    for part_start, part_end in zip(part_starts, part_ends + [len(body)], strict=True):
+        part = body[part_start:part_end]
         start = re.search(r'[A-Z]{4}[0-9]{4}-[0-9]{3}|[A-Z]{4}-[A-Z]{2}-[0-9]{4}', part)
         if start:
             group = re.sub(r'^[ \t]*-{10,}[ \t]*$', '', part[start.start():], flags=re.MULTILINE).strip()
-            groups.append(re.sub(r'\s*Rates\s*Fringes\s*', '\n\n', group))
+            # The block ends at its last line of text, other than the shorter lines of dashes the group leaves out
+            part_lines = part[start.start():].split('\n')
+            last_index = max(i for i, line in enumerate(part_lines)
+                             if line.strip() and not re.fullmatch(r'[ \t]*-{10,}[ \t]*', line))
+            first = get_line_number(body, part_start + start.start())
+            groups.append((re.sub(r'\s*Rates\s*Fringes\s*', '\n\n', group), (first, first + last_index)))
     return groups
 
 
@@ -2315,7 +2356,7 @@ def get_legacy_job_wages(state, document, counties=None):
     job_wages = []
     labels = []  # (rows, label) of each block with a label, applied once the rows' counties are final
     num_rows = 0
-    for wage_group in get_legacy_wage_groups(document):
+    for wage_group, source_lines in get_legacy_wage_groups(document):
         rate_identifier, survey_date, classification_groups = parse_legacy_wage_group(wage_group)
         vacation_footnote = has_vacation_footnote(wage_group)
         footnotes = get_legacy_footnotes(classification_groups)
@@ -2332,6 +2373,7 @@ def get_legacy_job_wages(state, document, counties=None):
             num_rows += process_legacy_classification_lines(state, rate_identifier, survey_date,
                                                             classification_group.splitlines(), vacation_footnote,
                                                             footnotes, job_wages, scope, block_lettered)
+        set_source_lines(job_wages[block_start:], *source_lines)
         if label:
             labels.append((job_wages[block_start:], label))
         block_notes = get_legacy_block_notes(classification_groups)

@@ -23,9 +23,9 @@ import orjson
 import pyarrow
 import pyarrow.parquet
 
-from usdol_wage_determination_model import TUPLE_COLUMNS, WageDetermination
+from usdol_wage_determination_model import TUPLE_COLUMNS, Provenance, WageDetermination
 
-from build_records import create_wage_determinations, serialize_wage_determinations
+from build_records import create_located_wage_determinations, serialize_wage_determinations
 from dataset import check_document, compare_manifests, describe_changes, document_key, get_end_dates
 from dataset import split_document_key
 from parse_document import CORRECTION_NOTE_PATTERN, get_counties, get_publication_date, is_flat_layout
@@ -245,9 +245,9 @@ def parse_document_entry(key, text, active, end_date, index_entry, fallback_coun
     except (TypeError, ValueError):
         entry['publication_date'] = None
     try:
-        records = serialize_wage_determinations(
-            create_wage_determinations(decision_number, modification_number, active, text, end_date,
-                                       fallback_counties))
+        wage_determinations, source_lines = zip(*create_located_wage_determinations(
+            decision_number, modification_number, active, text, end_date, fallback_counties), strict=True)
+        records = serialize_wage_determinations(wage_determinations)
     except Exception as error:  # noqa: BLE001 - any parse error is an outcome to record, not a crash
         entry.update(outcome='failed', error={'type': type(error).__name__, 'message': str(error)[:1000]},
                      record_count=0, records_sha256=None, flags=[], layout=None, verification=None, corrections=[])
@@ -257,13 +257,26 @@ def parse_document_entry(key, text, active, end_date, index_entry, fallback_coun
     verification = 'parsed' if flags else 'validated' if layout == 'flat' else LEGACY_VERIFICATION
     entry.update(outcome='parsed', error=None, record_count=len(records), records_sha256=hash_records(records),
                  flags=flags, layout=layout, verification=verification, corrections=get_corrections(records))
-    provenance = {'source_sha256': entry['source_sha256'],
+    provenances = {lines: get_provenance(entry['source_sha256'], decision_number, modification_number, lines,
+                                         parser_version) for lines in set(source_lines)}
+    WageDetermination(**records[0], verification=verification, provenance=provenances[source_lines[0]])
+    for provenance in provenances.values():
+        Provenance(**provenance)  # Each record's differs from the first's only in its lines
+    return entry, [{**record, 'verification': verification, 'provenance': provenances[lines]}
+                   for record, lines in zip(records, source_lines, strict=True)]
+
+
+def get_provenance(source_sha256, decision_number, modification_number, source_lines, parser_version):
+    """A record's provenance, in the model's field order: its document, the lines of it the record was read from
+    (its rate block) and the parser's commit."""
+    provenance = {'source_sha256': source_sha256,
                   'source_url': DOCUMENT_URL.format(decision_number=decision_number,
                                                     modification_number=modification_number)}
+    if source_lines:
+        provenance['source_lines'] = list(source_lines)
     if parser_version:
         provenance['parser_version'] = parser_version
-    WageDetermination(**records[0], verification=verification, provenance=provenance)  # The same on every record
-    return entry, [{**record, 'verification': verification, 'provenance': provenance} for record in records]
+    return provenance
 
 
 def get_fallback_counties(dataset_path, key, text, documents, decision_entry):
