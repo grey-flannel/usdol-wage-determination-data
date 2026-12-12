@@ -235,6 +235,16 @@ def test_block_without_counties_beside_blocks_of_the_same_job_is_the_remainder()
     assert unscoped.counties == set(get_counties('IN', read('IN20260004.3'))) - named
 
 
+def test_places_a_county_includes_are_its_area_when_another_block_excludes_them():
+    # PAIN0057-022 '... WARREN (INCLUDING COLUMBUS AND FREEHOLD TWPS) COUNTIES' beside PAIN0057-027 'WARREN, (EXCLUDING
+    # COLUMBUS AND FREEHOLD TWPS)'
+    for job_wage in rows('PA20260002.5', 'PAINTER'):
+        expected = 'COLUMBUS AND FREEHOLD TWPS'
+        if job_wage.rate_identifier == 'PAIN0057-027':
+            expected = 'EXCLUDING ' + expected
+        assert job_wage.areas == {'Warren': expected}
+
+
 def test_saint_counties_in_every_spelling():
     # '... ST.FRANCOIS, STE. GENEVIEVE, ST. LOUIS ...' and '... POLK, ST.CLAIR, SALINE ...'
     assert {'St Francois', 'Ste Genevieve', 'St Louis'} <= row('MO20260001.5', 'PLUMBERS AND PIPEFITTERS').counties

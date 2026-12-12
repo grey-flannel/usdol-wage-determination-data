@@ -43,6 +43,8 @@ class JobWage:
     source_lines: tuple | None = None
     # Legacy: the block's paragraph over its rates, which the flat layout folds into the classification
     block_header: str = ''
+    # Places a detail after a county says the row includes there, by county (get_county_inclusions)
+    inclusions: dict | None = None
 
 
 def collapse_whitespace(text):
@@ -1130,6 +1132,45 @@ PLACE_WORD = (r'(?<![A-Z])(?:TOWNS?|TOWNSHIPS?|TWPS?|CIT(?:Y|IES)|VILLAGES?|BORO
               r'INSIDE|OUTSIDE|AREAS?|PROPERT(?:Y|IES)|SITES?|PLANTS?|FACILIT(?:Y|IES)|BASES?|RESERVATIONS?)(?![A-Z])')
 
 
+INCLUDED_PLACES = r'INCLUD(?:ING|ES?)\s+(.*?)[\s.,;:]*'
+
+
+def get_county_inclusions(text, counties, included):
+    """The places a detail after a county of the row says it takes in, as written: 'WARREN (Including Columbus and
+    Freehold twps)' gives Warren 'Columbus and Freehold twps'. Such a detail limits nothing by itself (NOT_AN_AREA);
+    set_included_areas makes it the county's area when another block takes the places out of the county."""
+    included = set(counties) if included is None else included
+    inclusions = {}
+    for county, _, end in find_county_mentions(text.upper(), counties):
+        span = get_detail_span(text.upper(), end, counties)
+        if county not in included or not span or text[span[1] - 1] != ')':
+            continue
+        inside = text[span[0]:span[1] - 1]
+        places = re.fullmatch(INCLUDED_PLACES, collapse_whitespace(inside[inside.index('(') + 1:]), re.IGNORECASE)
+        if places:
+            inclusions[county] = places[1]
+    return inclusions or None
+
+
+def set_included_areas(job_wages):
+    """Give a county the places a row's detail says it includes as its area when a block of the same craft names the
+    county excluding those same places: PA20260002's PAIN0057-022 'WARREN (Including Columbus and Freehold twps)'
+    beside PAIN0057-027's 'WARREN, (Excluding Columbus and Freehold twps)' covers only those townships of Warren. An
+    inclusion with no such exclusion says what the county takes in and limits nothing."""
+    def key(text):
+        return re.sub(r'[^A-Z]', '', text.upper())
+
+    for job_wage in job_wages:
+        for county, places in (job_wage.inclusions or {}).items():
+            if (job_wage.areas or {}).get(county):
+                continue
+            if any(other.rate_identifier != job_wage.rate_identifier and
+                   other.rate_identifier[:4] == job_wage.rate_identifier[:4] and
+                   (excluded := re.match(EXCLUSION + r'\W*(.*)', ((other.areas or {}).get(county) or '').upper())) and
+                   key(excluded[1]) == key(places) for other in job_wages):
+                job_wage.areas = {**(job_wage.areas or {}), county: places}
+
+
 def is_work_description(detail):
     detail = detail.upper()
     return bool(re.search(WORK_WORD, detail)) and not re.search(PLACE_WORD, detail)
@@ -1562,7 +1603,8 @@ def get_flat_row_job_wages(state, counties, construction_types, rate_identifier,
         return []
     job_wage = JobWage(rate_identifier, survey_date, {'classification': classification}, wage, notes, row_counties,
                        get_construction_type_scope(classification, construction_types), remaining_counties,
-                       get_county_areas(classification, counties, row_counties))
+                       get_county_areas(classification, counties, row_counties),
+                       inclusions=get_county_inclusions(classification, counties, row_counties))
     if has_vacation_footnote(text):
         return split_vacation_credit(state, job_wage, text)
     return [job_wage]
@@ -2352,6 +2394,7 @@ def set_legacy_scope(job_wage, row_text, scope):
         narrow_legacy_scope(job_wage, row_text, header, counties, own_counties, own_remaining)
     set_legacy_area_scope(job_wage, row_text, scope)
     add_legacy_place_areas(job_wage, text, counties)
+    job_wage.inclusions = get_county_inclusions(text, counties, job_wage.counties)
     # Construction types given county by county are left to the header lines that exclude them
     if not names_construction_types_by_county(text.upper(), counties):
         job_wage.construction_types = get_construction_type_scope(text, scope.construction_types)
@@ -2621,6 +2664,7 @@ def get_job_wages(state, document, counties=None):
     else:
         job_wages = get_legacy_job_wages(state, document, counties)
     apply_job_limited_counties(job_wages)
+    set_included_areas(job_wages)
     if welders_present(document) and not any(get_unlabeled_classification(w).upper() == 'WELDER' for w in job_wages):
         job_wages.append(get_welder_job_wage(document))
     return job_wages

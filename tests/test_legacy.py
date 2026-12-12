@@ -1074,6 +1074,43 @@ BRICKLAYER
         ['Clay', 'Daviess', 'Greene', 'Sullivan', 'Vigo'], ['Greene', 'Sullivan'], ['Clay', 'Daviess', 'Vigo']]
 
 
+PAINTERS_OF_WARREN = '''
+ PAIN0057-022 05/01/2024
+
+                                  Rates          Fringes
+
+Painters: (ERIE, McKEAN, AND   
+WARREN (Including Columbus   
+and Freehold twps) COUNTIES)  
+     Brush and Roller............$ 26.37            24.89
+----------------------------------------------------------------
+ PAIN0057-027 06/01/2023
+
+CAMERON, CRAWFORD, POTTER, WARREN, (Excluding Columbus and
+Freehold twps)
+
+
+                                  Rates          Fringes
+
+PAINTER  
+     Brush and Roller............$ 30.56            23.72
+----------------------------------------------------------------
+'''
+
+
+def test_places_a_county_includes_are_its_area_when_another_block_excludes_them():
+    # PA20260002.3, with fewer counties and rows
+    rows = parse_rows('PA', 'Cameron, Crawford, Erie, McKean, Potter and Warren', PAINTERS_OF_WARREN)
+    assert [row.areas for row in rows] == [
+        {'Warren': 'Columbus and Freehold twps'}, {'Warren': 'Excluding Columbus and Freehold twps'}]
+
+
+def test_places_a_county_includes_limit_nothing_alone():
+    # The same block without the one that excludes the places
+    rows = parse_rows('PA', 'Erie, McKean and Warren', PAINTERS_OF_WARREN.split(' PAIN0057-027')[0])
+    assert [row.areas for row in rows] == [None]
+
+
 def test_area_rows_take_their_area_definition():
     # CA20260018.3, with one county the block doesn't name
     rows = parse_rows('CA', 'Alameda, Contra Costa, Fresno, Monterey, San Benito, San Francisco, San Mateo, Santa '

@@ -589,7 +589,10 @@ Four more scripts support bulk work and exploration:
   (`LAPORTE COUNTY, EASTERN PORTION OF PORTER COUNTY` is a list). A county named twice
   with different details, or once with and once without, gets no area, and nor does a
   detail cut off at the end of the row, `(CITY AND COUNTY)`, `(ENTIRETY)`, one that says
-  what the county includes, one that only
+  what the county includes (unless a block of the same craft names the county excluding
+  the same places: `WARREN (Including Columbus and Freehold twps)` beside `WARREN,
+  (Excluding Columbus and Freehold twps)` gives the first block's Warren rows the area
+  `Columbus and Freehold twps`), one that only
   names construction types (`BROOME COUNTY (BUILDING, HEAVY, AND HIGHWAY)`) and one after a
   county the row excludes (`EXCLUDES: ALLEGAN COUNTY (TOWNSHIPS OF ...)`).
   A detail the source never closes ends at a semicolon followed by another of the
