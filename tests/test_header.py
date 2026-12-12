@@ -111,6 +111,46 @@ Modification Number     Publication Date
 ''') == 'Navajo Indian Reservation Only'
 
 
+def test_dredging_is_a_limit_only_where_the_construction_types_dont_make_it_part_of_heavy():
+    # HI20260001.0, whose paragraph only names the construction types, and SC20260004.0, a dredging decision
+    assert restrictions('''"General Decision Number: HI20260001 01/02/2026
+
+Superseded General Decision Number: HI20250001
+
+State: Hawaii
+
+Construction Types: Building, Heavy (Heavy and Dredging),
+Highway and Residential
+
+
+Counties: Hawaii Statewide.
+
+BUILDING CONSTRUCTION PROJECTS; RESIDENTIAL CONSTRUCTION
+PROJECTS (consisting of single family homes and apartments up
+to and  including 4 stories); HEAVY AND HIGHWAY CONSTRUCTION
+PROJECTS AND DREDGING
+
+
+Modification Number     Publication Date
+''') is None
+    assert restrictions('''"General Decision Number: SC20260004 01/02/2026
+
+Superseded General Decision Number: SC20250004
+
+State: South Carolina
+
+Construction Type: Heavy Dredging
+DREDGING
+
+Counties: South Carolina Statewide.
+STATEWIDE
+
+DREDGING
+
+Modification Number     Publication Date
+''') == 'DREDGING'
+
+
 def test_legacy_paragraph_with_a_limit_is_kept_whole():
     # AZ20260005.0, where the limit and the residential definition share a paragraph
     assert restrictions('''"General Decision Number: AZ20260005 01/02/2026

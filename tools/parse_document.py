@@ -249,6 +249,11 @@ def get_restrictions(document, counties):
     the independent city of Alexandria*', and the names of the state and the header's counties."""
     state = re.search(r'^State: (.+?)\s*$', document, re.MULTILINE)
     names = [re.escape(name) for name in [*counties, *([state[1]] if state else [])]]
+    # Dredging is part of heavy construction where the header's list says so ('Heavy (Heavy and Dredging)');
+    # elsewhere, as 'Construction Type: Heavy Dredging' over 'DREDGING PROJECTS', it limits the decision
+    types = re.search(r'^Construction Types?:(.*?)\n[ \t]*\n', document, re.MULTILINE | re.DOTALL)
+    if types and re.search(r'HEAVY\s+AND\s+DREDGING', types[1], re.IGNORECASE):
+        names.append(r'\bdredg\w*')
     restrictions = []
     for paragraph in read_header_notes(document):
         for pattern in (*HEADER_EXCLUSION_PATTERNS, *HEADER_BOILERPLATE):

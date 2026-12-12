@@ -504,7 +504,9 @@ Four more scripts support bulk work and exploration:
   paragraphs joined by a semicolon and a space. Lines that only name construction types or give their
   standard definitions, notes like the independent city key, additions like `including
   the independent city of Alexandria*`, and the exclusions already applied as scope are
-  left out. Older documents' header ends at their first `Note:`.
+  left out. Dredging counts as a construction type name where the header lists it as part
+  of heavy (`Heavy (Heavy and Dredging)`); in a `Heavy Dredging` decision `DREDGING` is
+  kept. Older documents' header ends at their first `Note:`.
 - The Executive Order minimum wages a document's notice states (`Executive Order 13658
   ... at least $13.65 per hour ... from May 11, 2026, through December 31, 2026`, and the
   boxed tables of 2022 to 2025) go on every record of the document as `minimum_wages`,
