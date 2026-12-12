@@ -9,6 +9,9 @@ package. A daily job publishes every modification of every active decision as a 
 release (see Refresh Pipeline), and a hand-checked set of decisions is kept in the
 repository as a regression baseline.
 
+To use the published data, see the [data dictionary](docs/data-dictionary.md), which
+describes the release files and every record field and column.
+
 ## Prerequisites
 
 - [uv](https://docs.astral.sh/uv/) - package management and script execution

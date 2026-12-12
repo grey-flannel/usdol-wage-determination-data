@@ -1,0 +1,336 @@
+# Data Dictionary
+
+This repository publishes USDOL Davis-Bacon prevailing wage determinations, parsed from
+the documents on [SAM.gov](https://sam.gov), as GitHub releases tagged `data-YYYY-MM-DD`
+(`data-YYYY-MM-DD-2` and so on for a second release on the same day). A release is made
+on each day the data changes. Each one is a complete data set, so you only need the
+latest. Releases follow the record model of
+[usdol-wage-determination-model](https://github.com/grey-flannel/usdol-wage-determination-model),
+and `manifest.json` names the model version in use.
+
+The parser reads fixed-width text, so every record is a reading of a document and not the
+document itself. The `source_lines` of each record point back to the text it was read from
+(see Provenance), and `verification` says how far to trust it.
+
+## Release files
+
+| File | Format | Contents |
+| --- | --- | --- |
+| `records/<STATE>.parquet`, one per state | Parquet, zstd compressed | One row per record, flattened into typed columns (see Columns). |
+| `records/<STATE>.jsonl.gz`, one per state | Gzipped JSON Lines | The same records as nested JSON objects, one per line. |
+| `manifest.json` | JSON | The state of every decision and document: outcome, hashes, flags, record counts. |
+| `index.json` | JSON | The list of active decisions as the SAM.gov search API last returned it. |
+| `changes.json` | JSON | What this release changed against the previous one, as lists of keys. |
+| `changes.md` | Markdown | The same changes as readable text. It is also the release notes. |
+| `failures.json` | JSON | Documents that failed to parse or were flagged by a check. |
+| `documents.tar.gz` | Gzipped tar | The source text of every modification, under `documents/<STATE>/`. |
+
+In the release the files under `records/` appear as plain assets, for example
+`NM.parquet`. The state in a file name is the prefix of the decision numbers it holds,
+which is SAM.gov's code: `CM` holds the Northern Mariana Islands, whose records have
+`location.state` `MP`. A state with no records has no files. Download one state with the
+GitHub CLI:
+
+```bash
+gh release download data-2026-12-12 --repo grey-flannel/usdol-wage-determination-data --pattern 'NM.*'
+```
+
+The Parquet and JSON Lines files hold the same records in the same order, sorted by
+decision number and modification number. The Parquet file is easier for analysis. The JSON
+Lines file keeps the nested shape and is the form checked against the model.
+
+`manifest.json` has top-level keys `generated`, `model_version`, `parser_commit`,
+`decisions` and `documents`:
+
+- `decisions`, keyed by decision number such as `NM20260001`: `active`, and the latest
+  `revision_number` (modification number) held. A decision still in the index also has
+  `modified_date`, `construction_types` and `counties` as the index gave them.
+- `documents`, keyed by `<decision>.<modification>` such as `NM20260001.1`: `outcome`
+  (`parsed`, `failed` or `missing`), `decision_number`, `modification_number` and `state`.
+  A `missing` document has nothing else, because SAM.gov did not have it. A `failed` one
+  has `error`. A parsed one has `source_sha256`, `publication_date`, `active`, `end_date`,
+  `layout` (`flat` or `legacy`, see Verification), `verification`, `flags`,
+  `record_count`, `records_sha256` and `corrections`.
+- `records_sha256` hashes a document's records without their `verification` and
+  `provenance`, so it changes only when what the parser read from the document changes.
+
+`failures.json` lists each document that failed (`outcome` `failed`, with `error`) or was
+flagged (`outcome` `flagged`, with `flags`), with its SAM.gov URL and path under
+`documents/`. A failed document has no records, so its decision is missing or out of date
+in the record files until it is fixed. A flagged document does have records, with
+`verification` `parsed`.
+
+The checks that raise flags are `index-counties`, `index-construction-types`,
+`classification-rate-text`, `classification-length`, `county-without-records`,
+`construction-type-without-records` and `county-fips`. The README's Refresh Pipeline
+section describes each.
+
+## Records
+
+A record is one modification of one decision, for one construction type, one county and
+one job row, with that row's wage. A document with 3 construction types, 20 counties and
+50 job rows therefore gives up to 3,000 records, fewer where a row's own text limits it to
+some counties or construction types. Decimals are strings in JSON, dates are ISO 8601
+strings, and a field with no value is left out of the JSON. In Parquet the same field is
+a null.
+
+To get from a record to its place in SAM.gov:
+
+- A decision is identified by `decision_number`, such as `NM20260001`: two letters for the
+  state, the year and a four-digit sequence.
+- A modification is `modification_number`, 0 for the original and counting up.
+- A document is one modification, keyed `<decision_number>.<modification_number>`. Its
+  text is `documents/<STATE>/<key>.txt` in `documents.tar.gz`, and `provenance.source_url`
+  is its address in the SAM.gov API.
+
+Every modification of every decision in the active index is published, not only the
+latest, so one job in one county appears once for each modification that carries it.
+To see only the wages now in force, keep `active` records.
+
+### Active and effective dates
+
+- `active` is true only for the latest modification of a decision that is still in the
+  SAM.gov index. Every earlier modification is false, and so is every modification of a
+  decision that has left the index.
+- `publication_date` is the date the modification was published.
+- `effective.start_date` is the publication date.
+- `effective.end_date` is the publication date of the next modification held. It is
+  inclusive, so on that day both modifications cover the date. For the latest modification
+  of a decision that has left the index, it is the publication date of modification 0 of
+  next year's decision when that is held. When no later document is held it is
+  `9999-12-31`, meaning open-ended. This includes every active record.
+- `survey_date` is not a date of this document. It is the effective date of the underlying
+  rate: a collective bargaining agreement's date or a wage survey's completion date.
+
+### Verification and provenance
+
+`verification` is `validated` for a document in SAM.gov's flat layout (published from
+2026-05-18 on) that passed every structural check, and `parsed` for any document a check
+flagged and for every legacy-layout document. `parsed` is the model's lowest level and
+`validated` the next. Legacy documents stay `parsed` until the misreads that audits against their sources
+turned up are fixed and rechecked. The model also defines
+`sample_audited` and `hand_checked`, which no record in these releases carries. A
+`parsed` record is published all the same, so filter on `verification` if you need only the
+checked ones.
+
+`provenance` says where a record came from:
+
+- `source_sha256`: SHA-256 of the document text, as the repository holds it.
+- `source_url`: the SAM.gov API address of the document.
+- `source_lines`: the first and last line of the record's rate block in the document,
+  counted from 1, from the rate identifier line through the block's last line, footnotes
+  included.
+- `parser_version`: the commit of this repository's parser that produced the record.
+
+The README's Refresh Pipeline section has a short script that prints a record's lines
+from `documents/`.
+
+### Counties and areas
+
+`location.county` is the county name as the document gives it, or the equivalent:
+parish, borough, census area or independent city. `location.county_fips` is the five-digit
+Census code, from the 2020 national county file. It is empty for a name that maps to no
+single code, such as Alaska's `Skagway-Yakutat-Angoon` (since split) and a few Virginia
+and Montana names, and the document is flagged `county-fips`. Do not join on the FIPS
+code alone without keeping the rows that lack it.
+
+`location.area` is the part of the county the rate is limited to, in the document's
+words, such as `City of Hartford` or `Extreme Southwest corner`. When it is empty, the
+rate covers the county, though the classification text may still name smaller places.
+`location.zone` (a center coordinate and a radius band) is in the model and its columns
+exist, but the parser does not set it, so these columns are empty. The same goes for
+`job.subclassification`, since the parser keeps a subclassification in the classification text.
+
+### Rates, fringes and holidays
+
+`wage.rate` is the base rate and `wage.unit` says per what, `hour` unless the document
+says its rates are per day. `wage.fringe.fixed` is dollars per hour. `wage.fringe.percentage`
+is a fraction of the base rate, so 0.0925 means 9.25%. Where a fringe lists several
+amounts, they are added, so the figures are totals and not itemized.
+
+`wage.fringe.periodic` holds amounts paid per day, week or month instead of per hour, in
+source order. The Parquet file sums them by period into three columns. The parser takes
+such an amount only where a footnote states it flatly, with no condition, so amounts
+that apply to some work or some days stay in `notes`.
+
+`wage.fringe.holidays` lists the holidays certainly paid in full, by the names in the
+model. The parser leaves out part days, holidays offered as a choice, lists headed as
+observed rather than paid, holidays marked unpaid, and the last workday before Christmas.
+An empty value therefore means no holiday was recorded, and does not mean none is paid.
+Read `notes` for the document's own wording. The model holds a set, so two personal days
+are the single holiday `Personal Day`, with the count in `notes`.
+
+A record with no `wage` is the welder row built from the note `WELDERS - Receive rate
+prescribed for craft`: the document gives no rate for it. It has an empty
+`rate_identifier`. Every record without a `wage` in the current data set is a welder.
+
+### Notes and restrictions
+
+`notes` is text from the document that the structured fields do not hold: footnotes,
+premiums for some kinds of work, area and group definitions, alternatives and conditions.
+It is folded into every row of its rate block, so many records share the same text. A
+condition a record depends on, such as a pay premium or a holiday choice, can be only in
+`notes`. For a record with a source-typo correction, `notes` ends with a sentence
+beginning `Corrected source typo:` (see Source corrections).
+
+`restrictions` is a limit the document's header puts on the whole decision, as written,
+such as `Navajo Indian Reservation Only`. It is the same for every record of a document.
+
+`minimum_wages` is the minimum wage the document's notice states under an Executive
+Order, with the order, rate and dates, on every record of the document. It is a list of
+`order`, `rate` and `effective` (`start_date`, `end_date`). It is empty for documents
+with no notice, as in the territories. The published rate is kept as listed even when it
+is lower than the wage.
+
+### Identifier
+
+`id`, the model's stable record identifier, is empty on every record for now, because its
+scheme is not decided. Use `decision_number`, `modification_number`, the location, the
+`rate_identifier` and the job to identify a record.
+
+## Columns
+
+The Parquet file has one column per row of this table. The Parquet name is the JSON path
+with dots replaced by underscores, for example `location.county_fips` is
+`location_county_fips`. In JSON, `wage.fringe.periodic` is a list and the three
+`periodic.<period>` columns exist only in Parquet. `provenance.source_lines` is a pair in
+JSON and the two `first` and `last` columns in Parquet.
+
+| JSON path | Parquet type | Meaning | When empty |
+| --- | --- | --- | --- |
+| `id` | string | Stable record identifier. | Always, for now. |
+| `decision_number` | string | State code, year and sequence, `^[A-Z]{2}[0-9]{8}$`. | Never. |
+| `modification_number` | int32 | 0 for the original, then counting up. | Never. |
+| `publication_date` | date32 | Date the modification was published. | Never. |
+| `effective.start_date` | date32 | First date the modification is in effect. | Never. |
+| `effective.end_date` | date32 | Last date in effect, `9999-12-31` if open-ended. | Never. |
+| `active` | bool | Latest modification of a decision still in the index. | Never. |
+| `restrictions` | string | Limit on the whole decision, as written. | The header states none. |
+| `construction_type` | string | `building`, `highway`, `heavy` or `residential`. | Never. |
+| `location.state` | string | USPS state, DC or territory code. | Never. |
+| `location.county` | string | County or equivalent, as the document names it. | Never. |
+| `location.county_fips` | string | Five-digit county FIPS code. | The name maps to no single code. |
+| `location.area` | string | Part of the county the rate is limited to. | The rate covers the county. |
+| `location.zone.center.latitude` | float64 | Zone center latitude. | Always, for now. |
+| `location.zone.center.longitude` | float64 | Zone center longitude. | Always, for now. |
+| `location.zone.radius_min` | float64 | Inner radius of the zone band, miles. | Always, for now. |
+| `location.zone.radius_max` | float64 | Outer radius of the zone band, miles. | Always, for now. |
+| `rate_identifier` | string | The document's source of the rate, such as `LABO0324-012` (union), `SUCA2025-100` (survey), `SANV2025-001` (state-adopted) or `UAVG-NY-0001` (union average), with hyphens restored. | The source gives none (the welder row), when it is an empty string. |
+| `survey_date` | date32 | Effective date of the underlying rate. | Never. |
+| `job.classification` | string | Job classification, with the scope text the document folds into it. | Never. |
+| `job.subclassification` | string | Subclassification. | Always, for now. |
+| `wage.currency` | string | Currency code, `USD`. | No `wage`. |
+| `wage.unit` | string | `hour` or `day`. In JSON it is left out when `hour`. | No `wage`. |
+| `wage.rate` | decimal(6,3) | Base rate per unit. | No `wage`. |
+| `wage.fringe.fixed` | decimal(7,4) | Fringe in dollars per hour. | No fixed amount, or no `wage`. |
+| `wage.fringe.percentage` | decimal(5,4) | Fringe as a fraction of the base rate. | No percentage, or no `wage`. |
+| `wage.fringe.periodic.day` | decimal(12,4) | Fringe paid per day, summed. Parquet only. | No such amount. |
+| `wage.fringe.periodic.week` | decimal(12,4) | Fringe paid per week, summed. Parquet only. | No such amount. |
+| `wage.fringe.periodic.month` | decimal(12,4) | Fringe paid per month, summed. Parquet only. | No such amount. |
+| `wage.fringe.holidays` | list of string | Holidays certainly paid in full, in calendar order. | None recorded. |
+| `minimum_wages` | string (JSON array) | Executive Order minimum wages the document states. A list of objects in JSON. | The document has no notice. |
+| `notes` | string | Document text the other fields do not hold. | The row has no such text. |
+| `verification` | string | `parsed` or `validated`. | Never in a release. |
+| `provenance.source_sha256` | string | SHA-256 of the source text. | Never in a release. |
+| `provenance.source_url` | string | SAM.gov API address of the document. | Never in a release. |
+| `provenance.source_lines.first` | int32 | First line of the rate block. | Never in a release. |
+| `provenance.source_lines.last` | int32 | Last line of the rate block. | Never in a release. |
+| `provenance.parser_version` | string | Parser commit. | Never in a release. |
+
+`wage.fringe.holidays` names are `New Year's Day`, `Martin Luther King Jr. Day`,
+`Inauguration Day`, `Lincoln's Birthday`, `Washington's Birthday`, `Good Friday`,
+`Patriots' Day`, `Memorial Day`, `Juneteenth National Independence Day`,
+`Independence Day`, `Victory Day`, `Labor Day`, `Columbus Day`, `Election Day`,
+`Veterans Day`, `Thanksgiving Day`, `Day After Thanksgiving`, `Christmas Eve`,
+`Christmas Day`, `New Year's Eve`, `Floating Holiday`, `Personal Day` and `Employee's
+Birthday`.
+
+`schema/wage-determination.json` in this repository is the JSON Schema of one record.
+`write-to-csv.py` writes the same columns as CSV, with empty strings for missing values
+and every value as text.
+
+## Following changes between releases
+
+Each release's `changes.json` compares its manifest with the previous release's. `changed`
+is true in every published release. `generated` is the run time, and `fetch_errors` lists
+documents SAM.gov could not be asked for in that run. The other keys are lists of
+decision numbers or document keys:
+
+| Key | Meaning |
+| --- | --- |
+| `decisions_added` | Decisions new to the data set. |
+| `decisions_deactivated` | Decisions that left the active index. |
+| `modifications_added` | Modifications new to the data set. |
+| `modifications_missing` | Modifications SAM.gov does not have. |
+| `records_changed` | Documents whose records changed because the parser or model did. |
+| `records_superseded` | Documents whose records changed with their `active` flag or end date, which happens when a newer modification arrives. |
+| `newly_failed` | Documents that newly fail to parse. |
+| `newly_parsed` | Documents that parse and did not before. |
+| `newly_flagged` | Documents that a check newly flags. |
+| `newly_validated` | Documents no longer flagged. |
+
+`changes.md` is the same information with a heading per non-empty key. It lists at most
+200 keys per heading and points to `changes.json` for the rest. Every run reparses every
+document, so a parser improvement appears as `records_changed` across many documents
+with no new data from SAM.gov. To see what a document's records are now, find its key
+in these lists and read the file for its state. To compare in detail, compare
+`records_sha256` for the same key in two releases' manifests.
+
+## Source corrections
+
+A few rates and fringes are mistyped in the source documents, such as `1148` for 11.48 or
+`30..93` for 30.93. The parser corrects them from a table (`SOURCE_CORRECTIONS` in
+`tools/parse_document.py`). Each corrected record's `notes` ends with a sentence like
+
+```text
+Corrected source typo: fringe written '1148' read as '11.48'.
+```
+
+and each document's manifest entry lists its corrections under `corrections`. To find
+the corrected records, search `notes` for `Corrected source typo`. The Data Issues table
+in the [README](../README.md#data-issues) gives each correction's documents and the
+evidence for it, or says it is unconfirmed.
+
+## Loading the data
+
+With pandas, which reads Parquet through pyarrow:
+
+```python
+import gzip
+import json
+
+import pandas as pd
+
+df = pd.read_parquet('NM.parquet')
+current = df[df.active & df.job_classification.str.contains('PLUMBER', case=False)]
+print(current[['location_county', 'construction_type', 'wage_rate', 'wage_fringe_fixed']].head())
+
+with gzip.open('NM.jsonl.gz', 'rt') as records_file:
+    records = [json.loads(line) for line in records_file]
+print(records[0]['location'], records[0]['wage']['rate'])
+```
+
+Parquet dates arrive as Python `date` objects, since `9999-12-31` is beyond pandas'
+timestamp range. Money columns are decimals, and JSON money is a string, so convert
+before doing arithmetic.
+
+With DuckDB, over every state at once, which prices an hourly rate plus fringe for the
+current plumber rows:
+
+```python
+import duckdb
+
+print(duckdb.sql("""
+    select location_state, location_county, construction_type, wage_rate,
+           wage_rate + coalesce(wage_fringe_fixed, 0) + coalesce(wage_fringe_percentage, 0) * wage_rate as hourly_total
+    from 'records/*.parquet'
+    where active and wage_unit = 'hour' and job_classification ilike 'plumber%'
+    order by hourly_total desc
+    limit 5
+"""))
+
+print(duckdb.sql("select count(*) from read_json('records/NM.jsonl.gz')"))
+```
+
+The total counts only the hourly fringe. It leaves out periodic amounts and anything in
+`notes`.
