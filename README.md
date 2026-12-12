@@ -446,9 +446,10 @@ Four more scripts support bulk work and exploration:
     crane groups and area descriptions) stays in it.
   - A paragraph over the rates that states an amount or a percentage (`""AREA 2"" RECEIVES
     AN ADDITIONAL $2.00 PER HOUR ABOVE AREA 1 RATES`, `THE RATE FOR EACH GROUP SHALL BE 90%
-    OF THE BASE RATE`), and a footnote printed on the lines right after the last rate with
-    no blank line between (`a. Employees will be paid $.50 per hour more while working in
-    tunnels`), go in every row's `notes` too. Both are conditional, so nothing is read
+    OF THE BASE RATE`), and a footnote or the group definitions printed on the lines right
+    after the last rate with no blank line between (`a. Employees will be paid $.50 per hour
+    more while working in tunnels`, `LABORERS CLASSIFICATIONS: GROUP 1: Brakeman, ...`), go in
+    every row's `notes` too. Both are conditional, so nothing is read
     from them.
   - The footnotes in the published decisions (elevator vacation splits and holidays,
     zone pay, Virginia and Missouri holidays) are hard-coded by state in

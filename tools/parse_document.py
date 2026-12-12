@@ -1888,12 +1888,16 @@ def get_legacy_footnotes(classification_groups):
 LEGACY_FOOTNOTE_START = r'\s*(?:[A-Za-z][.)]\s|FOOTE? ?NOTES?(?![A-Z])|(?:PAID\s+)?HOLIDAYS?(?![A-Z]))'
 
 
+# The heading of a block's group definitions: 'LABORERS  CLASSIFICATIONS:'
+LEGACY_DEFINITIONS_START = r'\s*(?:[A-Z]+\s+)*CLASSIFICATIONS?\s*:'
+
+
 def get_legacy_block_notes(classification_groups):
     """Text of a rate block that changes pay on some condition but that the rows' notes don't otherwise get: a
     paragraph over the rates stating an amount or a percentage ('AREA 2 RECEIVES AN ADDITIONAL $2.00 PER HOUR ABOVE
-    AREA 1 RATES', 'THE RATE FOR EACH GROUP SHALL BE 90% OF THE BASE RATE'), and a footnote printed on the lines
-    right after the last rate, with no blank line between. Being conditional, it goes in the notes and is not read
-    for pay."""
+    AREA 1 RATES', 'THE RATE FOR EACH GROUP SHALL BE 90% OF THE BASE RATE'), and a footnote or the group
+    definitions ('LABORERS CLASSIFICATIONS: GROUP 1: Carloaders, ...') printed on the lines right after the last rate,
+    with no blank line between. Being conditional, it goes in the notes and is not read for pay."""
     first_rate = next((i for i, group in enumerate(classification_groups) if '.$ ' in group), None)
     if first_rate is None:
         return None
@@ -1901,7 +1905,7 @@ def get_legacy_block_notes(classification_groups):
     lines = [group for group in classification_groups if '.$ ' in group][-1].splitlines()
     last_rate = max(i for i, line in enumerate(lines) if '.$ ' in line)
     start = next((i for i in range(last_rate + 1, len(lines))
-                  if re.match(LEGACY_FOOTNOTE_START, lines[i], re.IGNORECASE)), None)
+                  if re.match(LEGACY_FOOTNOTE_START + '|' + LEGACY_DEFINITIONS_START, lines[i], re.IGNORECASE)), None)
     if start is not None:
         notes.append('\n'.join(lines[start:]))
     return collapse_whitespace(' '.join(notes)) or None

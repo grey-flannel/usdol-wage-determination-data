@@ -1729,6 +1729,40 @@ Tile finisher:
     assert [row.job['classification'] for row in rows] == ['Tile finisher', 'Tile setter']
 
 
+def test_group_definitions_right_after_the_last_rate_are_notes():
+    # DC20260001.1: the definitions follow the last rate with no blank line between
+    rows = parse_rows('DC', 'District of Columbia', '''
+ LABO0011-005 06/01/2025
+
+                                  Rates          Fringes
+
+Laborers: (TUNNEL, RAISE &   
+SHAFT (FREE AIR)  
+FOR HEAVY AND SEWER & WATER   
+LINES CONSTRUCTION)  
+     GROUP 1.....................$ 34.41             8.70
+     GROUP 2.....................$ 35.48             8.70
+     GROUP 3.....................$ 38.17             8.70
+     GROUP 4.....................$ 39.29             8.70
+  LABORERS CLASSIFICATIONS:
+  GROUP 1: Brakeman, Bull Gang, Dumper, Trackmen, Concrete Man.
+  GROUP 2: Chuck Tender, Powdermen in Prime House, Form Setters 
+  and Movers, Nippers, Cableman, Houseman, Groutman, Bell or 
+  Signalman, Top or Bottom Vibrator Operator.
+  GROUP 3: Miners, Re-Bar Underground, Concrete or Gunnite 
+  Nozzlemen, Powdermen, Timbermen and Re-Timbermen, Wood Steel 
+  Including Liner plate or Other Support, Material Motorman, 
+  Caulkers, Diamond Drill Operators, Riggers, Cement Finishers-
+  Underground, Welders and Burners, Shield Driver, Air Trac 
+  Operator, Shotcrete Nozzlemen and Potman.
+  GROUP 4: Mucking Machine Operator (Air).
+----------------------------------------------------------------
+''', 'Heavy')
+    assert len(rows) == 4
+    assert all(row.notes.startswith('LABORERS CLASSIFICATIONS: GROUP 1: Brakeman, Bull Gang') for row in rows)
+    assert all(row.notes.endswith('GROUP 4: Mucking Machine Operator (Air).') for row in rows)
+
+
 def test_block_for_counties_outside_the_decision_is_left_out():
     # IN20260011.0, for Crawford and Perry: the cement mason block was written for two other counties of the state
     rows = parse_rows('IN', 'Crawford and Perry', '''
