@@ -1,0 +1,8 @@
+# actionlint 1.7.12 predates two things fix-parse-failures.yml uses, both of which GitHub accepts: the concurrency
+# section's queue key, and claude-code-action's workload identity federation inputs. Drop an entry once actionlint
+# knows about it.
+paths:
+  .github/workflows/fix-parse-failures.yml:
+    ignore:
+      - 'unexpected key "queue" for "concurrency" section'
+      - 'input "anthropic_[a-z_]+" is not defined in action "anthropics/claude-code-action@v1"'

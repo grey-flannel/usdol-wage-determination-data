@@ -16,3 +16,12 @@ jobs:
       - run: uv sync --locked
       - run: uv run ruff check tools/ tests/
       - run: uv run pytest
+
+  lint-workflows:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # The image carries shellcheck, which checks the run scripts
+      - run: docker run --rm -v "$PWD:/repo" --workdir /repo rhysd/actionlint:1.7.12 -color

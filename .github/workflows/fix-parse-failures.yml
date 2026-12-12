@@ -251,8 +251,8 @@ jobs:
         run: |
           cp tools/autofix.py "$RUNNER_TEMP/autofix.py"
           uv run pytest --collect-only -q -p no:cacheprovider > "$RUNNER_TEMP/base-collect.txt"
-          newest=$(ls wage-determinations | sort -V | tail -1)
-          find "wage-determinations/$newest" -name '*.json' | wc -l > "$RUNNER_TEMP/golden-count.txt"
+          newest=$(printf '%s\n' wage-determinations/*/ | sort -V | tail -1)
+          find "$newest" -name '*.json' | wc -l > "$RUNNER_TEMP/golden-count.txt"
           tools/restore-dataset.bash "$DATASET"
           uv run tools/refresh.py "$DATASET" --offline-index "$DATASET/index.json" > /dev/null
 
