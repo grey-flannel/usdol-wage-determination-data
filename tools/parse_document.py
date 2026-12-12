@@ -1302,6 +1302,7 @@ VACATION_SUFFIXES = {
     'CO': (' (Under 5 years)', ' (Over 5 years)'),
     'MO': (' (6 months to 5 years)', ' (5 years or more)'),
     'NH': (' (6 months to 5 years)', ' (5 years or more)'),
+    'NJ': (' (6 months to 5 years)', ' (5 years or more)'),
     'NM': (' (Less than 5 years)', ' (More than 5 years)'),
     'OH': (' (Less than 5 years)', ' (More than 5 years)'),
     'PA': (' (6 months to 5 years)', ' (5 years or more)'),
@@ -1793,7 +1794,9 @@ def apply_legacy_special_cases(state, job_wage, vacation_footnote, footnotes=Non
     for zone, zone_note in LEGACY_ZONE_NOTES.get((state, job_wage.rate_identifier), {}).items():
         if zone in job_wage.job['classification']:
             job_wage.job['classification'] = job_wage.job['classification'].replace(zone, zone_note)
-    if classification.startswith('ELEVATOR MECHANIC'):
+    # Some documents write the classification in mixed case ('Elevator mechanic'). The holiday tables below are
+    # readings of particular upper-case rows, and a mixed-case row of the same craft keeps its own footnote's reading.
+    if classification.upper().startswith('ELEVATOR MECHANIC'):
         if vacation_footnote or state in LEGACY_VACATION_STATES_WITHOUT_FOOTNOTE:
             # The footnote comes from the national elevator constructors agreement, so its holidays don't vary
             job_wage.wage['fringe']['holidays'] = ELEVATOR_HOLIDAYS

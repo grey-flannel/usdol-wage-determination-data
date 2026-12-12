@@ -449,7 +449,9 @@ Four more scripts support bulk work and exploration:
     `parse_document.py`. Those rows keep that reading of the holidays and vacation split,
     and carry the footnote text in `notes` like any other row. The Virginia and Missouri
     holidays apply only to a block with a holiday footnote, since survey blocks for the
-    same crafts have none.
+    same crafts have none. The elevator split applies to the classification in any case
+    (`Elevator mechanic`); the holiday tables only to the upper-case rows they were checked
+    against, so a mixed-case row (`Truck drivers`) keeps the reading of its own footnote.
 - Flat layout, from the 2026-05-18 modifications on: everything about a rate is folded
   into the classification text ahead of it, in upper case. The parser takes it apart:
   - Footnote text moves to the record's `notes`, from the first footnote, holiday,

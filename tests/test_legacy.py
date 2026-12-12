@@ -605,6 +605,33 @@ FOOTNOTES:
     assert all(row.notes.startswith('FOOTNOTES: a) Employer contributes 8%') for row in rows)
 
 
+def test_elevator_split_for_a_mixed_case_classification():
+    # NJ20260027.1 writes the classification in mixed case
+    rows = parse_rows('NJ', 'Burlington', '''
+ ELEV0005-004 01/01/2025
+
+                                  Rates          Fringes
+
+  Elevator mechanic..............$ 71.85       38.435+a+b
+
+  A.  PAID VACATION: Employer contributes 8% of basic hourly
+  rate for 5 years or more of service or 6% for 6 months to 5
+  years of service.
+
+  B. Eight Paid Holidays (provided employee has worked 5
+  consecutive days before and the working day after the
+  holiday):  New Years's Day; Memorial Day; Independence Day;
+  Labor Day; Veteran's Day; Thanksgiving Day and the Friday
+  after Thanksgiving Day, and Christmas Day.
+
+----------------------------------------------------------------
+''')
+    assert [row.job['classification'] for row in rows] == ['Elevator mechanic (6 months to 5 years)',
+                                                           'Elevator mechanic (5 years or more)']
+    assert [row.wage['fringe']['percentage'] for row in rows] == ['0.06', '0.08']
+    assert all(len(row.wage['fringe']['holidays']) == 8 for row in rows)
+
+
 def test_holiday_table_needs_a_holiday_footnote():
     # VA20260002.0: the VA plumber holidays come from union blocks' footnotes, and this survey block has none
     rows = parse_rows('VA', 'Alleghany', '''
