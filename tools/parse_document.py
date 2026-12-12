@@ -1520,12 +1520,14 @@ def is_balanced(text):
 
 
 def get_legacy_job(classification, subclassification=''):
+    # Group numbers ('(1) Tower Crane', '( 7) Marin, Napa, ...') stay, as the flat layout keeps them
     classification = re.sub(r'\s+', ' ', classification).strip()
-    classification = re.sub(r'\(\d+\)', '', classification)
+    classification = re.sub(r'\(\s*(\d+)\s*\)', r'(\1)', classification)
     classification = re.sub(r'\.*$', '', classification)
     subclassification = re.sub(r'\s+', ' ', subclassification).strip()
-    subclassification = re.sub(r'\(\d+\)', '', subclassification)
-    subclassification = re.sub(r'\.*$', '', subclassification)
+    subclassification = re.sub(r'\(\s*(\d+)\s*\)', r'(\1)', subclassification)
+    # A colon ending a heading or row inside the parentheses says nothing: 'GROUP 1:....$ 52.75'
+    subclassification = re.sub(r'[\s.:]*$', '', subclassification)
     # The subclassification keeps its own parentheses ('Forklift (20 ft. and over)'), apart from a pair around all of
     # it, since it goes in parentheses itself
     wrapped = re.fullmatch(r'\((.*)\)', subclassification)

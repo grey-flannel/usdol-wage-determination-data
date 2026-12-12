@@ -2291,3 +2291,30 @@ BASEPOINTS:  CENTRALIA, OLYMPIA, TACOMA
     assert [(row.job['classification'], row.counties, row.areas) for row in rows] == [
         ('POWER EQUIPMENT OPERATOR (GROUP 1A) (Zone 1 (0-25 radius miles))', {'Pierce'}, None),
         ('POWER EQUIPMENT OPERATOR (GROUP 4) (Zone 1 (0-25 radius miles))', {'Pierce'}, None)]
+
+
+def test_group_numbers_stay_and_trailing_colons_go():
+    # UT20260011.0 and NV20260001.0, whose flat successors keep the numbers
+    rows = parse_rows('UT', 'Summit', '''
+ LABO0295-015 07/01/2014
+
+                                  Rates          Fringes
+
+LABORER  
+     (1)Flagger..................$ 20.59             8.65
+     (3)Mason Tender 
+     (Cement/Concrete), Hand 
+     Held Saw, Jackhammer, 
+     Power Saw...................$ 20.85             8.65
+----------------------------------------------------------------
+ PAIN0159-001 10/01/2025
+
+                                  Rates          Fringes
+
+PAINTER  
+     GROUP 1:....................$ 52.75            28.70
+----------------------------------------------------------------
+''')
+    assert [row.job['classification'] for row in rows] == [
+        'LABORER ((1)Flagger)', 'LABORER ((3)Mason Tender (Cement/Concrete), Hand Held Saw, Jackhammer, Power Saw)',
+        'PAINTER (GROUP 1)']

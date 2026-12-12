@@ -110,7 +110,7 @@
       "rate_identifier": "ENGI0178-005",
       "survey_date": "2020-06-01",
       "job": {
-        "classification": "POWER EQUIPMENT OPERATOR (Tower Crane)"
+        "classification": "POWER EQUIPMENT OPERATOR ((1) Tower Crane)"
       },
       "wage": {
         "currency": "USD",
@@ -156,7 +156,7 @@
       "rate_identifier": "ENGI0178-005",
       "survey_date": "2020-06-01",
       "job": {
-        "classification": "POWER EQUIPMENT OPERATOR (Cranes with Pile Driving or Caisson Attachment and Hydraulic Crane 60 tons and above)"
+        "classification": "POWER EQUIPMENT OPERATOR ((2) Cranes with Pile Driving or Caisson Attachment and Hydraulic Crane 60 tons and above)"
       },
       "wage": {
         "currency": "USD",
@@ -202,7 +202,7 @@
       "rate_identifier": "ENGI0178-005",
       "survey_date": "2020-06-01",
       "job": {
-        "classification": "POWER EQUIPMENT OPERATOR (Hydraulic cranes 59 Tons and under)"
+        "classification": "POWER EQUIPMENT OPERATOR ((3) Hydraulic cranes 59 Tons and under)"
       },
       "wage": {
         "currency": "USD",

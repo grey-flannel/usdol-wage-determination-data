@@ -389,7 +389,9 @@ Four more scripts support bulk work and exploration:
     the survey revision notice are left out. Where the heading names part of a place and no
     kind of work, and the row covers one county, it is also that county's `location.area`; a
     pay zone measured in miles (`Zone 1 (0-25 radius miles)`) isn't part of a county and
-    stays in the classification only.
+    stays in the classification only. Group numbers in a classification (`(1) Tower Crane`)
+    are kept, as the flat layout keeps them, and a colon ending an indented row (`GROUP 1:`)
+    is dropped.
   - A fringe is a `+` list of amounts and percentages of the rate, in either order and
     with or without a dollar sign (`9.75+13.25%`, `21.25%+$8.50`, `.80+8 1/2%`). Amounts
     are added up, as are percentages. A weekly fringe (`838.45/WK`) goes to
