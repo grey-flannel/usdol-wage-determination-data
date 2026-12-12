@@ -12258,44 +12258,6 @@
         "county": "Schoharie",
         "county_fips": "36095"
       },
-      "rate_identifier": "ROOF0241-001",
-      "survey_date": "2025-07-01",
-      "job": {
-        "classification": "ROOFER"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "38.05",
-        "fringe": {
-          "fixed": "24.27"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ]
-    },
-    {
-      "decision_number": "NY20260002",
-      "modification_number": 2,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-12-03"
-      },
-      "active": false,
-      "construction_type": "building",
-      "location": {
-        "state": "NY",
-        "county": "Schoharie",
-        "county_fips": "36095"
-      },
       "rate_identifier": "SFNY0669-001",
       "survey_date": "2026-01-01",
       "job": {
@@ -43368,44 +43330,6 @@
         "county": "Schoharie",
         "county_fips": "36095"
       },
-      "rate_identifier": "ROOF0241-001",
-      "survey_date": "2025-07-01",
-      "job": {
-        "classification": "ROOFER"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "38.05",
-        "fringe": {
-          "fixed": "24.27"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ]
-    },
-    {
-      "decision_number": "NY20260002",
-      "modification_number": 2,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-12-03"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "NY",
-        "county": "Schoharie",
-        "county_fips": "36095"
-      },
       "rate_identifier": "SFNY0669-001",
       "survey_date": "2026-01-01",
       "job": {
@@ -75073,44 +74997,6 @@
         "rate": "30.50",
         "fringe": {
           "fixed": "19.84"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ]
-    },
-    {
-      "decision_number": "NY20260002",
-      "modification_number": 2,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-12-03"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "NY",
-        "county": "Schoharie",
-        "county_fips": "36095"
-      },
-      "rate_identifier": "ROOF0241-001",
-      "survey_date": "2025-07-01",
-      "job": {
-        "classification": "ROOFER"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "38.05",
-        "fringe": {
-          "fixed": "24.27"
         }
       },
       "minimum_wages": [

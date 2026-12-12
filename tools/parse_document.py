@@ -41,6 +41,8 @@ class JobWage:
     block_label: str = ''
     # The first and last line of the document, counted from 1, that the row was read from: its rate block
     source_lines: tuple | None = None
+    # Legacy: the block's paragraph over its rates, which the flat layout folds into the classification
+    block_header: str = ''
 
 
 def collapse_whitespace(text):
@@ -1266,9 +1268,8 @@ def get_construction_type_scope(classification, construction_types):
     return frozenset(scope) if scope else None
 
 
-def get_unscoped_classification(classification, counties):
-    """The classification up to where its county scope starts, in letters only, to compare rows by: 'FORMWORKER'
-    for both 'FORM WORKER (WASHITA COUNTY)' and 'FORM WORKER (REMAINING COUNTIES)'."""
+def get_unscoped_text(classification, counties):
+    """The classification up to where its county scope starts, in capitals."""
     text = classification.upper()
     positions = [start for _, start, _ in find_county_mentions(text, counties)]
     remaining = re.search(REMAINING_COUNTIES, text)
@@ -1277,9 +1278,47 @@ def get_unscoped_classification(classification, counties):
     unscoped = re.sub(r'[\s(,:;-]+$', '', text[:min(positions)]) if positions else text
     # Rows of one classification for different zones, 'LABORER (DISTRIBUTION WORK) (Zone 1)', 'ZONES 1, 2, & 3 (ZONE 1
     # THE COUNTIES OF' and '... ZONE 5 - REMAINING COUNTIES', are the same classification
-    unscoped = re.sub(r'[\s(,:;-]*(?<![A-Z])(?:ZONE|AREA)S?\s+["\']?[A-Z0-9]{1,3}(?![A-Z0-9]).*$', '', unscoped)
+    return re.sub(r'[\s(,:;-]*(?<![A-Z])(?:ZONE|AREA)S?\s+["\']?[A-Z0-9]{1,3}(?![A-Z0-9]).*$', '', unscoped)
+
+
+def get_unscoped_classification(classification, counties):
+    """The classification up to where its county scope starts, in letters only, to compare rows by: 'FORMWORKER'
+    for both 'FORM WORKER (WASHITA COUNTY)' and 'FORM WORKER (REMAINING COUNTIES)'."""
     # Spacing and punctuation vary between rows of one classification: 'EXCAVATOR (OVER1/2 CU. YD.)'
-    return re.sub(r'[^A-Z]', '', unscoped)
+    return re.sub(r'[^A-Z]', '', get_unscoped_text(classification, counties))
+
+
+# A row's own group number, which its block's footnotes may define: 'Laborers: (Group 1)', 'GROUP 1 - Common or ...'
+GROUP_NUMBER = r'(?<![A-Z])GROUP\s*([0-9]+|[A-Z])(?![A-Z0-9])'
+
+
+def get_group_definition(classification, notes):
+    """The jobs the block's footnotes put in the group a row names, in letters only, or ''."""
+    group = re.search(GROUP_NUMBER, classification.upper())
+    if not group or not notes:
+        return ''
+    next_group = r'(?=(?<![A-Z])GROUP\s*[0-9A-Z]{1,2}\s*[:.-]|$)'
+    definition = re.search(r'(?<![A-Z])GROUP\s*' + group[1] + r'\s*[:.-]\s*(.*?)' + next_group, notes.upper())
+    return re.sub(r'[^A-Z]', '', definition[1]) if definition else ''
+
+
+def get_block_classifications(job_wage, counties):
+    """A row's classification compared across rate blocks, as get_unscoped_classification compares it, and also with
+    its words made singular and a word said twice running said once, since union blocks of one job word it as
+    'ROOFER' or as 'Roofers:' over 'Roofer'. The suffix of a vacation credit split ('(More than 5 years)') doesn't
+    count, since a row with counties carries it after them. A row naming a group its block's footnotes define
+    ('Laborers: (Group 1)' over 'Group 1: Adzeman, Wrecking Laborer') is compared with the group's jobs as well, since
+    blocks of one craft number different jobs alike."""
+    classification = job_wage.job['classification']
+    suffixes = {*VACATION_SUFFIXES.values(), DEFAULT_VACATION_SUFFIXES,
+                tuple(suffix for _, suffix in VACATION_LOW_WORDINGS + VACATION_HIGH_WORDINGS)}
+    for suffix in itertools.chain.from_iterable(suffixes):
+        classification = classification.removesuffix(suffix)
+    words = [re.sub(r'(?<=[A-Z]{2})S$', '', word)
+             for word in re.findall(r'[A-Z]+', get_unscoped_text(classification, counties))]
+    singular = ''.join(word for i, word in enumerate(words) if not i or word != words[i - 1])
+    group = get_group_definition(classification, job_wage.notes)
+    return {key + group for key in (get_unscoped_classification(classification, counties), singular) if key}
 
 
 def get_partial_counties(areas):
@@ -1312,6 +1351,47 @@ def resolve_remaining_counties(job_wages, counties):
         scope = set(job_wage.counties if job_wage.counties is not None else counties)
         if named and named != scope and scope - named:
             job_wage.counties = frozenset(scope - named)
+
+
+def covers_construction_types(row, other):
+    """Whether a row covers every construction type another row does."""
+    return row.construction_types is None or (other.construction_types is not None and
+                                              other.construction_types <= row.construction_types)
+
+
+STATEWIDE = r'(?<![A-Z])STATEWIDE(?![A-Z])'
+
+
+def resolve_unscoped_blocks(job_wages, counties):
+    """Give the rows of a rate block that names no counties, beside blocks that price the same classification for
+    named counties, the remaining counties only: IN20260004's ROOF0119-005 'ROOFER', with no county line, beside
+    ROOF0042-005's 'Roofers: Roofer' for Dearborn, Ohio and Ripley and ROOF0106-013's 'ROOFER' for Clark, Floyd,
+    Harrison and Switzerland. This holds even where it takes the higher of two rates from a county.
+
+    Only rows of the same craft and classification (get_block_classifications) that cover every construction type
+    the row does take counties from it, never the craft's other jobs, and a county another block covers only part of
+    ('LIVINGSTON (TOWNSHIPS OF BRIGHTON, ...)', see get_partial_counties) stays. A block that says it is statewide
+    (OH20260001's ELEC0071-010 'Statewide' beside ELEC0245-001 for Allen, Hardin, Van Wert and part of Wyandot) covers
+    every county, as it says. A block whose label tells its rows
+    apart ('ELECTRICIAN (Line Construction)') has a classification of its own, so this runs once labels are on."""
+    blocks = collections.defaultdict(list)
+    for job_wage in job_wages:
+        if job_wage.rate_identifier:
+            blocks[job_wage.rate_identifier].append(job_wage)
+    keys = {id(job_wage): get_block_classifications(job_wage, counties)
+            for job_wage in job_wages}
+    named_rows = [job_wage for job_wage in job_wages if job_wage.counties is not None]
+    for rate_identifier, rows in blocks.items():
+        if any(row.counties is not None or row.remaining_counties or row.areas or
+               re.search(STATEWIDE, row.job['classification'] + ' ' + row.block_header, re.IGNORECASE) for row in rows):
+            continue
+        for row in rows:
+            named = set().union(*(other.counties - get_partial_counties(other.areas) for other in named_rows
+                                  if other.rate_identifier != rate_identifier and
+                                  other.rate_identifier[:4] == rate_identifier[:4] and
+                                  keys[id(other)] & keys[id(row)] and covers_construction_types(other, row)))
+            if named and set(counties) - named:
+                row.counties = frozenset(set(counties) - named)
 
 
 # Flat layout
@@ -1545,6 +1625,7 @@ def get_flat_job_wages(state, document):
     if not job_wages:
         raise ValueError(f'Every one of the {num_rows} rates names only counties outside the decision')
     resolve_remaining_counties(job_wages, counties)
+    resolve_unscoped_blocks(job_wages, counties)
     return job_wages
 
 
@@ -2441,6 +2522,8 @@ def get_legacy_job_wages(state, document, counties=None):
                                                             classification_group.splitlines(), vacation_footnote,
                                                             footnotes, job_wages, scope, block_lettered)
         set_source_lines(job_wages[block_start:], *source_lines)
+        for job_wage in job_wages[block_start:]:
+            job_wage.block_header = header
         if label:
             labels.append((job_wages[block_start:], label))
         block_notes = get_legacy_block_notes(classification_groups)
@@ -2459,6 +2542,7 @@ def get_legacy_job_wages(state, document, counties=None):
     resolve_unplaced_counties(job_wages, counties)
     for rows, label in labels:
         add_legacy_block_label(rows, label, counties)
+    resolve_unscoped_blocks(job_wages, counties)
     return job_wages
 
 

@@ -544,7 +544,17 @@ Four more scripts support bulk work and exploration:
     that, the counties the craft's other rows don't name. A county the other rows cover
     only some places of (`LIVINGSTON (Townships of Brighton, ...)`) stays among the
     remaining ones; one they cover all but some places of (`CLINTON COUNTY (EXCEPT THE
-    CITY OF CLINTON)`) doesn't.
+    CITY OF CLINTON)`) doesn't. A rate block that names no counties at all, beside blocks of
+    its craft that price the same classification for named counties, covers the remaining
+    counties too (`ROOFER` in `ROOF0119-005` beside `ROOF0042-005`'s `Roofers: Roofer` for
+    Dearborn, Ohio and Ripley), even where that takes the higher of two rates from a county.
+    Only rows of the same job count, with plurals, a repeated word and a vacation split's
+    suffix set aside, and a group number counts with the jobs the block's footnotes put in
+    it, so Massachusetts' wrecking laborers (`LABO1421-002`, `Group 1: Adzeman, Wrecking
+    Laborer`) aren't the general laborers' `Group 1`. Only rows covering every construction
+    type the block's row does count. A block that says it is statewide (`Statewide`,
+    `(STATEWIDE)`) and a block beside another job of its craft (`MILLWRIGHT` beside
+    `CARPENTER`) keep every county.
   - A row whose county list names only other counties of the state, because its rate block
     was written for a wider area (`CEMENT MASON/CONCRETE FINISHER (DAVIESS & MARTIN
     COUNTIES)` in a decision for Spencer County), is dropped. The list has to say it is a

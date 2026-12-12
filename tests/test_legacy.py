@@ -727,6 +727,132 @@ CARPENTER (Piledriver)...........$ 41.37            28.69
         ['Kent', 'Livingston'], ['Livingston', 'Macomb', 'Monroe', 'Wayne']]
 
 
+def test_block_without_counties_is_the_remainder_of_blocks_of_the_same_job():
+    # IN20260004.1, with fewer counties: ROOF0119-005 has no county line, and 'Roofers:' over 'Roofer' is the same
+    # job as 'ROOFER'
+    rows = parse_rows('IN', 'Brown, Clark, Dearborn, Floyd, Harrison, Ohio, Ripley, Switzerland and Wayne', '''
+ ROOF0042-005 08/01/2024
+
+DEARBORN, OHIO and RIPLEY COUNTIES
+
+                                  Rates          Fringes
+
+Roofers:
+     Roofer......................$ 33.00            19.51
+----------------------------------------------------------------
+ ROOF0106-013 07/01/2025
+
+CLARK, FLOYD, HARRISON and SWITZERLAND COUNTIES
+
+                                  Rates          Fringes
+
+ROOFER...........................$ 30.97            14.66
+----------------------------------------------------------------
+ ROOF0119-005 09/01/2025
+
+                                  Rates          Fringes
+
+ROOFER...........................$ 32.00            16.61
+----------------------------------------------------------------
+''')
+    assert [sorted(row.counties) for row in rows] == [
+        ['Dearborn', 'Ohio', 'Ripley'], ['Clark', 'Floyd', 'Harrison', 'Switzerland'], ['Brown', 'Wayne']]
+
+
+def test_block_without_counties_keeps_them_beside_another_job_of_its_craft():
+    # NY20260003.0: MILLWRIGHT shares the CARP prefix with the carpenters but is not their job
+    rows = parse_rows('NY', 'Bronx, Kings, New York, Queens and Richmond', '''
+ CARP0020-001 07/01/2025
+
+Richmond County
+
+                                  Rates          Fringes
+
+CARPENTER (BUILDING &
+RESIDENTIAL)
+     Carpenters..................$ 59.05            48.08
+----------------------------------------------------------------
+ CARP0740-001 07/01/2025
+
+                                  Rates          Fringes
+
+MILLWRIGHT.......................$ 60.83            58.03
+----------------------------------------------------------------
+''', 'Building and Residential')
+    assert [row.counties and sorted(row.counties) for row in rows] == [['Richmond'], None]
+
+
+def test_statewide_block_keeps_every_county():
+    # OH20260001.0, with fewer counties and rows: ELEC0071-010 says it is statewide
+    rows = parse_rows('OH', 'Allen, Hardin, Lucas, Van Wert and Wyandot', '''
+ ELEC0071-010 01/06/2025
+
+Statewide
+
+                                  Rates          Fringes
+
+Line Construction
+     Equipment Operator..........$ 40.44         4%+16.09
+----------------------------------------------------------------
+ ELEC0245-001 08/26/2024
+
+ALLEN, HARDIN, VAN WERT & WYANDOT (Crawford, Jackson,
+Marseilles, Mifflin, Richland, Ridge & Salem Townships)
+
+
+                                  Rates          Fringes
+
+Line Construction
+     Equipment Operator..........$ 32.95         28%+7.85
+----------------------------------------------------------------
+''', 'Heavy and Highway')
+    assert [row.counties and sorted(row.counties) for row in rows] == [None, ['Allen', 'Hardin', 'Van Wert', 'Wyandot']]
+
+
+def test_block_without_counties_keeps_them_beside_groups_of_other_jobs():
+    # MA20260010.0, with two groups of each block: LABO1421-002's groups are wrecking laborers' jobs, which LABO0473-005
+    # numbers alike for other jobs
+    rows = parse_rows('MA', 'Berkshire, Franklin, Hampden and Hampshire', '''
+ LABO0473-005 12/01/2024
+
+FRANKLIN (Except Orange and Warrick); HAMPDEN and HAMPSHIRE
+COUNTIES (with the exception of Chesterfield, Cummington,
+Goshen, Middlefield, Plainfield, and Worthington)
+
+
+                                  Rates          Fringes
+
+Laborers:
+     Group 1.....................$ 35.00            29.70
+     Group 2.....................$ 35.00            29.70
+
+LABORERS CLASSIFICATIONS
+
+  Group 1:  Carpenter tenders, cement finisher tenders,
+  laborers, wrecking laborers
+
+  Group 2:  Asphalt rakers, fence and guard rail erectors,
+  laser beam operator, mason tender, pipelayer, pneumatic
+  drill operator, pneumatic tool operator, wagon drill
+  operator
+
+----------------------------------------------------------------
+ LABO1421-002 12/02/2024
+
+                                  Rates          Fringes
+
+Laborers:
+     Group 1.....................$ 46.25            29.70
+     Group 2.....................$ 47.00            29.70
+
+Group 1: Adzeman, Wrecking Laborer.
+Group 2: Burners, Jackhammers.
+
+----------------------------------------------------------------
+''', 'Heavy')
+    assert [row.counties for row in rows if row.rate_identifier == 'LABO1421-002'] == [None, None]
+
+
 def test_lakes_townships_and_counties_of_another_state_are_not_counties():
     # OH20260001.0, under a header that names the state as documents do
     document = legacy_document('OH', 'Belmont, Carroll, Erie, Hancock, Jefferson, Lake, Monroe and Warren', '''

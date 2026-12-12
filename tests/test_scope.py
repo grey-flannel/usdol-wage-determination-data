@@ -228,6 +228,13 @@ def test_remaining_counties_across_blocks_of_one_craft():
     assert remaining == set(get_counties('CA', read('CA20260007.6'))) - {'Marin', 'Napa'}
 
 
+def test_block_without_counties_beside_blocks_of_the_same_job_is_the_remainder():
+    # ROOF0119-005 prints 'ROOFER' with no counties beside ROOF0042-005's and ROOF0106-013's roofers for named counties
+    named = {'Dearborn', 'Ohio', 'Ripley', 'Clark', 'Floyd', 'Harrison', 'Switzerland'}
+    (unscoped,) = [r for r in rows('IN20260004.3', 'ROOFER') if r.rate_identifier == 'ROOF0119-005']
+    assert unscoped.counties == set(get_counties('IN', read('IN20260004.3'))) - named
+
+
 def test_saint_counties_in_every_spelling():
     # '... ST.FRANCOIS, STE. GENEVIEVE, ST. LOUIS ...' and '... POLK, ST.CLAIR, SALINE ...'
     assert {'St Francois', 'Ste Genevieve', 'St Louis'} <= row('MO20260001.5', 'PLUMBERS AND PIPEFITTERS').counties
