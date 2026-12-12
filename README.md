@@ -330,7 +330,9 @@ Four more scripts support bulk work and exploration:
     layout folds it, with the same county and construction type rules (below). Indented
     lines over a group of rows (`BUILDING CONSTRUCTION:` over `GROUP 1`) count for each
     row under them, and a row back at the margin starts a new classification. Indented rows
-    right under a row at the margin share its classification. A row that names counties of
+    right under a row at the margin share its classification. An indented row's text goes
+    in parentheses after the classification with its own parentheses kept (`POWER
+    EQUIPMENT OPERATOR (Hoist (Single Drum), Forklift (under 20 ft, ...))`). A row that names counties of
     its own (`LABORER (Jefferson County)` under `Jefferson and Washington Counties`) covers
     those counties rather than every county the paragraph names, even counties the
     paragraph leaves out, since a paragraph is sometimes written for the block's other rows

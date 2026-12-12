@@ -1440,6 +1440,15 @@ def parse_legacy_wage_group(wage_group):
     return rate_identifier, to_iso_date(survey_date), classification_groups
 
 
+def is_balanced(text):
+    depth = 0
+    for character in text:
+        depth += {'(': 1, ')': -1}.get(character, 0)
+        if depth < 0:
+            return False
+    return depth == 0
+
+
 def get_legacy_job(classification, subclassification=''):
     classification = re.sub(r'\s+', ' ', classification).strip()
     classification = re.sub(r'\(\d+\)', '', classification)
@@ -1447,8 +1456,12 @@ def get_legacy_job(classification, subclassification=''):
     subclassification = re.sub(r'\s+', ' ', subclassification).strip()
     subclassification = re.sub(r'\(\d+\)', '', subclassification)
     subclassification = re.sub(r'\.*$', '', subclassification)
+    # The subclassification keeps its own parentheses ('Forklift (20 ft. and over)'), apart from a pair around all of
+    # it, since it goes in parentheses itself
+    wrapped = re.fullmatch(r'\((.*)\)', subclassification)
+    if wrapped and is_balanced(wrapped[1]):
+        subclassification = wrapped[1].strip()
     if subclassification:
-        subclassification = subclassification.replace('(', '').replace(')', '')
         classification = f'{classification} ({subclassification.strip()})'
     return {'classification': classification}
 
@@ -1927,9 +1940,9 @@ def get_legacy_rate_text(classification_groups):
 def set_legacy_scope(job_wage, row_text, scope):
     """Scope a legacy row by the counties and construction types its text and block header name, read as the flat
     layout's row text, which puts the header in parentheses after the classification, and by the area it names. The
-    row text keeps the parentheses that the classification loses, so 'ORANGE (Excluding the town of Tuxedo)' reads as
-    it does there. Returns False for a row that, like a flat-layout row, names only counties of the state outside the
-    decision, and so has no place in it."""
+    row text keeps the headings over the row in parentheses of their own, so 'ORANGE (Excluding the town of Tuxedo)'
+    reads as it does there. Returns False for a row that, like a flat-layout row, names only counties of the state
+    outside the decision, and so has no place in it."""
     header, counties = scope.header, scope.counties
     row_text = re.sub(r'[\s.]+$', '', collapse_whitespace(row_text))
     text = row_text + (f' ({header})' if header else '')

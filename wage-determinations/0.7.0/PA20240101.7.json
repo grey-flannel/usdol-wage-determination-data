@@ -640,7 +640,7 @@
       "rate_identifier": "ENGI0542-035",
       "survey_date": "2017-05-01",
       "job": {
-        "classification": "POWER EQUIPMENT OPERATOR (Backhoe/Excavator/Trackhoe, Bobcat/Skid/Steer/Skid Loader,Boom, Bulldozer, Concrete Pump, Hoist With Two Towers, Mechanic, Roller High Grade Finishing, Drill Rig Caissons, Heat Planer, Loader, Forklift 20 ft. and over, Excludes Masonry work)"
+        "classification": "POWER EQUIPMENT OPERATOR (Backhoe/Excavator/Trackhoe, Bobcat/Skid/Steer/Skid Loader,Boom, Bulldozer, Concrete Pump, Hoist (With Two Towers), Mechanic, Roller (High Grade Finishing), Drill Rig Caissons, Heat Planer, Loader, Forklift (20 ft. and over, Excludes Masonry work))"
       },
       "wage": {
         "currency": "USD",
@@ -778,7 +778,7 @@
       "rate_identifier": "ENGI0542-035",
       "survey_date": "2017-05-01",
       "job": {
-        "classification": "POWER EQUIPMENT OPERATOR (Hoist Single Drum, Forklift under 20 ft, excludes masonry work)"
+        "classification": "POWER EQUIPMENT OPERATOR (Hoist (Single Drum), Forklift (under 20 ft, excludes masonry work))"
       },
       "wage": {
         "currency": "USD",
@@ -962,7 +962,7 @@
       "rate_identifier": "LABO1174-014",
       "survey_date": "2017-05-01",
       "job": {
-        "classification": "LABORER (Common or General; Concrete Worker; Tamper Hand Held)"
+        "classification": "LABORER (Common or General; Concrete Worker; Tamper (Hand Held))"
       },
       "wage": {
         "currency": "USD",
@@ -1008,7 +1008,7 @@
       "rate_identifier": "LABO1174-014",
       "survey_date": "2017-05-01",
       "job": {
-        "classification": "LABORER (Forklift Masonry Work Only; Scaffold Builder Brick and Masonry; Plaster Tender; Mason Tender-Brick)"
+        "classification": "LABORER (Forklift (Masonry Work Only); Scaffold Builder (Brick and Masonry); Plaster Tender; Mason Tender-Brick)"
       },
       "wage": {
         "currency": "USD",
