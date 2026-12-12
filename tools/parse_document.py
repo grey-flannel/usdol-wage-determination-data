@@ -2171,9 +2171,11 @@ def set_single_area_parts(job_wage, scope, area):
 
 def names_construction_types_by_county(text, counties):
     """Whether the text gives counties construction types of their own, as in 'BROOME (Building, Heavy, and Highway)
-    and CHENANGO (Heavy and Highway)', which a row's one set of construction types can't hold."""
+    and CHENANGO (Heavy and Highway)', which a row's one set of construction types can't hold. Types after the plural
+    that ends a list ('ORANGE, ULSTER, AND SULLIVAN COUNTIES (HEAVY & HIGHWAY)') are the whole list's."""
     return any(re.search(r'(?<![A-Z])(?:BUILDING|HEAVY|HIGHWAY|RESIDENTIAL)(?![A-Z])', text[slice(*span)])
-               for _, _, end in find_county_mentions(text, counties) if (span := get_detail_span(text, end)))
+               for _, _, end in find_county_mentions(text, counties)
+               if (span := get_detail_span(text, end)) and not re.match(r'\s+(?:COUNTIES|PARISHES)\s*\(', text[end:]))
 
 
 def narrow_legacy_scope(job_wage, row_text, header, counties, own_counties, own_remaining):
@@ -2301,6 +2303,11 @@ def get_margin_row_text(classification_lines):
     return texts
 
 
+LEGACY_TYPE_WORD = r'(?:BUILDING|HEAVY|HIGHWAY|RESIDENTIAL)'
+LEGACY_TYPE_HEADING = (r'\(?' + LEGACY_TYPE_WORD + r'(?:[ &/,]+(?:AND|' + LEGACY_TYPE_WORD + r'))*'
+                       r'(?:\s+CONSTRUCTION)?\s*:\)?')
+
+
 def process_legacy_classification_lines(state, rate_identifier, survey_date, classification_lines, vacation_footnote,
                                         footnotes, job_wages, scope, block_lettered=False):
     margin_row_texts = get_margin_row_text(classification_lines)
@@ -2344,6 +2351,11 @@ def process_legacy_classification_lines(state, rate_identifier, survey_date, cla
         if not has_wage:
             continue
         if indentation:
+            # A construction type heading ending in a colon at the rate line's own depth heads the rows after it too,
+            # as '(BUILDING CONSTRUCTION:)' does over 'GROUP 1', 'GROUP 2' and 'GROUP 3'
+            row_lines = [(i - 0.5 if i == indentation and k < len(row_lines) - 1 and
+                          re.fullmatch(LEGACY_TYPE_HEADING, text.strip(), re.IGNORECASE) else i, text)
+                         for k, (i, text) in enumerate(row_lines)]
             # Lines indented less than the rate line are headings over this row and the ones after it
             subclassification = ''.join(text for _, text in headings + row_lines)
             headings += [(i, text) for i, text in row_lines if i < indentation]

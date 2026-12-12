@@ -1569,6 +1569,61 @@ IRONWORKER.......................$ 42.63          53.70+a
         "New Year's Day", 'Memorial Day', 'Independence Day', 'Labor Day', 'Thanksgiving Day', 'Christmas Day']
 
 
+def test_construction_type_headings_at_the_rows_depth_and_after_a_county_list():
+    # NY20260007.0: '(BUILDING CONSTRUCTION:)' is indented like the rows it heads, and '(HEAVY & HIGHWAY)' after the
+    # plural covers the whole county list
+    rows = parse_rows('NY', 'Dutchess, Orange, Sullivan and Ulster', '''
+* LABO0017-002 06/01/2023
+
+                                  Rates          Fringes
+
+LABORER  
+     DUTCHESS COUNTY (Asbestos, 
+     lead, toxic and hazardous 
+     waste abatement and any 
+     other environmental 
+     related work): (BUILDING 
+     CONSTRUCTION)
+      GROUP 1....................$ 35.95            27.15
+      GROUP 2....................$ 37.75            27.15
+     DUTCHESS COUNTY (Asbestos, 
+     lead, toxic and hazardous 
+     waste abatement and any 
+     other environmental 
+     related work): (HEAVY & 
+     HIGHWAY:)
+      GROUP 2....................$ 44.80          32.45+a
+      GROUP 3....................$ 49.40          32.45+a
+     ORANGE AND ULSTER COUNTIES 
+      (BUILDING CONSTRUCTION:)
+      GROUP 1....................$ 35.95            27.15
+      GROUP 2....................$ 37.75            27.15
+      GROUP 3....................$ 40.50            27.15
+     ORANGE, ULSTER, AND  
+     SULLIVAN COUNTIES (HEAVY & 
+     HIGHWAY)
+      GROUP 1....................$ 40.80          32.45+a
+      GROUP 2....................$ 44.80          32.45+a
+      GROUP 3....................$ 49.40          32.45+a
+      GROUP 4....................$ 54.70          32.45+a
+
+----------------------------------------------------------------
+''', 'Building, Heavy and Highway')
+    assert [(row.wage['rate'], sorted(row.counties or []), sorted(row.construction_types or []))
+            for row in rows] == [
+        ('35.95', ['Dutchess'], ['building']),
+        ('37.75', ['Dutchess'], ['building']),
+        ('44.80', ['Dutchess'], ['heavy', 'highway']),
+        ('49.40', ['Dutchess'], ['heavy', 'highway']),
+        ('35.95', ['Orange', 'Ulster'], ['building']),
+        ('37.75', ['Orange', 'Ulster'], ['building']),
+        ('40.50', ['Orange', 'Ulster'], ['building']),
+        ('40.80', ['Orange', 'Sullivan', 'Ulster'], ['heavy', 'highway']),
+        ('44.80', ['Orange', 'Sullivan', 'Ulster'], ['heavy', 'highway']),
+        ('49.40', ['Orange', 'Sullivan', 'Ulster'], ['heavy', 'highway']),
+        ('54.70', ['Orange', 'Sullivan', 'Ulster'], ['heavy', 'highway'])]
+
+
 def test_part_written_after_a_county_list_is_each_countys_area():
     # MA20260008.0: the piledriver rates split six counties at I-495 and the Cape Cod Canal
     counties = 'Barnstable, Bristol, Dukes, Essex, Middlesex, Nantucket, Norfolk, Plymouth and Suffolk'
