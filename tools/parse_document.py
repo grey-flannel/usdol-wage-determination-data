@@ -1300,8 +1300,8 @@ def get_county_areas(classification, counties, included):
 # toxic and hazardous waste abatement and any other environmental related work)'
 WORK_WORD = r'(?<![A-Z])(?:WORK|ABATEMENT|REMEDIATION)(?![A-Z])'
 PLACE_WORD = (r'(?<![A-Z])(?:TOWNS?|' + TOWNSHIP_WORD + r'|CIT(?:Y|IES)|VILLAGES?|BOROUGHS?|'
-              r'(?:NORTH|SOUTH|EAST|WEST)\w*|PORTIONS?|PARTS?|REMAINDER|MILES?|RADIUS|LINE|RIVER|ROUTE|HIGHWAY|HWY|EXCEPT\w*|EXCLUD\w*|WITHIN|'
-              r'INSIDE|OUTSIDE|AREAS?|PROPERT(?:Y|IES)|SITES?|PLANTS?|FACILIT(?:Y|IES)|BASES?|RESERVATIONS?)(?![A-Z])')
+              r'(?:NORTH|SOUTH|EAST|WEST)\w*|PORTIONS?|PARTS?|REMAINDER|MILES?|RADIUS|LINE|RIVER|ROUTE|HIGHWAY|HWY|'
+              r'EXCEPT\w*|EXCLUD\w*|WITHIN|INSIDE|OUTSIDE|AREAS?|PROPERT(?:Y|IES)|SITES?|PLANTS?|FACILIT(?:Y|IES)|BASES?|RESERVATIONS?)(?![A-Z])')
 
 
 INCLUDED_PLACES = r'INCLUD(?:ING|ES?)\s+(.*?)[\s.,;:]*'
