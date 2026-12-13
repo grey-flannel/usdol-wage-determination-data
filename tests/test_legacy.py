@@ -3504,3 +3504,37 @@ Laborers:
     assert rows[0].areas == {'Chautauqua': 'Twnships of French Creek, Clymer, Harmony, Busti,Kiantone, Carroll, Mina, '
                                            'Sherman, Ellicott, Poland, Jamestown, North Harmony, Gerry, Chautaqua, '
                                            'Ellington, Ellery, and Stockton'}
+
+
+def test_places_a_county_includes_are_its_area_when_its_craft_prices_the_remainder_apart():
+    # PA20260004.3's IRON0405-003 and IRON0451-004, cut short
+    rows = parse_rows('PA', 'Bucks, Chester and Delaware', '''
+ IRON0405-003 07/01/2025
+
+BUCKS COUNTY (Includes the towns of Bensalem, Breadysville,
+Bristol), DELAWARE (North of a line running along State Route
+352 to right on Stae Route 291 to State Line); CHESTER (Includes
+the towns of Alsham, Anselma, Bacton, Williams Corner)
+
+
+                                  Rates          Fringes
+
+IRONWORKER (Rigger and   
+Machinery Mover).................$ 44.77            36.05
+----------------------------------------------------------------
+ IRON0451-004 07/01/2024
+
+CHESTER (Remainder of County), AND DELAWARE (Remainder of
+County)  COUNTIES
+
+
+                                  Rates          Fringes
+
+Ironworkers:  
+     Structural, Ornamental, 
+     and Reinforcing.............$ 46.06            41.21
+----------------------------------------------------------------
+''')
+    assert rows[0].areas == {
+        'Delaware': 'North of a line running along State Route 352 to right on Stae Route 291 to State Line',
+        'Chester': 'the towns of Alsham, Anselma, Bacton, Williams Corner'}

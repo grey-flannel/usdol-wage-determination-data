@@ -1312,7 +1312,8 @@ def set_included_areas(job_wages, counties):
     """Give a county the places a row's detail says it includes as its area when the county is plainly split: a block
     of the same craft names the county excluding those same places (PA20260002's PAIN0057-022 'WARREN (Including
     Columbus and Freehold twps)' beside PAIN0057-027's 'WARREN, (Excluding Columbus and Freehold twps)' covers only
-    those townships of Warren), or a block of the same craft pricing the same classification names the county too
+    those townships of Warren) or prices the rest of the county apart (PA20260004's 'CHESTER (Remainder of County)'),
+    or a block of the same craft pricing the same classification names the county too
     (CO20260003's PLUM0058-010 'KIT CARSON (Including towns of ...)' beside PLUM0003-003's 'PARTS OF ... KIT CARSON
     ... COUNTIES'). An inclusion with no such block says what the county takes in and limits nothing."""
     def key(text):
@@ -1322,9 +1323,13 @@ def set_included_areas(job_wages, counties):
         if (other.rate_identifier == job_wage.rate_identifier or
                 other.rate_identifier[:4] != job_wage.rate_identifier[:4]):
             return False
-        excluded = re.match(EXCLUSION + r'\W*(.*)', ((other.areas or {}).get(county) or '').upper())
+        other_area = ((other.areas or {}).get(county) or '').upper()
+        excluded = re.match(EXCLUSION + r'\W*(.*)', other_area)
         if excluded:
             return key(excluded[1]) == key(places)
+        # The rest of the county, priced apart: 'CHESTER (Remainder of County)'
+        if re.match(r'(?:THE\s+)?REMAINDER(?![A-Z])', other_area):
+            return True
         return (other.counties is not None and county in other.counties and
                 bool(get_block_classifications(other, counties) & get_block_classifications(job_wage, counties)))
 
