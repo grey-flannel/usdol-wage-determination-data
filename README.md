@@ -55,10 +55,16 @@ Note that every script must be run from the repository root, because paths such 
 uv run tools/refresh.py                       # data/dataset/
 uv run tools/refresh.py some/dir --max-fetch 500
 uv run tools/refresh.py --offline-index data/dataset/index.json   # index saved by the last online run, fetches nothing
+uv run tools/refresh.py --offline-index data/dataset/index.json --workers 1   # parse in this process only
 ```
 
 A first run on an empty directory fetches about 11,000 documents, which takes about an hour.
-Parsing the 4,234 latest modifications takes about 35 seconds.
+Parsing is spread over worker processes, one state at a time each, `--workers` of them (one
+per CPU by default; `1` starts none). Fetching stays in the main process, so the request
+rate doesn't change, and the outputs are byte for byte what one process writes. Parsing all
+13,374 documents takes about 5 minutes in one process and under 2 with 8 workers, at a
+peak of about 5 GB of memory across them (California, the largest state, needs about 4.5 GB
+of it).
 
 The data set directory holds:
 

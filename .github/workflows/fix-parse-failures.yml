@@ -195,10 +195,10 @@ jobs:
             6. Keep `uv run pytest` and `uv run ruff check tools/ tests/` passing. A test in
                tests/test_published_records.py failing means a published record changed: avoid that if you can,
                and explain it if you cannot.
-            7. Run `uv run tools/refresh.py data/autofix/dataset --offline-index data/autofix/dataset/index.json`
-               and read data/autofix/dataset/changes.json, which lists what your change moved against the
-               baseline. Report the documents that now parse, the documents whose records changed, and any that
-               newly fail.
+            7. Run `uv run tools/refresh.py data/autofix/dataset --offline-index data/autofix/dataset/index.json --workers 1`
+               (one process, since your commands run in a sandbox) and read data/autofix/dataset/changes.json,
+               which lists what your change moved against the baseline. Report the documents that now parse, the
+               documents whose records changed, and any that newly fail.
             8. Update README.md if the change alters documented parser behavior.
 
             Rules: change only tools/parse_document.py, tools/build_records.py, files under tests/ (not

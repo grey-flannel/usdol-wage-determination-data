@@ -1,5 +1,6 @@
 """The refresh pipeline, end to end over real documents, with SAM.gov faked at the HTTP boundary."""
 
+import datetime
 import gzip
 import hashlib
 import re
@@ -141,6 +142,31 @@ def test_second_run_with_nothing_new_changes_nothing(tmp_path, fake):
     assert not read_json(tmp_path / 'changes.json')['changed']
     assert 'No changes.' in (tmp_path / 'changes.md').read_text()
     assert (tmp_path / 'changes.md').read_text().endswith(RELEASE_FOOTER)
+
+
+NOW = datetime.datetime(2026, 6, 1, tzinfo=datetime.UTC)
+
+
+def outputs(dataset_path):
+    """Every file a run writes, as bytes."""
+    names = ['manifest.json', 'changes.json', 'changes.md', 'failures.json']
+    return {**{name: (dataset_path / name).read_bytes() for name in names}, **record_files(dataset_path)}
+
+
+def three_states():
+    """NM and NY, and AL's statewide legacy modification, which takes its counties from its flat successor."""
+    return FakeSam([index_entry('NM20260044', 1, NM_MOD_1), index_entry('NY20260002', 2, NY_MOD_2),
+                    index_entry('AL20260001', 1, AL_MOD_1)],
+                   {'NM20260044.0': NM_MOD_0, 'NM20260044.1': NM_MOD_1, 'NY20260002.2': NY_MOD_2,
+                    'AL20260001.0': AL_MOD_0, 'AL20260001.1': AL_MOD_1})
+
+
+def test_parsing_states_in_worker_processes_writes_what_one_process_does(tmp_path):
+    for workers in (1, 2):
+        refresh(tmp_path / str(workers), three_states().client(), now=NOW, log=lambda _: None, workers=workers)
+    assert outputs(tmp_path / '2') == outputs(tmp_path / '1')
+    assert set(record_files(tmp_path / '2')) == {f'{state}.{suffix}' for state in ('AL', 'NM', 'NY')
+                                                 for suffix in ('jsonl.gz', 'parquet')}
 
 
 def test_new_modification_supersedes_the_previous_one(tmp_path):

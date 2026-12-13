@@ -1,18 +1,22 @@
 """Bring a data set directory up to date with SAM.gov: fetch new modifications, parse everything, check, write.
 
-Usage: refresh.py [DATASET] [--max-fetch N] [--offline-index INDEX_JSON]
+Usage: refresh.py [DATASET] [--max-fetch N] [--offline-index INDEX_JSON] [--workers N]
 
 DATASET defaults to data/dataset. --offline-index reads the active index from a saved file (a JSON list of search
-results, as each online run saves to DATASET/index.json) and fetches nothing. Exits 0 when the run completes,
+results, as each online run saves to DATASET/index.json) and fetches nothing. --workers parses that many states at
+once, in worker processes (default: one per CPU; 1 parses in this process). Exits 0 when the run completes,
 whatever the documents did; nonzero only when the run itself breaks.
 """
 
 import argparse
+import concurrent.futures
 import datetime
 import decimal
 import gzip
 import hashlib
 import importlib.metadata
+import multiprocessing
+import os
 import pathlib
 import re
 import subprocess  # noqa: S404 - only to read the parser's git commit
@@ -349,12 +353,63 @@ def get_failures(documents, changes, generated):
     return {'generated': generated, 'newly_failed': changes['newly_failed'], 'documents': failures}
 
 
+def parse_state(dataset_path, state, keys, decisions, end_dates, index, parser_commit, reviews_path):
+    """Parse one state's documents, write its record files, and return their manifest entries.
+
+    States are parsed independently of each other, so each can run in its own worker process: decisions and index
+    need only hold the state's own. Within a state the documents go latest first, so a legacy statewide modification
+    can take its counties from a later flat one.
+    """
+    documents, state_records = {}, {}
+    for key in sorted(keys, key=split_document_key, reverse=True):
+        decision_number, modification_number = split_document_key(key)
+        latest = decisions[decision_number]['active'] and \
+            modification_number == decisions[decision_number]['revision_number']
+        text = read_document(dataset_path, key)
+        fallback_counties = get_fallback_counties(dataset_path, key, text, documents, decisions[decision_number])
+        documents[key], state_records[key] = parse_document_entry(
+            key, text, latest, end_dates.get((decision_number, modification_number)),
+            index.get(decision_number) if latest else None, fallback_counties, parser_commit,
+            read_json(pathlib.Path(reviews_path, state, f'{key}.json'), None))
+    records = [record for key in sorted(keys, key=split_document_key) for record in state_records[key]]
+    if records:
+        write_records(dataset_path / 'records', state, records)
+    return documents
+
+
+def parse_states(dataset_path, keys_by_state, decisions, end_dates, index, parser_commit, reviews_path, workers):
+    """Parse every state's documents, in worker processes when workers is more than 1, and return the manifest
+    entries of all of them in state order, as one process parsing the states in turn would."""
+    def arguments(state):
+        def in_state(number):
+            return number[:2] == state
+        return (dataset_path, state, keys_by_state[state],
+                {number: entry for number, entry in decisions.items() if in_state(number)},
+                {decision: date for decision, date in end_dates.items() if in_state(decision[0])},
+                {number: entry for number, entry in index.items() if in_state(number)},
+                parser_commit, reviews_path)
+
+    states = sorted(keys_by_state)
+    if workers <= 1:
+        results = {state: parse_state(*arguments(state)) for state in states}
+    else:
+        # Spawned, as macOS starts them, rather than forked from a process that may hold threads (Linux's default)
+        context = multiprocessing.get_context('spawn')
+        with concurrent.futures.ProcessPoolExecutor(max_workers=workers, mp_context=context) as executor:
+            # The states with the most documents go first, so a big one doesn't start last and hold up the end
+            futures = {state: executor.submit(parse_state, *arguments(state))
+                       for state in sorted(states, key=lambda state: -len(keys_by_state[state]))}
+            results = {state: futures[state].result() for state in states}
+    return {key: entry for state in states for key, entry in results[state].items()}
+
+
 def refresh(dataset_path, sam_client=None, index=None, max_fetch=None, now=None, log=print,
-            reviews_path=DEFAULT_REVIEWS):
+            reviews_path=DEFAULT_REVIEWS, workers=1):
     """Run the pipeline over a data set directory and return the new manifest.
 
     Pass a SamClient to fetch the index and documents, or an index (list of search results) to work offline.
-    reviews_path holds the document reviews, as {state}/{key}.json.
+    reviews_path holds the document reviews, as {state}/{key}.json. workers is how many states are parsed at once,
+    each in a worker process; fetching stays in this process. With 1, the default, no worker process is started.
     """
     dataset_path = pathlib.Path(dataset_path)
     generated = (now or datetime.datetime.now(datetime.UTC)).isoformat(timespec='seconds')
@@ -388,29 +443,14 @@ def refresh(dataset_path, sam_client=None, index=None, max_fetch=None, now=None,
     active_decisions = {number for number, entry in decisions.items() if entry['active']}
     end_dates = get_end_dates(publication_dates, active_decisions)
 
-    documents = {}
     records_path = dataset_path / 'records'
     records_path.mkdir(parents=True, exist_ok=True)
-    keys_by_state, states_written = {}, set()
+    keys_by_state = {}
     for key in document_keys:
         keys_by_state.setdefault(key[:2], []).append(key)
-    for state, keys in sorted(keys_by_state.items()):
-        state_records = {}
-        # Latest first, so a legacy statewide modification can take its counties from a later flat one
-        for key in sorted(keys, key=split_document_key, reverse=True):
-            decision_number, modification_number = split_document_key(key)
-            latest = decisions[decision_number]['active'] and \
-                modification_number == decisions[decision_number]['revision_number']
-            text = read_document(dataset_path, key)
-            fallback_counties = get_fallback_counties(dataset_path, key, text, documents, decisions[decision_number])
-            documents[key], state_records[key] = parse_document_entry(
-                key, text, latest, end_dates.get((decision_number, modification_number)),
-                index.get(decision_number) if latest else None, fallback_counties, parser_commit,
-                read_json(pathlib.Path(reviews_path, state, f'{key}.json'), None))
-        state_records = [record for key in sorted(keys, key=split_document_key) for record in state_records[key]]
-        if state_records:
-            write_records(records_path, state, state_records)
-            states_written.add(state)
+    documents = parse_states(dataset_path, keys_by_state, decisions, end_dates, index, parser_commit, reviews_path,
+                             workers)
+    states_written = {entry['state'] for entry in documents.values() if entry['record_count']}
     for path in records_path.iterdir():
         if path.name.split('.')[0] not in states_written:
             path.unlink()
@@ -450,14 +490,18 @@ def main():
     parser.add_argument('--max-fetch', type=int, help='fetch at most this many documents this run')
     parser.add_argument('--offline-index', type=pathlib.Path,
                         help='read the active index from this file, fetch nothing')
+    parser.add_argument('--workers', type=int, default=os.cpu_count() or 1,
+                        help='parse this many states at once in worker processes (default: one per CPU)')
     arguments = parser.parse_args()
     arguments.dataset.mkdir(parents=True, exist_ok=True)
     try:
         if arguments.offline_index:
-            refresh(arguments.dataset, index=orjson.loads(arguments.offline_index.read_bytes()))
+            refresh(arguments.dataset, index=orjson.loads(arguments.offline_index.read_bytes()),
+                    workers=arguments.workers)
         else:
             with httpx.Client(timeout=60.0) as http_client:
-                refresh(arguments.dataset, SamClient(http_client), max_fetch=arguments.max_fetch)
+                refresh(arguments.dataset, SamClient(http_client), max_fetch=arguments.max_fetch,
+                        workers=arguments.workers)
     except (SamError, OSError) as error:
         print(f'Refresh failed: {error}', file=sys.stderr)
         return 1
