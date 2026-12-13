@@ -1,0 +1,65 @@
+{
+  "source_sha256": "d3c9092bb487016ab36578b6fdbf20d801e2eb166c0abfa1a48a7f392d2d49f0",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0009-014",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((1)-Power Broom/Sweeper(under 70 hp))"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (1)-Power Broom/Sweeper(under 70 hp)"
+      },
+      "source_lines": "",
+      "reason": "Parser garble: the parser wrapped text that already opens with a parenthesis in another pair; the source prints one (BRIEF.md)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0009-014",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((3)- Drill Rig Caisson (smaller than Watson 2500 and similar), Power Broom/Sweeper (70 hp and over))"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (3)- Drill Rig Caisson (smaller than Watson 2500 and similar), Power Broom/Sweeper (70 hp and over)"
+      },
+      "source_lines": "",
+      "reason": "Parser garble: the parser wrapped text that already opens with a parenthesis in another pair; the source prints one (BRIEF.md)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0009-014",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((4)-Crane (50 tons and under))"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (4)-Crane (50 tons and under)"
+      },
+      "source_lines": "",
+      "reason": "Parser garble: the parser wrapped text that already opens with a parenthesis in another pair; the source prints one (BRIEF.md)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0009-014",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((5)-Drill Rig Caisson (Watson 2500 similar or larger), Crane (51-90 tons))"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (5)-Drill Rig Caisson (Watson 2500 similar or larger), Crane (51-90 tons)"
+      },
+      "source_lines": "",
+      "reason": "Parser garble: the parser wrapped text that already opens with a parenthesis in another pair; the source prints one (BRIEF.md)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0009-014",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((6)-Crane (91-140 tons))"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (6)-Crane (91-140 tons)"
+      },
+      "source_lines": "",
+      "reason": "Parser garble: the parser wrapped text that already opens with a parenthesis in another pair; the source prints one (BRIEF.md)"
+    }
+  ]
+}

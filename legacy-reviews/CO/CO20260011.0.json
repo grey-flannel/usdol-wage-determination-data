@@ -1,0 +1,157 @@
+{
+  "source_sha256": "15d6462848b49db45b0976a93bf71eee7aa30dfe8062b453183ee6638d7bdd8d",
+  "edits": [
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "SUCO2011-006",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Asphalt Roller Sedqwick)",
+        "location.county": "Cheyenne"
+      },
+      "source_lines": "139",
+      "reason": "Row prices Sedgwick only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "SUCO2011-006",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Asphalt Roller Sedqwick)",
+        "location.county": "Kit Carson"
+      },
+      "source_lines": "139",
+      "reason": "Row prices Sedgwick only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "SUCO2011-006",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Asphalt Roller Sedqwick)",
+        "location.county": "Lincoln"
+      },
+      "source_lines": "139",
+      "reason": "Row prices Sedgwick only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "SUCO2011-006",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Asphalt Roller Sedqwick)",
+        "location.county": "Logan"
+      },
+      "source_lines": "139",
+      "reason": "Row prices Sedgwick only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "SUCO2011-006",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Asphalt Roller Sedqwick)",
+        "location.county": "Morgan"
+      },
+      "source_lines": "139",
+      "reason": "Row prices Sedgwick only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "SUCO2011-006",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Asphalt Roller Sedqwick)",
+        "location.county": "Phillips"
+      },
+      "source_lines": "139",
+      "reason": "Row prices Sedgwick only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "SUCO2011-006",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Asphalt Roller Sedqwick)",
+        "location.county": "Washington"
+      },
+      "source_lines": "139",
+      "reason": "Row prices Sedgwick only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "SUCO2011-006",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Asphalt Roller Sedqwick)",
+        "location.county": "Yuma"
+      },
+      "source_lines": "139",
+      "reason": "Row prices Sedgwick only"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0009-015",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((1)-Power Broom/Sweeper(under 70 hp))"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (1)-Power Broom/Sweeper(under 70 hp)"
+      },
+      "source_lines": "",
+      "reason": "Parser garble: the parser wrapped text that already opens with a parenthesis in another pair; the source prints one (BRIEF.md)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0009-015",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((3)- Drill Rig Caisson (smaller than Watson 2500 and similar), Power Broom/Sweeper (70 hp and over))"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (3)- Drill Rig Caisson (smaller than Watson 2500 and similar), Power Broom/Sweeper (70 hp and over)"
+      },
+      "source_lines": "",
+      "reason": "Parser garble: the parser wrapped text that already opens with a parenthesis in another pair; the source prints one (BRIEF.md)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0009-015",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((4)-Crane (50 tons and under))"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (4)-Crane (50 tons and under)"
+      },
+      "source_lines": "",
+      "reason": "Parser garble: the parser wrapped text that already opens with a parenthesis in another pair; the source prints one (BRIEF.md)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0009-015",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((5)-Drill Rig Caisson (Watson 2500 similar or larger), Crane (51-90 tons))"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (5)-Drill Rig Caisson (Watson 2500 similar or larger), Crane (51-90 tons)"
+      },
+      "source_lines": "",
+      "reason": "Parser garble: the parser wrapped text that already opens with a parenthesis in another pair; the source prints one (BRIEF.md)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0009-015",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((6)-Crane (91-140 tons))"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (6)-Crane (91-140 tons)"
+      },
+      "source_lines": "",
+      "reason": "Parser garble: the parser wrapped text that already opens with a parenthesis in another pair; the source prints one (BRIEF.md)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0009-015",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((3)-Asphalt Screed Kit Carson County)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (3)-Asphalt Screed Kit Carson County"
+      },
+      "source_lines": "",
+      "reason": "Parser garble: the parser wrapped text that already opens with a parenthesis in another pair; the source prints one (BRIEF.md)"
+    }
+  ]
+}

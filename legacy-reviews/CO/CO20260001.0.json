@@ -1,0 +1,75 @@
+{
+  "source_sha256": "e6b8da741a61abebb7e0f1b92d2075803cc3b8917d31ebb63277185dd4fdf1df",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ASBE0028-004"
+      },
+      "set": {
+        "job.classification": "Asbestos Workers/Insulator (Includes application of all insulating materials, protective coverings, coatings and finishings to all types of mechanical systems)"
+      },
+      "source_lines": "35-41",
+      "reason": "Parser doubled the opening parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0068-007"
+      },
+      "set": {
+        "job.classification": "ELECTRICIAN (Including low voltage wiring and installation of fire alarms, telephones, computers and temperature controls)"
+      },
+      "source_lines": "133-135",
+      "reason": "Parser doubled the opening parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLUM0058-009",
+        "location.county": "Kit Carson"
+      },
+      "set": {
+        "location.area": "Including towns of Dfalgler, Seibert, Vona, Stratton and Bethune"
+      },
+      "source_lines": "235-242",
+      "reason": "Block names only these towns of Kit Carson; PLUM0003-006 and PLUM0208-005 price parts of the same county, so the rest is theirs"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLUM0058-009",
+        "location.county": "Lincoln"
+      },
+      "set": {
+        "location.area": "Including towns of Geona and Arriba in the southern portion of the county"
+      },
+      "source_lines": "235-242",
+      "reason": "Block names only these towns of Lincoln; PLUM0003-006 and PLUM0208-005 price parts of the same county, so the rest is theirs"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLUM0058-009",
+        "job.classification": "PLUMBER/PIPEFITTER ((Plumbers include HVAC work) (Pipefitters exclude HVAC work))"
+      },
+      "set": {
+        "job.classification": "PLUMBER/PIPEFITTER (Plumbers include HVAC work) (Pipefitters exclude HVAC work)"
+      },
+      "source_lines": "",
+      "reason": "Parser garble: the parser wrapped text that already opens with a parenthesis in another pair; the source prints one (BRIEF.md)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCO2001-008",
+        "job.classification": "PAINTER ((Excluding drywall finishing/taping) Brush, Roller, Spray)"
+      },
+      "set": {
+        "job.classification": "PAINTER (Excluding drywall finishing/taping) Brush, Roller, Spray"
+      },
+      "source_lines": "",
+      "reason": "Parser garble: the parser wrapped text that already opens with a parenthesis in another pair; the source prints one (BRIEF.md)"
+    }
+  ]
+}

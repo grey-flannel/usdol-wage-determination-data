@@ -1,0 +1,53 @@
+{
+  "source_sha256": "97e80065a2b641ead242908dc4f813cc7262e344743f25d4d20d8fb2905fc84f",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0009-011",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((3)- Drill Rig Caisson (smaller than Watson 2500 and similar))"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (3)- Drill Rig Caisson (smaller than Watson 2500 and similar)"
+      },
+      "source_lines": "",
+      "reason": "Parser garble: the parser wrapped text that already opens with a parenthesis in another pair; the source prints one (BRIEF.md)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0009-011",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((4)-Scraper (single bowl, under 40 cu. yd), Crane (50 tons and under))"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (4)-Scraper (single bowl, under 40 cu. yd), Crane (50 tons and under)"
+      },
+      "source_lines": "",
+      "reason": "Parser garble: the parser wrapped text that already opens with a parenthesis in another pair; the source prints one (BRIEF.md)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0009-011",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((5)-Drill Rig Caisson (Watson 2500 similar or larger), Crane (51-90 tons), Scraper (40 cu.yd and over),)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (5)-Drill Rig Caisson (Watson 2500 similar or larger), Crane (51-90 tons), Scraper (40 cu.yd and over),"
+      },
+      "source_lines": "",
+      "reason": "Parser garble: the parser wrapped text that already opens with a parenthesis in another pair; the source prints one (BRIEF.md)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0009-011",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((6)-Crane (91-140 tons))"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (6)-Crane (91-140 tons)"
+      },
+      "source_lines": "",
+      "reason": "Parser garble: the parser wrapped text that already opens with a parenthesis in another pair; the source prints one (BRIEF.md)"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "source_sha256": "80cd89e3212cae25eccfa13eb720920e3db0bc501a754b609d3edc048588dc8c",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0009-016",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((3)- Drill Rig Caisson (smaller than Watson 2500 and similar))"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (3)- Drill Rig Caisson (smaller than Watson 2500 and similar)"
+      },
+      "source_lines": "",
+      "reason": "Parser garble: the parser wrapped text that already opens with a parenthesis in another pair; the source prints one (BRIEF.md)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0009-016",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((5)-Drill Rig Caisson (Watson 2500 similar or larger))"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (5)-Drill Rig Caisson (Watson 2500 similar or larger)"
+      },
+      "source_lines": "",
+      "reason": "Parser garble: the parser wrapped text that already opens with a parenthesis in another pair; the source prints one (BRIEF.md)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0009-016",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((4)-Mechanic La Plata County)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (4)-Mechanic La Plata County"
+      },
+      "source_lines": "",
+      "reason": "Parser garble: the parser wrapped text that already opens with a parenthesis in another pair; the source prints one (BRIEF.md)"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "source_sha256": "fbb5fc3eb2fe2943456349b1e6cdc85c2f6df9ba4c6839934e7906605771f4df",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0009-009",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((3)-Drill Rig Caisson (smaller than Watson 2500 and similar))"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (3)-Drill Rig Caisson (smaller than Watson 2500 and similar)"
+      },
+      "source_lines": "",
+      "reason": "Parser garble: the parser wrapped text that already opens with a parenthesis in another pair; the source prints one (BRIEF.md)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0009-009",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((4)-Crane (50 tons and under))"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (4)-Crane (50 tons and under)"
+      },
+      "source_lines": "",
+      "reason": "Parser garble: the parser wrapped text that already opens with a parenthesis in another pair; the source prints one (BRIEF.md)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0009-009",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((5)-Drill Rig Caisson (Watson 2500 similar or larger), Crane (51-90 tons))"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (5)-Drill Rig Caisson (Watson 2500 similar or larger), Crane (51-90 tons)"
+      },
+      "source_lines": "",
+      "reason": "Parser garble: the parser wrapped text that already opens with a parenthesis in another pair; the source prints one (BRIEF.md)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0009-009",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((6)-Crane (91-140 tons))"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (6)-Crane (91-140 tons)"
+      },
+      "source_lines": "",
+      "reason": "Parser garble: the parser wrapped text that already opens with a parenthesis in another pair; the source prints one (BRIEF.md)"
+    }
+  ]
+}

@@ -231,7 +231,9 @@ A reviewed document with no flags is `reviewed` (`REVIEWED_VERIFICATION` in `ref
 model's level for records whose document two independent readers checked against the source.
 
 Connecticut's 45 legacy documents were reviewed first, as a pilot: 17 of them have
-corrections, which take their records from 2,952 to 2,960.
+corrections, which take their records from 2,952 to 2,960. Massachusetts (8 of 25
+documents corrected, 2,839 records to 2,834), New Jersey (29 of 76, 4,176 to 4,172) and
+Colorado (11 of 30, 7,284 to 7,273) followed.
 
 ### Reviewing a state
 
