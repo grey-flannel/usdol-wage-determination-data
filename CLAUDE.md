@@ -26,6 +26,7 @@ uv run tools/build-review-files.py CT20260001.1        # legacy review working f
 uv run tools/apply-review.py CT20260001.1 --check      # applies NAME.edits.json (+ NAME.confirm.json) and validates
 uv run tools/carry-review.py CT20260001.1 CT20260001.0 # reuses a review for another modification when they parse alike
 uv run tools/write-review.py CT20260001.1              # promotes the agreed edits into legacy-reviews/
+uv run tools/review-status.py CT                       # each legacy document's review stage, next batches, cross-checks
 tools/copy-wage-determinations.bash    # promotes verified records into wage-determinations/<model-version>/ and their documents into tests/documents/
 ```
 

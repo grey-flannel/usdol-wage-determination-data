@@ -233,6 +233,47 @@ model's level for records whose document two independent readers checked against
 Connecticut's 45 legacy documents were reviewed first, as a pilot: 17 of them have
 corrections, which take their records from 2,952 to 2,960.
 
+### Reviewing a state
+
+`tools/review-status.py ST` reads the manifest, `data/legacy-review/ST/` and
+`legacy-reviews/ST/`, and prints each document's stage, the next batch of names for each
+stage and two cross-checks over every document with agreed edits. It keeps no state of its
+own, so a state can be worked over several sessions. Each decision's latest legacy
+modification (its lead) is read in full; its other legacy modifications are carried from
+it. A session repeats these steps until every document is done:
+
+1. Run `review-status.py ST`.
+1. `build`: `build-review-files.py` on the names listed.
+1. `first read` and `second read`: one Sonnet agent per document with the prompts below,
+   in batches of background agents. Readers get no git or network and write only their own
+   files.
+1. `carry`: `carry-review.py LEAD SIBLING` for each pair listed. When it refuses, run
+   `build-review-files.py SIBLING`, which puts the sibling under `first read`.
+1. `build carried`: `build-review-files.py` on them, then `apply-review.py NAME --check`.
+1. One Sonnet agent checks the rows in `carried-rates.txt` against the blocks printed
+   beside them and writes `carried-rates.checked.md`; the status says when the listing is
+   newer than the check.
+1. Look at each cross-check line in the source. A block with a paragraph over its rates
+   but no area and no edit, or a block of a job leaving a county whole beside blocks of the
+   same job giving it an area, is usually a missed area (a block naming no towns beside
+   town lists covers the towns they leave). Write a real one into the second reader's
+   `missed` list, or the carried `edits.json`.
+1. When the status shows nothing but `promote` and `done`, run `write-review.py` on every
+   `promote` name, `refresh.py --offline-index data/dataset/index.json --states ST` (only
+   the state's edited documents should move, nothing should fail), `pytest` and
+   `ruff check`, and commit the state at once, so a half reviewed state is never published.
+
+```text
+Work in the repository at <repo>. Read legacy-reviews/BRIEF.md and follow it exactly for document NAME = XX20260001.1 (files in data/legacy-review/XX/). Write only XX20260001.1.edits.json and XX20260001.1.review.md there. Do not touch git or any other file.
+```
+
+```text
+Work in the repository at <repo>. Read legacy-reviews/CONFIRM.md and follow it exactly for document NAME = XX20260001.1 (files in data/legacy-review/XX/). Write only XX20260001.1.confirm.json there. Do not touch git or any other file.
+```
+
+Split a very large document (over about 100 rate blocks) among several first readers by
+block range and concatenate their edit lists.
+
 ## Automatic Fixes
 
 `.github/workflows/fix-parse-failures.yml` has a coding agent (Claude Code, run by
