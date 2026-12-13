@@ -106,8 +106,9 @@ To see only the wages now in force, keep `active` records.
 `verification` is `validated` for a document in SAM.gov's flat layout (published from
 2026-05-18 on) that passed every structural check, and `parsed` for any document a check
 flagged and for every legacy-layout document. `parsed` is the model's lowest level and
-`validated` the next. Legacy documents stay `parsed` until the misreads that audits against their sources
-turned up are fixed and rechecked. The model also defines
+`validated` the next. A legacy document stays `parsed` until two independent readers have checked
+every rate block of it against the source and their agreed corrections are applied (README.md's
+legacy review section); it is then `reviewed`, unless a check flags it. The model also defines
 `sample_audited` and `hand_checked`, which no record in these releases carries. A
 `parsed` record is published all the same, so filter on `verification` if you need only the
 checked ones.
@@ -240,7 +241,7 @@ JSON and the two `first` and `last` columns in Parquet.
 | `wage.fringe.holidays` | list of string | Holidays the document names for the row, read in the worker's favor, in calendar order. | None recorded. |
 | `minimum_wages` | string (JSON array) | Executive Order minimum wages the document states. A list of objects in JSON. | The document has no notice. |
 | `notes` | string | Document text the other fields do not hold. | The row has no such text. |
-| `verification` | string | `parsed` or `validated`. | Never in a release. |
+| `verification` | string | `parsed`, `validated` or `reviewed`. | Never in a release. |
 | `provenance.source_sha256` | string | SHA-256 of the source text. | Never in a release. |
 | `provenance.source_url` | string | SAM.gov API address of the document. | Never in a release. |
 | `provenance.source_lines.first` | int32 | First line of the rate block. | Never in a release. |

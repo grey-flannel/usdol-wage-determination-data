@@ -225,9 +225,8 @@ def hash_records(records):
 # Legacy rows take their counties from block paragraphs, headings and area definitions, which independent audits
 # still find misread in states they haven't covered. Raise this to 'validated' when a fresh audit comes back clean.
 LEGACY_VERIFICATION = 'parsed'
-# A legacy document whose records two readers checked against the source and corrected. Raise this when the model adds
-# a level for reviewed records (model repo issue #14).
-REVIEWED_VERIFICATION = 'parsed'
+# A legacy document whose records two readers checked against the source and corrected
+REVIEWED_VERIFICATION = 'reviewed'
 
 
 def get_corrections(records):
@@ -242,7 +241,7 @@ def parse_document_entry(key, text, active, end_date, index_entry, fallback_coun
 
     Every record gets the document's verification level and its provenance. A flat-layout document is validated
     when it passes the structural checks and parsed when they flag it. A legacy-layout document stays parsed either
-    way (LEGACY_VERIFICATION, or REVIEWED_VERIFICATION once reviewed) until audits of its row scope come back clean.
+    way (LEGACY_VERIFICATION) until it is reviewed against its source (REVIEWED_VERIFICATION).
 
     The entry's records hash leaves out both, so it changes only when what the parser read from the document does,
     not with the parser's commit or the checks' verdict, which the flags record.

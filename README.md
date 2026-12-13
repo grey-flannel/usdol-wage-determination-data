@@ -117,9 +117,9 @@ print('\n'.join(lines[first - 1:last]))
 
 A parsed flat-layout document with no flags is `validated`; with any, it stays `parsed`, the
 model's lowest verification level. A legacy-layout document (published before 2026-05-18)
-stays `parsed` whatever the checks say: its rows take their counties from block paragraphs
-and area definitions, and audits against the sources still find misreadings in states they
-had not covered. The manifest gives each document's `layout`. Records are published either way, each carrying the level as
+stays `parsed` whatever the checks say until it has been reviewed against its source (below),
+since its rows take their counties from block paragraphs and area definitions that audits
+kept finding misread; a reviewed one with no flags is `reviewed`. The manifest gives each document's `layout`. Records are published either way, each carrying the level as
 `verification`. The records in `wage-determinations/` carry neither `verification` nor
 `provenance`, since a commit hash there would change on every commit. The checks are:
 
@@ -201,8 +201,8 @@ whose edit matches no record, or whose edits leave a duplicate record or one the
 rejects fails the document like a parse error (`ReviewError` in the manifest and
 `failures.json`), so its records are never published half corrected or silently
 unreviewed. A parser change that moves a reviewed document's records shows up this way.
-Reviewed documents stay `parsed` (`REVIEWED_VERIFICATION` in `refresh.py`) until the model
-has a level for them.
+A reviewed document with no flags is `reviewed` (`REVIEWED_VERIFICATION` in `refresh.py`), the
+model's level for records whose document two independent readers checked against the source.
 
 Connecticut's 45 legacy documents were reviewed first, as a pilot: 17 of them have
 corrections, which take their records from 2,952 to 2,960.

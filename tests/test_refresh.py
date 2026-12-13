@@ -375,7 +375,7 @@ def test_a_review_corrects_a_legacy_documents_records(tmp_path):
     assert (entry['reviewed'], entry['review_edits']) == (False, 0)
     entry = run_reviewed(tmp_path, TX_2022_REVIEW)['documents']['TX20220249.1']
     assert (entry['outcome'], entry['reviewed'], entry['review_edits']) == ('parsed', True, 2)
-    assert (entry['layout'], entry['verification'], entry['record_count']) == ('legacy', 'parsed', len(before) + 1)
+    assert (entry['layout'], entry['verification'], entry['record_count']) == ('legacy', 'reviewed', len(before) + 1)
     assert entry['records_sha256'] != parsed['documents']['TX20220249.1']['records_sha256']
     assert read_json(tmp_path / 'changes.json')['records_changed'] == ['TX20220249.1']
     after = read_records(tmp_path, 'TX')
@@ -383,8 +383,9 @@ def test_a_review_corrects_a_legacy_documents_records(tmp_path):
         assert orjson.loads(WageDetermination(**record).model_dump_json()) == record
     iron = [r for r in after if r['rate_identifier'] == 'IRON0263-004']
     assert [r['location'].get('area') for r in iron] == ['Sherman']
+    # The records no edit touched differ only in the level
     assert [r for r in after if r['rate_identifier'] != 'IRON0263-004' and r['location']['county'] == 'Grayson'] == \
-        [r for r in before if r['rate_identifier'] != 'IRON0263-004']
+        [{**r, 'verification': 'reviewed'} for r in before if r['rate_identifier'] != 'IRON0263-004']
     # The copy reads from the block of the record it was copied from
     boilermakers = [r for r in after if r['rate_identifier'] == 'BOIL0074-003']
     assert [r['location']['county'] for r in boilermakers] == ['Grayson', 'Collin']
