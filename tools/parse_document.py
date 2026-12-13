@@ -11,6 +11,7 @@ import copy
 import dataclasses
 import datetime
 import decimal
+import functools
 import html
 import itertools
 import re
@@ -543,20 +544,22 @@ NOTES_LABEL = r'(?:\(\s*|(?<![A-Z0-9.])\(?[A-Z](?:[.):]|\s+-)\s*)$'
 HOLIDAYS_MARKER = '(?:' + HOLIDAYS_HEADING + r')\s*(?:' + LIST_ITEM_MARKER + ')?|' + HOLIDAY_ITEM
 
 
+# Each row of a block reads the same footnotes, so the corrections are kept (here and in the county matching below)
+@functools.lru_cache(maxsize=4096)
 def correct_holiday_spelling(text):
     """Drop apostrophes and correct misspelled words of holiday names, so the patterns can be exact."""
     text = re.sub(r"['`\u2018\u2019\ufffd]", '', text)
     text = re.sub(r'(?<=[A-Z]{3})[ ,]S\b', 'S', text)  # WASHINGTON,S BIRTHDAY
+    return re.sub(r'[A-Z]{6,}', lambda match: correct_holiday_word(match[0]), text)
 
-    def correct(match):
-        word = match[0]
-        for holiday_word in HOLIDAY_WORDS:
-            allowed = 2 if len(holiday_word) >= 10 else 1
-            if word[0] == holiday_word[0] and edit_distance(word, holiday_word) <= allowed:
-                return holiday_word
-        return word
 
-    return re.sub(r'[A-Z]{6,}', correct, text)
+@functools.lru_cache(maxsize=4096)
+def correct_holiday_word(word):
+    for holiday_word in HOLIDAY_WORDS:
+        allowed = 2 if len(holiday_word) >= 10 else 1
+        if word[0] == holiday_word[0] and edit_distance(word, holiday_word) <= allowed:
+            return holiday_word
+    return word
 
 
 # A holiday the list itself says is unpaid: 'THANKSGIVING DAY, DAY AFTER THANKSGIVING (UNPAID), CHRISTMAS DAY'
@@ -763,6 +766,7 @@ SAINTE = r'(?:STE\.\s*|STE\s+|SAINTE\s+)'
 SAINT_WORDS = {'ST': SAINT, 'SAINT': SAINT, 'STE': SAINTE, 'SAINTE': SAINTE}
 
 
+@functools.lru_cache(maxsize=None)  # Bounded by the names of every state's counties
 def county_pattern(county, separator=r'\s*'):
     # 'St Clair' is written 'ST. CLAIR', 'ST.CLAIR', 'ST CLAIR' or 'SAINT CLAIR', and 'Ste Genevieve' 'STE. GENEVIEVE'.
     # The words of other names may run together or come apart: 'DEKALB' and 'LASALLE' for De Kalb and La Salle, 'MC
@@ -785,6 +789,7 @@ def county_pattern(county, separator=r'\s*'):
             r'(?![A-Z])(?!\s+TENDERS?\b)')
 
 
+@functools.lru_cache(maxsize=65536)
 def edit_distance(a, b):
     """Edits between two words, counting two swapped letters as one edit, as in 'TOULMNE' for 'TUOLUMNE'."""
     before, previous = None, list(range(len(b) + 1))
@@ -925,6 +930,11 @@ def get_reference_spans(text):
 CITY_AND_COUNTY = r'\s*\(?\s*(?:CITY\s*(?:AND|&)\s*COUNTY|COUNTY\s*(?:AND|&)\s*CITY(?!\s+OF\b))(?![A-Z])'
 
 
+@functools.lru_cache(maxsize=None)  # Bounded as county_pattern is
+def compile_county_pattern(county, separator=r'\s*'):
+    return re.compile(county_pattern(county, separator))
+
+
 def find_county_mentions(text, counties):
     """Find the document's counties named in upper-case text, as (county, start, end) in text order.
 
@@ -932,16 +942,22 @@ def find_county_mentions(text, counties):
     landmarks or in place names (see get_reference_spans). A misspelled county counts when it is a whole list item
     followed by 'COUNTY' or next to a correctly spelled county.
     """
+    # The scope and classification functions ask about the same row text many times over
+    return list(find_cached_county_mentions(text, tuple(counties)))
+
+
+@functools.lru_cache(maxsize=8192)
+def find_cached_county_mentions(text, counties):
     candidates = []
     upper_counties = {county.upper() for county in counties}
     for county in counties:
-        candidates.extend((m.start(), m.end(), county) for m in re.finditer(county_pattern(county), text))
+        candidates.extend((m.start(), m.end(), county) for m in compile_county_pattern(county).finditer(text))
         # A stray comma can split a name into two list items, as in 'GREEN, LAKE' for Green Lake, when the second
         # half isn't a county itself
         first, _, rest = county.upper().partition(' ')
         if rest and rest not in upper_counties and first not in SAINT_WORDS:
-            pattern = county_pattern(county, r',\s*')
-            candidates.extend((m.start(), m.end(), county) for m in re.finditer(pattern, text))
+            pattern = compile_county_pattern(county, r',\s*')
+            candidates.extend((m.start(), m.end(), county) for m in pattern.finditer(text))
     candidates.sort(key=lambda c: (c[0], c[0] - c[1]))
     mentions = []
     masked_spans = get_reference_spans(text)
@@ -995,7 +1011,7 @@ def find_county_mentions(text, counties):
             county = get_list_misspelling(name, counties, mentioned)
         if county is not None:
             mentions.append((county, start, start + len(name)))
-    return sorted(mentions, key=lambda m: m[1])
+    return tuple(sorted(mentions, key=lambda m: m[1]))
 
 
 # A county heading the place list after it: 'CATTARAUGUS- Townships of Perryburg, ...;' at the start of the text or of
