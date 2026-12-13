@@ -3363,3 +3363,28 @@ OPERATOR:  Power Equipment
 ''')
     assert [(row.rate_identifier, sorted(row.counties)) for row in rows] == [
         ('ENGI0326-014', ['Branch']), ('ENGI0326-014', ['Huron']), ('ENGI0326-024', ['Lenawee'])]
+
+
+def test_unscoped_block_of_a_bare_job_is_the_remainder_of_kinds_under_its_heading():
+    # NY20260008.1: ROOF0074-001 prices the kinds of roofer for Erie County, so ROOF0210-005's ROOFER is the remainder
+    rows = parse_rows('NY', 'Cattaraugus, Chautauqua and Erie', '''
+ ROOF0074-001 06/01/2024
+
+ERIE COUNTY
+
+                                  Rates          Fringes
+
+Roofers:  
+     Composition.................$ 34.96            26.03
+     Slate & Tile................$ 35.11            26.03
+----------------------------------------------------------------
+ ROOF0210-005 06/01/2010
+
+                                  Rates          Fringes
+
+ROOFER...........................$ 23.65            11.99
+----------------------------------------------------------------
+''')
+    assert [(row.job['classification'], sorted(row.counties)) for row in rows] == [
+        ('Roofers: (Composition)', ['Erie']), ('Roofers: (Slate & Tile)', ['Erie']),
+        ('ROOFER', ['Cattaraugus', 'Chautauqua'])]

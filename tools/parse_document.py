@@ -1522,6 +1522,15 @@ def get_block_classifications(job_wage, counties):
     return {key + group for key in (get_unscoped_classification(classification, counties), singular) if key}
 
 
+def get_heading_job(job_wage):
+    """The job a row of kinds under a heading is a kind of, compared as get_block_classifications compares it:
+    'ROOFER' for 'Roofers: (Composition)', or ''."""
+    heading = re.match(r'([^:()]+):\s*\(', job_wage.job['classification'])
+    if not heading:
+        return ''
+    return ''.join(re.sub(r'(?<=[A-Z]{2})S$', '', word) for word in re.findall(r'[A-Z]+', heading[1].upper()))
+
+
 def get_partial_counties(areas):
     """The counties of a row's areas that name the places it covers rather than the ones it leaves out."""
     return {county for county, area in (areas or {}).items() if not re.match(EXCLUSION, area.upper())}
@@ -1590,7 +1599,8 @@ def resolve_unscoped_blocks(job_wages, counties):
             named = set().union(*(other.counties - get_partial_counties(other.areas) for other in named_rows
                                   if other.rate_identifier != rate_identifier and
                                   other.rate_identifier[:4] == rate_identifier[:4] and
-                                  keys[id(other)] & keys[id(row)] and covers_construction_types(other, row)))
+                                  (keys[id(other)] | {get_heading_job(other)}) & keys[id(row)] and
+                                  covers_construction_types(other, row)))
             if named and set(counties) - named:
                 row.counties = frozenset(set(counties) - named)
 
