@@ -2823,7 +2823,13 @@ def get_area_free_classifications(classification, counties):
     texts = [cut.upper(), removed.upper()]
     texts += [re.sub(r'\(\s*' + EXCLUSION + r'[^()]*\)', ' ', text) for text in texts]
     texts += [re.sub(r'(?<=[A-Z])S(?![A-Z])', '', text) for text in texts]
+    texts += [re.sub(OPERATOR_NAMES, 'POWER EQUIPMENT OPERATOR', text) for text in texts]
     return {get_unscoped_classification(text, counties) for text in texts} - {''}
+
+
+# The names blocks of operating engineers give their job: 'Operating Engineer', 'OPERATOR: Power Equipment', 'POWER
+# EQUIPMENT OPERATOR', all one classification
+OPERATOR_NAMES = r'(?<![A-Z])(?:OPERATING\s+ENGINEERS?|OPERATORS?\s*:\s*POWER\s+EQUIPMENT)(?![A-Z])'
 
 
 def resolve_unplaced_counties(job_wages, counties):

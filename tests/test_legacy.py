@@ -3330,3 +3330,36 @@ Randolph, Stoughton}; SUFFOLK)...$ 52.94            34.74
         'Middlesex': 'Excluding Ashby, Ashland, Ayer, Ft. Devens, Groton, Hokinton, Hudson, Marlboro, Pepperell, '
                      'Shirley, Stow, Townsend',
         'Norfolk': 'Excluding Avon, Holbrook, Plainville, Randolph, Stoughton'}
+
+
+def test_area_rows_skip_a_county_another_block_gives_operators_under_another_name():
+    # MI20260044.0: Lenawee is in neither area of ENGI0326-014 and has its own operator block, ENGI0326-024
+    rows = parse_rows('MI', 'Branch, Huron and Lenawee', '''
+ ENGI0326-014 06/01/2025
+
+AREA 1: BRANCH COUNTY
+
+AREA 2: HURON COUNTY
+
+
+                                  Rates          Fringes
+
+Operating Engineer:  
+     AREA 1
+      Group 1....................$ 48.98            25.25
+Operating Engineers:  
+     AREA 2
+      Group 1....................$ 48.98            25.25
+----------------------------------------------------------------
+ ENGI0326-024 06/01/2025
+
+LENAWEE COUNTY
+
+                                  Rates          Fringes
+
+OPERATOR:  Power Equipment  
+     GROUP  1....................$ 51.29            25.35
+----------------------------------------------------------------
+''')
+    assert [(row.rate_identifier, sorted(row.counties)) for row in rows] == [
+        ('ENGI0326-014', ['Branch']), ('ENGI0326-014', ['Huron']), ('ENGI0326-024', ['Lenawee'])]
