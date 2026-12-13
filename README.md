@@ -579,7 +579,9 @@ Four more scripts support bulk work and exploration:
     named `Roanoke City` when a county of the same name is also listed. The record's
     `location.county_fips` tells the two apart either way: a name with the asterisk gets the
     Census code of the independent city (`Henrico and Richmond*` gives Richmond city, 51760,
-    not Richmond County, 51159). A county list
+    not Richmond County, 51159). The cities a legacy header names under its county list
+    (`Including the independent city of Alexandria*.`) are read as listed with the asterisk,
+    as the decision's flat-layout header lists them. A county list
     with something that can't be a county name, or the same county twice, fails the
     document.
 - In either layout, a parenthetical right after a county in a row's scope

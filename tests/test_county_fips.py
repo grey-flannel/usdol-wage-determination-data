@@ -38,7 +38,7 @@ tests_path = Path(__file__).parent
     ('NV', 'Carson City', False, '32510'),
     ('VA', 'James City', False, '51095'),  # A county despite its name
     ('VA', 'Alexandria', True, '51510'),
-    ('VA', 'Manassas', False, '51683'),  # Added to Prince William decisions without an asterisk
+    ('VA', 'Manassas', False, '51683'),  # No county has the name, so the unmarked name finds the city
     # The asterisk decides between a city and the county of the same name
     ('VA', 'Richmond', True, '51760'),
     ('VA', 'Richmond', False, '51159'),

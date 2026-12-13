@@ -118,7 +118,8 @@ def is_statewide(document):
 
 
 def read_header_county_list(document):
-    """The header's county list as written, with SAM.gov's asterisk on each independent city."""
+    """The header's county list as written, with SAM.gov's asterisk on each independent city, followed in a legacy
+    header by the independent cities named under the list that it doesn't already name."""
     if is_flat_layout(document):
         match = re.search(r'^Count(?:y|ies): [^\n]*Count(?:y|ies) of\s*\n(.+?)\n\s*\n', document,
                           re.MULTILINE | re.DOTALL)
@@ -127,7 +128,23 @@ def read_header_county_list(document):
     if is_statewide(document):
         return []
     match = re.search(r'Count(?:y|ies): (.+?) Count(?:y|ies) in', collapse_whitespace(document))
-    return split_text_list(match[1]) if match else []
+    names = split_text_list(match[1]) if match else []
+    return names + [f'{city}*' for city in read_legacy_independent_cities(document) if f'{city}*' not in names]
+
+
+# The paragraph under a legacy county list, right under it or after a blank line, naming the independent cities the
+# decision also covers: 'Including the independent city of Alexandria*.', '*including the independent cities of
+# Roanoke and Salem', 'Includes the independent ciities of Manassas* and Manassas Park*'
+LEGACY_INDEPENDENT_CITIES = (r'^Count(?:y|ies): (?:[ \t]*\S[^\n]*\n)*?[^\n]*\bCount(?:y|ies) in\s+[A-Za-z ]+\.[ \t]*\n'
+                             r'(?:[ \t]*\n)?[ \t]*\*?[ \t]*Includ(?:es|ing) the independent ci\w+ of\s+'
+                             r'([^\n]+(?:\n[ \t]*\S[^\n]*)*)')
+
+
+def read_legacy_independent_cities(document):
+    """The independent cities a legacy header names under its county list, without their asterisks."""
+    match = re.search(LEGACY_INDEPENDENT_CITIES, document.split('Modification Number')[0],
+                      re.MULTILINE | re.IGNORECASE)
+    return [name.rstrip('*') for name in split_text_list(collapse_whitespace(match[1]).rstrip('.'))] if match else []
 
 
 def get_header_counties(state, document):
@@ -136,9 +153,6 @@ def get_header_counties(state, document):
     counties = name_independent_cities(names)
     if not is_flat_layout(document):
         counties = [LEGACY_COUNTY_NAMES.get((state, name), name) for name in counties]
-        # Prince William County decisions cover the independent cities inside it, which only some of them list
-        if state == 'VA' and 'Prince William' in counties:
-            counties.extend(name for name in ('Manassas', 'Manassas Park') if name not in counties)
     return check_counties(counties), get_independent_cities(names, counties)
 
 
