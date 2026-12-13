@@ -213,6 +213,19 @@ def test_a_statewide_legacy_modification_without_a_flat_successor_takes_the_inde
     assert {r['location']['county'] for r in read_records(tmp_path, 'AL')} == set(flat_counties[1:])
 
 
+def test_a_county_the_index_names_twice_is_one_county(tmp_path):
+    # The index names St Joseph twice for MI20260158; here the statewide legacy modification has no flat successor
+    entry = index_entry('AL20260001', 0, AL_MOD_1)
+    counties = entry['location']['state']['counties']
+    entry['location']['state']['counties'] = counties + counties[:1]
+    manifest = run(tmp_path, FakeSam([entry], {'AL20260001.0': AL_MOD_0}))
+    assert manifest['decisions']['AL20260001']['counties'] == [county['value'] for county in counties]
+    records = read_records(tmp_path, 'AL')
+    keys = [(r['location']['county'], r['construction_type'], r['rate_identifier'], r['job']['classification'])
+            for r in records]
+    assert len(keys) == len(set(keys))
+
+
 def test_a_decision_that_leaves_the_index_stays_as_inactive(tmp_path):
     fake = FakeSam([index_entry('TX20220249', 1, TX_2022_MOD_1), index_entry('TX20230249', 0, TX_2023_MOD_0)],
                    {'TX20220249.1': TX_2022_MOD_1, 'TX20230249.0': TX_2023_MOD_0})

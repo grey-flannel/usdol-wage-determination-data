@@ -653,7 +653,8 @@ Four more scripts support bulk work and exploration:
 - Legacy-layout statewide decisions (`Counties: New York Statewide.`) list no counties.
   `refresh.py` gives such a modification the header counties of the decision's latest
   flat-layout modification that parsed, or failing that the SAM.gov index's counties for
-  the decision. `create-wage-determinations.py` doesn't, so it still skips them.
+  the decision, each once (the index names some twice, like St Joseph for MI20260158).
+  `create-wage-determinations.py` doesn't, so it still skips them.
 - A fringe percentage keeps three places, or four when the source gives that many, so
   a legacy `9.25%` is written as 0.0925.
 - Paid holidays recorded include Inauguration Day (`INAUGURAL DAY`), Patriots' Day,

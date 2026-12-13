@@ -111,7 +111,10 @@ def get_decisions(previous_decisions, index, document_keys):
             'revision_number': index_entry['revisionNumber'],
             'modified_date': index_entry.get('modifiedDate'),
             'construction_types': index_entry.get('constructionTypes', []),
-            'counties': [county['value'] for county in index_entry['location']['state'].get('counties', [])],
+            # The index can name a county twice (St Joseph in MI20260158), which would double a statewide document's
+            # records where its counties stand in for the header's
+            'counties': list(dict.fromkeys(county['value']
+                                           for county in index_entry['location']['state'].get('counties', []))),
         }
     return dict(sorted(decisions.items()))
 
@@ -294,7 +297,7 @@ def get_fallback_counties(dataset_path, key, text, documents, decision_entry):
         counties = is_flat_layout(later_text) and read_header_county_list(later_text)
         if counties:
             return counties
-    return decision_entry.get('counties') or None
+    return list(dict.fromkeys(decision_entry.get('counties') or [])) or None
 
 
 def read_document(dataset_path, key):
