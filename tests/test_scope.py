@@ -154,6 +154,14 @@ def test_construction_type_after_the_job_or_the_county_list_is_a_scope(prefix, e
             if r.job.classification.upper().startswith(prefix)} == expected
 
 
+def test_type_list_ending_in_construction_names_every_type_in_it():
+    # 'LABORER BUILDING, HEAVY AND RESIDENTIAL CONSTRUCTION UTILITY LABORER': not residential alone
+    assert {(r.job.classification.split()[6], str(r.construction_type)) for r in build('NY20260003.2')
+            if r.job.classification.startswith('LABORER BUILDING')} == {
+        (job, construction_type) for job in ('UTILITY', 'LABORER:') for construction_type in
+        ('building', 'heavy', 'residential')}
+
+
 def test_lone_heavy_after_the_job_is_not_a_scope():
     # 'LABORERS: HEAVY (BLASTERS)': heavy can be job text, so the row keeps every type
     assert all(w.construction_types is None for w in rows('NY20260003.2', 'LABORERS'))

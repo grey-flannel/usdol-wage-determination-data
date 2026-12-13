@@ -1463,6 +1463,26 @@ Power Equipment Operator
          ['building', 'heavy', 'highway'])]
 
 
+def test_heading_listing_types_up_to_construction_gives_every_type_in_it():
+    # NY20260003.0, cut off before the block's holidays
+    rows = parse_rows('NY', 'Bronx, Kings, New York, Queens and Richmond', '''
+ LABO0731-001 07/01/2023
+
+                                  Rates          Fringes
+
+LABORER
+     Building, Heavy and
+     Residential Construction
+      LABORER: (Asbestos, Lead,
+      Hazardous Waste Removal
+      (including
+      soil)/CEMENT/CONCRETE......$ 44.50            52.08
+      UTILITY LABORER............$ 44.35            52.08
+----------------------------------------------------------------
+''', 'Building, Heavy, Highway and Residential')
+    assert [row.construction_types for row in rows] == [{'building', 'heavy', 'residential'}] * 2
+
+
 def test_row_at_the_margin_after_indented_rows_starts_a_new_classification():
     # GA20220313.0
     rows = parse_rows('GA', 'Barrow', '''

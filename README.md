@@ -571,7 +571,8 @@ Four more scripts support bulk work and exploration:
     `WELDERS - Receive rate prescribed for craft` note.
   - `BUILDING CONSTRUCTION`, `HEAVY & HIGHWAY` and the like limit the records to those
     construction types, unless they qualify one item of a semicolon-separated job list
-    (`LABORERS (BUILDING);`). Header lines such as `Excludes Building Construction in
+    (`LABORERS (BUILDING);`). A list ending in `CONSTRUCTION` names every type in it
+    (`BUILDING, HEAVY AND RESIDENTIAL CONSTRUCTION`). Header lines such as `Excludes Building Construction in
     COLUMBIA, FULTON, GREENE & MONTGOMERY Counties`, `Building Construction Projects
     (excluding Amador County only)` and `Except Scott County` take construction types
     or whole counties out.

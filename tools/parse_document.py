@@ -1341,8 +1341,8 @@ CONSTRUCTION_TYPE_PATTERNS = (
     # 'SCAFFOLD BUILDING)' and 'OUTSIDE OF THE BUILDING)' are work, not a construction type. 'BUILDING, HEAVY &
     # HIGHWAY' and 'BUILDING/RESIDENTIAL CONSTRUCTION' name building along with the others.
     (r'(?<![A-Z])BUILDING\s+CONSTRUCTION|\(\s*BUILDING\s*\)|(?<![A-Z])(?<!SCAFFOLD )(?<!THE )BUILDING\s*[:)]|'
-     r':\s*BUILDING(?![A-Z])|COUNTY\s+BUILDING(?![A-Z])|(?<![A-Z])BUILDING\s*[,/]?\s*HEAVY\s*(?:&|AND|/)\s*HIGHWAY|'
-     r'(?<![A-Z])BUILDING\s*(?:&|AND|/)\s*RESIDENTIAL\s+CONSTRUCTION', ('building',)),
+     r':\s*BUILDING(?![A-Z])|COUNTY\s+BUILDING(?![A-Z])|(?<![A-Z])BUILDING\s*[,/]?\s*HEAVY\s*(?:&|AND|/)\s*HIGHWAY',
+     ('building',)),
     (r'(?<![A-Z])HEAVY\s+CONSTRUCTION|\(\s*HEAVY\s*\)', ('heavy',)),
     (r'(?<![A-Z-])HIGHWAY\s+CONSTRUCTION|\(\s*HIGHWAY\s*\)', ('highway',)),
     (r'(?<![A-Z])RESIDENTIAL\s+CONSTRUCTION|\(\s*RESIDENTIAL\s*\)', ('residential',)),
@@ -1360,8 +1360,11 @@ def is_job_list_item(text, start, end):
 # A segment of a row naming only construction types: a list of them, or building or residential alone, since a lone
 # 'HEAVY' or 'HIGHWAY' can be job text ('LABORERS: HEAVY (BLASTERS)', 'HIGHWAY LINE')
 CONSTRUCTION_TYPE_WORD = r'(?:BUILDING|HEAVY|HIGHWAY|RESIDENTIAL)'
-CONSTRUCTION_TYPE_LIST = (r'(?:' + CONSTRUCTION_TYPE_WORD + r'(?:\s*(?:,\s*AND|,|&|AND|/)\s*' + CONSTRUCTION_TYPE_WORD +
-                          r')+|BUILDING|RESIDENTIAL)(?:\s+CONSTRUCTION)?')
+CONSTRUCTION_TYPE_SERIES = (CONSTRUCTION_TYPE_WORD + r'(?:\s*(?:,\s*AND|,|&|AND|/)\s*' + CONSTRUCTION_TYPE_WORD + r')+')
+CONSTRUCTION_TYPE_LIST = r'(?:' + CONSTRUCTION_TYPE_SERIES + r'|BUILDING|RESIDENTIAL)(?:\s+CONSTRUCTION)?'
+# A list of types ending in 'CONSTRUCTION' names every type in it, wherever it stands ('LABORER BUILDING, HEAVY AND
+# RESIDENTIAL CONSTRUCTION UTILITY LABORER', 'BUILDING/RESIDENTIAL CONSTRUCTION')
+CONSTRUCTION_TYPE_SERIES_CONSTRUCTION = r'(?<![A-Z])' + CONSTRUCTION_TYPE_SERIES + r'\s+CONSTRUCTION(?![A-Z])'
 # Where such a segment scopes the row: between the job's colon and its parenthetical or the end of the row
 # ('CARPENTER: RESIDENTIAL (DU PAGE AND LAKE COUNTIES)'), and after the county list inside it ('CARPENTER (WILL COUNTY
 # RESIDENTIAL)')
@@ -1387,6 +1390,9 @@ def get_construction_type_scope(classification, construction_types):
     for pattern, pattern_types in CONSTRUCTION_TYPE_PATTERNS:
         if any(not is_job_list_item(text, m.start(), m.end()) for m in re.finditer(pattern, text)):
             scope.update(pattern_types)
+    for match in re.finditer(CONSTRUCTION_TYPE_SERIES_CONSTRUCTION, text):
+        if not is_job_list_item(text, match.start(), match.end()):
+            scope.update(name.lower() for name in re.findall(CONSTRUCTION_TYPE_WORD, match[0]))
     scope &= set(construction_types)
     return frozenset(scope) if scope else None
 
