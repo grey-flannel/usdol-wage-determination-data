@@ -45,7 +45,8 @@ Note that every script must be run from the repository root, because paths such 
    is the publication date of modification 0 of next year's decision, if held. Decisions
    that leave the index stay in the data set as inactive. A legacy statewide modification,
    whose header names no counties, is parsed with the counties of a later modification or
-   the index (see Data Issues).
+   the index (see Data Issues). A legacy document with a review in `legacy-reviews/` has
+   the review's corrections applied to its records (see Legacy Review).
 5. Runs structural checks on each parsed document (see below) and writes the outputs. A
    document that fails to parse is recorded and the run carries on; the exit code is 0
    unless the run itself broke.
@@ -66,7 +67,8 @@ The data set directory holds:
 - `manifest.json`: per decision, what the index last said about it; per modification, the
   outcome (`parsed`, `failed` with the error, or `missing`), the source SHA-256, publication
   date, `active`, end date, record count, a SHA-256 of its records, the check flags and the
-  verification level. Also the run time, model version and parser commit. The records hash
+  verification level, whether the document has a review (`reviewed`) and how many edits it
+  holds (`review_edits`). Also the run time, model version and parser commit. The records hash
   leaves out each record's `verification` and `provenance`, so it moves only when what the
   parser read from the document does, not with the parser commit or the checks' verdict.
 - `index.json`: the active index as SAM.gov last returned it, which `--offline-index` can
@@ -152,6 +154,56 @@ The workflow uses only the built-in `GITHUB_TOKEN`. GitHub disables scheduled wo
 a repository with no activity for 60 days; re-enable it from the Actions tab if that
 happens.
 
+## Legacy Review
+
+The 4,855 legacy-layout documents are all superseded, so their text never changes. Rather
+than add more parser rules for forms that turn up in a few of them, each one is reviewed
+against its source, and the corrections are kept in the repository and applied by the
+pipeline. Misreads of legacy text are corrected this way, not with new legacy-only parser
+rules; a misread shared with the flat layout still gets a general fix in the parser.
+
+Each document is read by two independent model readers. The first checks every rate block
+against the parsed records and writes a list of edits
+([`legacy-reviews/BRIEF.md`](legacy-reviews/BRIEF.md)). The second judges each proposed
+edit against the source, confirming or rejecting it, and adds any it finds missing
+([`legacy-reviews/CONFIRM.md`](legacy-reviews/CONFIRM.md)). The document's edits are the
+confirmed ones in order, then the missed ones. An edit sets fields on the records it
+matches, drops them, or adds copies of them with some fields changed, matching records by
+field values (`rate_identifier`, `location.county` and so on) rather than by position.
+
+The readers work in `data/legacy-review/<STATE>/` (gitignored), over a data set
+`refresh.py` has run on:
+
+```bash
+uv run tools/build-review-files.py CT20260001.1   # NAME.source.txt, NAME.records.json, NAME.summary.txt
+uv run tools/apply-review.py CT20260001.1 --check # applies NAME.edits.json (and NAME.confirm.json) and validates
+uv run tools/carry-review.py CT20260001.1 CT20260001.0   # reuses a review for another modification
+uv run tools/write-review.py CT20260001.1 CT20260001.0   # promotes the agreed edits into legacy-reviews/
+```
+
+`carry-review.py` reuses one modification's review for another of the same decision when
+the two parse the same: outside the rate blocks whose text differs, the records must match
+apart from modification number, dates and `active` (and the welder record's survey date),
+and inside them apart from wage, survey date and notes. It writes the other modification's
+`edits.json` and appends the differing blocks, with the rates parsed from them, to
+`carried-rates.txt` for a reader to check. If a check fails it writes nothing.
+
+`write-review.py` writes `legacy-reviews/<STATE>/<decision>.<mod>.json`, holding the
+source document's SHA-256 and the agreed edits, each with its `source_lines`, `reason` and,
+for an edit resting on knowledge of where towns lie, `basis`. A document reviewed with
+nothing to correct gets a file with no edits, as the record that it was reviewed.
+
+`refresh.py` applies a document's review after parsing it and before checking and hashing
+its records, so `records_sha256` and `changes.md` reflect the corrected records. Each
+changed or added record is validated with the model; an added copy keeps the provenance
+lines of the record it was copied from. A review whose digest doesn't match the document,
+whose edit matches no record, or whose edits leave a duplicate record or one the model
+rejects fails the document like a parse error (`ReviewError` in the manifest and
+`failures.json`), so its records are never published half corrected or silently
+unreviewed. A parser change that moves a reviewed document's records shows up this way.
+Reviewed documents stay `parsed` (`REVIEWED_VERIFICATION` in `refresh.py`) until the model
+has a level for them.
+
 ## Automatic Fixes
 
 `.github/workflows/fix-parse-failures.yml` has a coding agent (Claude Code, run by
@@ -187,7 +239,7 @@ The workflow has four jobs:
 A fix may change only `tools/parse_document.py`, `tools/build_records.py`, `README.md`,
 `CLAUDE.md` and `.py` or `.txt` files under `tests/`, other than `tests/documents/`,
 `tests/test_published_records.py` and any `conftest.py`. It may not delete files or change
-file modes. Anything else rejects the patch.
+file modes. Anything else, `legacy-reviews/` included, rejects the patch.
 
 The fix lands on the default branch without review, as a commit by `github-actions[bot]`,
 and the issue is closed, when all of these hold:

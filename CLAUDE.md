@@ -22,6 +22,10 @@ uv run tools/validate-record.py <file.json>
 uv run tools/write-json-schema.py      # regenerates schema/wage-determination.json from the model
 uv run tools/write-county-fips.py      # rewrites tools/county_fips.py from the Census national county file (downloads it, or takes a path)
 uv run tools/write-to-csv.py <in.json> <out.csv>
+uv run tools/build-review-files.py CT20260001.1        # legacy review working files in data/legacy-review/CT/
+uv run tools/apply-review.py CT20260001.1 --check      # applies NAME.edits.json (+ NAME.confirm.json) and validates
+uv run tools/carry-review.py CT20260001.1 CT20260001.0 # reuses a review for another modification when they parse alike
+uv run tools/write-review.py CT20260001.1              # promotes the agreed edits into legacy-reviews/
 tools/copy-wage-determinations.bash    # promotes verified records into wage-determinations/<model-version>/ and their documents into tests/documents/
 ```
 
@@ -38,6 +42,14 @@ Less-used helpers: `get-index.py` (pulls the full SAM.gov search index into `dat
 - Every run reparses every document, so a parser change shows up in the next release's `changes.md` under records changed. Run `refresh.py --offline-index` over a seeded data set to see what a parser change moves across the corpus.
 - The structural checks were tuned against the 4,234 latest modifications (17 flagged, and 26 more by `county-fips` for county names with no Census code). A check that flags a large share of the corpus has stopped meaning anything; tighten it rather than accept the noise.
 - `create-wage-determinations.py` is the manual path for the hand-verified set and shares `next_year_decision_number` with the pipeline.
+
+## Legacy review
+
+Legacy-layout documents (all superseded, text fixed) are corrected by review, not by new legacy-only parser rules; a misread shared with the flat layout still gets a general fix in the shared function. README.md's Legacy Review section covers the method and tools.
+
+- Two model readers check each document against its source (`legacy-reviews/BRIEF.md`, `CONFIRM.md`) in the gitignored `data/legacy-review/{ST}/`; the effective edit list is the confirmed edits in order, then `missed`. `write-review.py` promotes it to `legacy-reviews/{ST}/{decision}.{mod}.json` (`source_sha256`, `edits`; `[]` still marks a reviewed document). The edit semantics live in `tools/review_edits.py` (no I/O); the tools share `tools/review_files.py`, whose `parse_records` parses a document exactly as `refresh.py` does, so edits match the pipeline's records.
+- `parse_document_entry` applies a review (`refresh(reviews_path=...)`, default `legacy-reviews/`) after serializing and before `check_document` and hashing; `apply_edits` returns each record with the index of the parsed record it came from, so an added copy keeps its origin's `source_lines`. Touched records are validated and rewritten as the model writes them. A digest mismatch, an edit matching nothing, a duplicate or invalid record, or no records left raises `ReviewError`, which fails the document like a parse error (manifest, `failures.json`, an issue): a parser change that moves a reviewed document shows up there, and the review must be redone or rewritten, never skipped. The manifest entry carries `reviewed` and `review_edits`; `REVIEWED_VERIFICATION` stays `parsed` until the model has a level for it (model issue #14).
+- The automatic fix agent may not touch `legacy-reviews/` (it isn't in `autofix.py`'s allowlist).
 
 ## Automatic fixes
 

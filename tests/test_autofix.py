@@ -132,7 +132,8 @@ def test_allowed_paths(path):
 @pytest.mark.parametrize('path', ['wage-determinations/0.6.0/TX20220249.1.json', 'tests/documents/TX20220249.1.txt',
                                   '.github/workflows/test.yml', 'pyproject.toml', 'uv.lock', 'tools/autofix.py',
                                   'tools/refresh.py', 'tools/new_module.py', 'tests/.hidden.py', 'tests/data.json',
-                                  'data/documents/AZ/AZ20240039.6.txt', '.claude/settings.json', 'conftest.py',
+                                  'legacy-reviews/CT/CT20260001.1.json', 'data/documents/AZ/AZ20240039.6.txt',
+                                  '.claude/settings.json', 'conftest.py',
                                   'tests/conftest.py', 'tests/scope/conftest.py', 'tests/test_published_records.py'])
 def test_protected_and_unlisted_paths_are_refused(path):
     assert check_paths([('100644', '100644', 'M', path)]) == [f'`{path}` is outside the paths a fix may change']
