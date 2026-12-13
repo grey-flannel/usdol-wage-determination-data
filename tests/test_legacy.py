@@ -1111,6 +1111,47 @@ def test_places_a_county_includes_limit_nothing_alone():
     assert [row.areas for row in rows] == [None]
 
 
+def test_places_a_county_includes_are_its_area_when_another_block_of_the_classification_names_it():
+    # CO20260003.0, with fewer counties: PLUM0003-003 covers parts of Kit Carson, Lincoln and Park, so the towns
+    # PLUM0058-010 says they include are its parts of them
+    counties = 'Alamosa, Clear Creek, Elbert, Kit Carson, Lincoln and Park'
+    rows = parse_rows('CO', counties, '''
+ PLUM0003-003 06/01/2024
+
+CLEAR CREEK, GILPIN, GRAND, JACKSON, LAKE, LOGAN, MORGAN,
+PHILLIPS, SEDGWICK, SUMMIT, WASHINGTON, AND YUMA. PARTS OF
+ELBERT, EAGLE, KIT CARSON, LINCOLN, AND PARK COUNTIES
+
+
+                                  Rates          Fringes
+
+PLUMBER..........................$ 50.68            20.15
+----------------------------------------------------------------
+ PLUM0058-010 07/01/2024
+
+ALAMOSA, BACA, BENT, CHAFFEE, CHEYENNE, CONEJOS, COSTILLA,
+CROWLEY, CUSTER, ELBERT (Southern portion including towns of
+Elbert, Matherson and Simla), FREMONT, HUERFANO, KIOWA, KIT
+CARSON (Including towns of Dfalgler, Siebert, Vona, Stratton
+and Bethune), LAS ANIMAS, LINCOLN (Including towns of Geona and
+Arriba in the southern portion of the county), MINERAL, OTERO,
+PARK (Including towns of Fauplay, Hartsel and Lake George),
+PROWERS, PUEBLO, RIO GRANDE, AND SAGUACHE  COUNTIES
+
+
+                                  Rates          Fringes
+
+PLUMBER..........................$ 45.90            17.17
+----------------------------------------------------------------
+''', 'Heavy')
+    assert rows[0].areas == {county: 'Part of the county' for county in ('Elbert', 'Kit Carson', 'Lincoln', 'Park')}
+    assert rows[1].areas == {
+        'Elbert': 'Southern portion including towns of Elbert, Matherson and Simla',
+        'Kit Carson': 'towns of Dfalgler, Siebert, Vona, Stratton and Bethune',
+        'Lincoln': 'towns of Geona and Arriba in the southern portion of the county',
+        'Park': 'towns of Fauplay, Hartsel and Lake George'}
+
+
 def test_area_rows_take_their_area_definition():
     # CA20260018.3, with one county the block doesn't name
     rows = parse_rows('CA', 'Alameda, Contra Costa, Fresno, Monterey, San Benito, San Francisco, San Mateo, Santa '

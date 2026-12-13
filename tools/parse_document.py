@@ -1223,22 +1223,30 @@ def get_county_inclusions(text, counties, included):
     return inclusions or None
 
 
-def set_included_areas(job_wages):
-    """Give a county the places a row's detail says it includes as its area when a block of the same craft names the
-    county excluding those same places: PA20260002's PAIN0057-022 'WARREN (Including Columbus and Freehold twps)'
-    beside PAIN0057-027's 'WARREN, (Excluding Columbus and Freehold twps)' covers only those townships of Warren. An
-    inclusion with no such exclusion says what the county takes in and limits nothing."""
+def set_included_areas(job_wages, counties):
+    """Give a county the places a row's detail says it includes as its area when the county is plainly split: a block
+    of the same craft names the county excluding those same places (PA20260002's PAIN0057-022 'WARREN (Including
+    Columbus and Freehold twps)' beside PAIN0057-027's 'WARREN, (Excluding Columbus and Freehold twps)' covers only
+    those townships of Warren), or a block of the same craft pricing the same classification names the county too
+    (CO20260003's PLUM0058-010 'KIT CARSON (Including towns of ...)' beside PLUM0003-003's 'PARTS OF ... KIT CARSON
+    ... COUNTIES'). An inclusion with no such block says what the county takes in and limits nothing."""
     def key(text):
         return re.sub(r'[^A-Z]', '', text.upper())
 
+    def splits(job_wage, other, county, places):
+        if (other.rate_identifier == job_wage.rate_identifier or
+                other.rate_identifier[:4] != job_wage.rate_identifier[:4]):
+            return False
+        excluded = re.match(EXCLUSION + r'\W*(.*)', ((other.areas or {}).get(county) or '').upper())
+        if excluded:
+            return key(excluded[1]) == key(places)
+        return (other.counties is not None and county in other.counties and
+                bool(get_block_classifications(other, counties) & get_block_classifications(job_wage, counties)))
+
     for job_wage in job_wages:
         for county, places in (job_wage.inclusions or {}).items():
-            if (job_wage.areas or {}).get(county):
-                continue
-            if any(other.rate_identifier != job_wage.rate_identifier and
-                   other.rate_identifier[:4] == job_wage.rate_identifier[:4] and
-                   (excluded := re.match(EXCLUSION + r'\W*(.*)', ((other.areas or {}).get(county) or '').upper())) and
-                   key(excluded[1]) == key(places) for other in job_wages):
+            if not (job_wage.areas or {}).get(county) and any(splits(job_wage, other, county, places)
+                                                              for other in job_wages):
                 job_wage.areas = {**(job_wage.areas or {}), county: places}
 
 
@@ -1254,10 +1262,21 @@ SITUATED_PARTS = (r'(?<![A-Z])(?:THE|THOSE)\s+(?:AREAS?|PARTS?|PORTIONS?)\s+OF\s
                   r'\s+(?:SITUATED|LOCATED)\s+((?:\([^()]*\)|[^.;()])+)')
 
 
+# A list of counties the row covers only parts of, with no more said about which: 'PARTS OF ELBERT, EAGLE, KIT CARSON,
+# LINCOLN, AND PARK COUNTIES', 'and portions of BOONE, CAMDEN, ... and RALLS Counties'
+PARTS_OF_COUNTIES = r'(?<![A-Z])(PART|PORTION)S\s+OF\s+([^.;:()]+?)\s+(?:COUNTIES|PARISHES)(?![A-Z])'
+
+
 def get_situated_parts(classification, counties):
-    """The counties of a list followed by where in them the row applies, with that part as written."""
+    """The counties of a list followed by where in them the row applies, with that part as written, and those of a
+    list of parts of counties that says no more, with the part named in the source's word: 'Part of the county'."""
     parts = {}
-    for match in re.finditer(SITUATED_PARTS, classification.upper()):
+    upper = classification.upper()
+    for match in re.finditer(PARTS_OF_COUNTIES, upper):
+        if not re.match(r'\s+(?:SITUATED|LOCATED)(?![A-Z])', upper[match.end():]):
+            for county, _, _ in find_county_mentions(match[2], counties):
+                parts[county] = f'{match[1].capitalize()} of the county'
+    for match in re.finditer(SITUATED_PARTS, upper):
         part = collapse_whitespace(classification[match.start(2):match.end(2)]).rstrip(' ,')
         for county, _, _ in find_county_mentions(match[1], counties):
             parts[county] = part
@@ -2815,7 +2834,7 @@ def get_job_wages(state, document, counties=None):
     else:
         job_wages = get_legacy_job_wages(state, document, counties)
     apply_job_limited_counties(job_wages)
-    set_included_areas(job_wages)
+    set_included_areas(job_wages, counties or get_counties(state, document))
     if welders_present(document) and not any(get_unlabeled_classification(w).upper() == 'WELDER' for w in job_wages):
         job_wages.append(get_welder_job_wage(document))
     return job_wages
