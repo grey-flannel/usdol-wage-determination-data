@@ -56,6 +56,7 @@ uv run tools/refresh.py                       # data/dataset/
 uv run tools/refresh.py some/dir --max-fetch 500
 uv run tools/refresh.py --offline-index data/dataset/index.json   # index saved by the last online run, fetches nothing
 uv run tools/refresh.py --offline-index data/dataset/index.json --workers 1   # parse in this process only
+uv run tools/refresh.py --offline-index data/dataset/index.json --cache data/parse-cache   # reuse earlier parses
 ```
 
 A first run on an empty directory fetches about 11,000 documents, which takes about an hour.
@@ -65,6 +66,18 @@ rate doesn't change, and the outputs are byte for byte what one process writes. 
 13,374 documents takes about 5 minutes in one process and under 2 with 8 workers, at a
 peak of about 5 GB of memory across them (California, the largest state, needs about 4.5 GB
 of it).
+
+For local reruns while working on the parser, `--cache DIR` keeps each document's parse
+result in `DIR` and reuses it while nothing it depends on has changed: the source text, the
+document's other inputs (whether it is active, its end date, its index entry, fallback
+counties and review), the installed model version and the code (every `tools/*.py` and
+`uv.lock`). A commit that changes no code reuses it and still stamps records with the new
+commit. A warm cache brings a full run down to about 30 seconds, and its outputs are byte
+for byte those of a fresh parse; about 200 MB holds the whole corpus, and nothing prunes it,
+so delete the directory whenever. Before committing a parser change, run over the whole
+corpus; the change misses the cache, so every document is parsed again. The cache is never
+used by a workflow: anything that can write to it could put records in a
+release, so it is opt-in and for local runs only.
 
 The data set directory holds:
 

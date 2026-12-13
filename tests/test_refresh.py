@@ -13,6 +13,7 @@ import pytest
 
 from usdol_wage_determination_model import WageDetermination
 
+import refresh as refresh_module
 from dataset import RELEASE_FOOTER
 from file_issues import get_issues, plan_actions
 from parse_document import get_construction_types, get_counties
@@ -167,6 +168,31 @@ def test_parsing_states_in_worker_processes_writes_what_one_process_does(tmp_pat
     assert outputs(tmp_path / '2') == outputs(tmp_path / '1')
     assert set(record_files(tmp_path / '2')) == {f'{state}.{suffix}' for state in ('AL', 'NM', 'NY')
                                                  for suffix in ('jsonl.gz', 'parquet')}
+
+
+def test_cached_parse_results_give_what_a_fresh_parse_does(tmp_path, monkeypatch):
+    cache = tmp_path / 'cache'
+
+    def run_cached(name, code_digest='code'):
+        refresh(tmp_path / name, three_states().client(), now=NOW, log=lambda _: None, cache_path=cache,
+                code_digest=code_digest)
+        return outputs(tmp_path / name)
+
+    refresh(tmp_path / 'fresh', three_states().client(), now=NOW, log=lambda _: None)
+    assert run_cached('cold') == outputs(tmp_path / 'fresh')
+    entries = sorted(cache.glob('*/*.json.gz'))
+    assert len(entries) == 5
+    # A warm cache parses nothing, and an entry that can't be read is parsed again
+    entries[0].write_bytes(b'not gzip')
+    parsed = []
+    parse_document = refresh_module.parse_document
+    monkeypatch.setattr(refresh_module, 'parse_document', lambda *args: parsed.append(args[0]) or parse_document(*args))
+    assert run_cached('warm') == outputs(tmp_path / 'fresh')
+    assert len(parsed) == 1
+    # Other code misses every entry
+    parsed.clear()
+    assert run_cached('other code', code_digest='changed') == outputs(tmp_path / 'fresh')
+    assert len(parsed) == 5
 
 
 def test_new_modification_supersedes_the_previous_one(tmp_path):
