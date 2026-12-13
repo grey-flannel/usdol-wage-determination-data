@@ -344,11 +344,12 @@
       "type": "object"
     },
     "Verification": {
-      "description": "How far a record has been checked against its source, from least to most.\n\nLevels compare in declaration order, not alphabetically, so `level >= Verification.sample_audited` works.",
+      "description": "How far a record has been checked against its source, from least to most.\n\n`parsed`: read from the source by a parser. `validated`: passed structural checks. `sample_audited`: belongs to a\nset a sample of which was checked against the source. `reviewed`: every rate block of the record's own document was\nchecked against the source by one reader and confirmed by an independent second reader, either of which may be a\nmodel. `hand_checked`: checked against the source by a person.\n\nLevels compare in declaration order, not alphabetically, so `level >= Verification.sample_audited` works.",
       "enum": [
         "parsed",
         "validated",
         "sample_audited",
+        "reviewed",
         "hand_checked"
       ],
       "title": "Verification",
