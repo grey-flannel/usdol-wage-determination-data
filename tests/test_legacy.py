@@ -3388,3 +3388,76 @@ ROOFER...........................$ 23.65            11.99
     assert [(row.job['classification'], sorted(row.counties)) for row in rows] == [
         ('Roofers: (Composition)', ['Erie']), ('Roofers: (Slate & Tile)', ['Erie']),
         ('ROOFER', ['Cattaraugus', 'Chautauqua'])]
+
+
+def test_zone_definitions_of_county_headings_over_place_lists_scope_the_zone_rows():
+    # NY20260008.1's PLUM0022-004, in a decision without Erie, which PLUM0022-001 places
+    rows = parse_rows('NY', 'Cattaraugus and Chautauqua', '''
+ PLUM0022-004 04/29/2024
+
+ZONE 2
+CATTARAUGUS- Townships of Conewango, Napoli, East Otto,
+Mansfield, Little Valley, Randolph, South Valley, Colesprings,
+Portville;
+
+ZONE 1
+CHAUTAUQUA - Townships of Cherry Creek, Ellington, Polland,
+Carroll, Gerry, Ellicott, Kiantone, Ellery, Busti, Harmony,
+North Harmony, Chautauqua, Sherman, Mina, French Creek, Clymer.
+
+
+                                  Rates          Fringes
+
+PLUMBER/PIPEFITTER  
+     ZONE 1......................$ 42.20            29.80
+     ZONE 2......................$ 42.20            29.80
+----------------------------------------------------------------
+''')
+    assert [(sorted(row.counties), row.areas) for row in rows] == [
+        (['Chautauqua'], {'Chautauqua': 'Townships of Cherry Creek, Ellington, Polland, Carroll, Gerry, Ellicott, '
+                                        'Kiantone, Ellery, Busti, Harmony, North Harmony, Chautauqua, Sherman, Mina, '
+                                        'French Creek, Clymer'}),
+        (['Cattaraugus'], {'Cattaraugus': 'Townships of Conewango, Napoli, East Otto, Mansfield, Little Valley, '
+                                          'Randolph, South Valley, Colesprings, Portville'})]
+
+
+def test_county_heading_its_part_with_a_dash_or_a_colon_gives_it_the_part():
+    # PA20260004.3's ELEC0098-001, cut short, and ELEC0313-003, with a space before the colon
+    rows = parse_rows('PA', 'Chester, Delaware, Montgomery and Philadelphia', '''
+ ELEC0098-001 05/05/2025
+
+DELAWARE COUNTY:  That portion east of a line following State
+Highway 320 from Montgomery County to Maple, then along the
+Springfield Road to Saxer Ave and continuing in a  straight line
+to the Delaware River. MONTGOMERY COUNTY:
+That portion southeast of a line following  Lower State Road
+from Bucks County southwest to the Spring Mill Road and
+southwest on the Spring Mill Road to Delaware County.
+PHILADELPHIA COUNTY
+
+
+                                  Rates          Fringes
+
+ELECTRICIAN......................$ 70.97            46.13
+----------------------------------------------------------------
+ ELEC0313-003 06/01/2011
+
+DELAWARE COUNTY :(That portion south of U.S. Highway No. 1 and
+west of U.S. Highway No. 202) Chester County (That portion
+South and east of U. S. Highway 1)
+
+
+                                  Rates          Fringes
+
+ELECTRICIAN......................$ 63.82           65.80%
+----------------------------------------------------------------
+''')
+    assert sorted(rows[0].counties) == ['Delaware', 'Montgomery', 'Philadelphia']
+    assert rows[0].areas == {
+        'Delaware': 'That portion east of a line following State Highway 320 from Montgomery County to Maple, then '
+                    'along the Springfield Road to Saxer Ave and continuing in a straight line to the Delaware River',
+        'Montgomery': 'That portion southeast of a line following Lower State Road from Bucks County southwest to the '
+                      'Spring Mill Road and southwest on the Spring Mill Road to Delaware County'}
+    assert rows[1].areas == {
+        'Delaware': 'That portion south of U.S. Highway No. 1 and west of U.S. Highway No. 202',
+        'Chester': 'That portion South and east of U. S. Highway 1'}

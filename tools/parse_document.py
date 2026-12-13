@@ -805,7 +805,7 @@ def get_detail_span(text, end, counties=()):
     ('BRISTOL (PORTION WITHIN 35 MILE RADIUS FROM BOSTON CITY HALL; MIDDLESEX (EXCEPT ...); NORFOLK') was never
     closed, and ends with the semicolon, so it is cut off and gives no area.
     """
-    detail = re.match(r'\s*(?:(?:COUNTY|PARISH|CO\.)?[.:,]?|COUNTIES|PARISHES)\s*[(\[{]', text[end:])
+    detail = re.match(r'\s*(?:(?:COUNTY|PARISH|CO\.)?\s*[.:,]?|COUNTIES|PARISHES)\s*[(\[{]', text[end:])
     if not detail:
         return None
     opening = end + detail.end() - 1
@@ -1137,7 +1137,8 @@ def get_county_scope(classification, counties):
     included = {county for county, _, _ in mentions} - excluded
     if len(included) == 1 and not re.search(COUNTY_WORD, text):
         end = next(end for county, _, end in mentions if county in included)
-        if not re.match(r'\s*[:.]?\s*(?:\)|$)', text[end:]) and not get_detail_span(text, end):
+        if (not re.match(r'\s*[:.]?\s*(?:\)|$)', text[end:]) and not get_detail_span(text, end) and
+                not get_heading_part_span(text, *next(m[1:] for m in mentions if m[0] in included), mentions)):
             included = set()  # A lone county name mid-sentence is more likely an ordinary word than a scope
     if included:
         return frozenset(included), False
@@ -1146,8 +1147,59 @@ def get_county_scope(classification, counties):
     return None, False
 
 
-# Details after a county that don't limit the row to part of it
-NOT_AN_AREA = r'(?:CITY\s*(?:AND|&)\s*COUNTY|ALL OF (?:THE )?COUNTY|ENTIRE COUNTY|INCLUD|(?:IN ITS )?ENTIRETY\s*$)'
+# Details after a county that don't limit the row to part of it, as 'ALL TOWNSHIPS IN THE COUNTY'
+NOT_AN_AREA = (r'(?:CITY\s*(?:AND|&)\s*COUNTY|ALL OF (?:THE )?COUNTY|ENTIRE COUNTY|'
+               r'ALL\s+[A-Z]+\s+(?:IN|OF)\s+(?:THE\s+)?COUNTY|INCLUD|(?:IN ITS )?ENTIRETY\s*$)')
+
+# A county heading its part, set off by a dash or a colon, at the start of the text, after a sentence or list item or
+# after a zone's name: 'BUCKS COUNTY - That portion east of a line ...', 'DELAWARE COUNTY:  That portion ...',
+# 'CATTARAUGUS- Townships of ...'
+COUNTY_PART_HEADING = r'(?:\s+' + COUNTY_WORD + r')?\s*(?:-|:)\s+(?=\S)'
+COUNTY_PART_POSITION = r'(?:^|[;.(]|(?<![A-Z])ZONE\s+[A-Z0-9]{1,3})\s*$'
+
+
+def get_heading_part_span(text, start, end, mentions):
+    """Span of the part of a county written after it as a heading, or None. The part runs to the next semicolon outside
+    parentheses, cut back to the end of the sentence or list item before the next county the text names other than as
+    a landmark ('from Montgomery County to Maple' and 'the Delaware River' are landmarks). It has to name a place, as
+    'Townships of', 'That portion' and 'Starting at the Delaware River' do, and define no area."""
+    heading = re.match(COUNTY_PART_HEADING, text[end:])
+    if not heading or not re.search(COUNTY_PART_POSITION, text[:start]):
+        return None
+    part_start = end + heading.end()
+    part_end = find_part_end(text, part_start)
+    for _, other_start, other_end in mentions:
+        if part_start <= other_start < part_end and not is_landmark_mention(text, other_start, other_end):
+            boundary = max(text.rfind('.', part_start, other_start), text.rfind(';', part_start, other_start))
+            part_end = boundary if boundary > part_start else other_start
+            break
+    part = text[part_start:part_end]
+    # A county's part in each of several areas ('COLUSA COUNTY: AREA 1: EASTERN PART, AREA 2: REMAINDER') is the area
+    # definitions' to read
+    if (not re.search(PLACE_WORD + '|' + LEGACY_PLACE_HEADING, part) or is_work_description(part) or
+            re.search(LEGACY_AREA_DEFINITION, part)):
+        return None
+    return part_start, part_end
+
+
+def find_part_end(text, start):
+    """The first semicolon after start outside parentheses, the parenthesis closing around it, or the end."""
+    depth = 0
+    for position in range(start, len(text)):
+        depth += {'(': 1, ')': -1}.get(text[position], 0)
+        if depth < 0 or depth == 0 and text[position] == ';':
+            return position
+    return len(text)
+
+
+def is_landmark_mention(text, start, end):
+    """Whether a county is named only to place something: after a preposition ('FROM BUCKS COUNTY SOUTHWEST') or as
+    the name of a river or road ('THE DELAWARE RIVER')."""
+    return bool(re.search(r'(?<![A-Z])(?:OF|TO|IN|FROM|NEAR|AT|WITH|WITHIN|BEYOND|ADJOINING|BETWEEN|ALONG|ON)\s+'
+                          r'(?:THE\s+)?$', text[:start]) or
+                re.match(r'\s+(?:RIVER|CREEK|BAY|ROAD|RD|AVE\w*|STREET|ST|PIKE|LINE)(?![A-Z])', text[end:]))
+
+
 # A detail that only names construction types, as in 'BROOME COUNTY (BUILDING, HEAVY, AND HIGHWAY)'
 CONSTRUCTION_TYPES_ONLY = r'(?:(?:BUILDING|HEAVY|HIGHWAY|RESIDENTIAL|CONSTRUCTION|AND|ONLY|[,&/\s])+)$'
 
@@ -1162,11 +1214,22 @@ def get_county_areas(classification, counties, included):
         return None
     text = classification.upper()
     mentions = find_county_mentions(text, counties)
+    heading_parts = {}
+    for county, start, end in mentions:
+        if not get_detail_span(text, end, counties) and (part := get_heading_part_span(text, start, end, mentions)):
+            heading_parts[start] = part
+    # A county named inside another's part only places it: 'from Montgomery County to Maple'
+    mentions = [mention for mention in mentions
+                if not any(part_start <= mention[1] < part_end for part_start, part_end in heading_parts.values())]
     found = []
     for county, start, end in mentions:
         span = get_detail_span(text, end, counties)
         detail = None
-        if span and get_detail_text(classification, span) is not None:
+        heading_part = heading_parts.get(start)
+        if heading_part:
+            # 'BUCKS COUNTY - That portion east of a line ...', 'CATTARAUGUS- Townships of Perryburg, ...;'
+            detail = collapse_whitespace(classification[slice(*heading_part)]).rstrip(' ;,.') or None
+        elif span and get_detail_text(classification, span) is not None:
             # A colon ending the detail leads into the rates: 'SOMERSET COUNTY (Township of Montgomery (... line):'
             detail = collapse_whitespace(get_detail_text(classification, span)).rstrip(' :') or None
         elif not span and re.search(r'(?:^|[(:;])\s*$', text[:start]):
