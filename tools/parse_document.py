@@ -1150,7 +1150,8 @@ def get_county_areas(classification, counties, included):
         span = get_detail_span(text, end, counties)
         detail = None
         if span and get_detail_text(classification, span) is not None:
-            detail = collapse_whitespace(get_detail_text(classification, span)) or None
+            # A colon ending the detail leads into the rates: 'SOMERSET COUNTY (Township of Montgomery (... line):'
+            detail = collapse_whitespace(get_detail_text(classification, span)).rstrip(' :') or None
         elif not span and re.search(r'(?:^|[(:;])\s*$', text[:start]):
             # A lone county with its part after a comma: 'NEWTON COUNTY, West of Highway #41', but not the next item
             # of a list: 'LAPORTE COUNTY, EASTERN PORTION OF PORTER COUNTY'

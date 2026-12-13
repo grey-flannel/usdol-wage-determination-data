@@ -3240,3 +3240,29 @@ def test_a_type_paragraph_after_the_county_line_gives_the_block_its_type(state, 
 def test_unquoting_a_document_keeps_its_lines(stored, text):
     assert unquote_document(stored) == text
     assert unquote_document(stored).count('\n') == stored.count('\n')
+
+
+def test_colon_ending_an_unclosed_county_detail_is_not_in_its_area():
+    # NJ20260002.1's ELEC0269-010 leaves SOMERSET COUNTY's parenthesis open and ends the paragraph in a colon
+    rows = parse_rows('NJ', 'Hunterdon and Somerset', '''
+ ELEC0269-010 01/05/2026
+
+HUNTERDON COUNTY (Township of Delaware (east of a line
+following County Route 523 from the Delaware River north to the
+Raritan Township line); Township of East Amwell (west of State
+Hwy. 31); Borough of Flemington; City of Lambertville; Township
+of Raritan (west of State Hwy. 31 and south of County Route
+523); Borough of Stockton; Township of West Amwell); SOMERSET
+COUNTY (Township of Montgomery (west and south of a line
+following U.S. Hwy. 206 (formerly State Hwy. 31) north from the
+Mercer County line to Harlingen Rd.; then, west along Harlingen
+Rd. and the Dutchtown-Zion road to the Hillsborough township
+line):
+
+
+                                  Rates          Fringes
+
+  Electrician....................$ 63.82           65.80%
+----------------------------------------------------------------
+''')
+    assert rows[0].areas['Somerset'].endswith('Hillsborough township line)')
