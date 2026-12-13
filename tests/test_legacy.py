@@ -3291,3 +3291,42 @@ PLUMBER/PIPEFITTER
 ''')
     assert [(row.job['classification'], sorted(row.counties)) for row in rows] == [
         ('PLUMBER/PIPEFITTER (ZONE 1)', ['Cattaraugus', 'Chautauqua', 'Erie'])]
+
+
+def test_row_list_giving_some_counties_a_part_in_braces_leaves_the_others_whole():
+    # MA20260004.0's ELEC0103-010: the teledata row's own list stands for the header's town lists
+    rows = parse_rows('MA', 'Essex, Middlesex, Norfolk, Plymouth and Suffolk', '''
+ ELEC0103-010 09/01/2025
+
+ESSEX (Lynn, Lynnfield, Nahant, Saugus, Swampscott); MIDDLESEX
+(Acton, Arlington, Belmont,  Cambridge, Concord, Everett,
+Framingham, Holliston, Lexington, Lincoln, Malden, Maynard,
+Medford, Melrose, Natick, Newton, Reading, Sherborn,
+Somerville, Stoneham, Sudbury, Wakefield, Waltham, Watertown,
+Wayland, Weston, Winchester, Woburn); NORFOLK (Bellingham,
+Braintree, Brookline, Canton, Coahasset, Dedham, Dover,
+Foxboro, Franklin, Medfield, Medway, Millis, Milton, Needham,
+Norfolk, Norwood, Quincy, Sharon, Walpole, Wellesley, Westwood,
+Weymouth, Wrentham); PLYMOUTH (Hingham and Hull); SUFFOLK
+
+
+                                  Rates          Fringes
+
+ELECTRICIAN......................$ 66.17            37.08
+Teledata System Installer   
+(ESSEX; MIDDLESEX {Excluding   
+Ashby, Ashland, Ayer, Ft.   
+Devens, Groton, Hokinton,   
+Hudson, Marlboro, Pepperell,   
+Shirley, Stow, Townsend};   
+NORFOLK {Excluding Avon,   
+Holbrook, Plainville,   
+Randolph, Stoughton}; SUFFOLK)...$ 52.94            34.74
+----------------------------------------------------------------
+''')
+    assert rows[0].areas['Essex'] == 'Lynn, Lynnfield, Nahant, Saugus, Swampscott'
+    assert sorted(rows[1].counties) == ['Essex', 'Middlesex', 'Norfolk', 'Suffolk']
+    assert rows[1].areas == {
+        'Middlesex': 'Excluding Ashby, Ashland, Ayer, Ft. Devens, Groton, Hokinton, Hudson, Marlboro, Pepperell, '
+                     'Shirley, Stow, Townsend',
+        'Norfolk': 'Excluding Avon, Holbrook, Plainville, Randolph, Stoughton'}

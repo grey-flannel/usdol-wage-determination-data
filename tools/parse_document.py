@@ -805,13 +805,13 @@ def get_detail_span(text, end, counties=()):
     ('BRISTOL (PORTION WITHIN 35 MILE RADIUS FROM BOSTON CITY HALL; MIDDLESEX (EXCEPT ...); NORFOLK') was never
     closed, and ends with the semicolon, so it is cut off and gives no area.
     """
-    detail = re.match(r'\s*(?:(?:COUNTY|PARISH|CO\.)?[.:,]?|COUNTIES|PARISHES)\s*[(\[]', text[end:])
+    detail = re.match(r'\s*(?:(?:COUNTY|PARISH|CO\.)?[.:,]?|COUNTIES|PARISHES)\s*[(\[{]', text[end:])
     if not detail:
         return None
     opening = end + detail.end() - 1
-    if text[opening] == '[':
-        # 'APACHE COUNTY [South of Highway 66]', as the parentheses would have it
-        closing = text.find(']', opening)
+    if text[opening] in '[{':
+        # 'APACHE COUNTY [South of Highway 66]' and 'MIDDLESEX {Excluding Ashby, ...}', as the parentheses would have it
+        closing = text.find(']' if text[opening] == '[' else '}', opening)
         return end, closing + 1 if closing >= 0 else len(text)
     closing = find_closing_parenthesis(text, opening)
     # A parenthetical that ends in 'COUNTIES' is a list of more counties, not a detail of this one
@@ -828,10 +828,10 @@ def get_detail_span(text, end, counties=()):
 def get_detail_text(text, span):
     """What a detail span from get_detail_span holds inside its parentheses or brackets, or None when the text never
     closes them."""
-    if text[span[1] - 1] not in ')]':
+    if text[span[1] - 1] not in ')]}':
         return None
     inside = text[span[0]:span[1] - 1]
-    return inside[re.search(r'[(\[]', inside).end():]
+    return inside[re.search(r'[(\[{]', inside).end():]
 
 
 def find_unclosed_detail_end(text, start, closing, counties):
@@ -2505,9 +2505,11 @@ def narrow_legacy_scope(job_wage, row_text, header, counties, own_counties, own_
     excludes = re.search(EXCLUSION, row_text.upper()) is not None
     job_wage.counties = (own_counties & header_counties if excludes and header_counties else None) or own_counties
     job_wage.remaining_counties = False
-    header_areas = get_county_areas(header, counties, job_wage.counties) if header else None
-    areas = {**(header_areas or {}), **(get_county_areas(row_text, counties, job_wage.counties) or {})}
-    job_wage.areas = areas or None
+    own_areas = get_county_areas(row_text, counties, job_wage.counties) or {}
+    # A row list that gives some of its counties a part of their own ('ESSEX; MIDDLESEX {Excluding Ashby, ...}') says
+    # the others are whole, so the header's parts, written for the block's other rows, don't go to them
+    header_areas = get_county_areas(header, counties, job_wage.counties) if header and not own_areas else None
+    job_wage.areas = {**(header_areas or {}), **own_areas} or None
 
 
 # Places named inside one county, as its part of a block: 'the Townships of Warren & Mt. Pleasant and the Village of
