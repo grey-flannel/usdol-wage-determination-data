@@ -154,7 +154,7 @@ that apply to some work or some days stay in `notes`.
 
 `wage.fringe.holidays` lists the holidays the document names for the row, by the names in
 the model. Where the text can be read more than one way, the reading that favors the worker
-is recorded: a list headed as observed counts as paid, a part day counts as the holiday,
+is recorded: a list headed as observed, or a bare list of holiday names, counts as paid, a part day counts as the holiday,
 each holiday of an either/or choice is listed, holiday pay that depends on working the days
 around it counts, and the last workday before Christmas is `Christmas Eve`. Only a holiday
 the document marks unpaid is left out. The list can therefore overstate what a worker is

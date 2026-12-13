@@ -613,7 +613,7 @@ def get_holidays(notes, letters=None):
     # A list headed as observed ('THE FOLLOWING HOLIDAYS SHALL BE OBSERVED') is read as paid, as a list whose pay
     # carries a condition ('TO RECEIVE HOLIDAY PAY, THE EMPLOYEE MUST WORK THE DAY BEFORE ...') is
     if not match:
-        return None
+        return get_bare_holiday_list(notes)
     holidays = set()
     # The list may run over several lettered items; it ends at the first one that names no holiday
     for item in re.split(r'\s' + LIST_ITEM_MARKER, notes[match.end():]):
@@ -623,6 +623,21 @@ def get_holidays(notes, letters=None):
         # Two full lists may be alternatives, like NC's lists with and without Good Friday with nothing on the rate
         # line saying which applies; the holidays of either are kept
         holidays |= get_item_holidays(item)
+    return [h for h in HOLIDAY_PATTERNS if h in holidays] or None
+
+
+# A sentence that is nothing but a list of four or more holidays, with no heading: 'New Year's Day, Good Friday,
+# Memorial Day, Fourth of July, Labor Day, Veterans' Day, Thanksgiving Day, and Christmas Day.'
+BARE_HOLIDAY = ANY_HOLIDAY + r'(?:\s+DAY)?'
+BARE_HOLIDAY_LIST = (r'(?:^|(?<=[.;:])\s)\s*(' + BARE_HOLIDAY + r'(?:\s*(?:,\s*(?:AND\s+|&\s*)?|AND\s+|&\s*)' +
+                     BARE_HOLIDAY + r'){3,})\s*(?:\.|$)')
+
+
+def get_bare_holiday_list(notes):
+    """The holidays of a sentence of the notes that only lists them, read as paid, the reading that favors the worker,
+    or None."""
+    match = re.search(BARE_HOLIDAY_LIST, correct_holiday_spelling(notes))
+    holidays = get_item_holidays(match[1]) if match else set()
     return [h for h in HOLIDAY_PATTERNS if h in holidays] or None
 
 

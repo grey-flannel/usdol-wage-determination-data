@@ -3538,3 +3538,23 @@ Ironworkers:
     assert rows[0].areas == {
         'Delaware': 'North of a line running along State Route 352 to right on Stae Route 291 to State Line',
         'Chester': 'the towns of Alsham, Anselma, Bacton, Williams Corner'}
+
+
+def test_bare_list_of_holidays_under_the_rates_is_paid_holidays():
+    # PA20260004.3's ELEC0743-001
+    rows = parse_rows('PA', 'Chester', '''
+ ELEC0743-001 09/01/2025
+
+                                  Rates          Fringes
+
+ELECTRICIAN......................$ 46.02            27.98
+
+  New Year's Day, Good Friday, Memorial Day, Fourth of July,
+  Labor Day, Veterans' Day, Thanksgiving Day, and Christmas
+  Day.
+
+----------------------------------------------------------------
+''')
+    assert rows[0].wage['fringe']['holidays'] == [
+        "New Year's Day", 'Good Friday', 'Memorial Day', 'Independence Day', 'Labor Day', 'Veterans Day',
+        'Thanksgiving Day', 'Christmas Day']
