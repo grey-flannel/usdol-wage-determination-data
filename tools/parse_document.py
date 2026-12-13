@@ -1267,11 +1267,26 @@ SITUATED_PARTS = (r'(?<![A-Z])(?:THE|THOSE)\s+(?:AREAS?|PARTS?|PORTIONS?)\s+OF\s
 PARTS_OF_COUNTIES = r'(?<![A-Z])(PART|PORTION)S\s+OF\s+([^.;:()]+?)\s+(?:COUNTIES|PARISHES)(?![A-Z])'
 
 
+# One county's part named by its direction, with its bounds if they follow: 'the Northeast portion of LIVINGSTON COUNTY
+# bordered by Oak Grove Road on the West and M-59 on the South', 'EASTERN PORTION OF PORTER COUNTY WEST TO BUT NOT
+# INCLUDING CHESTERTON ...', 'WESTERN PART OF GENESEE COUNTY'. The bounds end at a dash set off by spaces (' - Zone 2').
+DIRECTION_PART = (r'(?<![A-Z])(?:THE\s+)?(' + DIRECTION + r'\s+(?:PORTION|PART|HALF|SECTION|THIRD))\s+OF\s+'
+                  r"([A-Z][A-Z.' ]*?)\s+(?:COUNTY|PARISH)(?![A-Z])(?:\s+((?:BORDERED\s+BY|BOUNDED\s+BY|" + DIRECTION +
+                  r'\s+(?:TO|OF))\s[^.;()]*?)(?=\s+-\s|\s*[.;()]|\s*$))?')
+
+
 def get_situated_parts(classification, counties):
-    """The counties of a list followed by where in them the row applies, with that part as written, and those of a
-    list of parts of counties that says no more, with the part named in the source's word: 'Part of the county'."""
+    """The counties of a list followed by where in them the row applies, with that part as written, a county's part
+    named by its direction, and the counties of a list of parts of counties that says no more, with the part named in
+    the source's word: 'Part of the county'."""
     parts = {}
     upper = classification.upper()
+    for match in re.finditer(DIRECTION_PART, upper):
+        named = [county for county, start, end in find_county_mentions(match[2], counties)
+                 if start == 0 and end == len(match[2])]
+        if len(named) == 1 and not re.search(EXCLUSION + r'[\s:,;]*$', upper[:match.start()]):
+            part = ' '.join(classification[match.start(i):match.end(i)] for i in (1, 3) if match[i])
+            parts[named[0]] = collapse_whitespace(part)
     for match in re.finditer(PARTS_OF_COUNTIES, upper):
         if not re.match(r'\s+(?:SITUATED|LOCATED)(?![A-Z])', upper[match.end():]):
             for county, _, _ in find_county_mentions(match[2], counties):

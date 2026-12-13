@@ -1986,6 +1986,43 @@ BRICKLAYER.......................$ 32.74             9.52
     assert sorted(rows[0].counties) == ['Apache', 'Graham', 'Greenlee']
 
 
+def test_part_of_a_county_named_by_direction_is_its_area():
+    # MI20260158.0's Zone 2 hazardous waste laborers, with one of the two rows
+    rows = parse_rows('MI', 'Livingston, Oakland and Washtenaw', '''
+ LABO0005-006 10/01/2022
+
+                                  Rates          Fringes
+
+Laborers - hazardous waste   
+abatement: (OAKLAND COUNTY   
+and the Northeast portion of   
+LIVINGSTON COUNTY bordered by   
+Oak Grove Road on the West   
+and M-59 on the South - Zone   
+2)  
+     Level A, B, C...............$ 29.93            16.90
+----------------------------------------------------------------
+''', 'Heavy')
+    assert sorted(rows[0].counties) == ['Livingston', 'Oakland']
+    part = 'Northeast portion bordered by Oak Grove Road on the West and M-59 on the South'
+    assert rows[0].areas == {'Livingston': part}
+
+
+def test_part_of_a_county_named_by_direction_and_excluded_is_not_its_area():
+    # MN20260007.0
+    rows = parse_rows('MN', 'Kandiyohi and Meeker', '''
+  SUMN1990-012 04/04/1990
+
+                                  Rates          Fringes
+
+Sheet Metal Worker (Except   
+the eastern part of Meeker   
+County)..........................$ 11.94             2.48
+----------------------------------------------------------------
+''', 'Residential')
+    assert rows[0].areas is None
+
+
 def test_remainder_of_a_county_is_its_area():
     # NY20260007.0
     rows = parse_rows('NY', 'Dutchess, Orange, Sullivan and Ulster', '''
