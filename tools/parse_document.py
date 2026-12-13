@@ -1413,20 +1413,27 @@ CONSTRUCTION_TYPE_LIST = r'(?:' + CONSTRUCTION_TYPE_SERIES + r'|BUILDING|RESIDEN
 # RESIDENTIAL CONSTRUCTION UTILITY LABORER', 'BUILDING/RESIDENTIAL CONSTRUCTION')
 CONSTRUCTION_TYPE_SERIES_CONSTRUCTION = r'(?<![A-Z])' + CONSTRUCTION_TYPE_SERIES + r'\s+CONSTRUCTION(?![A-Z])'
 # Where such a segment scopes the row: between the job's colon and its parenthetical or the end of the row
-# ('CARPENTER: RESIDENTIAL (DU PAGE AND LAKE COUNTIES)'), and after the county list inside it ('CARPENTER (WILL COUNTY
-# RESIDENTIAL)')
+# ('CARPENTER: RESIDENTIAL (DU PAGE AND LAKE COUNTIES)'), between the job's comma and its colon, parenthetical or the
+# end of the row ('CARPENTER, BUILDING & RESIDENTIAL (RICHMOND COUNTY)', 'LABORER, BUILDING & RESIDENTIAL: GROUP 1'),
+# after the county list inside its parenthetical ('CARPENTER (WILL COUNTY RESIDENTIAL)'), and as a parenthetical of its
+# own, where any type alone counts ('(BUILDING & RESIDENTIAL)', '(BUILDING CONSTRUCTION:)', '(HEAVY ONLY)')
 CONSTRUCTION_TYPE_SEGMENTS = (
     r'^[^:;()]*:\s*(' + CONSTRUCTION_TYPE_LIST + r')\s*(?=\(|$)',
+    r'^[^:;(),]*,\s*(' + CONSTRUCTION_TYPE_LIST + r')\s*(?=[(:]|$)',
     r'(?<![A-Z])(?:COUNTY|COUNTIES)\s+(' + CONSTRUCTION_TYPE_LIST + r')\s*(?=\)|$)',
+    r'\(((?=[^()]*' + CONSTRUCTION_TYPE_WORD + r')(?:\b(?:' + CONSTRUCTION_TYPE_WORD[3:-1] +
+    r'|CONSTRUCTION|AND|ONLY)\b|[,&/\s:;.])+)\)',
 )
 
 
 def get_type_segment_scope(text):
-    """The construction types named by a segment of a row that names nothing else, where it scopes the row."""
+    """The construction types named by a segment of a row that names nothing else, where it scopes the row, other
+    than in an item of a semicolon-separated job list ('NOZZLEMAN; LABORERS (BUILDING); LANDSCAPE')."""
     names = set()
     for pattern in CONSTRUCTION_TYPE_SEGMENTS:
         for match in re.finditer(pattern, text):
-            names.update(re.findall(CONSTRUCTION_TYPE_WORD, match[1]))
+            if not is_job_list_item(text, match.start(1), match.end(1)):
+                names.update(re.findall(CONSTRUCTION_TYPE_WORD, match[1]))
     return {name.lower() for name in names}
 
 
@@ -1735,8 +1742,14 @@ def get_flat_row_job_wages(state, counties, construction_types, rate_identifier,
     if (row_counties is None and not remaining_counties and
             names_only_other_counties(classification, counties, STATE_COUNTIES.get(state, ()))):
         return []
+    # Different types for different counties ('BROOME (BUILDING, HEAVY, AND HIGHWAY) AND CHENANGO (HEAVY AND
+    # HIGHWAY)') are more than one set of types can hold, so the row keeps every type. One county's types ('BROOME
+    # COUNTY (BUILDING)') are the row's.
+    by_county = get_county_construction_types(classification.upper(), counties)
+    row_types = (None if len(set(by_county.values())) > 1 else
+                 get_construction_type_scope(classification, construction_types))
     job_wage = JobWage(rate_identifier, survey_date, {'classification': classification}, wage, notes, row_counties,
-                       get_construction_type_scope(classification, construction_types), remaining_counties,
+                       row_types, remaining_counties,
                        get_county_areas(classification, counties, row_counties),
                        inclusions=get_county_inclusions(classification, counties, row_counties))
     if has_vacation_footnote(text):
@@ -2439,13 +2452,18 @@ def set_single_area_parts(job_wage, scope, area):
             job_wage.areas = {**(job_wage.areas or {}), definition.county: detail}
 
 
-def names_construction_types_by_county(text, counties):
-    """Whether the text gives counties construction types of their own, as in 'BROOME (Building, Heavy, and Highway)
-    and CHENANGO (Heavy and Highway)', which a row's one set of construction types can't hold. Types after the plural
-    that ends a list ('ORANGE, ULSTER, AND SULLIVAN COUNTIES (HEAVY & HIGHWAY)') are the whole list's."""
-    return any(re.search(r'(?<![A-Z])(?:BUILDING|HEAVY|HIGHWAY|RESIDENTIAL)(?![A-Z])', text[slice(*span)])
-               for _, _, end in find_county_mentions(text, counties)
-               if (span := get_detail_span(text, end)) and not re.match(r'\s+(?:COUNTIES|PARISHES)\s*\(', text[end:]))
+def get_county_construction_types(text, counties):
+    """The construction types the detail after each county names, as in 'BROOME (Building, Heavy, and Highway) and
+    CHENANGO (Heavy and Highway)', by county. Types after the plural that ends a list ('ORANGE, ULSTER, AND SULLIVAN
+    COUNTIES (HEAVY & HIGHWAY)') are the whole list's, not one county's."""
+    named = {}
+    for county, _, end in find_county_mentions(text, counties):
+        span = get_detail_span(text, end)
+        if span and not re.match(r'\s+(?:COUNTIES|PARISHES)\s*\(', text[end:]):
+            types = frozenset(re.findall(r'(?<![A-Z])' + CONSTRUCTION_TYPE_WORD + r'(?![A-Z])', text[slice(*span)]))
+            if types:
+                named[county] = types
+    return named
 
 
 def narrow_legacy_scope(job_wage, row_text, header, counties, own_counties, own_remaining):
@@ -2531,20 +2549,6 @@ def get_legacy_heading_types(classification_groups, construction_types):
     return frozenset(name.lower() for name in named) & frozenset(construction_types) or None
 
 
-def get_legacy_row_heading_types(row_text, construction_types):
-    """The construction types named by the parentheses of a legacy row's text that name nothing else: the headings
-    over the row and its own text, which the row text puts in parentheses of their own ('Building & Residential' over
-    'GROUP 1'). A heading is structure in this layout, so a list of types counts without 'CONSTRUCTION' after it. The
-    block paragraph isn't read here, since it can name the block's types over rows that narrow them ('BUILDING, HEAVY,
-    AND HIGHWAY' over 'Building' and 'Heavy & Highway' in IL20260009.0). Types the decision lacks scope nothing."""
-    named = set()
-    for part in re.findall(r'\(([^()]*)\)', row_text.upper()):
-        part = re.sub(r'[\s:;.]+$', '', part.strip())
-        if re.fullmatch(CONSTRUCTION_TYPES_ONLY, part):
-            named.update(name.lower() for name in re.findall(CONSTRUCTION_TYPE_WORD, part))
-    return frozenset(named) & frozenset(construction_types)
-
-
 def get_legacy_rate_text(classification_groups):
     """The text of a rate block from its first rate row to its last, where its rows name their areas."""
     rate_groups = [i for i, group in enumerate(classification_groups) if '.$ ' in group]
@@ -2574,11 +2578,13 @@ def set_legacy_scope(job_wage, row_text, scope):
     add_legacy_place_areas(job_wage, text, counties)
     job_wage.inclusions = get_county_inclusions(text, counties, job_wage.counties)
     # Construction types given county by county are left to the header lines that exclude them, and a heading naming
-    # types limits the row to them, narrowed by any its text names
+    # types limits the row to them, narrowed by any its text names. A block paragraph naming only types is that
+    # heading, so it isn't read again as the row's parenthetical: 'BUILDING, HEAVY, AND HIGHWAY' over 'Building' and
+    # 'Heavy & Highway' in IL20260009.0.
     types = scope.heading_types or scope.construction_types
-    if not names_construction_types_by_county(text.upper(), counties):
-        job_wage.construction_types = ((get_construction_type_scope(text, types) or frozenset()) |
-                                       get_legacy_row_heading_types(row_text, types) or scope.heading_types)
+    if not get_county_construction_types(text.upper(), counties):
+        type_text = row_text if re.fullmatch(CONSTRUCTION_TYPES_ONLY, header.upper().strip(' :;.()')) else text
+        job_wage.construction_types = get_construction_type_scope(type_text, types) or scope.heading_types
     else:
         job_wage.construction_types = scope.heading_types
     return True

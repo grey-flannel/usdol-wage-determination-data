@@ -1142,6 +1142,19 @@ PINAL COU...........................................$ 36.50                  14.
     assert 'Gila' not in rows[0].areas
 
 
+def test_construction_types_given_county_by_county_leave_the_row_every_type():
+    # NY20260004.2: Broome's boilermakers do building work too, which one set of types for the row can't say
+    document = flat_document('NY', 'Broome and Chenango', '''
+ BOIL0197-004 01/01/2025
+                                                     Rates                  Fringes
+BOILERMAKER    BROOME (BUILDING, HEAVY, AND 
+HIGHWAY) AND CHENANGO (HEAVY AND HIGHWAY)...........$ 43.34                  27.66
+----------------------------------------------------------------
+''').replace('Construction Types: Building', 'Construction Types: Building, Heavy and Highway')
+    rows = get_job_wages('NY', unquote_document(document))
+    assert rows[0].construction_types is None
+
+
 def test_county_limit_on_the_last_item_of_a_job_list_is_not_scope_or_an_area():
     # NJ20260002.2: only the asphalt screedperson is limited to Middlesex north of the Raritan, not the whole group
     rows = parse_rows('NJ', 'Bergen, Essex, Hudson, Hunterdon, Middlesex, Morris, Passaic, Somerset, Sussex, Union and '

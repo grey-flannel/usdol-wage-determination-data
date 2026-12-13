@@ -162,6 +162,15 @@ def test_type_list_ending_in_construction_names_every_type_in_it():
         ('building', 'heavy', 'residential')}
 
 
+@pytest.mark.parametrize(('prefix', 'expected'), [
+    ('CARPENTER, BUILDING & RESIDENTIAL (', {'building', 'residential'}),
+    ('POWER EQUIPMENT OPERATOR GROUP 5 (BUILDING & RESIDENTIAL)', {'building', 'residential'}),
+])
+def test_type_list_after_the_jobs_comma_or_in_a_parenthetical_of_its_own_is_a_scope(prefix, expected):
+    assert {str(r.construction_type) for r in build('NY20260003.2')
+            if r.job.classification.upper().startswith(prefix)} == expected
+
+
 def test_lone_heavy_after_the_job_is_not_a_scope():
     # 'LABORERS: HEAVY (BLASTERS)': heavy can be job text, so the row keeps every type
     assert all(w.construction_types is None for w in rows('NY20260003.2', 'LABORERS'))
