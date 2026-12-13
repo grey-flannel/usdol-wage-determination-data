@@ -3266,3 +3266,28 @@ line):
 ----------------------------------------------------------------
 ''')
     assert rows[0].areas['Somerset'].endswith('Hillsborough township line)')
+
+
+def test_misspelled_county_heading_a_place_list_like_the_others_is_matched():
+    # NY20260008.1's PLUM0022-001 spells Chautauqua 'CHATAUQUA-' in a paragraph of its own
+    rows = parse_rows('NY', 'Cattaraugus, Chautauqua and Erie', '''
+ PLUM0022-001 04/29/2024
+
+CATTARAUGUS- Townships of Perryburg, Dayton, Persia, Otto,
+Leon, and New Albion;
+
+CHATAUQUA- Townships of Hanover, Sheridan, Dunkirk, Pomfret,
+Arkwright, Villanova, Portland, Stockton, Charlotte, Ripley and
+Westfield;
+
+ERIE- All Townships in the County.
+
+
+                                  Rates          Fringes
+
+PLUMBER/PIPEFITTER  
+     ZONE 1......................$ 42.20            29.80
+----------------------------------------------------------------
+''')
+    assert [(row.job['classification'], sorted(row.counties)) for row in rows] == [
+        ('PLUMBER/PIPEFITTER (ZONE 1)', ['Cattaraugus', 'Chautauqua', 'Erie'])]

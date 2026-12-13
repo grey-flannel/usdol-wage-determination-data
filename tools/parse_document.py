@@ -967,7 +967,7 @@ def find_county_mentions(text, counties):
                 mentions.append((truncated[0], start, end))
                 continue
         beside_county = any(is_exact[i] for i in (index - 1, index + 1) if 0 <= i < len(items))
-        if name == item and not beside_county:
+        if name == item and not beside_county and not is_parallel_heading(text, start, end, exact_spans):
             continue
         county = next((county for county in counties if county not in mentioned and is_misspelling(name, county)),
                       None)
@@ -976,6 +976,23 @@ def find_county_mentions(text, counties):
         if county is not None:
             mentions.append((county, start, start + len(name)))
     return sorted(mentions, key=lambda m: m[1])
+
+
+# A county heading the place list after it: 'CATTARAUGUS- Townships of Perryburg, ...;' at the start of the text or of
+# an item of a semicolon list, set off by a dash or a colon
+COUNTY_HEADING_BEFORE = r'(?:^|[;(])\s*$'
+COUNTY_HEADING_AFTER = r'\s*(?:-|:)\s'
+
+
+def is_parallel_heading(text, start, end, exact_spans):
+    """Whether an item is written as a heading over a place list in the same form as a correctly spelled county of the
+    text, as 'CHATAUQUA- Townships of Hanover, ...' is beside 'CATTARAUGUS- Townships of ...' and 'ERIE- All
+    Townships ...', so a misspelling of a county there is that county."""
+    def is_heading(item_start, item_end):
+        return (re.search(COUNTY_HEADING_BEFORE, text[:item_start]) is not None and
+                re.match(COUNTY_HEADING_AFTER, text[item_end:]) is not None)
+
+    return is_heading(start, end) and any(is_heading(*span) for span in exact_spans)
 
 
 # Separators between the items of a county list
@@ -2209,13 +2226,20 @@ def get_legacy_block_label(classification_groups, counties, state_counties=(), c
     types the decision doesn't have ('BUILDING CONSTRUCTION' in a heavy and highway decision) scopes nothing, so it is
     kept as a label, as the flat layout keeps it, and the rows keep every type."""
     first_rate = next((i for i, group in enumerate(classification_groups) if '.$ ' in group), 0)
+    # The paragraphs' counties are read together, so a misspelled county heading one paragraph is matched by the
+    # heading form of a county in another (is_parallel_heading)
+    separator = ' ; '
+    header_mentions = find_county_mentions(separator.join(classification_groups[:first_rate]).upper(), counties)
     labels = []
+    offset = 0
     for paragraph in classification_groups[:first_rate]:
+        mentions = [(county, start - offset, end - offset) for county, start, end in header_mentions
+                    if offset <= start < offset + len(paragraph)]
+        offset += len(paragraph) + len(separator)
         text = collapse_whitespace(paragraph)
         upper = text.upper()
         if not text or re.search(r'\$\s*[0-9.]|[0-9]\s*%', text) or re.fullmatch(LEGACY_BLOCK_BOILERPLATE, upper):
             continue
-        mentions = find_county_mentions(paragraph.upper(), counties)
         if mentions or re.search(REMAINING_COUNTIES, upper):
             # Only a name ahead of the counties, set off by a dash, a colon or a line break
             name = mentions and re.fullmatch(LEGACY_COUNTY_LIST_NAME, paragraph[:min(m[1] for m in mentions)].upper())
