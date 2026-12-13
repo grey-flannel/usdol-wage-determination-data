@@ -434,7 +434,10 @@ Four more scripts support bulk work and exploration:
     the flat layout keeps it, so rows that differ only by their heading can be told apart.
     A heading naming only construction types the decision doesn't have (`BUILDING` over an
     electrician rate in a heavy and highway decision) is kept the same way, and the rows keep
-    every construction type of the document. Headings that only name the decision's
+    every construction type of the document. Where a block, in either layout, also has rows
+    naming the decision's own types, its rows naming only types the decision lacks (`Painters:
+    (BUILDING CONSTRUCTION)` beside `Painters: (HEAVY & HIGHWAY CONSTRUCTION)` in a heavy and
+    highway decision) are dropped instead. Headings that only name the decision's
     construction types, area definitions, paragraphs stating an
     amount (which go to `notes`), pointers like `SEE AREA DESCRIPTIONS BELOW`, `STATEWIDE` and
     the survey revision notice are left out. Where the heading names part of a place and no

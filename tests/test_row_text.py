@@ -1393,3 +1393,43 @@ ROOFER..............................................$ 23.65                  11.
 ----------------------------------------------------------------
 ''')
     assert sorted(rows[2].counties) == ['Cattaraugus', 'Chautauqua']
+
+
+def test_rows_naming_a_type_the_decision_lacks_drop_beside_rows_of_its_own_types():
+    # IN20260006.2, a heavy and highway decision: the building row goes, since the block prices the decision's own
+    # types; the row naming no type stays
+    document = flat_document('IN', 'Jasper, Newton, Pulaski, Starke and White', '''
+ PAIN0460-004 06/01/2025
+                                                     Rates                  Fringes
+PAINTERS: DRYWALL TAPING & FINISHING (JASPER, 
+NEWTON, PULASKI, STARKE AND WHITE COUNTIES).........$ 41.80                  31.26
+PAINTERS: BRUSH AND ROLLER (HEAVY AND HIGHWAY)   
+(JASPER, NEWTON, PULASKI, STARKE AND WHITE 
+COUNTIES)...........................................$ 41.00                  31.26
+PAINTERS: BRUSH & ROLLER (BUILDING)   (JASPER, 
+NEWTON, PULASKI, STARKE AND WHITE COUNTIES).........$ 41.00                  31.26
+----------------------------------------------------------------
+''').replace('Construction Types: Building', 'Construction Types: Heavy and Highway')
+    rows = get_job_wages('IN', unquote_document(document))
+    assert [row.job['classification'].split(' (JASPER')[0] for row in rows] == [
+        'PAINTERS: DRYWALL TAPING & FINISHING', 'PAINTERS: BRUSH AND ROLLER (HEAVY AND HIGHWAY)']
+
+
+def test_rows_naming_a_type_the_decision_lacks_stay_beside_rows_naming_none():
+    # NY20260046.2, a heavy and highway decision: the block is all building, though the first row says so where no
+    # pattern reads it, so every row stays
+    document = flat_document('NY', 'Cayuga', '''
+ ENGI0158-003 07/01/2025
+                                                     Rates                  Fringes
+POWER EQUIPMENT OPERATORS: GROUP A(1)  CRANE, 
+HYDRAULIC CRANES, TOWER CRANE, LOCOMOTIVE CRANE, 
+PILEDRIVER, CABLEWAY, DERRICKS, WHIRLIES, DRAGLINE, 
+BOOM TRUCK (OVER 5 TONS)      BUILDING    HAZARDOUS 
+WORK - ANYTIME OPERATING ENGINEERS ARE INVOLVED 
+WITH LEVEL C OR ABOVE, $2.50 PER HOUR OVER REGULAR 
+RATE.  ..............................................$ 55.42                  33.20
+POWER EQUIPMENT OPERATORS (BUILDING): GROUP B 
+BACKHOE.............................................$ 53.91                  33.20
+----------------------------------------------------------------
+''').replace('Construction Types: Building', 'Construction Types: Heavy and Highway')
+    assert [row.wage['rate'] for row in get_job_wages('NY', unquote_document(document))] == ['55.42', '53.91']

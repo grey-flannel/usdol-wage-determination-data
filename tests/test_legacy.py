@@ -3558,3 +3558,54 @@ ELECTRICIAN......................$ 46.02            27.98
     assert rows[0].wage['fringe']['holidays'] == [
         "New Year's Day", 'Good Friday', 'Memorial Day', 'Independence Day', 'Labor Day', 'Veterans Day',
         'Thanksgiving Day', 'Christmas Day']
+
+
+PAINTERS_BY_TYPE = '''
+ PAIN0004-001 05/01/2025
+
+CHAUTAUQUA COUNTY (Townships of Awkwright, Dunkirk, Hanover,
+Pomfret, Portland, Sheridan, Villenova); CATTARAUGUS COUNTY
+(Townships of Ashford, Dayton, East Otto, Machias, Otto,
+Perrysburg, Persia, Yorkshire); ERIE COUNTY (Entire county,
+excluding area North of Whitehaven Road, Grand Island)
+
+
+                                  Rates          Fringes
+
+Painters: (BUILDING   
+CONSTRUCTION)  
+     ERIE COUNTY
+      BRUSH AND ROLLER...........$ 33.00            28.21
+      DRYWALL/TAPING.............$ 34.00            28.51
+      WALLCOVERING...............$ 33.00            28.21
+Painters: (HEAVY & HIGHWAY   
+CONSTRUCTION)  
+     CATTARAUGUS, CHAUTAUQUA & 
+     ERIE COUNTIES...............$ 38.50            28.40
+----------------------------------------------------------------
+ PAIN0004-004 05/01/2023
+
+ERIE COUNTY, (AREA NORTH OF WHITEHAVEN ROAD, GRAND ISLAND,  NEW
+YORK)
+
+
+                                  Rates          Fringes
+
+Painters:  
+     BUILDING CONSTRUCTION
+      Lead Abatement.............$ 25.43            19.51
+      Painters...................$ 24.68            19.51
+     HEAVY & HIGHWAY 
+     CONSTRUCTION
+      Bridge Painter.............$ 42.06            30.59
+'''
+
+
+def test_rows_naming_a_type_the_decision_lacks_drop_beside_rows_of_its_own_types():
+    # NY20260008.1, a heavy and highway decision: its building rates aren't the decision's, and the block still
+    # prices the work it covers
+    rows = parse_rows('NY', 'Cattaraugus, Chautauqua and Erie', PAINTERS_BY_TYPE, 'Heavy and Highway')
+    assert [(row.rate_identifier, row.wage['rate'], sorted(row.construction_types)) for row in rows] == [
+        ('PAIN0004-001', '38.50', ['heavy', 'highway']),
+        ('PAIN0004-004', '42.06', ['heavy', 'highway']),
+    ]
