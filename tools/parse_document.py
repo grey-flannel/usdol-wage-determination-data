@@ -805,10 +805,15 @@ def get_detail_span(text, end, counties=()):
     ('BRISTOL (PORTION WITHIN 35 MILE RADIUS FROM BOSTON CITY HALL; MIDDLESEX (EXCEPT ...); NORFOLK') was never
     closed, and ends with the semicolon, so it is cut off and gives no area.
     """
-    detail = re.match(r'\s*(?:(?:COUNTY|PARISH|CO\.)?[.:,]?|COUNTIES|PARISHES)\s*\(', text[end:])
+    detail = re.match(r'\s*(?:(?:COUNTY|PARISH|CO\.)?[.:,]?|COUNTIES|PARISHES)\s*[(\[]', text[end:])
     if not detail:
         return None
-    closing = find_closing_parenthesis(text, end + detail.end() - 1)
+    opening = end + detail.end() - 1
+    if text[opening] == '[':
+        # 'APACHE COUNTY [South of Highway 66]', as the parentheses would have it
+        closing = text.find(']', opening)
+        return end, closing + 1 if closing >= 0 else len(text)
+    closing = find_closing_parenthesis(text, opening)
     # A parenthetical that ends in 'COUNTIES' is a list of more counties, not a detail of this one
     inside = text[end + detail.end():closing if text[closing] == ')' else len(text)]
     if re.search(r'(?<![A-Z])(?:COUNTIES|PARISHES)[\s.:]*$', inside):
@@ -818,6 +823,15 @@ def get_detail_span(text, end, counties=()):
         if unclosed is not None:
             return end, unclosed + 1
     return end, closing + 1
+
+
+def get_detail_text(text, span):
+    """What a detail span from get_detail_span holds inside its parentheses or brackets, or None when the text never
+    closes them."""
+    if text[span[1] - 1] not in ')]':
+        return None
+    inside = text[span[0]:span[1] - 1]
+    return inside[re.search(r'[(\[]', inside).end():]
 
 
 def find_unclosed_detail_end(text, start, closing, counties):
@@ -1135,9 +1149,8 @@ def get_county_areas(classification, counties, included):
     for county, start, end in mentions:
         span = get_detail_span(text, end, counties)
         detail = None
-        if span and classification[span[1] - 1] == ')':
-            inside = classification[span[0]:span[1] - 1]
-            detail = collapse_whitespace(inside[inside.index('(') + 1:]) or None
+        if span and get_detail_text(classification, span) is not None:
+            detail = collapse_whitespace(get_detail_text(classification, span)) or None
         elif not span and re.search(r'(?:^|[(:;])\s*$', text[:start]):
             # A lone county with its part after a comma: 'NEWTON COUNTY, West of Highway #41', but not the next item
             # of a list: 'LAPORTE COUNTY, EASTERN PORTION OF PORTER COUNTY'
@@ -1202,10 +1215,9 @@ def get_county_inclusions(text, counties, included):
     inclusions = {}
     for county, _, end in find_county_mentions(text.upper(), counties):
         span = get_detail_span(text.upper(), end, counties)
-        if county not in included or not span or text[span[1] - 1] != ')':
+        if county not in included or not span or get_detail_text(text, span) is None:
             continue
-        inside = text[span[0]:span[1] - 1]
-        places = re.fullmatch(INCLUDED_PLACES, collapse_whitespace(inside[inside.index('(') + 1:]), re.IGNORECASE)
+        places = re.fullmatch(INCLUDED_PLACES, collapse_whitespace(get_detail_text(text, span)), re.IGNORECASE)
         if places:
             inclusions[county] = places[1]
     return inclusions or None

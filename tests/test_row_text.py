@@ -1117,6 +1117,31 @@ JOHNSON COUNTY).....................................$ 35.73                  14.
     assert rows[0].areas is None
 
 
+def test_detail_in_square_brackets_is_an_area():
+    # AZ20260007.3, where SAM.gov cut the row off in Pinal
+    rows = parse_rows('AZ', 'Apache, Gila and Navajo', '''
+ ELEC0518-001 08/01/2025
+                                                     Rates                  Fringes
+ELECTRICIAN (APACHE COUNTY [SOUTH OF HIGHWAY 66]; 
+ALL OF GILA COUNTY; NAVAJO COUNTY [SOUTH AND EAST 
+OF BOUNDARY BEGINNING AT A POINT WHERE CLEAR CREEK 
+CROSSES THE COCONINO-NAVAJO COUNTY LINE, EXTENDING 
+NORTHEASTERLY ALONG CLEAR CREEK AND NORTHEASTERLY 
+TO COTTONWOOD WASH, ALONG COTTONWOOD WASH NORTH 
+EASTERLY TO WHERE IT INTERSECTS THE NAVAJO INDIAN 
+RESERVATION, THEN EAST ALONG THE NAVAJO INDIAN 
+RESERVATION BOUNDARY LINE TO A POINT WHERE IT 
+INTERSECTS THE NAVAJO-APACHE COUNTY LINE]; AND 
+PINAL COU...........................................$ 36.50                  14.84
+----------------------------------------------------------------
+''')
+    assert rows[0].counties == {'Apache', 'Gila', 'Navajo'}
+    assert rows[0].areas['Apache'] == 'SOUTH OF HIGHWAY 66'
+    assert rows[0].areas['Navajo'].startswith('SOUTH AND EAST OF BOUNDARY BEGINNING AT A POINT WHERE CLEAR CREEK')
+    assert rows[0].areas['Navajo'].endswith('INTERSECTS THE NAVAJO-APACHE COUNTY LINE')
+    assert 'Gila' not in rows[0].areas
+
+
 def test_county_limit_on_the_last_item_of_a_job_list_is_not_scope_or_an_area():
     # NJ20260002.2: only the asphalt screedperson is limited to Middlesex north of the Raritan, not the whole group
     rows = parse_rows('NJ', 'Bergen, Essex, Hudson, Hunterdon, Middlesex, Morris, Passaic, Somerset, Sussex, Union and '
