@@ -577,7 +577,9 @@ Four more scripts support bulk work and exploration:
   - `BUILDING CONSTRUCTION`, `HEAVY & HIGHWAY` and the like limit the records to those
     construction types, unless they qualify one item of a semicolon-separated job list
     (`LABORERS (BUILDING);`). A list ending in `CONSTRUCTION` names every type in it
-    (`BUILDING, HEAVY AND RESIDENTIAL CONSTRUCTION`). Header lines such as `Excludes Building Construction in
+    (`BUILDING, HEAVY AND RESIDENTIAL CONSTRUCTION`). A type closing a list of kinds of work
+    after `other` (`bridges, wind turbines, subterranean & other marine and heavy construction
+    work`) names work, not types, and leaves the row every type. Header lines such as `Excludes Building Construction in
     COLUMBIA, FULTON, GREENE & MONTGOMERY Counties`, `Building Construction Projects
     (excluding Amador County only)` and `Except Scott County` take construction types
     or whole counties out.

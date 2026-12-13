@@ -1544,9 +1544,16 @@ def get_type_segment_scope(text):
     return {name.lower() for name in names}
 
 
+# A construction type closing a list of kinds of work, joined to a kind that isn't a type after 'OTHER': RI20260001's
+# operating engineers on 'power plants, ..., bridges, wind turbines, subterranean & other marine and heavy construction
+# work', which the highway work of those kinds (a bridge spanning water) takes too. It names work, not the row's types.
+OTHER_KINDS_OF_WORK = (r'(?<![A-Z])OTHER\s+(?:(?!' + CONSTRUCTION_TYPE_WORD + r'(?![A-Z]))[A-Z]+\s*(?:,|AND|&)\s*)+' +
+                       CONSTRUCTION_TYPE_WORD + r'\s+CONSTRUCTION')
+
+
 def get_construction_type_scope(classification, construction_types):
     """Work out which of the document's construction types a flat-layout row covers, or None for all of them."""
-    text = classification.upper()
+    text = re.sub(OTHER_KINDS_OF_WORK, lambda match: '#' * len(match[0]), classification.upper())
     scope = get_type_segment_scope(text)
     for pattern, pattern_types in CONSTRUCTION_TYPE_PATTERNS:
         if any(not is_job_list_item(text, m.start(), m.end()) for m in re.finditer(pattern, text)):

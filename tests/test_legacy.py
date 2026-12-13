@@ -3609,3 +3609,40 @@ def test_rows_naming_a_type_the_decision_lacks_drop_beside_rows_of_its_own_types
         ('PAIN0004-001', '38.50', ['heavy', 'highway']),
         ('PAIN0004-004', '42.06', ['heavy', 'highway']),
     ]
+
+
+OPERATORS_BY_KIND_OF_WORK = '''
+ ENGI0057-001 12/01/2025
+
+                                  Rates          Fringes
+
+Operating Engineer: (power   
+plants, sewer treatment   
+plants, pumping stations,   
+tunnels, caissons, piers,   
+docks, bridges, wind   
+turbines, subterranean &   
+other marine and heavy   
+construction work)  
+     GROUP 1.....................$ 51.30            29.95
+----------------------------------------------------------------
+ ENGI0057-005 12/01/2025
+
+                                  Rates          Fringes
+
+Power Equipment Operator   
+(highway construction   
+projects; water and sewerline   
+projects which are incidental   
+to highway construction   
+projects; and bridge projects   
+that do not span water)  
+     GROUP 1.....................$ 46.45            29.95
+'''
+
+
+def test_a_type_closing_a_list_of_kinds_of_work_does_not_scope_the_row():
+    # RI20260001.2: the kinds of work, a bridge spanning water among them, are highway work too, so the first block
+    # keeps every type; the second is highway work
+    rows = parse_rows('RI', 'Statewide', OPERATORS_BY_KIND_OF_WORK, 'Building, Heavy (Heavy and Marine) and Highway')
+    assert [row.construction_types and sorted(row.construction_types) for row in rows] == [None, ['highway']]
