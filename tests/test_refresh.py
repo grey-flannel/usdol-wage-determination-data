@@ -1,6 +1,7 @@
 """The refresh pipeline, end to end over real documents, with SAM.gov faked at the HTTP boundary."""
 
 import gzip
+import hashlib
 import re
 from pathlib import Path
 
@@ -343,6 +344,68 @@ def test_manifest_entry_lists_the_source_typos_corrected():
     assert entry['corrections'] == ["Corrected source typo: rate written '2,347.00' read as '23.47'."]
     assert {str(r['wage']['rate']) for r in records if 'Corrected source typo' in (r.get('notes') or '')} == {'23.47'}
     assert parse_document_entry('NM20260044.1', NM_MOD_1, True, None, None)[0]['corrections'] == []
+
+
+TX_2022_REVIEW = {
+    'source_sha256': hashlib.sha256(TX_2022_MOD_1.encode()).hexdigest(),
+    'edits': [
+        {'op': 'set', 'match': {'rate_identifier': 'IRON0263-004'}, 'set': {'location.area': 'Sherman'},
+         'source_lines': '93-97', 'reason': 'A made-up area, to see it applied'},
+        {'op': 'add', 'match': {'rate_identifier': 'BOIL0074-003'},
+         'each': [{'location.county': 'Collin', 'location.county_fips': '48085'}],
+         'source_lines': '74-78', 'reason': 'A made-up county, to see a copy keep its block'},
+    ],
+}
+
+
+def run_reviewed(dataset_path, review):
+    """Refresh TX20220249.1, a legacy document, with a review of it."""
+    reviews_path = dataset_path / 'reviews'
+    (reviews_path / 'TX').mkdir(parents=True, exist_ok=True)
+    (reviews_path / 'TX' / 'TX20220249.1.json').write_bytes(orjson.dumps(review))
+    fake = FakeSam([index_entry('TX20220249', 1, TX_2022_MOD_1)], {'TX20220249.1': TX_2022_MOD_1})
+    return refresh(dataset_path, fake.client(), log=lambda _: None, reviews_path=reviews_path)
+
+
+def test_a_review_corrects_a_legacy_documents_records(tmp_path):
+    fake = FakeSam([index_entry('TX20220249', 1, TX_2022_MOD_1)], {'TX20220249.1': TX_2022_MOD_1})
+    parsed = refresh(tmp_path, fake.client(), log=lambda _: None, reviews_path=tmp_path / 'reviews')
+    before = read_records(tmp_path, 'TX')
+    entry = parsed['documents']['TX20220249.1']
+    assert (entry['reviewed'], entry['review_edits']) == (False, 0)
+    entry = run_reviewed(tmp_path, TX_2022_REVIEW)['documents']['TX20220249.1']
+    assert (entry['outcome'], entry['reviewed'], entry['review_edits']) == ('parsed', True, 2)
+    assert (entry['layout'], entry['verification'], entry['record_count']) == ('legacy', 'parsed', len(before) + 1)
+    assert entry['records_sha256'] != parsed['documents']['TX20220249.1']['records_sha256']
+    assert read_json(tmp_path / 'changes.json')['records_changed'] == ['TX20220249.1']
+    after = read_records(tmp_path, 'TX')
+    for record in after:
+        assert orjson.loads(WageDetermination(**record).model_dump_json()) == record
+    iron = [r for r in after if r['rate_identifier'] == 'IRON0263-004']
+    assert [r['location'].get('area') for r in iron] == ['Sherman']
+    assert [r for r in after if r['rate_identifier'] != 'IRON0263-004' and r['location']['county'] == 'Grayson'] == \
+        [r for r in before if r['rate_identifier'] != 'IRON0263-004']
+    # The copy reads from the block of the record it was copied from
+    boilermakers = [r for r in after if r['rate_identifier'] == 'BOIL0074-003']
+    assert [r['location']['county'] for r in boilermakers] == ['Grayson', 'Collin']
+    assert boilermakers[0]['provenance'] == boilermakers[1]['provenance']
+    assert get_source_text(TX_2022_MOD_1, boilermakers[1]).split('\n')[0].strip().startswith('BOIL0074-003')
+
+
+@pytest.mark.parametrize('review, message', [
+    ({**TX_2022_REVIEW, 'source_sha256': '0' * 64}, f'the review is of source {"0" * 64}, not this one'),
+    ({**TX_2022_REVIEW, 'edits': [{**TX_2022_REVIEW['edits'][0], 'match': {'rate_identifier': 'IRON0263-005'}}]},
+     "edit 1 matches no record: {'rate_identifier': 'IRON0263-005'}"),
+])
+def test_a_review_that_does_not_apply_fails_the_document(tmp_path, review, message):
+    entry = run_reviewed(tmp_path, review)['documents']['TX20220249.1']
+    assert (entry['outcome'], entry['reviewed'], entry['record_count']) == ('failed', True, 0)
+    assert entry['error'] == {'type': 'ReviewError', 'message': message}
+    assert not (tmp_path / 'records' / 'TX.jsonl.gz').exists()
+    failures = read_json(tmp_path / 'failures.json')
+    assert [(f['key'], f['outcome'], f['error']) for f in failures['documents']] == \
+        [('TX20220249.1', 'failed', entry['error'])]
+    assert failures['newly_failed'] == ['TX20220249.1']
 
 
 def failure(key, message='Unrecognized rate: X'):
