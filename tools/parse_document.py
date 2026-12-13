@@ -1357,10 +1357,33 @@ def is_job_list_item(text, start, end):
     return ';' in before and ';' in after
 
 
+# A segment of a row naming only construction types: a list of them, or building or residential alone, since a lone
+# 'HEAVY' or 'HIGHWAY' can be job text ('LABORERS: HEAVY (BLASTERS)', 'HIGHWAY LINE')
+CONSTRUCTION_TYPE_WORD = r'(?:BUILDING|HEAVY|HIGHWAY|RESIDENTIAL)'
+CONSTRUCTION_TYPE_LIST = (r'(?:' + CONSTRUCTION_TYPE_WORD + r'(?:\s*(?:,\s*AND|,|&|AND|/)\s*' + CONSTRUCTION_TYPE_WORD +
+                          r')+|BUILDING|RESIDENTIAL)(?:\s+CONSTRUCTION)?')
+# Where such a segment scopes the row: between the job's colon and its parenthetical or the end of the row
+# ('CARPENTER: RESIDENTIAL (DU PAGE AND LAKE COUNTIES)'), and after the county list inside it ('CARPENTER (WILL COUNTY
+# RESIDENTIAL)')
+CONSTRUCTION_TYPE_SEGMENTS = (
+    r'^[^:;()]*:\s*(' + CONSTRUCTION_TYPE_LIST + r')\s*(?=\(|$)',
+    r'(?<![A-Z])(?:COUNTY|COUNTIES)\s+(' + CONSTRUCTION_TYPE_LIST + r')\s*(?=\)|$)',
+)
+
+
+def get_type_segment_scope(text):
+    """The construction types named by a segment of a row that names nothing else, where it scopes the row."""
+    names = set()
+    for pattern in CONSTRUCTION_TYPE_SEGMENTS:
+        for match in re.finditer(pattern, text):
+            names.update(re.findall(CONSTRUCTION_TYPE_WORD, match[1]))
+    return {name.lower() for name in names}
+
+
 def get_construction_type_scope(classification, construction_types):
     """Work out which of the document's construction types a flat-layout row covers, or None for all of them."""
     text = classification.upper()
-    scope = set()
+    scope = get_type_segment_scope(text)
     for pattern, pattern_types in CONSTRUCTION_TYPE_PATTERNS:
         if any(not is_job_list_item(text, m.start(), m.end()) for m in re.finditer(pattern, text)):
             scope.update(pattern_types)
