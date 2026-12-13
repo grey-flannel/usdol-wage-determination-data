@@ -1,0 +1,27 @@
+{
+  "source_sha256": "5a38256f96c32aeca45156ee5b8361879aa2b4cbd8a91044ea716ab2cc254c82",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0035-011"
+      },
+      "set": {
+        "location.area": "Bozrah, Colchester, Franklin, Griswold, Lebanon, Ledyard, Lisbon, Montville, North Stonington, Norwich, Preston, Salem, Sprague, Stonington and Voluntown"
+      },
+      "source_lines": "40-42",
+      "reason": "Block lists towns only; the town list is the area even though all are in New London County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0090-003"
+      },
+      "set": {
+        "location.area": "East Lyme, Groton, New London, Old Lyme, Waterford, plus the part of Ledyard wherein the property of the Submarine Base is located"
+      },
+      "source_lines": "51-53",
+      "reason": "Block lists towns only, with part of Ledyard; the list is the area"
+    }
+  ]
+}

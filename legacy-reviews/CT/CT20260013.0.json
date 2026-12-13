@@ -1,0 +1,17 @@
+{
+  "source_sha256": "22ac41c6503d040400fbe069e982011b0654315127f51d89254cc5f99ae45ec5",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0488-006",
+        "location.county": "Fairfield"
+      },
+      "set": {
+        "location.area": "Bethel, Bridgeport, Brookfield, Danbury, Easton, Fairfield, Monroe, New Fairfield, Newtown, Norwalk, Redding, Ridgefield, Shelton, Sherman, Stratford, Trumball, Weston, Westport and Wilton Townships"
+      },
+      "source_lines": "54-59",
+      "reason": "Block names only these towns of Fairfield County"
+    }
+  ]
+}

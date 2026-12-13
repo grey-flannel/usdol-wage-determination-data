@@ -1,0 +1,158 @@
+{
+  "source_sha256": "8b1dc99334fa800389d3e3ebb3cb4b5414bdde83186eb212eddc415245836e69",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0326-003",
+        "location.county": "Litchfield"
+      },
+      "set": {
+        "location.area": "Harwinton, Plymouth, Thomaston, Watertown"
+      },
+      "source_lines": "30-31",
+      "reason": "Only these towns of Litchfield County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0326-003",
+        "location.county": "New Haven"
+      },
+      "set": {
+        "location.area": "Beacon Falls, Bethany, Branford, Cheshire, East Haven, Guilford, Hamden. Madison, Meriden, Middlebury, Naugatuck, New Haven, North Branford, North Haven, Orange (east of Orange Center Road and north of Route 1, and north of Route 1 and east of the Oyster River), Prospect, Southbury, Wallingford, Waterbury, West Haven, Wolcott, Woodbridge"
+      },
+      "source_lines": "34-39",
+      "reason": "Only these towns of New Haven County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0326-003",
+        "location.county": "Tolland"
+      },
+      "set": {
+        "location.area": "Andover, Columbia, Coventry, Hebron, Mansfield, Union, Willington"
+      },
+      "source_lines": "41-42",
+      "reason": "Only these towns of Tolland County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0326-014",
+        "location.county": "Tolland"
+      },
+      "set": {
+        "location.area": "Bolton, Ellington, Somers, Tolland, Vernon"
+      },
+      "source_lines": "57-59",
+      "reason": "Block names only these towns of Tolland County"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "CARP0326-017",
+        "location.county": "Fairfield"
+      },
+      "each": [
+        {
+          "location.county": "Litchfield",
+          "location.county_fips": "09005",
+          "location.area": "Barkhamstead, Bethlehem, Bridgewater, Canaan, Colebrook, Cornwall, Goshen, Kent, Litchfield, Morris, New Hartford, New Milford, Norfolk, North Canaan, Roxbury, Salisbury, Sharon, Torrington, Warren, Washington, Winchester, Woodbury"
+        },
+        {
+          "location.county": "New Haven",
+          "location.county_fips": "09009",
+          "location.area": "Ansonia, Derby, Milford, Orange (west of Orange Center Road and south of Route 1 and west of the Oyster River), Oxford, Seymour"
+        }
+      ],
+      "source_lines": "72-85",
+      "reason": "County list under the rows also names Litchfield and New Haven"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0090-002",
+        "location.county": "Litchfield"
+      },
+      "set": {
+        "location.area": "Plymouth Township"
+      },
+      "source_lines": "117-118",
+      "reason": "Only Plymouth Township"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0090-002",
+        "location.county": "Middlesex"
+      },
+      "set": {
+        "location.area": "Chester, Clinton, Deep River, Durham, East Haddam, East Hampton, Essex, Haddam, Killingworth, Old Saybrook, Westbrook"
+      },
+      "source_lines": "119-121",
+      "reason": "Only these towns of Middlesex County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0090-002",
+        "location.county": "New Haven"
+      },
+      "set": {
+        "location.area": "All Townships excluding Beacon Falls, Middlebury, Milford, Naugatuck, Oxford, Prospect, Seymour, Southbury, Waterbury and Wolcott"
+      },
+      "source_lines": "122-125",
+      "reason": "New Haven County excluding these towns"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0488-002",
+        "location.county": "Fairfield"
+      },
+      "set": {
+        "location.area": "Bethel, Bridgeport, Brookfield, Danbury, Easton, Fairfield, Monroe, New Fairfield, Newtown, Norwalk, Redding, Ridgefield, Shelton, Sherman, Stratford, Trumbull, Weston, Westport and Wilton"
+      },
+      "source_lines": "132-136",
+      "reason": "Only these towns of Fairfield County (not Darien, Greenwich, New Canaan, Stamford)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0488-002",
+        "location.county": "Litchfield"
+      },
+      "set": {
+        "location.area": "Except Plymouth"
+      },
+      "source_lines": "137-138",
+      "reason": "Litchfield County except Plymouth"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0488-002",
+        "location.county": "New Haven"
+      },
+      "set": {
+        "location.area": "Beacon Falls, Middlebury, Milford, Naugatuck, Oxford, Prospect, Seymour, Southbury, Waterbury and Wolcott"
+      },
+      "source_lines": "139-141",
+      "reason": "Only these towns of New Haven County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0326-017",
+        "location.county": "Fairfield"
+      },
+      "set": {
+        "location.area": "Bethel, Bridgeport, Brookfield, Danbury, Darien, Easton, Fairfield, Greenwich, Monroe, New Canaan, New Fairfield, Newtown, Norwalk, Redding, Ridgefield, Shelton, Sherman, Stamford, Stratford, Trumbull, Weston, Westport, Wilton"
+      },
+      "source_lines": "72-76",
+      "reason": "Block lists towns; per brief a town list is the area even when it is the whole county"
+    }
+  ]
+}

@@ -1,8 +1,10 @@
 """Review edits applied to the records of a real legacy document (TX20220249.1: one county, building only)."""
 
 import copy
+import re
 from pathlib import Path
 
+import orjson
 import pytest
 
 from build_records import create_wage_determinations, serialize_wage_determinations
@@ -99,3 +101,15 @@ def test_the_effective_edits_are_the_confirmed_then_the_missed():
     assert get_effective_edits(edits, confirm) == [edits[1], missed[0]]
     with pytest.raises(ReviewError, match='one verdict per edit'):
         get_effective_edits(edits, {'verdicts': confirm['verdicts'][:1], 'missed': []})
+
+
+@pytest.mark.parametrize('path', sorted((Path(__file__).parent.parent / 'legacy-reviews').glob('*/*.json')),
+                         ids=lambda path: path.stem)
+def test_committed_reviews_are_well_formed(path):
+    # Whether each applies is checked where the documents are: refresh.py fails a document whose review doesn't
+    review = orjson.loads(path.read_bytes())
+    assert re.fullmatch(r'[A-Z]{2}[0-9]{8}\.[0-9]+', path.stem) and path.parent.name == path.stem[:2]
+    assert set(review) == {'source_sha256', 'edits'} and re.fullmatch('[0-9a-f]{64}', review['source_sha256'])
+    for edit in review['edits']:
+        assert edit['op'] in ('set', 'drop', 'add') and edit['match'] and edit['reason']
+        assert set(edit) <= {'op', 'match', 'set', 'each', 'source_lines', 'reason', 'basis'}

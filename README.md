@@ -204,6 +204,9 @@ unreviewed. A parser change that moves a reviewed document's records shows up th
 Reviewed documents stay `parsed` (`REVIEWED_VERIFICATION` in `refresh.py`) until the model
 has a level for them.
 
+Connecticut's 45 legacy documents were reviewed first, as a pilot: 17 of them have
+corrections, which take their records from 2,952 to 2,960.
+
 ## Automatic Fixes
 
 `.github/workflows/fix-parse-failures.yml` has a coding agent (Claude Code, run by

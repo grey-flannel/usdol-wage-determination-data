@@ -1,0 +1,17 @@
+{
+  "source_sha256": "1b8e5fa3bca2cce69360d8e78ff7cdc3561f53879f528378d9c48108566c4754",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0326-011",
+        "location.county": "New Haven"
+      },
+      "set": {
+        "location.area": "Beacon Falls, Bethany, Branford, Cheshire, East Haven, Guilford, Hamden, Madison, Meriden, Middlebury, Naugatuck, New Haven, North Branford, North Haven, Orange (east of Orange Center Road and north of Route 1, and north of Route 1 and east of the Oyster River), Prospect, Southbury, Wallingford, Waterbury, West Haven, Wolcott, Woodbridge"
+      },
+      "source_lines": "29-36",
+      "reason": "Block lists only these towns of New Haven County; Ansonia, Derby, Milford, Oxford, Seymour and west Orange are priced by CARP0326-020"
+    }
+  ]
+}
