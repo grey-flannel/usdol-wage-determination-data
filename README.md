@@ -253,10 +253,11 @@ it. A session repeats these steps until every document is done:
 1. One Sonnet agent checks the rows in `carried-rates.txt` against the blocks printed
    beside them and writes `carried-rates.checked.md`; the status says when the listing is
    newer than the check.
-1. Look at each cross-check line in the source. A block with a paragraph over its rates
-   but no area and no edit, or a block of a job leaving a county whole beside blocks of the
-   same job giving it an area, is usually a missed area (a block naming no towns beside
-   town lists covers the towns they leave). Write a real one into the second reader's
+1. Look at each cross-check line in the source. A block whose paragraph over its rates
+   names part of a place (a parenthetical, an exception, towns, a zone) but with no record
+   carrying an area and no edit, or a block of a job leaving a county whole beside blocks
+   of the same job (headings compared in the singular) giving it an area, is usually a
+   missed area (a block naming no towns beside town lists covers the towns they leave). Write a real one into the second reader's
    `missed` list, or the carried `edits.json`.
 1. When the status shows nothing but `promote` and `done`, run `write-review.py` on every
    `promote` name, `refresh.py --offline-index data/dataset/index.json --states ST` (only

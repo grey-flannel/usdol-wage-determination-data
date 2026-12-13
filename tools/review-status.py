@@ -13,7 +13,7 @@ Each legacy document of the state is at one stage:
 - done: legacy-reviews/ holds its agreed edits
 
 Then the next batch of names for each stage, and two cross-checks over every document with agreed edits: blocks with
-a paragraph over their rates whose records have no area and no edit, and blocks of a job that leave a county whole
+a paragraph over their rates, no edit and no record with an area, and blocks of a job that leave a county whole
 beside blocks of the same job giving it an area. Both are leads for a second look, not errors.
 """
 
@@ -63,26 +63,34 @@ def get_stage(name, lead):
     return 'done' if review is not None and review['edits'] == get_agreed_edits(name) else 'promote'
 
 
+PART_WORDS = re.compile(
+    r'[(\[]|\b(EXCEPT|EXCLUDING|PORTIONS?|PARTS?|REMAINDER|TOWNS?|TOWNSHIPS?|CITY|CITIES|ZONE|AREA|MILES?'
+    r'|NORTH|SOUTH|EAST|WEST)\b', re.I)
+
+
 def get_block_paragraphs(source):
-    """The rate identifiers whose blocks have text between the identifier line and the Rates line."""
+    """The rate identifiers whose blocks have a paragraph between the identifier line and the Rates line that names
+    part of a place (a parenthetical, an exception, a portion, towns, zones), not only whole counties."""
     lines = source.split('\n')
     found = set()
     for number, line in enumerate(lines):
         words = line.replace('*', ' ').split()
         if len(words) != 2 or not re.fullmatch(r'\d{2}/\d{2}/\d{4}', words[1]):
             continue
+        paragraph = []
         for following in lines[number + 1:number + 60]:
             if RATES_LINE.match(following):
                 break
-            if following.strip():
-                if following.strip().upper() != 'STATEWIDE':
-                    found.add(words[0])
-                break
+            paragraph.append(following)
+        if PART_WORDS.search(' '.join(paragraph)):
+            found.add(words[0])
     return found
 
 
 def get_heading(classification):
-    return classification.split(':')[0].split('(')[0].strip().upper()
+    """The job a classification is a kind of, singular, so a bare `Ironworker` meets `Ironworkers: Precast`."""
+    words = classification.split(':')[0].split('(')[0].upper().split()
+    return ' '.join(word.rstrip('S') for word in words)
 
 
 def check_document(name):
@@ -103,9 +111,9 @@ def check_document(name):
             areas[key][identifier].add(get_field(record, 'location.area'))
     paragraphs = get_block_paragraphs(working_file(name, 'source.txt').read_text())
     for identifier in sorted(paragraphs - touched):
-        if any(record.get('rate_identifier') == identifier and not get_field(record, 'location.area')
-               for record in records):
-            found.append(f'{name} {identifier}: paragraph over the rates, records with no area, no edit')
+        block = [record for record in records if record.get('rate_identifier') == identifier]
+        if block and not any(get_field(record, 'location.area') for record in block):
+            found.append(f'{name} {identifier}: paragraph over the rates, no record with an area, no edit')
     for (heading, county, kind), blocks in sorted(areas.items()):
         whole = sorted(identifier for identifier, values in blocks.items() if None in values)
         parted = sorted(identifier for identifier, values in blocks.items() if values - {None})
