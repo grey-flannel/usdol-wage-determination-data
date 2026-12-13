@@ -1916,6 +1916,35 @@ PILEDRIVERMAN....................$ 49.19            35.47
     assert rows[2].areas == {'Essex': 'OUTSIDE Boston Beltway (I-495)', 'Middlesex': 'OUTSIDE Boston Beltway (I-495)'}
 
 
+def test_area_located_in_a_county_list_leaves_the_rest_to_the_unscoped_block():
+    # AZ20260007.1: BRAZ0003-005 has no county line, so it covers the counties BRAZ0003-013 doesn't, which takes only
+    # part of Graham and Greenlee
+    counties = 'Apache, Cochise, Graham, Greenlee and Santa Cruz'
+    rows = parse_rows('AZ', counties, '''
+ BRAZ0003-005 07/01/2021
+
+                                  Rates          Fringes
+
+BRICKLAYER.......................$ 31.68             8.90
+----------------------------------------------------------------
+ BRAZ0003-013 07/01/2023
+
+COCHISE and SANTA CRUZ COUNTIES; and the area of GRAHAM and
+GREENLEE COUNTIES located East and South of the San Francisco
+River to the Gila River
+
+
+                                  Rates          Fringes
+
+BRICKLAYER.......................$ 32.74             9.52
+----------------------------------------------------------------
+''', 'Heavy')
+    part = 'East and South of the San Francisco River to the Gila River'
+    assert rows[1].areas == {'Graham': part, 'Greenlee': part}
+    assert sorted(rows[1].counties) == ['Cochise', 'Graham', 'Greenlee', 'Santa Cruz']
+    assert sorted(rows[0].counties) == ['Apache', 'Graham', 'Greenlee']
+
+
 def test_remainder_of_a_county_is_its_area():
     # NY20260007.0
     rows = parse_rows('NY', 'Dutchess, Orange, Sullivan and Ulster', '''

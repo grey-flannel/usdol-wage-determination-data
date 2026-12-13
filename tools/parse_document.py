@@ -1236,9 +1236,10 @@ def is_work_description(detail):
 
 
 # The part of each county of a list that the list is limited to, written after it: 'those areas of BARNSTABLE,
-# BRISTOL, ... and PLYMOUTH COUNTIES situated INSIDE Boston Beltway (I-495) and North of Cape Cod Canal'
+# BRISTOL, ... and PLYMOUTH COUNTIES situated INSIDE Boston Beltway (I-495) and North of Cape Cod Canal', 'the area of
+# GRAHAM and GREENLEE COUNTIES located East and South of the San Francisco River to the Gila River'
 SITUATED_PARTS = (r'(?<![A-Z])(?:THE|THOSE)\s+(?:AREAS?|PARTS?|PORTIONS?)\s+OF\s+([^.;()]+?)\s+' + COUNTY_WORD +
-                  r'\s+SITUATED\s+((?:\([^()]*\)|[^.;()])+)')
+                  r'\s+(?:SITUATED|LOCATED)\s+((?:\([^()]*\)|[^.;()])+)')
 
 
 def get_situated_parts(classification, counties):
