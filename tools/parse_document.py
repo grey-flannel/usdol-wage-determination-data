@@ -1582,18 +1582,38 @@ def get_named_types(classification):
     return get_construction_type_scope(text, CONSTRUCTION_TYPES) or frozenset()
 
 
-def drop_other_type_rows(job_wages, construction_types):
+def prices_job_for(row, other, counties):
+    """Whether a row naming no construction type prices the job another row is a kind of, in every county the other
+    row covers: 'PAINTERS: CATTARAUGUS, CHAUTAUQUA & ERIE COUNTIES' for 'PAINTERS:, BUILDING CONSTRUCTION: BRUSH AND
+    ROLLER (ERIE COUNTY)', compared as resolve_unscoped_blocks compares a bare job with the kinds under its heading."""
+    return (not row.named_types and get_heading_job(other) in get_block_classifications(row, counties) and
+            (row.counties is None or other.counties is not None and other.counties <= row.counties))
+
+
+def drop_other_type_rows(job_wages, construction_types, counties):
     """Drop the rows naming only construction types the decision doesn't have from a rate block (all the blocks of
     its identifier, which the flat layout splits by survey date) that also has rows naming the decision's own types:
     PAIN0004-001 in NY20260008, a heavy and highway decision, prices painters for building construction in Erie County
-    and for heavy and highway construction in all three counties, and the building rates aren't the decision's. A
-    block with no such rows keeps them for every type, as get_legacy_block_label keeps a heading naming only types the
-    decision lacks, since dropping them could leave the work with no rate; a row naming no type doesn't count, since
-    the type may be written where no pattern reads it ('BUILDING' in the middle of NY20260046.2's ENGI0158-003)."""
+    and for heavy and highway construction in all three counties, and the building rates aren't the decision's. A row
+    naming no type counts as the decision's own only where it prices the job the dropped row is a kind of for the
+    dropped row's counties (prices_job_for: NY20260008.2's flat 'PAINTERS: CATTARAUGUS, CHAUTAUQUA & ERIE COUNTIES'),
+    since the type may be written where no pattern reads it ('BUILDING' in the middle of NY20260046.2's ENGI0158-003,
+    whose untyped row is another group of operators). A block with no such rows keeps them for every type, as
+    get_legacy_block_label keeps a heading naming only types the decision lacks, since dropping them could leave the
+    work with no rate."""
     decision_types = set(construction_types)
-    kept = {job_wage.rate_identifier for job_wage in job_wages if job_wage.named_types & decision_types}
-    return [job_wage for job_wage in job_wages if job_wage.named_types & decision_types or
-            not job_wage.named_types or job_wage.rate_identifier not in kept]
+    blocks = collections.defaultdict(list)
+    for job_wage in job_wages:
+        blocks[job_wage.rate_identifier].append(job_wage)
+
+    def is_other_type_row(job_wage):
+        if not job_wage.named_types or job_wage.named_types & decision_types:
+            return False
+        siblings = blocks[job_wage.rate_identifier]
+        return any(other.named_types & decision_types or prices_job_for(other, job_wage, counties)
+                   for other in siblings)
+
+    return [job_wage for job_wage in job_wages if not is_other_type_row(job_wage)]
 
 
 def get_unscoped_text(classification, counties):
@@ -1972,7 +1992,7 @@ def get_flat_job_wages(state, document):
         raise ValueError('No rates found')
     if not job_wages:
         raise ValueError(f'Every one of the {num_rows} rates names only counties outside the decision')
-    job_wages = drop_other_type_rows(job_wages, construction_types)
+    job_wages = drop_other_type_rows(job_wages, construction_types, counties)
     resolve_remaining_counties(job_wages, counties)
     resolve_unscoped_blocks(job_wages, counties)
     return job_wages
@@ -2949,7 +2969,7 @@ def get_legacy_job_wages(state, document, counties=None):
         raise ValueError(f'Parsed {num_rows} rate rows but expected {num_rate_rows(document)}')
     if num_rows and not job_wages:
         raise ValueError(f'Every one of the {num_rows} rates names only counties outside the decision')
-    job_wages = drop_other_type_rows(job_wages, construction_types)
+    job_wages = drop_other_type_rows(job_wages, construction_types, counties)
     resolve_remaining_counties(job_wages, counties)
     resolve_unplaced_counties(job_wages, counties)
     for rows, label in labels:

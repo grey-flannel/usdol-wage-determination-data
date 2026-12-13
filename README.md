@@ -437,7 +437,10 @@ Four more scripts support bulk work and exploration:
     every construction type of the document. Where a block, in either layout, also has rows
     naming the decision's own types, its rows naming only types the decision lacks (`Painters:
     (BUILDING CONSTRUCTION)` beside `Painters: (HEAVY & HIGHWAY CONSTRUCTION)` in a heavy and
-    highway decision) are dropped instead. Headings that only name the decision's
+    highway decision) are dropped instead. A row naming no type counts as the decision's own
+    only when it prices the job the other row is a kind of in that row's counties (`PAINTERS:
+    CATTARAUGUS, CHAUTAUQUA & ERIE COUNTIES` beside `PAINTERS:, BUILDING CONSTRUCTION: BRUSH
+    AND ROLLER (ERIE COUNTY)`). Headings that only name the decision's
     construction types, area definitions, paragraphs stating an
     amount (which go to `notes`), pointers like `SEE AREA DESCRIPTIONS BELOW`, `STATEWIDE` and
     the survey revision notice are left out. Where the heading names part of a place and no

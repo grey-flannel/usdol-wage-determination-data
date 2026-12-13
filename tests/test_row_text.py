@@ -1433,3 +1433,36 @@ BACKHOE.............................................$ 53.91                  33.
 ----------------------------------------------------------------
 ''').replace('Construction Types: Building', 'Construction Types: Heavy and Highway')
     assert [row.wage['rate'] for row in get_job_wages('NY', unquote_document(document))] == ['55.42', '53.91']
+
+
+NY_PAINTERS_BY_SURVEY = '''
+ PAIN0004-001 05/01/2019
+                                                     Rates                  Fringes
+PAINTERS: CATTARAUGUS, CHAUTAUQUA & ERIE COUNTIES...$ 38.50                  28.40
+----------------------------------------------------------------
+
+ PAIN0004-001 05/01/2025
+                                                     Rates                  Fringes
+PAINTERS:, BUILDING CONSTRUCTION: BRUSH AND ROLLER 
+(ERIE COUNTY).......................................$ 33.00                  28.21
+PAINTERS:, BUILDING CONSTRUCTION: DRYWALL/TAPING 
+(ERIE COUNTY).......................................$ 34.00                  28.51
+----------------------------------------------------------------
+'''
+
+
+def test_rows_naming_a_type_the_decision_lacks_drop_beside_the_job_for_their_county_naming_none():
+    # NY20260008.3, a heavy and highway decision: the painters' row names no type, but it prices the job the building
+    # rows are kinds of, in their county too, so it is the decision's own rate and the building rows go
+    document = flat_document('NY', 'Cattaraugus, Chautauqua and Erie', NY_PAINTERS_BY_SURVEY).replace(
+        'Construction Types: Building', 'Construction Types: Heavy and Highway')
+    assert [row.wage['rate'] for row in get_job_wages('NY', unquote_document(document))] == ['38.50']
+
+
+def test_rows_naming_a_type_the_decision_lacks_stay_beside_the_job_for_other_counties():
+    # NY20260008.3 with the painters' row cut down to counties the building rows don't cover: Erie County's painters
+    # would be left with no rate, so the building rows stay
+    document = flat_document('NY', 'Cattaraugus, Chautauqua and Erie', NY_PAINTERS_BY_SURVEY.replace(
+        'PAINTERS: CATTARAUGUS, CHAUTAUQUA & ERIE COUNTIES...', 'PAINTERS: CATTARAUGUS & CHAUTAUQUA COUNTIES.......'))
+    document = document.replace('Construction Types: Building', 'Construction Types: Heavy and Highway')
+    assert [row.wage['rate'] for row in get_job_wages('NY', unquote_document(document))] == ['38.50', '33.00', '34.00']
