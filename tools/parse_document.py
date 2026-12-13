@@ -737,6 +737,8 @@ def states_daily_rates(text):
 
 # Louisiana's counties are parishes
 COUNTY_WORD = r'(?:COUNT(?:Y|IES)|PARISH(?:ES)?)'
+# 'TOWNSHIPS', 'TWPS' and 'TWNSHIPS'
+TOWNSHIP_WORD = r'(?:TOWNSHIPS?|TWNSHI?PS|TWPS?)'
 
 
 SAINT = r'(?:ST\.\s*|ST\s+|SAINT\s+)'
@@ -882,7 +884,8 @@ def get_reference_spans(text):
     spans = []
     for match in re.finditer(r'(?<![A-Z])ZONE \w+\s*:\s*(?:BASE|\$)', text):
         spans.append((match.start(), find_enclosing_end(text, match.start())))
-    for match in re.finditer(r'(?<![A-Z])(?:CIT(?:Y|IES) OF |FOLLOWING CITIES\s*:|(?:THE )?TOWNSHIPS? OF )', text):
+    place_list = r'(?<![A-Z])(?:CIT(?:Y|IES) OF |FOLLOWING CITIES\s*:|(?:THE )?' + TOWNSHIP_WORD + ' OF )'
+    for match in re.finditer(place_list, text):
         end = find_list_end(text, match.end())
         # The list goes back to counties at the first item that says so: 'THE CITY OF COUNCIL BLUFFS, LEE COUNTY'
         county_item = re.search(r"(?:,|\bAND)\s+[A-Z.' ]+?\s+" + COUNTY_WORD + r'(?![A-Z])', text[match.end():end])
@@ -1281,8 +1284,8 @@ def get_county_areas(classification, counties, included):
 # A detail after a county that names a kind of work rather than a part of the county: 'DUTCHESS COUNTY (Asbestos, lead,
 # toxic and hazardous waste abatement and any other environmental related work)'
 WORK_WORD = r'(?<![A-Z])(?:WORK|ABATEMENT|REMEDIATION)(?![A-Z])'
-PLACE_WORD = (r'(?<![A-Z])(?:TOWNS?|TOWNSHIPS?|TWPS?|CIT(?:Y|IES)|VILLAGES?|BOROUGHS?|(?:NORTH|SOUTH|EAST|WEST)\w*|'
-              r'PORTIONS?|PARTS?|REMAINDER|MILES?|RADIUS|LINE|RIVER|ROUTE|HIGHWAY|HWY|EXCEPT\w*|EXCLUD\w*|WITHIN|'
+PLACE_WORD = (r'(?<![A-Z])(?:TOWNS?|' + TOWNSHIP_WORD + r'|CIT(?:Y|IES)|VILLAGES?|BOROUGHS?|'
+              r'(?:NORTH|SOUTH|EAST|WEST)\w*|PORTIONS?|PARTS?|REMAINDER|MILES?|RADIUS|LINE|RIVER|ROUTE|HIGHWAY|HWY|EXCEPT\w*|EXCLUD\w*|WITHIN|'
               r'INSIDE|OUTSIDE|AREAS?|PROPERT(?:Y|IES)|SITES?|PLANTS?|FACILIT(?:Y|IES)|BASES?|RESERVATIONS?)(?![A-Z])')
 
 
@@ -1411,7 +1414,7 @@ def names_counties_only_as_landmarks(detail, counties):
 
 # A list of these is a list of places inside a county, even when it ends in 'COUNTIES', as in '(TOWNS OF ADDISON,
 # ... URBANA AND WAYNE COUNTIES)'
-PLACE_LIST_HEADING = r'(?<![A-Z])(?:TOWNS?|TOWNSHIPS?|TWPS?|BOROUGHS?|CIT(?:Y|IES)|VILLAGES?)(?![A-Z])'
+PLACE_LIST_HEADING = r'(?<![A-Z])(?:TOWNS?|' + TOWNSHIP_WORD + r'|BOROUGHS?|CIT(?:Y|IES)|VILLAGES?)(?![A-Z])'
 
 
 def is_explicit_county_list_item(text, mention):
@@ -2283,9 +2286,10 @@ LEGACY_LIST_LEAD = (r'(?<![A-Z])(?:ALL|THE|THAT|THOSE|PORTIONS?|PARTS?|REMAINDER
                     COUNTY_WORD[3:-1] + r'|(?:OF|IN|TO|FROM)\s*$)(?![A-Z])')
 # A heading that names a part of a place rather than a kind of work: 'TOWNSHIPS OF BRIGHTON', 'WEST OF HWY. M-53',
 # 'REMAINDER OF COUNTY', 'WITHIN 15 MILES BEYOND THE CITY LIMITS OF PHILADELPHIA'
-LEGACY_PLACE_HEADING = (r'(?<![A-Z])(?:TOWNSHIPS?|TWPS?|TOWNS?|CIT(?:Y|IES)|VILLAGES?|BOROUGHS?|PORTION|PART|HALF|'
-                        r'HALVES|THIRD|REMAINDER|RADIUS|MILES?|VICINITY|PARALLEL|MERIDIAN|HWY|THEREOF|' + DIRECTION +
-                        r'\s+(?:OF|HALF|PART|PORTION|THIRD|SIDE))(?![A-Z])|(?<![0-9/])[0-9]/[0-9](?![0-9/])')
+LEGACY_PLACE_HEADING = (r'(?<![A-Z])(?:' + TOWNSHIP_WORD + r'|TOWNS?|CIT(?:Y|IES)|VILLAGES?|BOROUGHS?|PORTION|'
+                        r'PART|HALF|HALVES|THIRD|REMAINDER|RADIUS|MILES?|VICINITY|PARALLEL|MERIDIAN|HWY|THEREOF|' +
+                        DIRECTION + r'\s+(?:OF|HALF|PART|PORTION|THIRD|SIDE))(?![A-Z])|'
+                        r'(?<![0-9/])[0-9]/[0-9](?![0-9/])')
 LEGACY_WORK_HEADING = r'(?<![A-Z])(?:CONSTRUC\w*|WORK|PROJECTS?|INCLUD\w*)(?![A-Z])'
 
 
@@ -2588,8 +2592,9 @@ def narrow_legacy_scope(job_wage, row_text, header, counties, own_counties, own_
 
 # Places named inside one county, as its part of a block: 'the Townships of Warren & Mt. Pleasant and the Village of
 # Dillonvale in JEFFERSON COUNTY'
-LEGACY_PLACES_IN_COUNTY = (r"(?<![A-Z])((?:THE\s+)?(?:TOWNSHIPS?|TWPS?\.?|VILLAGES?|TOWNS?|BOROUGHS?|CIT(?:Y|IES))"
-                           r"\s+OF\s[^;:()]+?)\s+IN\s+([A-Z.' ]+?)\s+COUNTY(?![A-Z])")
+LEGACY_PLACES_IN_COUNTY = (r"(?<![A-Z])((?:THE\s+)?(?:" + TOWNSHIP_WORD +
+                           r"\.?|VILLAGES?|TOWNS?|BOROUGHS?|CIT(?:Y|IES))\s+OF\s[^;:()]+?)\s+IN\s+([A-Z.' ]+?)"
+                           r"\s+COUNTY(?![A-Z])")
 
 
 # A county's part named after the county list, as Washington's '*PACIFIC' is: '*PORTION OF PACIFIC COUNTY SOUTH OF A

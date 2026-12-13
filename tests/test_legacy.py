@@ -3480,3 +3480,27 @@ ELECTRICIAN......................$ 36.00            16.15
 ''')
     assert rows[0].areas == {'Le Flore': 'Entire County except Braden, Pocola and Spiro Townships',
                              'Sequoyah': 'That portion west of Akins, Gans, Hansen, Long and Redland Townships'}
+
+
+def test_townships_abbreviated_twnships_in_a_county_are_its_area():
+    # NY20260008.1's LABO0621-001
+    rows = parse_rows('NY', 'Cattaraugus and Chautauqua', '''
+ LABO0621-001 07/01/2025
+
+CATTARAUGUS COUNTY and Twnships of French Creek, Clymer,
+Harmony, Busti,Kiantone, Carroll, Mina, Sherman, Ellicott,
+Poland, Jamestown, North Harmony, Gerry, Chautaqua, Ellington,
+Ellery, and Stockton in CHAUTAUQUA COUNTY
+
+
+                                  Rates          Fringes
+
+Laborers:  
+     HEAVY AND HIGHWAY
+     (ZONE I)
+      GROUP 1....................$ 33.93            28.69
+----------------------------------------------------------------
+''', 'Heavy and Highway')
+    assert rows[0].areas == {'Chautauqua': 'Twnships of French Creek, Clymer, Harmony, Busti,Kiantone, Carroll, Mina, '
+                                           'Sherman, Ellicott, Poland, Jamestown, North Harmony, Gerry, Chautaqua, '
+                                           'Ellington, Ellery, and Stockton'}
