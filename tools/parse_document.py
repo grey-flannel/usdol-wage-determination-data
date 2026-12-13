@@ -2430,23 +2430,28 @@ def add_legacy_place_areas(job_wage, text, counties):
 
 # What scopes the rows of a legacy block: its header paragraph, the document's counties and construction types, the
 # area definitions of its header and footnotes, the areas its rows price, the counties of the state, and the
-# construction types its heading's first line names
+# construction types its heading names on a line of their own
 LegacyScope = collections.namedtuple('LegacyScope', 'header counties construction_types area_definitions block_areas '
                                                      'state_counties heading_types')
 
 
 def get_legacy_heading_types(classification_groups, construction_types):
-    """The construction types of a block whose header opens with a line naming only types, whatever exclusion or
-    county line follows it ('BUILDING' over 'EXCLUDING MONTGOMERY COUNTY', 'Residential' over 'DU PAGE and LAKE
-    COUNTIES'), or None. Joined into one header, the lines name no type the row patterns read. A line naming only
-    types the decision lacks scopes nothing; get_legacy_block_label keeps it as a label."""
+    """The construction types of a block whose header opens with a line naming only types, or has a paragraph naming
+    only types after its county line, whatever exclusion or county line goes with it ('BUILDING' over 'EXCLUDING
+    MONTGOMERY COUNTY', 'Residential' over 'DU PAGE and LAKE COUNTIES', 'WILL COUNTY' over 'RESIDENTIAL'), or None.
+    Joined into one header, the lines name no type the row patterns read. A later line counts only as a paragraph of
+    its own, since a wrapped sentence's last line ('CHENANGO (Heavy and' over 'Highway)') names its own county's types,
+    not the block's. A line naming only types the decision lacks scopes nothing; get_legacy_block_label keeps it as a
+    label."""
     first_rate = next((i for i, group in enumerate(classification_groups) if '.$ ' in group), 0)
-    line = next((line.strip() for group in classification_groups[:first_rate] for line in group.splitlines()
-                 if line.strip()), '')
-    line = re.sub(r'^\(\s*|[\s:;.)]+$', '', line).upper()
-    if not re.fullmatch(CONSTRUCTION_TYPES_ONLY, line):
-        return None
-    named = set(re.findall(r'(?<![A-Z])(?:' + '|'.join(CONSTRUCTION_TYPES).upper() + r')(?![A-Z])', line))
+    paragraphs = [collapse_whitespace(group) for group in classification_groups[:first_rate] if group.strip()]
+    first_line = next((line.strip() for group in classification_groups[:first_rate] for line in group.splitlines()
+                       if line.strip()), '')
+    named = set()
+    for line in [first_line] + paragraphs[1:]:
+        line = re.sub(r'^\(\s*|[\s:;.)]+$', '', line).upper()
+        if re.fullmatch(CONSTRUCTION_TYPES_ONLY, line):
+            named.update(re.findall(r'(?<![A-Z])(?:' + '|'.join(CONSTRUCTION_TYPES).upper() + r')(?![A-Z])', line))
     return frozenset(name.lower() for name in named) & frozenset(construction_types) or None
 
 

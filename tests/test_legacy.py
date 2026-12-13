@@ -2959,6 +2959,62 @@ def test_a_heading_opening_with_a_type_line_gives_the_block_its_type(state, coun
     assert [list(scope[1:]) for scope in scopes(rows)] == [expected] * len(rows)
 
 
+# IL20260008.0: the type paragraph comes after the county line
+WILL_COUNTY_RESIDENTIAL = '''
+ CARP0555-007 10/01/2023
+
+WILL COUNTY
+
+RESIDENTIAL
+
+                                  Rates          Fringes
+
+CARPENTER........................$ 45.61            35.31
+'''
+# NY20260007.0
+DUTCHESS_BUILDING_CONSTRUCTION = '''
+ ENGI0137-001 03/04/2024
+
+DUTCHESS COUNTY (POUGHKEEPSIE AND SOUTH THEREOF)
+
+BUILDING CONSTRUCTION
+
+
+                                  Rates          Fringes
+
+Power Equipment Operator
+     GROUP 1A....................$ 59.04          31.32+a
+     GROUP 1B....................$ 54.41          31.32+a
+'''
+# NY20260004.0: 'Highway' ends a wrapped sentence that gives Chenango's types, not the block's
+BROOME_AND_CHENANGO = '''
+ ELEC0325-002 06/01/2025
+
+BROOME (Building, Heavy, and Highway) and CHENANGO (Entire
+County, except Columbus, New Berlin and Sherburne Townships)
+Heavy and Highway
+
+
+                                  Rates          Fringes
+
+CABLE SPLICER....................$ 50.43            33.29
+ELECTRICIAN......................$ 42.68            33.06
+'''
+
+
+@pytest.mark.parametrize(('state', 'counties', 'block', 'construction_types', 'expected'), [
+    ('IL', 'Kane, Lake and Will', WILL_COUNTY_RESIDENTIAL, 'Building and Residential', [['Will'], ['residential']]),
+    ('NY', 'Dutchess, Orange, Sullivan and Ulster', DUTCHESS_BUILDING_CONSTRUCTION, 'Building, Heavy and Highway',
+     [['Dutchess'], ['building']]),
+    ('NY', 'Broome and Chenango', BROOME_AND_CHENANGO, 'Building, Heavy and Highway',
+     [['Broome', 'Chenango'], None]),
+])
+def test_a_type_paragraph_after_the_county_line_gives_the_block_its_type(state, counties, block, construction_types,
+                                                                          expected):
+    rows = parse_rows(state, counties, block, construction_types)
+    assert [list(scope[1:]) for scope in scopes(rows)] == [expected] * len(rows)
+
+
 @pytest.mark.parametrize(('stored', 'text'), [
     # A wrapped document with Windows line ends, as SAM.gov stores it (CA20260018.3's area heading)
     ('"Rates\r\n""AREA 1"" WAGE RATES ARE LISTED BELOW\r\n"\r\n',
