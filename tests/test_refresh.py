@@ -195,6 +195,27 @@ def test_cached_parse_results_give_what_a_fresh_parse_does(tmp_path, monkeypatch
     assert len(parsed) == 5
 
 
+def test_a_run_of_some_states_leaves_the_others_as_they_were(tmp_path, monkeypatch):
+    fake = three_states()
+    refresh(tmp_path, fake.client(), now=NOW, log=lambda _: None)
+    full = outputs(tmp_path)
+    # A parser change that only moves New York's records, and a partial run that parses New York alone
+    for path in (tmp_path / 'records').glob('NY.*'):
+        path.unlink()
+    parsed = []
+    parse_document = refresh_module.parse_document
+    monkeypatch.setattr(refresh_module, 'parse_document', lambda *args: parsed.append(args[0]) or parse_document(*args))
+    messages = []
+    refresh(tmp_path, index=fake.index, now=NOW, log=messages.append, states={'NY'})
+    assert parsed == ['NY20260002.2']
+    assert outputs(tmp_path) == full | {name: outputs(tmp_path)[name] for name in ('changes.json', 'changes.md')}
+    assert not read_json(tmp_path / 'changes.json')['changed']
+    assert messages[0].startswith('Partial run of NY only')
+    assert messages[1].startswith('1 parsed')
+    with pytest.raises(ValueError, match='offline'):
+        refresh(tmp_path, fake.client(), now=NOW, log=lambda _: None, states={'NY'})
+
+
 def test_new_modification_supersedes_the_previous_one(tmp_path):
     fake = FakeSam([index_entry('NM20260044', 0, NM_MOD_0)], {'NM20260044.0': NM_MOD_0})
     run(tmp_path, fake)

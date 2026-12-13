@@ -57,6 +57,7 @@ uv run tools/refresh.py some/dir --max-fetch 500
 uv run tools/refresh.py --offline-index data/dataset/index.json   # index saved by the last online run, fetches nothing
 uv run tools/refresh.py --offline-index data/dataset/index.json --workers 1   # parse in this process only
 uv run tools/refresh.py --offline-index data/dataset/index.json --cache data/parse-cache   # reuse earlier parses
+uv run tools/refresh.py --offline-index data/dataset/index.json --states NY,CT   # parse only these states
 ```
 
 A first run on an empty directory fetches about 11,000 documents, which takes about an hour.
@@ -76,8 +77,14 @@ commit. A warm cache brings a full run down to about 30 seconds, and its outputs
 for byte those of a fresh parse; about 200 MB holds the whole corpus, and nothing prunes it,
 so delete the directory whenever. Before committing a parser change, run over the whole
 corpus; the change misses the cache, so every document is parsed again. The cache is never
-used by a workflow: anything that can write to it could put records in a
-release, so it is opt-in and for local runs only.
+used by a workflow: anything that can write to it could put records in a release, so it is
+opt-in and for local runs only.
+
+`--states NY,CT` parses only the states named, which takes seconds for most. It works only
+with `--offline-index`, so a partial run can never be published. The other states' record
+files and manifest entries are left as the last run wrote them, so `changes.json` and
+`changes.md` show only what moved in the states parsed, and the run's summary says it was
+partial and counts those states alone. Rerun the whole corpus before committing.
 
 The data set directory holds:
 

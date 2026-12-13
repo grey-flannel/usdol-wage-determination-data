@@ -1,12 +1,14 @@
 """Bring a data set directory up to date with SAM.gov: fetch new modifications, parse everything, check, write.
 
 Usage: refresh.py [DATASET] [--max-fetch N] [--offline-index INDEX_JSON] [--workers N] [--cache DIR]
+                  [--states NY,CT]
 
 DATASET defaults to data/dataset. --offline-index reads the active index from a saved file (a JSON list of search
 results, as each online run saves to DATASET/index.json) and fetches nothing. --workers parses that many states at
-once, in worker processes (default: one per CPU; 1 parses in this process). --cache DIR reuses parse results kept
-in DIR from earlier runs of the same code on the same inputs; it is for local runs, never a workflow. Exits 0 when
-the run completes, whatever the documents did; nonzero only when the run itself breaks.
+once, in worker processes (default: one per CPU; 1 parses in this process). --cache DIR reuses parse results kept in
+DIR from earlier runs of the same code on the same inputs; it is for local runs, never a workflow. --states, offline
+only, parses just those states and leaves the others' outputs as they were. Exits 0 when the run completes, whatever
+the documents did; nonzero only when the run itself breaks.
 """
 
 import argparse
@@ -465,7 +467,7 @@ def parse_states(dataset_path, keys_by_state, decisions, end_dates, index, parse
 
 
 def refresh(dataset_path, sam_client=None, index=None, max_fetch=None, now=None, log=print,
-            reviews_path=DEFAULT_REVIEWS, workers=1, cache_path=None, code_digest=None):
+            reviews_path=DEFAULT_REVIEWS, workers=1, cache_path=None, code_digest=None, states=None):
     """Run the pipeline over a data set directory and return the new manifest.
 
     Pass a SamClient to fetch the index and documents, or an index (list of search results) to work offline.
@@ -473,8 +475,17 @@ def refresh(dataset_path, sam_client=None, index=None, max_fetch=None, now=None,
     each in a worker process; fetching stays in this process. With 1, the default, no worker process is started.
     cache_path, if given, is a directory of parse results to reuse (parse_cached_document); code_digest stands in for
     the digest of the code there (get_code_digest), for tests. A cached result gives the same outputs as a fresh one.
+
+    states, if given, limits parsing to those states, offline only. Every other state's record files and manifest
+    entries are left as the previous run wrote them, and the changes compare only the states parsed.
     """
+    if states is not None and sam_client is not None:
+        raise ValueError('a run limited to some states must be offline')
     dataset_path = pathlib.Path(dataset_path)
+
+    def selected(key):
+        return states is None or key[:2] in states
+
     generated = (now or datetime.datetime.now(datetime.UTC)).isoformat(timespec='seconds')
     parser_commit = get_parser_commit()
     previous = read_json(dataset_path / 'manifest.json', {})
@@ -495,10 +506,10 @@ def refresh(dataset_path, sam_client=None, index=None, max_fetch=None, now=None,
         log(f'Fetching {len(to_fetch)} of {len(wanted)} documents not yet held')
         missing, fetch_errors = fetch_documents(dataset_path, sam_client, to_fetch, log)
         document_keys = list_documents(dataset_path)
-    not_fetched = len(wanted) - len(document_keys.intersection(wanted)) - len(missing)
+    not_fetched = len([key for key in wanted if selected(key) and key not in document_keys and key not in missing])
 
     publication_dates = {}
-    for key in document_keys:
+    for key in filter(selected, document_keys):  # End dates come from the decision's state alone
         try:
             publication_dates[split_document_key(key)] = get_publication_date(read_document(dataset_path, key))
         except (TypeError, ValueError):
@@ -509,7 +520,7 @@ def refresh(dataset_path, sam_client=None, index=None, max_fetch=None, now=None,
     records_path = dataset_path / 'records'
     records_path.mkdir(parents=True, exist_ok=True)
     keys_by_state = {}
-    for key in document_keys:
+    for key in filter(selected, document_keys):
         keys_by_state.setdefault(key[:2], []).append(key)
     if cache_path is not None and code_digest is None:
         code_digest = get_code_digest()
@@ -517,8 +528,9 @@ def refresh(dataset_path, sam_client=None, index=None, max_fetch=None, now=None,
                              workers, cache_path, code_digest)
     states_written = {entry['state'] for entry in documents.values() if entry['record_count']}
     for path in records_path.iterdir():
-        if path.name.split('.')[0] not in states_written:
+        if selected(path.name) and path.name.split('.')[0] not in states_written:
             path.unlink()
+    documents.update({key: entry for key, entry in previous_documents.items() if not selected(key)})
 
     # A modification SAM.gov lacks stays recorded as missing until it turns up
     for key in missing + [k for k, e in previous_documents.items() if e['outcome'] == 'missing']:
@@ -541,6 +553,10 @@ def refresh(dataset_path, sam_client=None, index=None, max_fetch=None, now=None,
     (dataset_path / 'changes.md').write_text(describe_changes(changes, generated))
     write_json(dataset_path / 'failures.json', get_failures(manifest['documents'], changes, generated))
 
+    if states is not None:
+        documents = {key: entry for key, entry in documents.items() if selected(key)}
+        log(f'Partial run of {", ".join(sorted(states))} only: the other states\' records and manifest entries are '
+            'left as they were, and the counts below are of these states')
     outcomes = [entry['outcome'] for entry in documents.values()]
     flagged = sum(1 for entry in documents.values() if entry.get('flags'))
     log(f'{outcomes.count("parsed")} parsed ({flagged} flagged), {outcomes.count("failed")} failed, '
@@ -559,12 +575,16 @@ def main():
                         help='parse this many states at once in worker processes (default: one per CPU)')
     parser.add_argument('--cache', type=pathlib.Path,
                         help='reuse parse results kept in this directory (local runs only, never in a workflow)')
+    parser.add_argument('--states', type=lambda text: {state.strip().upper() for state in text.split(',')},
+                        help='parse only these states, as NY,CT, leaving the others as they were (offline only)')
     arguments = parser.parse_args()
+    if arguments.states and not arguments.offline_index:
+        parser.error('--states needs --offline-index, so that a partial run is never a release')
     arguments.dataset.mkdir(parents=True, exist_ok=True)
     try:
         if arguments.offline_index:
             refresh(arguments.dataset, index=orjson.loads(arguments.offline_index.read_bytes()),
-                    workers=arguments.workers, cache_path=arguments.cache)
+                    workers=arguments.workers, cache_path=arguments.cache, states=arguments.states)
         else:
             with httpx.Client(timeout=60.0) as http_client:
                 refresh(arguments.dataset, SamClient(http_client), max_fetch=arguments.max_fetch,
