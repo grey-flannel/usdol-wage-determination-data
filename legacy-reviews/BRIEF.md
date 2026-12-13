@@ -66,3 +66,4 @@ A block may name towns and no county. If you know for certain which of the decis
 
 - Text follows the source. If the source itself prints a typo (`capacity))`, `East Hartfod`), the record keeps it. Fix classification text only where the parser, not the source, garbled it.
 - A block that lists towns covers only those towns, even when the decision has a single county and every town is in it. Its records need the town list as `location.area`.
+- The remainder rule works inside a county too. A block naming no towns, beside blocks of the same job that price named towns of a county (or the county excluding some towns), covers only the towns they leave: set those towns as its `location.area` when the other lists make them plain, else `Remainder of county`. Do not leave it whole: that overlaps the other blocks' rates.

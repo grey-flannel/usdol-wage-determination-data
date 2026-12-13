@@ -44,6 +44,17 @@
       },
       "source_lines": "77-80",
       "reason": "Block names only these towns of Hartford County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0488-004"
+      },
+      "set": {
+        "location.area": "Hartland"
+      },
+      "source_lines": "62-87",
+      "reason": "Block names no towns; ELEC0035-002 prices the county excluding seven towns and ELEC0090-001 prices six of them, leaving Hartland (found by the Opus grading pass)"
     }
   ]
 }
