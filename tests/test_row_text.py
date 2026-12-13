@@ -1376,3 +1376,20 @@ ROOFER (PIKE COUNTY)................................$ 41.60                  2,2
     assert rows[0].wage['rate'] == '41.60'
     assert rows[0].wage['fringe']['fixed'] == '22.85'
     assert rows[0].notes.endswith("Corrected source typo: fringe written '2,285.00' read as '22.85'.")
+
+
+def test_unscoped_bare_job_is_the_remainder_of_kinds_under_its_heading():
+    # NY20260008.2
+    rows = parse_rows('NY', 'Cattaraugus, Chautauqua and Erie', '''
+ ROOF0074-001 06/01/2024
+                                                     Rates                  Fringes
+ROOFERS: SLATE & TILE (ERIE COUNTY).................$ 35.11                  26.03
+ROOFERS: COMPOSITION (ERIE COUNTY)..................$ 34.96                  26.03
+----------------------------------------------------------------
+
+ ROOF0210-005 06/01/2010
+                                                     Rates                  Fringes
+ROOFER..............................................$ 23.65                  11.99
+----------------------------------------------------------------
+''')
+    assert sorted(rows[2].counties) == ['Cattaraugus', 'Chautauqua']
