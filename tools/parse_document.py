@@ -2484,6 +2484,20 @@ def get_legacy_heading_types(classification_groups, construction_types):
     return frozenset(name.lower() for name in named) & frozenset(construction_types) or None
 
 
+def get_legacy_row_heading_types(row_text, construction_types):
+    """The construction types named by the parentheses of a legacy row's text that name nothing else: the headings
+    over the row and its own text, which the row text puts in parentheses of their own ('Building & Residential' over
+    'GROUP 1'). A heading is structure in this layout, so a list of types counts without 'CONSTRUCTION' after it. The
+    block paragraph isn't read here, since it can name the block's types over rows that narrow them ('BUILDING, HEAVY,
+    AND HIGHWAY' over 'Building' and 'Heavy & Highway' in IL20260009.0). Types the decision lacks scope nothing."""
+    named = set()
+    for part in re.findall(r'\(([^()]*)\)', row_text.upper()):
+        part = re.sub(r'[\s:;.]+$', '', part.strip())
+        if re.fullmatch(CONSTRUCTION_TYPES_ONLY, part):
+            named.update(name.lower() for name in re.findall(CONSTRUCTION_TYPE_WORD, part))
+    return frozenset(named) & frozenset(construction_types)
+
+
 def get_legacy_rate_text(classification_groups):
     """The text of a rate block from its first rate row to its last, where its rows name their areas."""
     rate_groups = [i for i, group in enumerate(classification_groups) if '.$ ' in group]
@@ -2516,7 +2530,8 @@ def set_legacy_scope(job_wage, row_text, scope):
     # types limits the row to them, narrowed by any its text names
     types = scope.heading_types or scope.construction_types
     if not names_construction_types_by_county(text.upper(), counties):
-        job_wage.construction_types = get_construction_type_scope(text, types) or scope.heading_types
+        job_wage.construction_types = ((get_construction_type_scope(text, types) or frozenset()) |
+                                       get_legacy_row_heading_types(row_text, types) or scope.heading_types)
     else:
         job_wage.construction_types = scope.heading_types
     return True

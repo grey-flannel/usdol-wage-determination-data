@@ -1483,6 +1483,61 @@ LABORER
     assert [row.construction_types for row in rows] == [{'building', 'heavy', 'residential'}] * 2
 
 
+# NY20260003.0, cut off before the group definitions
+LIST_HEADING_BLOCK = '''
+ ENGI0014-002 07/01/2025
+
+                                  Rates          Fringes
+
+Power Equipment Operator
+     BUILDING & RESIDENTIAL
+      GROUP 1....................$ 92.32            38.95
+      GROUP 2....................$ 97.79            38.95
+----------------------------------------------------------------
+'''
+# NY20260003.0: the list is in the classification at the margin
+LIST_CLASSIFICATION_BLOCK = '''
+ CARP0020-001 07/01/2025
+
+Richmond County
+
+                                  Rates          Fringes
+
+CARPENTER (BUILDING &
+RESIDENTIAL)
+     Carpenters..................$ 59.05            48.08
+----------------------------------------------------------------
+'''
+# IL20260009.0: the paragraph names the block's types, and each row narrows them
+NARROWED_BLOCK = '''
+ CARP0555-001 06/01/2022
+
+BUILDING, HEAVY, AND HIGHWAY
+
+                                  Rates          Fringes
+
+CARPENTER
+     Carpenter, Lather,
+     Millwright, Piledriver,
+     and Soft Floor Layer
+      Building...................$ 52.01            38.85
+      Heavy & Highway............$ 52.01            38.85
+----------------------------------------------------------------
+'''
+
+
+@pytest.mark.parametrize(('block', 'construction_types', 'expected'), [
+    (LIST_HEADING_BLOCK, 'Building, Heavy, Highway and Residential', [{'building', 'residential'}] * 2),
+    (LIST_CLASSIFICATION_BLOCK, 'Building, Heavy, Highway and Residential', [{'building', 'residential'}]),
+    # A list naming only types the decision lacks scopes nothing
+    (LIST_HEADING_BLOCK, 'Heavy and Highway', [None] * 2),
+    (NARROWED_BLOCK, 'Building, Heavy, Highway and Residential', [{'building'}, {'heavy', 'highway'}]),
+])
+def test_type_list_heading_without_construction_gives_its_types(block, construction_types, expected):
+    rows = parse_rows('NY', 'Bronx, Kings, New York, Queens and Richmond', block, construction_types)
+    assert [row.construction_types for row in rows] == expected
+
+
 def test_row_at_the_margin_after_indented_rows_starts_a_new_classification():
     # GA20220313.0
     rows = parse_rows('GA', 'Barrow', '''
