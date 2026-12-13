@@ -2916,6 +2916,49 @@ def test_a_heading_naming_a_type_the_decision_lacks_is_a_label(construction_type
     assert [row.job['classification'] for row in rows] == [classification]
 
 
+# NY20260002.1: the county line under the type heading is an exclusion
+BUILDING_EXCLUDING_MONTGOMERY = '''
+ ENGI0158-008 07/01/2025
+
+BUILDING
+
+EXCLUDING MONTGOMERY COUNTY
+
+                                  Rates          Fringes
+
+POWER EQUIPMENT OPERATOR
+     GROUP A(1)..................$ 55.42            33.20
+     GROUP B.....................$ 53.91            33.20
+'''
+# IL20260008.0: the county line under the type heading is a county list
+RESIDENTIAL_DU_PAGE_AND_LAKE = '''
+ CARP0555-004 10/01/2023
+
+Residential
+
+DU PAGE and LAKE COUNTIES
+
+                                  Rates          Fringes
+
+CARPENTER........................$ 45.61            35.31
+'''
+
+
+@pytest.mark.parametrize(('state', 'counties', 'block', 'construction_types', 'expected'), [
+    ('NY', 'Albany, Montgomery and Schenectady', BUILDING_EXCLUDING_MONTGOMERY, 'Building, Heavy and Highway',
+     [['Albany', 'Schenectady'], ['building']]),
+    ('IL', 'Du Page, Kane and Lake', RESIDENTIAL_DU_PAGE_AND_LAKE, 'Building and Residential',
+     [['Du Page', 'Lake'], ['residential']]),
+    # A type the decision lacks is still a label (IL20260016.0), and the row keeps every type
+    ('IL', 'Effingham and Jefferson', LOW_VOLTAGE_BUILDING, 'Heavy and Highway',
+     [['Effingham', 'Jefferson'], None]),
+])
+def test_a_heading_opening_with_a_type_line_gives_the_block_its_type(state, counties, block, construction_types,
+                                                                      expected):
+    rows = parse_rows(state, counties, block, construction_types)
+    assert [list(scope[1:]) for scope in scopes(rows)] == [expected] * len(rows)
+
+
 @pytest.mark.parametrize(('stored', 'text'), [
     # A wrapped document with Windows line ends, as SAM.gov stores it (CA20260018.3's area heading)
     ('"Rates\r\n""AREA 1"" WAGE RATES ARE LISTED BELOW\r\n"\r\n',

@@ -2429,9 +2429,25 @@ def add_legacy_place_areas(job_wage, text, counties):
 
 
 # What scopes the rows of a legacy block: its header paragraph, the document's counties and construction types, the
-# area definitions of its header and footnotes, the areas its rows price, and the counties of the state
+# area definitions of its header and footnotes, the areas its rows price, the counties of the state, and the
+# construction types its heading's first line names
 LegacyScope = collections.namedtuple('LegacyScope', 'header counties construction_types area_definitions block_areas '
-                                                     'state_counties')
+                                                     'state_counties heading_types')
+
+
+def get_legacy_heading_types(classification_groups, construction_types):
+    """The construction types of a block whose header opens with a line naming only types, whatever exclusion or
+    county line follows it ('BUILDING' over 'EXCLUDING MONTGOMERY COUNTY', 'Residential' over 'DU PAGE and LAKE
+    COUNTIES'), or None. Joined into one header, the lines name no type the row patterns read. A line naming only
+    types the decision lacks scopes nothing; get_legacy_block_label keeps it as a label."""
+    first_rate = next((i for i, group in enumerate(classification_groups) if '.$ ' in group), 0)
+    line = next((line.strip() for group in classification_groups[:first_rate] for line in group.splitlines()
+                 if line.strip()), '')
+    line = re.sub(r'^\(\s*|[\s:;.)]+$', '', line).upper()
+    if not re.fullmatch(CONSTRUCTION_TYPES_ONLY, line):
+        return None
+    named = set(re.findall(r'(?<![A-Z])(?:' + '|'.join(CONSTRUCTION_TYPES).upper() + r')(?![A-Z])', line))
+    return frozenset(name.lower() for name in named) & frozenset(construction_types) or None
 
 
 def get_legacy_rate_text(classification_groups):
@@ -2462,9 +2478,13 @@ def set_legacy_scope(job_wage, row_text, scope):
     set_legacy_area_scope(job_wage, row_text, scope)
     add_legacy_place_areas(job_wage, text, counties)
     job_wage.inclusions = get_county_inclusions(text, counties, job_wage.counties)
-    # Construction types given county by county are left to the header lines that exclude them
+    # Construction types given county by county are left to the header lines that exclude them, and a heading naming
+    # types limits the row to them, narrowed by any its text names
+    types = scope.heading_types or scope.construction_types
     if not names_construction_types_by_county(text.upper(), counties):
-        job_wage.construction_types = get_construction_type_scope(text, scope.construction_types)
+        job_wage.construction_types = get_construction_type_scope(text, types) or scope.heading_types
+    else:
+        job_wage.construction_types = scope.heading_types
     return True
 
 
@@ -2623,7 +2643,8 @@ def get_legacy_job_wages(state, document, counties=None):
         area_definitions = (find_legacy_area_definitions(header, counties) +
                             find_legacy_area_definitions(footnotes or '', counties))
         scope = LegacyScope(header, counties, construction_types, area_definitions,
-                            get_legacy_area_names(rate_text, counties), STATE_COUNTIES.get(state, ()))
+                            get_legacy_area_names(rate_text, counties), STATE_COUNTIES.get(state, ()),
+                            get_legacy_heading_types(classification_groups, construction_types))
         block_start = len(job_wages)
         label = get_legacy_block_label(classification_groups, counties, STATE_COUNTIES.get(state, ()),
                                        construction_types)
