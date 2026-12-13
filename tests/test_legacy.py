@@ -3461,3 +3461,22 @@ ELECTRICIAN......................$ 63.82           65.80%
     assert rows[1].areas == {
         'Delaware': 'That portion south of U.S. Highway No. 1 and west of U.S. Highway No. 202',
         'Chester': 'That portion South and east of U. S. Highway 1'}
+
+
+def test_entire_county_with_an_exception_is_an_area():
+    # OK20260054.0's ELEC0584-009
+    rows = parse_rows('OK', 'Le Flore and Sequoyah', '''
+ ELEC0584-009 06/01/2025
+
+LE FLORE (Entire County except Braden, Pocola and Spiro
+Townships) and SEQUOYAH (That portion west of Akins, Gans,
+Hansen, Long and Redland Townships) COUNTIES
+
+
+                                  Rates          Fringes
+
+ELECTRICIAN......................$ 36.00            16.15
+----------------------------------------------------------------
+''')
+    assert rows[0].areas == {'Le Flore': 'Entire County except Braden, Pocola and Spiro Townships',
+                             'Sequoyah': 'That portion west of Akins, Gans, Hansen, Long and Redland Townships'}

@@ -1147,9 +1147,10 @@ def get_county_scope(classification, counties):
     return None, False
 
 
-# Details after a county that don't limit the row to part of it, as 'ALL TOWNSHIPS IN THE COUNTY'
-NOT_AN_AREA = (r'(?:CITY\s*(?:AND|&)\s*COUNTY|ALL OF (?:THE )?COUNTY|ENTIRE COUNTY|'
-               r'ALL\s+[A-Z]+\s+(?:IN|OF)\s+(?:THE\s+)?COUNTY|INCLUD|(?:IN ITS )?ENTIRETY\s*$)')
+# Details after a county that don't limit the row to part of it, as 'ALL TOWNSHIPS IN THE COUNTY', but not 'ENTIRE
+# COUNTY, EXCLUDING AREA NORTH OF WHITEHAVEN ROAD'
+NOT_AN_AREA = (r'(?:(?!.*' + EXCLUSION + r')(?:CITY\s*(?:AND|&)\s*COUNTY|ALL OF (?:THE )?COUNTY|ENTIRE COUNTY|'
+               r'ALL\s+[A-Z]+\s+(?:IN|OF)\s+(?:THE\s+)?COUNTY|(?:IN ITS )?ENTIRETY\s*$)|INCLUD)')
 
 # A county heading its part, set off by a dash or a colon, at the start of the text, after a sentence or list item or
 # after a zone's name: 'BUCKS COUNTY - That portion east of a line ...', 'DELAWARE COUNTY:  That portion ...',
