@@ -1,0 +1,66 @@
+{
+  "source_sha256": "96a8bbbc8c596c3b5af0d47dc131e684df2cb6e24838658c6d5e91edd322abf0",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0102-018",
+        "job.classification": "Electricians: (Work on single family homes and apartments not to exceed four-unit apartments)"
+      },
+      "set": {
+        "wage.fringe.percentage": null,
+        "wage.fringe.fixed": "40.50"
+      },
+      "source_lines": "57-58",
+      "reason": "Source prints fringe 40.5 with no percent sign, so it is dollars, not 40.5%"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0825-006",
+        "job.classification": "Power equipment operators: ((1) Backhoe including Backhoe Track; Crane; Front End Loader 5 cu yd and over)"
+      },
+      "set": {
+        "job.classification": "Power equipment operators: (1) Backhoe including Backhoe Track; Crane; Front End Loader 5 cu yd and over"
+      },
+      "source_lines": "",
+      "reason": "Parser garble: the parser wrapped text that already opens with a parenthesis in another pair; the source prints one (BRIEF.md)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0825-006",
+        "job.classification": "Power equipment operators: ((2) Backhoe Loader Combo; Front End Loader 2 yd < 5 cu yd; Hydraulic Crane < 10 cu yd;)"
+      },
+      "set": {
+        "job.classification": "Power equipment operators: (2) Backhoe Loader Combo; Front End Loader 2 yd < 5 cu yd; Hydraulic Crane < 10 cu yd;"
+      },
+      "source_lines": "",
+      "reason": "Parser garble: the parser wrapped text that already opens with a parenthesis in another pair; the source prints one (BRIEF.md)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0825-006",
+        "job.classification": "Power equipment operators: ((3) Bulldozer; Roller blacktop; Front End Loader 1 < 2 cu yd;)"
+      },
+      "set": {
+        "job.classification": "Power equipment operators: (3) Bulldozer; Roller blacktop; Front End Loader 1 < 2 cu yd;"
+      },
+      "source_lines": "",
+      "reason": "Parser garble: the parser wrapped text that already opens with a parenthesis in another pair; the source prints one (BRIEF.md)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0825-006",
+        "job.classification": "Power equipment operators: ((4) Roller including Subgrade Roller; Front End Loader < 1 cu yd)"
+      },
+      "set": {
+        "job.classification": "Power equipment operators: (4) Roller including Subgrade Roller; Front End Loader < 1 cu yd"
+      },
+      "source_lines": "",
+      "reason": "Parser garble: the parser wrapped text that already opens with a parenthesis in another pair; the source prints one (BRIEF.md)"
+    }
+  ]
+}

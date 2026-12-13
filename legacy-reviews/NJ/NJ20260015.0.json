@@ -1,0 +1,53 @@
+{
+  "source_sha256": "0075aceedb0f522f11a1a6d95359ab60ca2079b2576ed7e5c437c6f45780f981",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0825-006",
+        "job.classification": "Power equipment operators: ((1) Backhoe including Backhoe Track; Crane; Front End Loader 5 cu yd and over)"
+      },
+      "set": {
+        "job.classification": "Power equipment operators: (1) Backhoe including Backhoe Track; Crane; Front End Loader 5 cu yd and over)"
+      },
+      "source_lines": "41-55",
+      "reason": "Source group number (n) is already parenthesized; parser added a second pair"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0825-006",
+        "job.classification": "Power equipment operators: ((2) Backhoe Loader Combo; Front End Loader 2 yd < 5 cu yd; Hydraulic Crane < 10 cu yd;)"
+      },
+      "set": {
+        "job.classification": "Power equipment operators: (2) Backhoe Loader Combo; Front End Loader 2 yd < 5 cu yd; Hydraulic Crane < 10 cu yd;)"
+      },
+      "source_lines": "41-55",
+      "reason": "Source group number (n) is already parenthesized; parser added a second pair"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0825-006",
+        "job.classification": "Power equipment operators: ((3) Bulldozer; Roller blacktop; Front End Loader 1 < 2 cu yd;)"
+      },
+      "set": {
+        "job.classification": "Power equipment operators: (3) Bulldozer; Roller blacktop; Front End Loader 1 < 2 cu yd;)"
+      },
+      "source_lines": "41-55",
+      "reason": "Source group number (n) is already parenthesized; parser added a second pair"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0825-006",
+        "job.classification": "Power equipment operators: ((4) Roller including Subgrade Roller; Front End Loader < 1 cu yd)"
+      },
+      "set": {
+        "job.classification": "Power equipment operators: (4) Roller including Subgrade Roller; Front End Loader < 1 cu yd)"
+      },
+      "source_lines": "41-55",
+      "reason": "Source group number (n) is already parenthesized; parser added a second pair"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "source_sha256": "0eb71e5879c9bcf4ae5bb707194a2fcf4eeb70ef1b27576b89809dce4d6a7c97",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "TEAM0408-001",
+        "location.county": "Union"
+      },
+      "set": {
+        "location.area": "Remainder of county"
+      },
+      "source_lines": "916-929",
+      "reason": "TEAM0469-001 prices the same truck driver groups for Union County south of Wood Ave. (lines 1002-1011), so this block covers the rest of Union, as in NJ20260044.0 and NJ20260065.0"
+    }
+  ]
+}

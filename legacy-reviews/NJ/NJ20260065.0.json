@@ -1,0 +1,16 @@
+{
+  "source_sha256": "bd142ff2daa4c66b08a955f323d070a9e823a98fe0685c2de5c304c377416116",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "TEAM0408-003"
+      },
+      "set": {
+        "location.area": "Remainder of county"
+      },
+      "source_lines": "206-214, 244-254",
+      "reason": "TEAM0408-003 names no area beside TEAM0469-009, which prices truck drivers South of Wood Ave. in Union County"
+    }
+  ]
+}
