@@ -2023,6 +2023,35 @@ County)..........................$ 11.94             2.48
     assert rows[0].areas is None
 
 
+def test_rate_row_indented_under_a_rate_row_takes_its_text():
+    # MI20260158.0's Zone 10 hazardous waste laborers: 'class b' prices a class of the levels row over it
+    rows = parse_rows('MI', 'Alcona and Alpena', '''
+ LABO0005-006 10/01/2022
+
+                                  Rates          Fringes
+
+Laborers - hazardous waste   
+abatement: (ALCONA, ALPENA   
+COUNTIES - Zone 10)  
+     Levels A, B or C............$ 17.45            12.75
+      class b....................$ 18.64            12.90
+     Work performed in 
+     conjunction with site 
+     preparation not requiring 
+     the use of personal 
+     protective equipment; 
+     Also, Level D...............$ 16.45            12.75
+      class a....................$ 17.64            12.90
+----------------------------------------------------------------
+''', 'Heavy')
+    prefix = 'Laborers - hazardous waste abatement: (ALCONA, ALPENA COUNTIES - Zone 10) '
+    level_d = ('Work performed in conjunction with site preparation not requiring the use of personal protective '
+               'equipment; Also, Level D')
+    assert [row.job['classification'] for row in rows] == [
+        prefix + '(Levels A, B or C)', prefix + '(Levels A, B or C class b)', prefix + f'({level_d})',
+        prefix + f'({level_d} class a)']
+
+
 def test_remainder_of_a_county_is_its_area():
     # NY20260007.0
     rows = parse_rows('NY', 'Dutchess, Orange, Sullivan and Ulster', '''

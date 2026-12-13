@@ -2692,6 +2692,10 @@ def process_legacy_classification_lines(state, rate_identifier, survey_date, cla
                 row_text = f'{row_text} ({own_text})'
             classification = ''
         row_lines = []
+        if indentation:
+            # An indented rate row heads the rows indented deeper right under it, as a heading with no rate would:
+            # 'class b' under 'Levels A, B or C', 'Tunnel Work' under 'Cable Splicer'. Rows at its own depth drop it.
+            headings.append((indentation, f'{own_text} '))
         after_row = row_seen = True
         wage_text, correction = correct_legacy_wage_text(state, rate_identifier, wage_text)
         wage, letters = get_legacy_wage(wage_text)
