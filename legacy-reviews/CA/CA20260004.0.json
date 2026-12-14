@@ -1,0 +1,2541 @@
+{
+  "source_sha256": "de6679ee5dca1982fe7bdc9737f8fafc793ae7a9e76b202a874805cff1768ece",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Piledriving - AREA 1:) (GROUP 1 Lifting devices)"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "253-271",
+      "reason": "Area definitions (lines 532-536) do not apply to Piledrivers and Steel Erectors, so the rate covers each county whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Piledriving - AREA 1:) (GROUP 1 Oiler)"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "253-271",
+      "reason": "Area definitions (lines 532-536) do not apply to Piledrivers and Steel Erectors, so the rate covers each county whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Piledriving - AREA 1:) (GROUP 1 Truck Crane Oiler)"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "253-271",
+      "reason": "Area definitions (lines 532-536) do not apply to Piledrivers and Steel Erectors, so the rate covers each county whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Piledriving - AREA 1:) (GROUP 2 Lifting devices)"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "253-271",
+      "reason": "Area definitions (lines 532-536) do not apply to Piledrivers and Steel Erectors, so the rate covers each county whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Piledriving - AREA 1:) (GROUP 2 Oiler)"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "253-271",
+      "reason": "Area definitions (lines 532-536) do not apply to Piledrivers and Steel Erectors, so the rate covers each county whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Piledriving - AREA 1:) (GROUP 2 Truck Crane Oiler)"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "253-271",
+      "reason": "Area definitions (lines 532-536) do not apply to Piledrivers and Steel Erectors, so the rate covers each county whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Piledriving - AREA 1:) (GROUP 3 Lifting devices)"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "253-271",
+      "reason": "Area definitions (lines 532-536) do not apply to Piledrivers and Steel Erectors, so the rate covers each county whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Piledriving - AREA 1:) (GROUP 3 Oiler)"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "253-271",
+      "reason": "Area definitions (lines 532-536) do not apply to Piledrivers and Steel Erectors, so the rate covers each county whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Piledriving - AREA 1:) (GROUP 3 Truck Crane Oiler)"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "253-271",
+      "reason": "Area definitions (lines 532-536) do not apply to Piledrivers and Steel Erectors, so the rate covers each county whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Piledriving - AREA 1:) (GROUP 4 Lifting devices)"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "253-271",
+      "reason": "Area definitions (lines 532-536) do not apply to Piledrivers and Steel Erectors, so the rate covers each county whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Piledriving - AREA 1:) (GROUP 5 Lifting devices)"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "253-271",
+      "reason": "Area definitions (lines 532-536) do not apply to Piledrivers and Steel Erectors, so the rate covers each county whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Piledriving - AREA 1:) (GROUP 6 Lifting devices)"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "253-271",
+      "reason": "Area definitions (lines 532-536) do not apply to Piledrivers and Steel Erectors, so the rate covers each county whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Steel Erection - AREA 1:) (GROUP 1 Cranes)"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "273-291",
+      "reason": "Area definitions (lines 532-536) do not apply to Piledrivers and Steel Erectors, so the rate covers each county whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Steel Erection - AREA 1:) (GROUP 1 Oiler)"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "273-291",
+      "reason": "Area definitions (lines 532-536) do not apply to Piledrivers and Steel Erectors, so the rate covers each county whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Steel Erection - AREA 1:) (GROUP 1 Truck Crane Oiler)"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "273-291",
+      "reason": "Area definitions (lines 532-536) do not apply to Piledrivers and Steel Erectors, so the rate covers each county whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Steel Erection - AREA 1:) (GROUP 2 Cranes)"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "273-291",
+      "reason": "Area definitions (lines 532-536) do not apply to Piledrivers and Steel Erectors, so the rate covers each county whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Steel Erection - AREA 1:) (GROUP 2 Oiler)"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "273-291",
+      "reason": "Area definitions (lines 532-536) do not apply to Piledrivers and Steel Erectors, so the rate covers each county whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Steel Erection - AREA 1:) (GROUP 2 Truck Crane Oiler)"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "273-291",
+      "reason": "Area definitions (lines 532-536) do not apply to Piledrivers and Steel Erectors, so the rate covers each county whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Steel Erection - AREA 1:) (GROUP 3 Cranes)"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "273-291",
+      "reason": "Area definitions (lines 532-536) do not apply to Piledrivers and Steel Erectors, so the rate covers each county whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Steel Erection - AREA 1:) (GROUP 3 Hydraulic)"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "273-291",
+      "reason": "Area definitions (lines 532-536) do not apply to Piledrivers and Steel Erectors, so the rate covers each county whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Steel Erection - AREA 1:) (GROUP 3 Oiler)"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "273-291",
+      "reason": "Area definitions (lines 532-536) do not apply to Piledrivers and Steel Erectors, so the rate covers each county whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Steel Erection - AREA 1:) (GROUP 3 Truck Crane Oiler)"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "273-291",
+      "reason": "Area definitions (lines 532-536) do not apply to Piledrivers and Steel Erectors, so the rate covers each county whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Steel Erection - AREA 1:) (GROUP 4 Cranes)"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "273-291",
+      "reason": "Area definitions (lines 532-536) do not apply to Piledrivers and Steel Erectors, so the rate covers each county whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Steel Erection - AREA 1:) (GROUP 5 Cranes)"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "273-291",
+      "reason": "Area definitions (lines 532-536) do not apply to Piledrivers and Steel Erectors, so the rate covers each county whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ASBE0016-005",
+        "job.classification": "Asbestos Workers/Insulator (Includes the application of all insulating materials, Protective Coverings, Coatings, and Finishes to all types of mechanical systems) ((1) Mendocino County)"
+      },
+      "set": {
+        "job.classification": "Asbestos Workers/Insulator (Includes the application of all insulating materials, Protective Coverings, Coatings, and Finishes to all types of mechanical systems) (1) Mendocino County"
+      },
+      "source_lines": "29-34",
+      "reason": "Parser wrapped a label already opening with a parenthesis, making a doubled parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ASBE0016-005",
+        "job.classification": "Asbestos Workers/Insulator (Includes the application of all insulating materials, Protective Coverings, Coatings, and Finishes to all types of mechanical systems) ((2) Del Norte, Humboldt, Lake Counties)"
+      },
+      "set": {
+        "job.classification": "Asbestos Workers/Insulator (Includes the application of all insulating materials, Protective Coverings, Coatings, and Finishes to all types of mechanical systems) (2) Del Norte, Humboldt, Lake Counties"
+      },
+      "source_lines": "29-34",
+      "reason": "Parser wrapped a label already opening with a parenthesis, making a doubled parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC1245-002",
+        "job.classification": "LINE CONSTRUCTION ((1) Lineman; Cable splicer)"
+      },
+      "set": {
+        "job.classification": "LINE CONSTRUCTION (1) Lineman; Cable splicer"
+      },
+      "source_lines": "193-207",
+      "reason": "Parser wrapped a label already opening with a parenthesis, making a doubled parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC1245-002",
+        "job.classification": "LINE CONSTRUCTION ((2) Equipment specialist (operates crawler tractors, commercial motor vehicles, backhoes, trenchers, cranes (50 tons and below), overhead & underground distribution line equipment))"
+      },
+      "set": {
+        "job.classification": "LINE CONSTRUCTION (2) Equipment specialist (operates crawler tractors, commercial motor vehicles, backhoes, trenchers, cranes (50 tons and below), overhead & underground distribution line equipment)"
+      },
+      "source_lines": "193-207",
+      "reason": "Parser wrapped a label already opening with a parenthesis, making a doubled parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC1245-002",
+        "job.classification": "LINE CONSTRUCTION ((3) Groundman)"
+      },
+      "set": {
+        "job.classification": "LINE CONSTRUCTION (3) Groundman"
+      },
+      "source_lines": "193-207",
+      "reason": "Parser wrapped a label already opening with a parenthesis, making a doubled parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC1245-002",
+        "job.classification": "LINE CONSTRUCTION ((4) Powderman)"
+      },
+      "set": {
+        "job.classification": "LINE CONSTRUCTION (4) Powderman"
+      },
+      "source_lines": "193-207",
+      "reason": "Parser wrapped a label already opening with a parenthesis, making a doubled parenthesis"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 1)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 1)",
+          "wage.rate": "68.96",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 1)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 1)",
+          "wage.rate": "68.96",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 1)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 1)",
+          "wage.rate": "68.96",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 1)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 1)",
+          "wage.rate": "68.96",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 2)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 2)",
+          "wage.rate": "67.43",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 2)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 2)",
+          "wage.rate": "67.43",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 2)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 2)",
+          "wage.rate": "67.43",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 2)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 2)",
+          "wage.rate": "67.43",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 3)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 3)",
+          "wage.rate": "65.95",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 3)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 3)",
+          "wage.rate": "65.95",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 3)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 3)",
+          "wage.rate": "65.95",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 3)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 3)",
+          "wage.rate": "65.95",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 4)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 4)",
+          "wage.rate": "64.57",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 4)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 4)",
+          "wage.rate": "64.57",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 4)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 4)",
+          "wage.rate": "64.57",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 4)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 4)",
+          "wage.rate": "64.57",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 5)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 5)",
+          "wage.rate": "63.30",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 5)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 5)",
+          "wage.rate": "63.30",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 5)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 5)",
+          "wage.rate": "63.30",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 5)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 5)",
+          "wage.rate": "63.30",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 6)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 6)",
+          "wage.rate": "61.98",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 6)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 6)",
+          "wage.rate": "61.98",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 6)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 6)",
+          "wage.rate": "61.98",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 6)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 6)",
+          "wage.rate": "61.98",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 7)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 7)",
+          "wage.rate": "60.84",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 7)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 7)",
+          "wage.rate": "60.84",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 7)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 7)",
+          "wage.rate": "60.84",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 7)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 7)",
+          "wage.rate": "60.84",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 8)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8)",
+          "wage.rate": "59.70",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 8)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8)",
+          "wage.rate": "59.70",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 8)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8)",
+          "wage.rate": "59.70",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 8)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8)",
+          "wage.rate": "59.70",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 8-A)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8-A)",
+          "wage.rate": "57.49",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 8-A)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8-A)",
+          "wage.rate": "57.49",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 8-A)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8-A)",
+          "wage.rate": "57.49",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 8-A)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8-A)",
+          "wage.rate": "57.49",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Cranes)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Cranes)",
+          "wage.rate": "70.59",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Cranes)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Cranes)",
+          "wage.rate": "70.59",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Cranes)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Cranes)",
+          "wage.rate": "70.59",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Cranes)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Cranes)",
+          "wage.rate": "70.59",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Oiler)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Oiler)",
+          "wage.rate": "45.79",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Oiler)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Oiler)",
+          "wage.rate": "45.79",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Oiler)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Oiler)",
+          "wage.rate": "45.79",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Oiler)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Oiler)",
+          "wage.rate": "45.79",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Truck crane oiler)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Truck crane oiler)",
+          "wage.rate": "48.08",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Truck crane oiler)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Truck crane oiler)",
+          "wage.rate": "48.08",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Truck crane oiler)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Truck crane oiler)",
+          "wage.rate": "48.08",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Truck crane oiler)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Truck crane oiler)",
+          "wage.rate": "48.08",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Cranes)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Cranes)",
+          "wage.rate": "68.08",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Cranes)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Cranes)",
+          "wage.rate": "68.08",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Cranes)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Cranes)",
+          "wage.rate": "68.08",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Cranes)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Cranes)",
+          "wage.rate": "68.08",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Oiler)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Oiler)",
+          "wage.rate": "44.83",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Oiler)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Oiler)",
+          "wage.rate": "44.83",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Oiler)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Oiler)",
+          "wage.rate": "44.83",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Oiler)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Oiler)",
+          "wage.rate": "44.83",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Truck crane oiler)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Truck crane oiler)",
+          "wage.rate": "47.07",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Truck crane oiler)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Truck crane oiler)",
+          "wage.rate": "47.07",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Truck crane oiler)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Truck crane oiler)",
+          "wage.rate": "47.07",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Truck crane oiler)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Truck crane oiler)",
+          "wage.rate": "47.07",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Cranes)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Cranes)",
+          "wage.rate": "66.34",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Cranes)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Cranes)",
+          "wage.rate": "66.34",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Cranes)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Cranes)",
+          "wage.rate": "66.34",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Cranes)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Cranes)",
+          "wage.rate": "66.34",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Hydraulic)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Hydraulic)",
+          "wage.rate": "46.44",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Hydraulic)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Hydraulic)",
+          "wage.rate": "46.44",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Hydraulic)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Hydraulic)",
+          "wage.rate": "46.44",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Hydraulic)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Hydraulic)",
+          "wage.rate": "46.44",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Oiler)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Oiler)",
+          "wage.rate": "44.55",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Oiler)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Oiler)",
+          "wage.rate": "44.55",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Oiler)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Oiler)",
+          "wage.rate": "44.55",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Oiler)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Oiler)",
+          "wage.rate": "44.55",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Truck crane oiler)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Truck crane oiler)",
+          "wage.rate": "46.83",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Truck crane oiler)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Truck crane oiler)",
+          "wage.rate": "46.83",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Truck crane oiler)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Truck crane oiler)",
+          "wage.rate": "46.83",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Truck crane oiler)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Truck crane oiler)",
+          "wage.rate": "46.83",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 4 Cranes)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 4 Cranes)",
+          "wage.rate": "63.30",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 4 Cranes)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 4 Cranes)",
+          "wage.rate": "63.30",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 4 Cranes)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 4 Cranes)",
+          "wage.rate": "63.30",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 4 Cranes)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 4 Cranes)",
+          "wage.rate": "63.30",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (SHAFTS, STOPES, RAISES: GROUP 1)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 1)",
+          "wage.rate": "65.06",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (SHAFTS, STOPES, RAISES: GROUP 1)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 1)",
+          "wage.rate": "65.06",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (SHAFTS, STOPES, RAISES: GROUP 1)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 1)",
+          "wage.rate": "65.06",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (SHAFTS, STOPES, RAISES: GROUP 1)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 1)",
+          "wage.rate": "65.06",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (SHAFTS, STOPES, RAISES: GROUP 1-A)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 1-A)",
+          "wage.rate": "67.53",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (SHAFTS, STOPES, RAISES: GROUP 1-A)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 1-A)",
+          "wage.rate": "67.53",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (SHAFTS, STOPES, RAISES: GROUP 1-A)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 1-A)",
+          "wage.rate": "67.53",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (SHAFTS, STOPES, RAISES: GROUP 1-A)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 1-A)",
+          "wage.rate": "67.53",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (SHAFTS, STOPES, RAISES: GROUP 2)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 2)",
+          "wage.rate": "63.80",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (SHAFTS, STOPES, RAISES: GROUP 2)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 2)",
+          "wage.rate": "63.80",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (SHAFTS, STOPES, RAISES: GROUP 2)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 2)",
+          "wage.rate": "63.80",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (SHAFTS, STOPES, RAISES: GROUP 2)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 2)",
+          "wage.rate": "63.80",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (SHAFTS, STOPES, RAISES: GROUP 3)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 3)",
+          "wage.rate": "62.47",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (SHAFTS, STOPES, RAISES: GROUP 3)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 3)",
+          "wage.rate": "62.47",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (SHAFTS, STOPES, RAISES: GROUP 3)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 3)",
+          "wage.rate": "62.47",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (SHAFTS, STOPES, RAISES: GROUP 3)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 3)",
+          "wage.rate": "62.47",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (SHAFTS, STOPES, RAISES: GROUP 4)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 4)",
+          "wage.rate": "61.33",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (SHAFTS, STOPES, RAISES: GROUP 4)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 4)",
+          "wage.rate": "61.33",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (SHAFTS, STOPES, RAISES: GROUP 4)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 4)",
+          "wage.rate": "61.33",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (SHAFTS, STOPES, RAISES: GROUP 4)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 4)",
+          "wage.rate": "61.33",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (SHAFTS, STOPES, RAISES: GROUP 5)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 5)",
+          "wage.rate": "60.19",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (SHAFTS, STOPES, RAISES: GROUP 5)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 5)",
+          "wage.rate": "60.19",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (SHAFTS, STOPES, RAISES: GROUP 5)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 5)",
+          "wage.rate": "60.19",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (SHAFTS, STOPES, RAISES: GROUP 5)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 5)",
+          "wage.rate": "60.19",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (UNDERGROUND: GROUP 1)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 1)",
+          "wage.rate": "64.96",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (UNDERGROUND: GROUP 1)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 1)",
+          "wage.rate": "64.96",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (UNDERGROUND: GROUP 1)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 1)",
+          "wage.rate": "64.96",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (UNDERGROUND: GROUP 1)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 1)",
+          "wage.rate": "64.96",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (UNDERGROUND: GROUP 1-A)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 1-A)",
+          "wage.rate": "67.43",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (UNDERGROUND: GROUP 1-A)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 1-A)",
+          "wage.rate": "67.43",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (UNDERGROUND: GROUP 1-A)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 1-A)",
+          "wage.rate": "67.43",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (UNDERGROUND: GROUP 1-A)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 1-A)",
+          "wage.rate": "67.43",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (UNDERGROUND: GROUP 2)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 2)",
+          "wage.rate": "63.70",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (UNDERGROUND: GROUP 2)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 2)",
+          "wage.rate": "63.70",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (UNDERGROUND: GROUP 2)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 2)",
+          "wage.rate": "63.70",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (UNDERGROUND: GROUP 2)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 2)",
+          "wage.rate": "63.70",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (UNDERGROUND: GROUP 3)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 3)",
+          "wage.rate": "62.37",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (UNDERGROUND: GROUP 3)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 3)",
+          "wage.rate": "62.37",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (UNDERGROUND: GROUP 3)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 3)",
+          "wage.rate": "62.37",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (UNDERGROUND: GROUP 3)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 3)",
+          "wage.rate": "62.37",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (UNDERGROUND: GROUP 4)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 4)",
+          "wage.rate": "61.23",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (UNDERGROUND: GROUP 4)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 4)",
+          "wage.rate": "61.23",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (UNDERGROUND: GROUP 4)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 4)",
+          "wage.rate": "61.23",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (UNDERGROUND: GROUP 4)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 4)",
+          "wage.rate": "61.23",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (UNDERGROUND: GROUP 5)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 5)",
+          "wage.rate": "60.09",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (UNDERGROUND: GROUP 5)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 5)",
+          "wage.rate": "60.09",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (UNDERGROUND: GROUP 5)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 5)",
+          "wage.rate": "60.09",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-014",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (UNDERGROUND: GROUP 5)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 5)",
+          "wage.rate": "60.09",
+          "location.area": "Remainder"
+        }
+      ],
+      "source_lines": "226-250, 532-560",
+      "reason": "Area 2 (remainder of the county) receives Area 1 rate plus $2.00 (lines 226-228); area descriptions apply to this row"
+    }
+  ]
+}

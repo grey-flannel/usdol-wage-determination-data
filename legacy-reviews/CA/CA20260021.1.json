@@ -1,0 +1,149 @@
+{
+  "source_sha256": "79d0f701d38f5301f6cf2a63875e001b0ee614d7b80e13d9f0b33bf4da22bdeb",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC1245-001",
+        "job.classification": "LINE CONSTRUCTION ((1) Lineman; Cable splicer)"
+      },
+      "set": {
+        "job.classification": "LINE CONSTRUCTION (1) Lineman; Cable splicer"
+      },
+      "source_lines": "157-170",
+      "reason": "Parser doubled the parenthesis; source prints LINE CONSTRUCTION then (n) rows"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC1245-001",
+        "job.classification": "LINE CONSTRUCTION ((2) Equipment specialist (operates crawler tractors, commercial motor vehicles, backhoes, trenchers, cranes (50 tons and below), overhead & underground distribution line equipment))"
+      },
+      "set": {
+        "job.classification": "LINE CONSTRUCTION (2) Equipment specialist (operates crawler tractors, commercial motor vehicles, backhoes, trenchers, cranes (50 tons and below), overhead & underground distribution line equipment)"
+      },
+      "source_lines": "157-170",
+      "reason": "Parser doubled the parenthesis; source prints LINE CONSTRUCTION then (n) rows"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC1245-001",
+        "job.classification": "LINE CONSTRUCTION ((3) Groundman)"
+      },
+      "set": {
+        "job.classification": "LINE CONSTRUCTION (3) Groundman"
+      },
+      "source_lines": "157-170",
+      "reason": "Parser doubled the parenthesis; source prints LINE CONSTRUCTION then (n) rows"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC1245-001",
+        "job.classification": "LINE CONSTRUCTION ((4) Powderman)"
+      },
+      "set": {
+        "job.classification": "LINE CONSTRUCTION (4) Powderman"
+      },
+      "source_lines": "157-170",
+      "reason": "Parser doubled the parenthesis; source prints LINE CONSTRUCTION then (n) rows"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-008",
+        "job.classification": "Dredging: (DREDGING: CLAMSHELL & DIPPER DREDGING; HYDRAULIC SUCTION DREDGING:) (AREA 1: (1) Leverman)"
+      },
+      "set": {
+        "location.area": "Remainder"
+      },
+      "source_lines": "763-765",
+      "reason": "Tulare County is split: Area 1 remainder, Area 2 eastern part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-008",
+        "job.classification": "Dredging: (DREDGING: CLAMSHELL & DIPPER DREDGING; HYDRAULIC SUCTION DREDGING:) (AREA 1: (2) Dredge Dozer; Heavy duty repairman)"
+      },
+      "set": {
+        "location.area": "Remainder"
+      },
+      "source_lines": "763-765",
+      "reason": "Tulare County is split: Area 1 remainder, Area 2 eastern part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-008",
+        "job.classification": "Dredging: (DREDGING: CLAMSHELL & DIPPER DREDGING; HYDRAULIC SUCTION DREDGING:) (AREA 1: (3) Booster Pump Operator; Deck Engineer; Deck mate; Dredge Tender; Winch Operator)"
+      },
+      "set": {
+        "location.area": "Remainder"
+      },
+      "source_lines": "763-765",
+      "reason": "Tulare County is split: Area 1 remainder, Area 2 eastern part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-008",
+        "job.classification": "Dredging: (DREDGING: CLAMSHELL & DIPPER DREDGING; HYDRAULIC SUCTION DREDGING:) (AREA 1: (4) Bargeman; Deckhand; Fireman; Leveehand; Oiler)"
+      },
+      "set": {
+        "location.area": "Remainder"
+      },
+      "source_lines": "763-765",
+      "reason": "Tulare County is split: Area 1 remainder, Area 2 eastern part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-008",
+        "job.classification": "Dredging: (DREDGING: CLAMSHELL & DIPPER DREDGING; HYDRAULIC SUCTION DREDGING:) (AREA 2: (1) Leverman)"
+      },
+      "set": {
+        "location.area": "Eastern part"
+      },
+      "source_lines": "763-765",
+      "reason": "Tulare County is split: Area 1 remainder, Area 2 eastern part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-008",
+        "job.classification": "Dredging: (DREDGING: CLAMSHELL & DIPPER DREDGING; HYDRAULIC SUCTION DREDGING:) (AREA 2: (2) Dredge Dozer; Heavy duty repairman)"
+      },
+      "set": {
+        "location.area": "Eastern part"
+      },
+      "source_lines": "763-765",
+      "reason": "Tulare County is split: Area 1 remainder, Area 2 eastern part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-008",
+        "job.classification": "Dredging: (DREDGING: CLAMSHELL & DIPPER DREDGING; HYDRAULIC SUCTION DREDGING:) (AREA 2: (3) Booster Pump Operator; Deck Engineer; Deck mate; Dredge Tender; Winch Operator)"
+      },
+      "set": {
+        "location.area": "Eastern part"
+      },
+      "source_lines": "763-765",
+      "reason": "Tulare County is split: Area 1 remainder, Area 2 eastern part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-008",
+        "job.classification": "Dredging: (DREDGING: CLAMSHELL & DIPPER DREDGING; HYDRAULIC SUCTION DREDGING:) (AREA 2: (4) Bargeman; Deckhand; Fireman; Leveehand; Oiler)"
+      },
+      "set": {
+        "location.area": "Eastern part"
+      },
+      "source_lines": "763-765",
+      "reason": "Tulare County is split: Area 1 remainder, Area 2 eastern part"
+    }
+  ]
+}

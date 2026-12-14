@@ -1,0 +1,447 @@
+{
+  "source_sha256": "d0ee4c4e1fd57739cc1d9904d268da44eff3763bfa0e3d1342490764cd39f9f6",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0213-001",
+        "job.classification": "CARPENTER ((1) Carpenter, Cabinet Installer, Insulation Installer, Hardwood Floor Worker and acoustical installer)"
+      },
+      "set": {
+        "job.classification": "CARPENTER (1) Carpenter, Cabinet Installer, Insulation Installer, Hardwood Floor Worker and acoustical installer"
+      },
+      "source_lines": "83-113",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0213-001",
+        "job.classification": "CARPENTER ((2) Millwright)"
+      },
+      "set": {
+        "job.classification": "CARPENTER (2) Millwright"
+      },
+      "source_lines": "83-113",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0213-001",
+        "job.classification": "CARPENTER ((3) Piledrivermen/Derrick Bargeman, Bridge or Dock Carpenter, Heavy Framer, Rock Bargeman or Scowman, Rockslinger, Shingler (Commercial))"
+      },
+      "set": {
+        "job.classification": "CARPENTER (3) Piledrivermen/Derrick Bargeman, Bridge or Dock Carpenter, Heavy Framer, Rock Bargeman or Scowman, Rockslinger, Shingler (Commercial)"
+      },
+      "source_lines": "83-113",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0213-001",
+        "job.classification": "CARPENTER ((4) Pneumatic Nailer, Power Stapler)"
+      },
+      "set": {
+        "job.classification": "CARPENTER (4) Pneumatic Nailer, Power Stapler"
+      },
+      "source_lines": "83-113",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0213-001",
+        "job.classification": "CARPENTER ((5) Sawfiler)"
+      },
+      "set": {
+        "job.classification": "CARPENTER (5) Sawfiler"
+      },
+      "source_lines": "83-113",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0213-001",
+        "job.classification": "CARPENTER ((6) Scaffold Builder)"
+      },
+      "set": {
+        "job.classification": "CARPENTER (6) Scaffold Builder"
+      },
+      "source_lines": "83-113",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0213-001",
+        "job.classification": "CARPENTER ((7) Table Power Saw Operator)"
+      },
+      "set": {
+        "job.classification": "CARPENTER (7) Table Power Saw Operator"
+      },
+      "source_lines": "83-113",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC1245-001",
+        "job.classification": "LINE CONSTRUCTION ((1) Lineman; Cable splicer)"
+      },
+      "set": {
+        "job.classification": "LINE CONSTRUCTION (1) Lineman; Cable splicer"
+      },
+      "source_lines": "283-302",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC1245-001",
+        "job.classification": "LINE CONSTRUCTION ((2) Equipment specialist (operates crawler tractors, commercial motor vehicles, backhoes, trenchers, cranes (50 tons and below), overhead & underground distribution line equipment))"
+      },
+      "set": {
+        "job.classification": "LINE CONSTRUCTION (2) Equipment specialist (operates crawler tractors, commercial motor vehicles, backhoes, trenchers, cranes (50 tons and below), overhead & underground distribution line equipment)"
+      },
+      "source_lines": "283-302",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC1245-001",
+        "job.classification": "LINE CONSTRUCTION ((3) Groundman)"
+      },
+      "set": {
+        "job.classification": "LINE CONSTRUCTION (3) Groundman"
+      },
+      "source_lines": "283-302",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC1245-001",
+        "job.classification": "LINE CONSTRUCTION ((4) Powderman)"
+      },
+      "set": {
+        "job.classification": "LINE CONSTRUCTION (4) Powderman"
+      },
+      "source_lines": "283-302",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) ((1) Leverman)"
+      },
+      "set": {
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (1) Leverman"
+      },
+      "source_lines": "321-335",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) ((2) Dredge dozer)"
+      },
+      "set": {
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (2) Dredge dozer"
+      },
+      "source_lines": "321-335",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) ((3) Deckmate)"
+      },
+      "set": {
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (3) Deckmate"
+      },
+      "source_lines": "321-335",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) ((4) Winch operator (stern winch on dredge))"
+      },
+      "set": {
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (4) Winch operator (stern winch on dredge)"
+      },
+      "source_lines": "321-335",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) ((5) Fireman-Oiler, Deckhand, Bargeman, Leveehand)"
+      },
+      "set": {
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (5) Fireman-Oiler, Deckhand, Bargeman, Leveehand"
+      },
+      "source_lines": "321-335",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) ((6) Barge Mate)"
+      },
+      "set": {
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (6) Barge Mate"
+      },
+      "source_lines": "321-335",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO1184-001",
+        "job.classification": "Laborers: (HORIZONTAL DIRECTIONAL DRILLING) ((1) Drilling Crew Laborer)"
+      },
+      "set": {
+        "job.classification": "Laborers: (HORIZONTAL DIRECTIONAL DRILLING) (1) Drilling Crew Laborer"
+      },
+      "source_lines": "1072-1124",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO1184-001",
+        "job.classification": "Laborers: (HORIZONTAL DIRECTIONAL DRILLING) ((2) Vehicle Operator/Hauler)"
+      },
+      "set": {
+        "job.classification": "Laborers: (HORIZONTAL DIRECTIONAL DRILLING) (2) Vehicle Operator/Hauler"
+      },
+      "source_lines": "1072-1124",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO1184-001",
+        "job.classification": "Laborers: (HORIZONTAL DIRECTIONAL DRILLING) ((3) Horizontal Directional Drill Operator)"
+      },
+      "set": {
+        "job.classification": "Laborers: (HORIZONTAL DIRECTIONAL DRILLING) (3) Horizontal Directional Drill Operator"
+      },
+      "source_lines": "1072-1124",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO1184-001",
+        "job.classification": "Laborers: (HORIZONTAL DIRECTIONAL DRILLING) ((4) Electronic Tracking Locator)"
+      },
+      "set": {
+        "job.classification": "Laborers: (HORIZONTAL DIRECTIONAL DRILLING) (4) Electronic Tracking Locator"
+      },
+      "source_lines": "1072-1124",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PAIN0036-001",
+        "job.classification": "Painters: (Including Lead Abatement) ((1) Repaint (excludes San Diego County))"
+      },
+      "set": {
+        "job.classification": "Painters: (Including Lead Abatement) (1) Repaint (excludes San Diego County)"
+      },
+      "source_lines": "1136-1150",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PAIN0036-001",
+        "job.classification": "Painters: (Including Lead Abatement) ((2) All Other Work)"
+      },
+      "set": {
+        "job.classification": "Painters: (Including Lead Abatement) (2) All Other Work"
+      },
+      "source_lines": "1136-1150",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SHEE0105-003",
+        "job.classification": "SHEET METAL WORKER ((1) Commercial - New Construction and Remodel work)"
+      },
+      "set": {
+        "job.classification": "SHEET METAL WORKER (1) Commercial - New Construction and Remodel work"
+      },
+      "source_lines": "1259-1281",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SHEE0105-003",
+        "job.classification": "SHEET METAL WORKER ((2) Industrial work including air pollution control systems, noise abatement, hand rails, guard rails, excluding aritechtural sheet metal work, excluding A-C, heating, ventilating systems for human comfort)"
+      },
+      "set": {
+        "job.classification": "SHEET METAL WORKER (2) Industrial work including air pollution control systems, noise abatement, hand rails, guard rails, excluding aritechtural sheet metal work, excluding A-C, heating, ventilating systems for human comfort"
+      },
+      "source_lines": "1259-1281",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SFCA0669-008"
+      },
+      "set": {
+        "location.area": "Excluding San Clemente Island, the City of Santa Ana, and that part of Orange County within 25 miles of the city limits of Los Angeles"
+      },
+      "source_lines": "1237-1247",
+      "reason": "Block does not include the City of Santa Ana or the part of Orange County within 25 miles of Los Angeles"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SFCA0709-003"
+      },
+      "set": {
+        "location.area": "The City of Santa Ana and that part of Orange County within 25 miles beyond the city limits of Los Angeles"
+      },
+      "source_lines": "1248-1258",
+      "reason": "Block covers only Santa Ana and the part of Orange County within 25 miles beyond Los Angeles"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "construction_type": "building",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (1) Leverman"
+      },
+      "source_lines": "7-8",
+      "reason": "Header lists dredging under Heavy (Heavy and Dredging); dredging rows are heavy only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "construction_type": "building",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (2) Dredge dozer"
+      },
+      "source_lines": "7-8",
+      "reason": "Header lists dredging under Heavy (Heavy and Dredging); dredging rows are heavy only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "construction_type": "building",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (3) Deckmate"
+      },
+      "source_lines": "7-8",
+      "reason": "Header lists dredging under Heavy (Heavy and Dredging); dredging rows are heavy only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "construction_type": "building",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (4) Winch operator (stern winch on dredge)"
+      },
+      "source_lines": "7-8",
+      "reason": "Header lists dredging under Heavy (Heavy and Dredging); dredging rows are heavy only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "construction_type": "building",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (5) Fireman-Oiler, Deckhand, Bargeman, Leveehand"
+      },
+      "source_lines": "7-8",
+      "reason": "Header lists dredging under Heavy (Heavy and Dredging); dredging rows are heavy only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "construction_type": "building",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (6) Barge Mate"
+      },
+      "source_lines": "7-8",
+      "reason": "Header lists dredging under Heavy (Heavy and Dredging); dredging rows are heavy only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "construction_type": "highway",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (1) Leverman"
+      },
+      "source_lines": "7-8",
+      "reason": "Header lists dredging under Heavy (Heavy and Dredging); dredging rows are heavy only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "construction_type": "highway",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (2) Dredge dozer"
+      },
+      "source_lines": "7-8",
+      "reason": "Header lists dredging under Heavy (Heavy and Dredging); dredging rows are heavy only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "construction_type": "highway",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (3) Deckmate"
+      },
+      "source_lines": "7-8",
+      "reason": "Header lists dredging under Heavy (Heavy and Dredging); dredging rows are heavy only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "construction_type": "highway",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (4) Winch operator (stern winch on dredge)"
+      },
+      "source_lines": "7-8",
+      "reason": "Header lists dredging under Heavy (Heavy and Dredging); dredging rows are heavy only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "construction_type": "highway",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (5) Fireman-Oiler, Deckhand, Bargeman, Leveehand"
+      },
+      "source_lines": "7-8",
+      "reason": "Header lists dredging under Heavy (Heavy and Dredging); dredging rows are heavy only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "construction_type": "highway",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (6) Barge Mate"
+      },
+      "source_lines": "7-8",
+      "reason": "Header lists dredging under Heavy (Heavy and Dredging); dredging rows are heavy only"
+    }
+  ]
+}

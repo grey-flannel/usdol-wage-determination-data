@@ -1,0 +1,2464 @@
+{
+  "source_sha256": "8baaea75aa1f5ca3ba147e659d73148414ba264245acc41a9062a481e5d5e0bf",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "BRCA0003-005",
+        "job.classification": "BRICKLAYER ((1) Fresno, Kings, Madera, Mariposa, Merced)"
+      },
+      "set": {
+        "job.classification": "BRICKLAYER (1) Fresno, Kings, Madera, Mariposa, Merced"
+      },
+      "source_lines": "100-115",
+      "reason": "Parser wrapped a label that already opens with a parenthesis in a second one; the source prints one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "BRCA0003-005",
+        "job.classification": "BRICKLAYER ((16) Monterey, Santa Cruz)"
+      },
+      "set": {
+        "job.classification": "BRICKLAYER (16) Monterey, Santa Cruz"
+      },
+      "source_lines": "100-115",
+      "reason": "Parser wrapped a label that already opens with a parenthesis in a second one; the source prints one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "BRCA0003-005",
+        "job.classification": "BRICKLAYER ((7) San Francisco, San Mateo)"
+      },
+      "set": {
+        "job.classification": "BRICKLAYER (7) San Francisco, San Mateo"
+      },
+      "source_lines": "100-115",
+      "reason": "Parser wrapped a label that already opens with a parenthesis in a second one; the source prints one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "BRCA0003-005",
+        "job.classification": "BRICKLAYER ((8) Alameda, Contra Costa, San Benito, Santa Clara)"
+      },
+      "set": {
+        "job.classification": "BRICKLAYER (8) Alameda, Contra Costa, San Benito, Santa Clara"
+      },
+      "source_lines": "100-115",
+      "reason": "Parser wrapped a label that already opens with a parenthesis in a second one; the source prints one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "BRCA0003-005",
+        "job.classification": "BRICKLAYER ((9) Calaveras, San Joaquin, Stanislaus, Toulumne)"
+      },
+      "set": {
+        "job.classification": "BRICKLAYER (9) Calaveras, San Joaquin, Stanislaus, Toulumne"
+      },
+      "source_lines": "100-115",
+      "reason": "Parser wrapped a label that already opens with a parenthesis in a second one; the source prints one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0595-002",
+        "job.classification": "ELECTRICIAN ((1) Tunnel work)"
+      },
+      "set": {
+        "job.classification": "ELECTRICIAN (1) Tunnel work"
+      },
+      "source_lines": "720-726",
+      "reason": "Parser wrapped a label that already opens with a parenthesis in a second one; the source prints one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0595-002",
+        "job.classification": "ELECTRICIAN ((2) All other work)"
+      },
+      "set": {
+        "job.classification": "ELECTRICIAN (2) All other work"
+      },
+      "source_lines": "720-726",
+      "reason": "Parser wrapped a label that already opens with a parenthesis in a second one; the source prints one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC1245-001",
+        "job.classification": "LINE CONSTRUCTION ((1) Lineman; Cable splicer)"
+      },
+      "set": {
+        "job.classification": "LINE CONSTRUCTION (1) Lineman; Cable splicer"
+      },
+      "source_lines": "881-901",
+      "reason": "Parser wrapped a label that already opens with a parenthesis in a second one; the source prints one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC1245-001",
+        "job.classification": "LINE CONSTRUCTION ((2) Equipment specialist (operates crawler tractors, commercial motor vehicles, backhoes, trenchers, cranes (50 tons and below), overhead & underground distribution line equipment))"
+      },
+      "set": {
+        "job.classification": "LINE CONSTRUCTION (2) Equipment specialist (operates crawler tractors, commercial motor vehicles, backhoes, trenchers, cranes (50 tons and below), overhead & underground distribution line equipment)"
+      },
+      "source_lines": "881-901",
+      "reason": "Parser wrapped a label that already opens with a parenthesis in a second one; the source prints one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC1245-001",
+        "job.classification": "LINE CONSTRUCTION ((3) Groundman)"
+      },
+      "set": {
+        "job.classification": "LINE CONSTRUCTION (3) Groundman"
+      },
+      "source_lines": "881-901",
+      "reason": "Parser wrapped a label that already opens with a parenthesis in a second one; the source prints one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC1245-001",
+        "job.classification": "LINE CONSTRUCTION ((4) Powderman)"
+      },
+      "set": {
+        "job.classification": "LINE CONSTRUCTION (4) Powderman"
+      },
+      "source_lines": "881-901",
+      "reason": "Parser wrapped a label that already opens with a parenthesis in a second one; the source prints one"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 1)",
+        "location.county": "Calaveras",
+        "location.area": "Remainder"
+      },
+      "each": [
+        {
+          "location.county": "Calaveras",
+          "location.county_fips": "06009",
+          "location.area": "Eastern Part",
+          "wage.rate": "68.96",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 1)"
+        },
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern Part",
+          "wage.rate": "68.96",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 1)"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern Part",
+          "wage.rate": "68.96",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 1)"
+        },
+        {
+          "location.county": "Mariposa",
+          "location.county_fips": "06043",
+          "location.area": "Eastern Part",
+          "wage.rate": "68.96",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 1)"
+        },
+        {
+          "location.county": "Monterey",
+          "location.county_fips": "06053",
+          "location.area": "Southwestern part",
+          "wage.rate": "68.96",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 1)"
+        },
+        {
+          "location.county": "Tuolumne",
+          "location.county_fips": "06109",
+          "location.area": "Eastern Part",
+          "wage.rate": "68.96",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 1)"
+        }
+      ],
+      "source_lines": "918-925, 1239-1277",
+      "reason": "Area 2 (eastern parts of Calaveras, Fresno, Madera, Mariposa, Tuolumne; southwestern part of Monterey) receives $2.00 per hour above Area 1 rates"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 2)",
+        "location.county": "Calaveras",
+        "location.area": "Remainder"
+      },
+      "each": [
+        {
+          "location.county": "Calaveras",
+          "location.county_fips": "06009",
+          "location.area": "Eastern Part",
+          "wage.rate": "67.43",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 2)"
+        },
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern Part",
+          "wage.rate": "67.43",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 2)"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern Part",
+          "wage.rate": "67.43",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 2)"
+        },
+        {
+          "location.county": "Mariposa",
+          "location.county_fips": "06043",
+          "location.area": "Eastern Part",
+          "wage.rate": "67.43",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 2)"
+        },
+        {
+          "location.county": "Monterey",
+          "location.county_fips": "06053",
+          "location.area": "Southwestern part",
+          "wage.rate": "67.43",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 2)"
+        },
+        {
+          "location.county": "Tuolumne",
+          "location.county_fips": "06109",
+          "location.area": "Eastern Part",
+          "wage.rate": "67.43",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 2)"
+        }
+      ],
+      "source_lines": "918-925, 1239-1277",
+      "reason": "Area 2 (eastern parts of Calaveras, Fresno, Madera, Mariposa, Tuolumne; southwestern part of Monterey) receives $2.00 per hour above Area 1 rates"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 3)",
+        "location.county": "Calaveras",
+        "location.area": "Remainder"
+      },
+      "each": [
+        {
+          "location.county": "Calaveras",
+          "location.county_fips": "06009",
+          "location.area": "Eastern Part",
+          "wage.rate": "65.95",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 3)"
+        },
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern Part",
+          "wage.rate": "65.95",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 3)"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern Part",
+          "wage.rate": "65.95",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 3)"
+        },
+        {
+          "location.county": "Mariposa",
+          "location.county_fips": "06043",
+          "location.area": "Eastern Part",
+          "wage.rate": "65.95",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 3)"
+        },
+        {
+          "location.county": "Monterey",
+          "location.county_fips": "06053",
+          "location.area": "Southwestern part",
+          "wage.rate": "65.95",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 3)"
+        },
+        {
+          "location.county": "Tuolumne",
+          "location.county_fips": "06109",
+          "location.area": "Eastern Part",
+          "wage.rate": "65.95",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 3)"
+        }
+      ],
+      "source_lines": "918-925, 1239-1277",
+      "reason": "Area 2 (eastern parts of Calaveras, Fresno, Madera, Mariposa, Tuolumne; southwestern part of Monterey) receives $2.00 per hour above Area 1 rates"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 4)",
+        "location.county": "Calaveras",
+        "location.area": "Remainder"
+      },
+      "each": [
+        {
+          "location.county": "Calaveras",
+          "location.county_fips": "06009",
+          "location.area": "Eastern Part",
+          "wage.rate": "64.57",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 4)"
+        },
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern Part",
+          "wage.rate": "64.57",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 4)"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern Part",
+          "wage.rate": "64.57",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 4)"
+        },
+        {
+          "location.county": "Mariposa",
+          "location.county_fips": "06043",
+          "location.area": "Eastern Part",
+          "wage.rate": "64.57",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 4)"
+        },
+        {
+          "location.county": "Monterey",
+          "location.county_fips": "06053",
+          "location.area": "Southwestern part",
+          "wage.rate": "64.57",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 4)"
+        },
+        {
+          "location.county": "Tuolumne",
+          "location.county_fips": "06109",
+          "location.area": "Eastern Part",
+          "wage.rate": "64.57",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 4)"
+        }
+      ],
+      "source_lines": "918-925, 1239-1277",
+      "reason": "Area 2 (eastern parts of Calaveras, Fresno, Madera, Mariposa, Tuolumne; southwestern part of Monterey) receives $2.00 per hour above Area 1 rates"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 5)",
+        "location.county": "Calaveras",
+        "location.area": "Remainder"
+      },
+      "each": [
+        {
+          "location.county": "Calaveras",
+          "location.county_fips": "06009",
+          "location.area": "Eastern Part",
+          "wage.rate": "63.30",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 5)"
+        },
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern Part",
+          "wage.rate": "63.30",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 5)"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern Part",
+          "wage.rate": "63.30",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 5)"
+        },
+        {
+          "location.county": "Mariposa",
+          "location.county_fips": "06043",
+          "location.area": "Eastern Part",
+          "wage.rate": "63.30",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 5)"
+        },
+        {
+          "location.county": "Monterey",
+          "location.county_fips": "06053",
+          "location.area": "Southwestern part",
+          "wage.rate": "63.30",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 5)"
+        },
+        {
+          "location.county": "Tuolumne",
+          "location.county_fips": "06109",
+          "location.area": "Eastern Part",
+          "wage.rate": "63.30",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 5)"
+        }
+      ],
+      "source_lines": "918-925, 1239-1277",
+      "reason": "Area 2 (eastern parts of Calaveras, Fresno, Madera, Mariposa, Tuolumne; southwestern part of Monterey) receives $2.00 per hour above Area 1 rates"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 6)",
+        "location.county": "Calaveras",
+        "location.area": "Remainder"
+      },
+      "each": [
+        {
+          "location.county": "Calaveras",
+          "location.county_fips": "06009",
+          "location.area": "Eastern Part",
+          "wage.rate": "61.98",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 6)"
+        },
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern Part",
+          "wage.rate": "61.98",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 6)"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern Part",
+          "wage.rate": "61.98",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 6)"
+        },
+        {
+          "location.county": "Mariposa",
+          "location.county_fips": "06043",
+          "location.area": "Eastern Part",
+          "wage.rate": "61.98",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 6)"
+        },
+        {
+          "location.county": "Monterey",
+          "location.county_fips": "06053",
+          "location.area": "Southwestern part",
+          "wage.rate": "61.98",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 6)"
+        },
+        {
+          "location.county": "Tuolumne",
+          "location.county_fips": "06109",
+          "location.area": "Eastern Part",
+          "wage.rate": "61.98",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 6)"
+        }
+      ],
+      "source_lines": "918-925, 1239-1277",
+      "reason": "Area 2 (eastern parts of Calaveras, Fresno, Madera, Mariposa, Tuolumne; southwestern part of Monterey) receives $2.00 per hour above Area 1 rates"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 7)",
+        "location.county": "Calaveras",
+        "location.area": "Remainder"
+      },
+      "each": [
+        {
+          "location.county": "Calaveras",
+          "location.county_fips": "06009",
+          "location.area": "Eastern Part",
+          "wage.rate": "60.84",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 7)"
+        },
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern Part",
+          "wage.rate": "60.84",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 7)"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern Part",
+          "wage.rate": "60.84",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 7)"
+        },
+        {
+          "location.county": "Mariposa",
+          "location.county_fips": "06043",
+          "location.area": "Eastern Part",
+          "wage.rate": "60.84",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 7)"
+        },
+        {
+          "location.county": "Monterey",
+          "location.county_fips": "06053",
+          "location.area": "Southwestern part",
+          "wage.rate": "60.84",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 7)"
+        },
+        {
+          "location.county": "Tuolumne",
+          "location.county_fips": "06109",
+          "location.area": "Eastern Part",
+          "wage.rate": "60.84",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 7)"
+        }
+      ],
+      "source_lines": "918-925, 1239-1277",
+      "reason": "Area 2 (eastern parts of Calaveras, Fresno, Madera, Mariposa, Tuolumne; southwestern part of Monterey) receives $2.00 per hour above Area 1 rates"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 8)",
+        "location.county": "Calaveras",
+        "location.area": "Remainder"
+      },
+      "each": [
+        {
+          "location.county": "Calaveras",
+          "location.county_fips": "06009",
+          "location.area": "Eastern Part",
+          "wage.rate": "59.70",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8)"
+        },
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern Part",
+          "wage.rate": "59.70",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8)"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern Part",
+          "wage.rate": "59.70",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8)"
+        },
+        {
+          "location.county": "Mariposa",
+          "location.county_fips": "06043",
+          "location.area": "Eastern Part",
+          "wage.rate": "59.70",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8)"
+        },
+        {
+          "location.county": "Monterey",
+          "location.county_fips": "06053",
+          "location.area": "Southwestern part",
+          "wage.rate": "59.70",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8)"
+        },
+        {
+          "location.county": "Tuolumne",
+          "location.county_fips": "06109",
+          "location.area": "Eastern Part",
+          "wage.rate": "59.70",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8)"
+        }
+      ],
+      "source_lines": "918-925, 1239-1277",
+      "reason": "Area 2 (eastern parts of Calaveras, Fresno, Madera, Mariposa, Tuolumne; southwestern part of Monterey) receives $2.00 per hour above Area 1 rates"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 8-A)",
+        "location.county": "Calaveras",
+        "location.area": "Remainder"
+      },
+      "each": [
+        {
+          "location.county": "Calaveras",
+          "location.county_fips": "06009",
+          "location.area": "Eastern Part",
+          "wage.rate": "57.49",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8-A)"
+        },
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern Part",
+          "wage.rate": "57.49",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8-A)"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern Part",
+          "wage.rate": "57.49",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8-A)"
+        },
+        {
+          "location.county": "Mariposa",
+          "location.county_fips": "06043",
+          "location.area": "Eastern Part",
+          "wage.rate": "57.49",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8-A)"
+        },
+        {
+          "location.county": "Monterey",
+          "location.county_fips": "06053",
+          "location.area": "Southwestern part",
+          "wage.rate": "57.49",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8-A)"
+        },
+        {
+          "location.county": "Tuolumne",
+          "location.county_fips": "06109",
+          "location.area": "Eastern Part",
+          "wage.rate": "57.49",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8-A)"
+        }
+      ],
+      "source_lines": "918-925, 1239-1277",
+      "reason": "Area 2 (eastern parts of Calaveras, Fresno, Madera, Mariposa, Tuolumne; southwestern part of Monterey) receives $2.00 per hour above Area 1 rates"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Cranes)",
+        "location.county": "Calaveras",
+        "location.area": "Remainder"
+      },
+      "each": [
+        {
+          "location.county": "Calaveras",
+          "location.county_fips": "06009",
+          "location.area": "Eastern Part",
+          "wage.rate": "70.59",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Cranes)"
+        },
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern Part",
+          "wage.rate": "70.59",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Cranes)"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern Part",
+          "wage.rate": "70.59",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Cranes)"
+        },
+        {
+          "location.county": "Mariposa",
+          "location.county_fips": "06043",
+          "location.area": "Eastern Part",
+          "wage.rate": "70.59",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Cranes)"
+        },
+        {
+          "location.county": "Monterey",
+          "location.county_fips": "06053",
+          "location.area": "Southwestern part",
+          "wage.rate": "70.59",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Cranes)"
+        },
+        {
+          "location.county": "Tuolumne",
+          "location.county_fips": "06109",
+          "location.area": "Eastern Part",
+          "wage.rate": "70.59",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Cranes)"
+        }
+      ],
+      "source_lines": "918-925, 1239-1277",
+      "reason": "Area 2 (eastern parts of Calaveras, Fresno, Madera, Mariposa, Tuolumne; southwestern part of Monterey) receives $2.00 per hour above Area 1 rates"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Oiler)",
+        "location.county": "Calaveras",
+        "location.area": "Remainder"
+      },
+      "each": [
+        {
+          "location.county": "Calaveras",
+          "location.county_fips": "06009",
+          "location.area": "Eastern Part",
+          "wage.rate": "45.79",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Oiler)"
+        },
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern Part",
+          "wage.rate": "45.79",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Oiler)"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern Part",
+          "wage.rate": "45.79",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Oiler)"
+        },
+        {
+          "location.county": "Mariposa",
+          "location.county_fips": "06043",
+          "location.area": "Eastern Part",
+          "wage.rate": "45.79",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Oiler)"
+        },
+        {
+          "location.county": "Monterey",
+          "location.county_fips": "06053",
+          "location.area": "Southwestern part",
+          "wage.rate": "45.79",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Oiler)"
+        },
+        {
+          "location.county": "Tuolumne",
+          "location.county_fips": "06109",
+          "location.area": "Eastern Part",
+          "wage.rate": "45.79",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Oiler)"
+        }
+      ],
+      "source_lines": "918-925, 1239-1277",
+      "reason": "Area 2 (eastern parts of Calaveras, Fresno, Madera, Mariposa, Tuolumne; southwestern part of Monterey) receives $2.00 per hour above Area 1 rates"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Truck crane oiler)",
+        "location.county": "Calaveras",
+        "location.area": "Remainder"
+      },
+      "each": [
+        {
+          "location.county": "Calaveras",
+          "location.county_fips": "06009",
+          "location.area": "Eastern Part",
+          "wage.rate": "48.08",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Truck crane oiler)"
+        },
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern Part",
+          "wage.rate": "48.08",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Truck crane oiler)"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern Part",
+          "wage.rate": "48.08",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Truck crane oiler)"
+        },
+        {
+          "location.county": "Mariposa",
+          "location.county_fips": "06043",
+          "location.area": "Eastern Part",
+          "wage.rate": "48.08",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Truck crane oiler)"
+        },
+        {
+          "location.county": "Monterey",
+          "location.county_fips": "06053",
+          "location.area": "Southwestern part",
+          "wage.rate": "48.08",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Truck crane oiler)"
+        },
+        {
+          "location.county": "Tuolumne",
+          "location.county_fips": "06109",
+          "location.area": "Eastern Part",
+          "wage.rate": "48.08",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Truck crane oiler)"
+        }
+      ],
+      "source_lines": "918-925, 1239-1277",
+      "reason": "Area 2 (eastern parts of Calaveras, Fresno, Madera, Mariposa, Tuolumne; southwestern part of Monterey) receives $2.00 per hour above Area 1 rates"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Cranes)",
+        "location.county": "Calaveras",
+        "location.area": "Remainder"
+      },
+      "each": [
+        {
+          "location.county": "Calaveras",
+          "location.county_fips": "06009",
+          "location.area": "Eastern Part",
+          "wage.rate": "68.08",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Cranes)"
+        },
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern Part",
+          "wage.rate": "68.08",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Cranes)"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern Part",
+          "wage.rate": "68.08",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Cranes)"
+        },
+        {
+          "location.county": "Mariposa",
+          "location.county_fips": "06043",
+          "location.area": "Eastern Part",
+          "wage.rate": "68.08",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Cranes)"
+        },
+        {
+          "location.county": "Monterey",
+          "location.county_fips": "06053",
+          "location.area": "Southwestern part",
+          "wage.rate": "68.08",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Cranes)"
+        },
+        {
+          "location.county": "Tuolumne",
+          "location.county_fips": "06109",
+          "location.area": "Eastern Part",
+          "wage.rate": "68.08",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Cranes)"
+        }
+      ],
+      "source_lines": "918-925, 1239-1277",
+      "reason": "Area 2 (eastern parts of Calaveras, Fresno, Madera, Mariposa, Tuolumne; southwestern part of Monterey) receives $2.00 per hour above Area 1 rates"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Oiler)",
+        "location.county": "Calaveras",
+        "location.area": "Remainder"
+      },
+      "each": [
+        {
+          "location.county": "Calaveras",
+          "location.county_fips": "06009",
+          "location.area": "Eastern Part",
+          "wage.rate": "44.83",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Oiler)"
+        },
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern Part",
+          "wage.rate": "44.83",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Oiler)"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern Part",
+          "wage.rate": "44.83",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Oiler)"
+        },
+        {
+          "location.county": "Mariposa",
+          "location.county_fips": "06043",
+          "location.area": "Eastern Part",
+          "wage.rate": "44.83",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Oiler)"
+        },
+        {
+          "location.county": "Monterey",
+          "location.county_fips": "06053",
+          "location.area": "Southwestern part",
+          "wage.rate": "44.83",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Oiler)"
+        },
+        {
+          "location.county": "Tuolumne",
+          "location.county_fips": "06109",
+          "location.area": "Eastern Part",
+          "wage.rate": "44.83",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Oiler)"
+        }
+      ],
+      "source_lines": "918-925, 1239-1277",
+      "reason": "Area 2 (eastern parts of Calaveras, Fresno, Madera, Mariposa, Tuolumne; southwestern part of Monterey) receives $2.00 per hour above Area 1 rates"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Truck crane oiler)",
+        "location.county": "Calaveras",
+        "location.area": "Remainder"
+      },
+      "each": [
+        {
+          "location.county": "Calaveras",
+          "location.county_fips": "06009",
+          "location.area": "Eastern Part",
+          "wage.rate": "47.07",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Truck crane oiler)"
+        },
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern Part",
+          "wage.rate": "47.07",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Truck crane oiler)"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern Part",
+          "wage.rate": "47.07",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Truck crane oiler)"
+        },
+        {
+          "location.county": "Mariposa",
+          "location.county_fips": "06043",
+          "location.area": "Eastern Part",
+          "wage.rate": "47.07",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Truck crane oiler)"
+        },
+        {
+          "location.county": "Monterey",
+          "location.county_fips": "06053",
+          "location.area": "Southwestern part",
+          "wage.rate": "47.07",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Truck crane oiler)"
+        },
+        {
+          "location.county": "Tuolumne",
+          "location.county_fips": "06109",
+          "location.area": "Eastern Part",
+          "wage.rate": "47.07",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Truck crane oiler)"
+        }
+      ],
+      "source_lines": "918-925, 1239-1277",
+      "reason": "Area 2 (eastern parts of Calaveras, Fresno, Madera, Mariposa, Tuolumne; southwestern part of Monterey) receives $2.00 per hour above Area 1 rates"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Cranes)",
+        "location.county": "Calaveras",
+        "location.area": "Remainder"
+      },
+      "each": [
+        {
+          "location.county": "Calaveras",
+          "location.county_fips": "06009",
+          "location.area": "Eastern Part",
+          "wage.rate": "66.34",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Cranes)"
+        },
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern Part",
+          "wage.rate": "66.34",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Cranes)"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern Part",
+          "wage.rate": "66.34",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Cranes)"
+        },
+        {
+          "location.county": "Mariposa",
+          "location.county_fips": "06043",
+          "location.area": "Eastern Part",
+          "wage.rate": "66.34",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Cranes)"
+        },
+        {
+          "location.county": "Monterey",
+          "location.county_fips": "06053",
+          "location.area": "Southwestern part",
+          "wage.rate": "66.34",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Cranes)"
+        },
+        {
+          "location.county": "Tuolumne",
+          "location.county_fips": "06109",
+          "location.area": "Eastern Part",
+          "wage.rate": "66.34",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Cranes)"
+        }
+      ],
+      "source_lines": "918-925, 1239-1277",
+      "reason": "Area 2 (eastern parts of Calaveras, Fresno, Madera, Mariposa, Tuolumne; southwestern part of Monterey) receives $2.00 per hour above Area 1 rates"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Hydraulic)",
+        "location.county": "Calaveras",
+        "location.area": "Remainder"
+      },
+      "each": [
+        {
+          "location.county": "Calaveras",
+          "location.county_fips": "06009",
+          "location.area": "Eastern Part",
+          "wage.rate": "61.98",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Hydraulic)"
+        },
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern Part",
+          "wage.rate": "61.98",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Hydraulic)"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern Part",
+          "wage.rate": "61.98",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Hydraulic)"
+        },
+        {
+          "location.county": "Mariposa",
+          "location.county_fips": "06043",
+          "location.area": "Eastern Part",
+          "wage.rate": "61.98",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Hydraulic)"
+        },
+        {
+          "location.county": "Monterey",
+          "location.county_fips": "06053",
+          "location.area": "Southwestern part",
+          "wage.rate": "61.98",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Hydraulic)"
+        },
+        {
+          "location.county": "Tuolumne",
+          "location.county_fips": "06109",
+          "location.area": "Eastern Part",
+          "wage.rate": "61.98",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Hydraulic)"
+        }
+      ],
+      "source_lines": "918-925, 1239-1277",
+      "reason": "Area 2 (eastern parts of Calaveras, Fresno, Madera, Mariposa, Tuolumne; southwestern part of Monterey) receives $2.00 per hour above Area 1 rates"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Oiler)",
+        "location.county": "Calaveras",
+        "location.area": "Remainder"
+      },
+      "each": [
+        {
+          "location.county": "Calaveras",
+          "location.county_fips": "06009",
+          "location.area": "Eastern Part",
+          "wage.rate": "44.55",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Oiler)"
+        },
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern Part",
+          "wage.rate": "44.55",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Oiler)"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern Part",
+          "wage.rate": "44.55",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Oiler)"
+        },
+        {
+          "location.county": "Mariposa",
+          "location.county_fips": "06043",
+          "location.area": "Eastern Part",
+          "wage.rate": "44.55",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Oiler)"
+        },
+        {
+          "location.county": "Monterey",
+          "location.county_fips": "06053",
+          "location.area": "Southwestern part",
+          "wage.rate": "44.55",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Oiler)"
+        },
+        {
+          "location.county": "Tuolumne",
+          "location.county_fips": "06109",
+          "location.area": "Eastern Part",
+          "wage.rate": "44.55",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Oiler)"
+        }
+      ],
+      "source_lines": "918-925, 1239-1277",
+      "reason": "Area 2 (eastern parts of Calaveras, Fresno, Madera, Mariposa, Tuolumne; southwestern part of Monterey) receives $2.00 per hour above Area 1 rates"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Truck crane oiler)",
+        "location.county": "Calaveras",
+        "location.area": "Remainder"
+      },
+      "each": [
+        {
+          "location.county": "Calaveras",
+          "location.county_fips": "06009",
+          "location.area": "Eastern Part",
+          "wage.rate": "46.83",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Truck crane oiler)"
+        },
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern Part",
+          "wage.rate": "46.83",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Truck crane oiler)"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern Part",
+          "wage.rate": "46.83",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Truck crane oiler)"
+        },
+        {
+          "location.county": "Mariposa",
+          "location.county_fips": "06043",
+          "location.area": "Eastern Part",
+          "wage.rate": "46.83",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Truck crane oiler)"
+        },
+        {
+          "location.county": "Monterey",
+          "location.county_fips": "06053",
+          "location.area": "Southwestern part",
+          "wage.rate": "46.83",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Truck crane oiler)"
+        },
+        {
+          "location.county": "Tuolumne",
+          "location.county_fips": "06109",
+          "location.area": "Eastern Part",
+          "wage.rate": "46.83",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Truck crane oiler)"
+        }
+      ],
+      "source_lines": "918-925, 1239-1277",
+      "reason": "Area 2 (eastern parts of Calaveras, Fresno, Madera, Mariposa, Tuolumne; southwestern part of Monterey) receives $2.00 per hour above Area 1 rates"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 4 Cranes)",
+        "location.county": "Calaveras",
+        "location.area": "Remainder"
+      },
+      "each": [
+        {
+          "location.county": "Calaveras",
+          "location.county_fips": "06009",
+          "location.area": "Eastern Part",
+          "wage.rate": "63.30",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 4 Cranes)"
+        },
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern Part",
+          "wage.rate": "63.30",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 4 Cranes)"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern Part",
+          "wage.rate": "63.30",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 4 Cranes)"
+        },
+        {
+          "location.county": "Mariposa",
+          "location.county_fips": "06043",
+          "location.area": "Eastern Part",
+          "wage.rate": "63.30",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 4 Cranes)"
+        },
+        {
+          "location.county": "Monterey",
+          "location.county_fips": "06053",
+          "location.area": "Southwestern part",
+          "wage.rate": "63.30",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 4 Cranes)"
+        },
+        {
+          "location.county": "Tuolumne",
+          "location.county_fips": "06109",
+          "location.area": "Eastern Part",
+          "wage.rate": "63.30",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 4 Cranes)"
+        }
+      ],
+      "source_lines": "918-925, 1239-1277",
+      "reason": "Area 2 (eastern parts of Calaveras, Fresno, Madera, Mariposa, Tuolumne; southwestern part of Monterey) receives $2.00 per hour above Area 1 rates"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Piledriving - AREA 1:) (GROUP 1 Lifting devices)",
+        "location.area": "Remainder"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "1239-1246",
+      "reason": "Area descriptions say the areas do not apply to Piledrivers and Steel Erectors, so the split counties are covered whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Piledriving - AREA 1:) (GROUP 1 Oiler)",
+        "location.area": "Remainder"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "1239-1246",
+      "reason": "Area descriptions say the areas do not apply to Piledrivers and Steel Erectors, so the split counties are covered whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Piledriving - AREA 1:) (GROUP 1 Truck Crane Oiler)",
+        "location.area": "Remainder"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "1239-1246",
+      "reason": "Area descriptions say the areas do not apply to Piledrivers and Steel Erectors, so the split counties are covered whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Piledriving - AREA 1:) (GROUP 2 Lifting devices)",
+        "location.area": "Remainder"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "1239-1246",
+      "reason": "Area descriptions say the areas do not apply to Piledrivers and Steel Erectors, so the split counties are covered whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Piledriving - AREA 1:) (GROUP 2 Oiler)",
+        "location.area": "Remainder"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "1239-1246",
+      "reason": "Area descriptions say the areas do not apply to Piledrivers and Steel Erectors, so the split counties are covered whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Piledriving - AREA 1:) (GROUP 2 Truck Crane Oiler)",
+        "location.area": "Remainder"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "1239-1246",
+      "reason": "Area descriptions say the areas do not apply to Piledrivers and Steel Erectors, so the split counties are covered whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Piledriving - AREA 1:) (GROUP 3 Lifting devices)",
+        "location.area": "Remainder"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "1239-1246",
+      "reason": "Area descriptions say the areas do not apply to Piledrivers and Steel Erectors, so the split counties are covered whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Piledriving - AREA 1:) (GROUP 3 Oiler)",
+        "location.area": "Remainder"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "1239-1246",
+      "reason": "Area descriptions say the areas do not apply to Piledrivers and Steel Erectors, so the split counties are covered whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Piledriving - AREA 1:) (GROUP 3 Truck Crane Oiler)",
+        "location.area": "Remainder"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "1239-1246",
+      "reason": "Area descriptions say the areas do not apply to Piledrivers and Steel Erectors, so the split counties are covered whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Piledriving - AREA 1:) (GROUP 4 Lifting devices)",
+        "location.area": "Remainder"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "1239-1246",
+      "reason": "Area descriptions say the areas do not apply to Piledrivers and Steel Erectors, so the split counties are covered whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Piledriving - AREA 1:) (GROUP 5 Lifting devices)",
+        "location.area": "Remainder"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "1239-1246",
+      "reason": "Area descriptions say the areas do not apply to Piledrivers and Steel Erectors, so the split counties are covered whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Piledriving - AREA 1:) (GROUP 6 Lifting devices)",
+        "location.area": "Remainder"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "1239-1246",
+      "reason": "Area descriptions say the areas do not apply to Piledrivers and Steel Erectors, so the split counties are covered whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Steel Erection - AREA 1:) (GROUP 1 Cranes)",
+        "location.area": "Remainder"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "1239-1246",
+      "reason": "Area descriptions say the areas do not apply to Piledrivers and Steel Erectors, so the split counties are covered whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Steel Erection - AREA 1:) (GROUP 1 Oiler)",
+        "location.area": "Remainder"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "1239-1246",
+      "reason": "Area descriptions say the areas do not apply to Piledrivers and Steel Erectors, so the split counties are covered whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Steel Erection - AREA 1:) (GROUP 1 Truck Crane Oiler)",
+        "location.area": "Remainder"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "1239-1246",
+      "reason": "Area descriptions say the areas do not apply to Piledrivers and Steel Erectors, so the split counties are covered whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Steel Erection - AREA 1:) (GROUP 2 Cranes)",
+        "location.area": "Remainder"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "1239-1246",
+      "reason": "Area descriptions say the areas do not apply to Piledrivers and Steel Erectors, so the split counties are covered whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Steel Erection - AREA 1:) (GROUP 2 Oiler)",
+        "location.area": "Remainder"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "1239-1246",
+      "reason": "Area descriptions say the areas do not apply to Piledrivers and Steel Erectors, so the split counties are covered whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Steel Erection - AREA 1:) (GROUP 2 Truck Crane Oiler)",
+        "location.area": "Remainder"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "1239-1246",
+      "reason": "Area descriptions say the areas do not apply to Piledrivers and Steel Erectors, so the split counties are covered whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Steel Erection - AREA 1:) (GROUP 3 Cranes)",
+        "location.area": "Remainder"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "1239-1246",
+      "reason": "Area descriptions say the areas do not apply to Piledrivers and Steel Erectors, so the split counties are covered whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Steel Erection - AREA 1:) (GROUP 3 Hydraulic)",
+        "location.area": "Remainder"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "1239-1246",
+      "reason": "Area descriptions say the areas do not apply to Piledrivers and Steel Erectors, so the split counties are covered whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Steel Erection - AREA 1:) (GROUP 3 Oiler)",
+        "location.area": "Remainder"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "1239-1246",
+      "reason": "Area descriptions say the areas do not apply to Piledrivers and Steel Erectors, so the split counties are covered whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Steel Erection - AREA 1:) (GROUP 3 Truck Crane Oiler)",
+        "location.area": "Remainder"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "1239-1246",
+      "reason": "Area descriptions say the areas do not apply to Piledrivers and Steel Erectors, so the split counties are covered whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Steel Erection - AREA 1:) (GROUP 4 Cranes)",
+        "location.area": "Remainder"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "1239-1246",
+      "reason": "Area descriptions say the areas do not apply to Piledrivers and Steel Erectors, so the split counties are covered whole"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Steel Erection - AREA 1:) (GROUP 5 Cranes)",
+        "location.area": "Remainder"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "1239-1246",
+      "reason": "Area descriptions say the areas do not apply to Piledrivers and Steel Erectors, so the split counties are covered whole"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (SHAFTS, STOPES, RAISES: GROUP 1)",
+        "location.county": "Calaveras",
+        "location.area": "Remainder"
+      },
+      "each": [
+        {
+          "location.county": "Calaveras",
+          "location.county_fips": "06009",
+          "location.area": "Eastern Part",
+          "wage.rate": "65.06",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 1)"
+        },
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern Part",
+          "wage.rate": "65.06",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 1)"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern Part",
+          "wage.rate": "65.06",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 1)"
+        },
+        {
+          "location.county": "Mariposa",
+          "location.county_fips": "06043",
+          "location.area": "Eastern Part",
+          "wage.rate": "65.06",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 1)"
+        },
+        {
+          "location.county": "Monterey",
+          "location.county_fips": "06053",
+          "location.area": "Southwestern part",
+          "wage.rate": "65.06",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 1)"
+        },
+        {
+          "location.county": "Tuolumne",
+          "location.county_fips": "06109",
+          "location.area": "Eastern Part",
+          "wage.rate": "65.06",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 1)"
+        }
+      ],
+      "source_lines": "918-925, 1239-1277",
+      "reason": "Area 2 (eastern parts of Calaveras, Fresno, Madera, Mariposa, Tuolumne; southwestern part of Monterey) receives $2.00 per hour above Area 1 rates"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (SHAFTS, STOPES, RAISES: GROUP 1-A)",
+        "location.county": "Calaveras",
+        "location.area": "Remainder"
+      },
+      "each": [
+        {
+          "location.county": "Calaveras",
+          "location.county_fips": "06009",
+          "location.area": "Eastern Part",
+          "wage.rate": "67.53",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 1-A)"
+        },
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern Part",
+          "wage.rate": "67.53",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 1-A)"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern Part",
+          "wage.rate": "67.53",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 1-A)"
+        },
+        {
+          "location.county": "Mariposa",
+          "location.county_fips": "06043",
+          "location.area": "Eastern Part",
+          "wage.rate": "67.53",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 1-A)"
+        },
+        {
+          "location.county": "Monterey",
+          "location.county_fips": "06053",
+          "location.area": "Southwestern part",
+          "wage.rate": "67.53",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 1-A)"
+        },
+        {
+          "location.county": "Tuolumne",
+          "location.county_fips": "06109",
+          "location.area": "Eastern Part",
+          "wage.rate": "67.53",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 1-A)"
+        }
+      ],
+      "source_lines": "918-925, 1239-1277",
+      "reason": "Area 2 (eastern parts of Calaveras, Fresno, Madera, Mariposa, Tuolumne; southwestern part of Monterey) receives $2.00 per hour above Area 1 rates"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (SHAFTS, STOPES, RAISES: GROUP 2)",
+        "location.county": "Calaveras",
+        "location.area": "Remainder"
+      },
+      "each": [
+        {
+          "location.county": "Calaveras",
+          "location.county_fips": "06009",
+          "location.area": "Eastern Part",
+          "wage.rate": "63.80",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 2)"
+        },
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern Part",
+          "wage.rate": "63.80",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 2)"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern Part",
+          "wage.rate": "63.80",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 2)"
+        },
+        {
+          "location.county": "Mariposa",
+          "location.county_fips": "06043",
+          "location.area": "Eastern Part",
+          "wage.rate": "63.80",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 2)"
+        },
+        {
+          "location.county": "Monterey",
+          "location.county_fips": "06053",
+          "location.area": "Southwestern part",
+          "wage.rate": "63.80",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 2)"
+        },
+        {
+          "location.county": "Tuolumne",
+          "location.county_fips": "06109",
+          "location.area": "Eastern Part",
+          "wage.rate": "63.80",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 2)"
+        }
+      ],
+      "source_lines": "918-925, 1239-1277",
+      "reason": "Area 2 (eastern parts of Calaveras, Fresno, Madera, Mariposa, Tuolumne; southwestern part of Monterey) receives $2.00 per hour above Area 1 rates"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (SHAFTS, STOPES, RAISES: GROUP 3)",
+        "location.county": "Calaveras",
+        "location.area": "Remainder"
+      },
+      "each": [
+        {
+          "location.county": "Calaveras",
+          "location.county_fips": "06009",
+          "location.area": "Eastern Part",
+          "wage.rate": "62.47",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 3)"
+        },
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern Part",
+          "wage.rate": "62.47",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 3)"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern Part",
+          "wage.rate": "62.47",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 3)"
+        },
+        {
+          "location.county": "Mariposa",
+          "location.county_fips": "06043",
+          "location.area": "Eastern Part",
+          "wage.rate": "62.47",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 3)"
+        },
+        {
+          "location.county": "Monterey",
+          "location.county_fips": "06053",
+          "location.area": "Southwestern part",
+          "wage.rate": "62.47",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 3)"
+        },
+        {
+          "location.county": "Tuolumne",
+          "location.county_fips": "06109",
+          "location.area": "Eastern Part",
+          "wage.rate": "62.47",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 3)"
+        }
+      ],
+      "source_lines": "918-925, 1239-1277",
+      "reason": "Area 2 (eastern parts of Calaveras, Fresno, Madera, Mariposa, Tuolumne; southwestern part of Monterey) receives $2.00 per hour above Area 1 rates"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (SHAFTS, STOPES, RAISES: GROUP 4)",
+        "location.county": "Calaveras",
+        "location.area": "Remainder"
+      },
+      "each": [
+        {
+          "location.county": "Calaveras",
+          "location.county_fips": "06009",
+          "location.area": "Eastern Part",
+          "wage.rate": "61.33",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 4)"
+        },
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern Part",
+          "wage.rate": "61.33",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 4)"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern Part",
+          "wage.rate": "61.33",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 4)"
+        },
+        {
+          "location.county": "Mariposa",
+          "location.county_fips": "06043",
+          "location.area": "Eastern Part",
+          "wage.rate": "61.33",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 4)"
+        },
+        {
+          "location.county": "Monterey",
+          "location.county_fips": "06053",
+          "location.area": "Southwestern part",
+          "wage.rate": "61.33",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 4)"
+        },
+        {
+          "location.county": "Tuolumne",
+          "location.county_fips": "06109",
+          "location.area": "Eastern Part",
+          "wage.rate": "61.33",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 4)"
+        }
+      ],
+      "source_lines": "918-925, 1239-1277",
+      "reason": "Area 2 (eastern parts of Calaveras, Fresno, Madera, Mariposa, Tuolumne; southwestern part of Monterey) receives $2.00 per hour above Area 1 rates"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (SHAFTS, STOPES, RAISES: GROUP 5)",
+        "location.county": "Calaveras",
+        "location.area": "Remainder"
+      },
+      "each": [
+        {
+          "location.county": "Calaveras",
+          "location.county_fips": "06009",
+          "location.area": "Eastern Part",
+          "wage.rate": "60.19",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 5)"
+        },
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern Part",
+          "wage.rate": "60.19",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 5)"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern Part",
+          "wage.rate": "60.19",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 5)"
+        },
+        {
+          "location.county": "Mariposa",
+          "location.county_fips": "06043",
+          "location.area": "Eastern Part",
+          "wage.rate": "60.19",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 5)"
+        },
+        {
+          "location.county": "Monterey",
+          "location.county_fips": "06053",
+          "location.area": "Southwestern part",
+          "wage.rate": "60.19",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 5)"
+        },
+        {
+          "location.county": "Tuolumne",
+          "location.county_fips": "06109",
+          "location.area": "Eastern Part",
+          "wage.rate": "60.19",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (SHAFTS, STOPES, RAISES: GROUP 5)"
+        }
+      ],
+      "source_lines": "918-925, 1239-1277",
+      "reason": "Area 2 (eastern parts of Calaveras, Fresno, Madera, Mariposa, Tuolumne; southwestern part of Monterey) receives $2.00 per hour above Area 1 rates"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (UNDERGROUND: GROUP 1)",
+        "location.county": "Calaveras",
+        "location.area": "Remainder"
+      },
+      "each": [
+        {
+          "location.county": "Calaveras",
+          "location.county_fips": "06009",
+          "location.area": "Eastern Part",
+          "wage.rate": "64.96",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 1)"
+        },
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern Part",
+          "wage.rate": "64.96",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 1)"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern Part",
+          "wage.rate": "64.96",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 1)"
+        },
+        {
+          "location.county": "Mariposa",
+          "location.county_fips": "06043",
+          "location.area": "Eastern Part",
+          "wage.rate": "64.96",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 1)"
+        },
+        {
+          "location.county": "Monterey",
+          "location.county_fips": "06053",
+          "location.area": "Southwestern part",
+          "wage.rate": "64.96",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 1)"
+        },
+        {
+          "location.county": "Tuolumne",
+          "location.county_fips": "06109",
+          "location.area": "Eastern Part",
+          "wage.rate": "64.96",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 1)"
+        }
+      ],
+      "source_lines": "918-925, 1239-1277",
+      "reason": "Area 2 (eastern parts of Calaveras, Fresno, Madera, Mariposa, Tuolumne; southwestern part of Monterey) receives $2.00 per hour above Area 1 rates"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (UNDERGROUND: GROUP 1-A)",
+        "location.county": "Calaveras",
+        "location.area": "Remainder"
+      },
+      "each": [
+        {
+          "location.county": "Calaveras",
+          "location.county_fips": "06009",
+          "location.area": "Eastern Part",
+          "wage.rate": "67.43",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 1-A)"
+        },
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern Part",
+          "wage.rate": "67.43",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 1-A)"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern Part",
+          "wage.rate": "67.43",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 1-A)"
+        },
+        {
+          "location.county": "Mariposa",
+          "location.county_fips": "06043",
+          "location.area": "Eastern Part",
+          "wage.rate": "67.43",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 1-A)"
+        },
+        {
+          "location.county": "Monterey",
+          "location.county_fips": "06053",
+          "location.area": "Southwestern part",
+          "wage.rate": "67.43",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 1-A)"
+        },
+        {
+          "location.county": "Tuolumne",
+          "location.county_fips": "06109",
+          "location.area": "Eastern Part",
+          "wage.rate": "67.43",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 1-A)"
+        }
+      ],
+      "source_lines": "918-925, 1239-1277",
+      "reason": "Area 2 (eastern parts of Calaveras, Fresno, Madera, Mariposa, Tuolumne; southwestern part of Monterey) receives $2.00 per hour above Area 1 rates"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (UNDERGROUND: GROUP 2)",
+        "location.county": "Calaveras",
+        "location.area": "Remainder"
+      },
+      "each": [
+        {
+          "location.county": "Calaveras",
+          "location.county_fips": "06009",
+          "location.area": "Eastern Part",
+          "wage.rate": "63.70",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 2)"
+        },
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern Part",
+          "wage.rate": "63.70",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 2)"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern Part",
+          "wage.rate": "63.70",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 2)"
+        },
+        {
+          "location.county": "Mariposa",
+          "location.county_fips": "06043",
+          "location.area": "Eastern Part",
+          "wage.rate": "63.70",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 2)"
+        },
+        {
+          "location.county": "Monterey",
+          "location.county_fips": "06053",
+          "location.area": "Southwestern part",
+          "wage.rate": "63.70",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 2)"
+        },
+        {
+          "location.county": "Tuolumne",
+          "location.county_fips": "06109",
+          "location.area": "Eastern Part",
+          "wage.rate": "63.70",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 2)"
+        }
+      ],
+      "source_lines": "918-925, 1239-1277",
+      "reason": "Area 2 (eastern parts of Calaveras, Fresno, Madera, Mariposa, Tuolumne; southwestern part of Monterey) receives $2.00 per hour above Area 1 rates"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (UNDERGROUND: GROUP 3)",
+        "location.county": "Calaveras",
+        "location.area": "Remainder"
+      },
+      "each": [
+        {
+          "location.county": "Calaveras",
+          "location.county_fips": "06009",
+          "location.area": "Eastern Part",
+          "wage.rate": "62.37",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 3)"
+        },
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern Part",
+          "wage.rate": "62.37",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 3)"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern Part",
+          "wage.rate": "62.37",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 3)"
+        },
+        {
+          "location.county": "Mariposa",
+          "location.county_fips": "06043",
+          "location.area": "Eastern Part",
+          "wage.rate": "62.37",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 3)"
+        },
+        {
+          "location.county": "Monterey",
+          "location.county_fips": "06053",
+          "location.area": "Southwestern part",
+          "wage.rate": "62.37",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 3)"
+        },
+        {
+          "location.county": "Tuolumne",
+          "location.county_fips": "06109",
+          "location.area": "Eastern Part",
+          "wage.rate": "62.37",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 3)"
+        }
+      ],
+      "source_lines": "918-925, 1239-1277",
+      "reason": "Area 2 (eastern parts of Calaveras, Fresno, Madera, Mariposa, Tuolumne; southwestern part of Monterey) receives $2.00 per hour above Area 1 rates"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (UNDERGROUND: GROUP 4)",
+        "location.county": "Calaveras",
+        "location.area": "Remainder"
+      },
+      "each": [
+        {
+          "location.county": "Calaveras",
+          "location.county_fips": "06009",
+          "location.area": "Eastern Part",
+          "wage.rate": "61.23",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 4)"
+        },
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern Part",
+          "wage.rate": "61.23",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 4)"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern Part",
+          "wage.rate": "61.23",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 4)"
+        },
+        {
+          "location.county": "Mariposa",
+          "location.county_fips": "06043",
+          "location.area": "Eastern Part",
+          "wage.rate": "61.23",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 4)"
+        },
+        {
+          "location.county": "Monterey",
+          "location.county_fips": "06053",
+          "location.area": "Southwestern part",
+          "wage.rate": "61.23",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 4)"
+        },
+        {
+          "location.county": "Tuolumne",
+          "location.county_fips": "06109",
+          "location.area": "Eastern Part",
+          "wage.rate": "61.23",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 4)"
+        }
+      ],
+      "source_lines": "918-925, 1239-1277",
+      "reason": "Area 2 (eastern parts of Calaveras, Fresno, Madera, Mariposa, Tuolumne; southwestern part of Monterey) receives $2.00 per hour above Area 1 rates"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-001",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 1:) (UNDERGROUND: GROUP 5)",
+        "location.county": "Calaveras",
+        "location.area": "Remainder"
+      },
+      "each": [
+        {
+          "location.county": "Calaveras",
+          "location.county_fips": "06009",
+          "location.area": "Eastern Part",
+          "wage.rate": "60.09",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 5)"
+        },
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern Part",
+          "wage.rate": "60.09",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 5)"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern Part",
+          "wage.rate": "60.09",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 5)"
+        },
+        {
+          "location.county": "Mariposa",
+          "location.county_fips": "06043",
+          "location.area": "Eastern Part",
+          "wage.rate": "60.09",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 5)"
+        },
+        {
+          "location.county": "Monterey",
+          "location.county_fips": "06053",
+          "location.area": "Southwestern part",
+          "wage.rate": "60.09",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 5)"
+        },
+        {
+          "location.county": "Tuolumne",
+          "location.county_fips": "06109",
+          "location.area": "Eastern Part",
+          "wage.rate": "60.09",
+          "job.classification": "OPERATOR: Power Equipment (Tunnel and Underground Work - AREA 2:) (UNDERGROUND: GROUP 5)"
+        }
+      ],
+      "source_lines": "918-925, 1239-1277",
+      "reason": "Area 2 (eastern parts of Calaveras, Fresno, Madera, Mariposa, Tuolumne; southwestern part of Monterey) receives $2.00 per hour above Area 1 rates"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0073-007",
+        "job.classification": "LABORER (GARDENERS, HORTICULTURAL & LANDSCAPE LABORERS) ((1) New Construction)"
+      },
+      "set": {
+        "job.classification": "LABORER (GARDENERS, HORTICULTURAL & LANDSCAPE LABORERS) (1) New Construction"
+      },
+      "source_lines": "1757-1948",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0073-007",
+        "job.classification": "LABORER (GARDENERS, HORTICULTURAL & LANDSCAPE LABORERS) ((2) Establishment Warranty Period)"
+      },
+      "set": {
+        "job.classification": "LABORER (GARDENERS, HORTICULTURAL & LANDSCAPE LABORERS) (2) Establishment Warranty Period"
+      },
+      "source_lines": "1757-1948",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0261-009",
+        "job.classification": "LABORER (GARDENERS, HORTICULTURAL & LANDSCAPE LABORERS - AREA A:) ((1) New Construction)"
+      },
+      "set": {
+        "job.classification": "LABORER (GARDENERS, HORTICULTURAL & LANDSCAPE LABORERS - AREA A:) (1) New Construction"
+      },
+      "source_lines": "2019-2210",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0261-009",
+        "job.classification": "LABORER (GARDENERS, HORTICULTURAL & LANDSCAPE LABORERS - AREA A:) ((2) Establishment Warranty Period)"
+      },
+      "set": {
+        "job.classification": "LABORER (GARDENERS, HORTICULTURAL & LANDSCAPE LABORERS - AREA A:) (2) Establishment Warranty Period"
+      },
+      "source_lines": "2019-2210",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0270-007",
+        "job.classification": "LABORER (GARDENERS, HORTICULTURAL & LANDSCAPE LABORERS - AREA B) ((1) New Construction)"
+      },
+      "set": {
+        "job.classification": "LABORER (GARDENERS, HORTICULTURAL & LANDSCAPE LABORERS - AREA B) (1) New Construction"
+      },
+      "source_lines": "2313-2338",
+      "reason": "Parser wrapped a row text that already opens with a parenthesis, making a doubled parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0270-007",
+        "job.classification": "LABORER (GARDENERS, HORTICULTURAL & LANDSCAPE LABORERS - AREA B) ((2) Establishment Warranty Period)"
+      },
+      "set": {
+        "job.classification": "LABORER (GARDENERS, HORTICULTURAL & LANDSCAPE LABORERS - AREA B) (2) Establishment Warranty Period"
+      },
+      "source_lines": "2313-2338",
+      "reason": "Parser wrapped a row text that already opens with a parenthesis, making a doubled parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0270-010",
+        "job.classification": "LABORER (GARDENERS, HORTICULTURAL & LANDSCAPE LABORERS - AREA A:) ((1) New Construction)"
+      },
+      "set": {
+        "job.classification": "LABORER (GARDENERS, HORTICULTURAL & LANDSCAPE LABORERS - AREA A:) (1) New Construction"
+      },
+      "source_lines": "2504-2529",
+      "reason": "Parser wrapped a row text that already opens with a parenthesis, making a doubled parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0270-010",
+        "job.classification": "LABORER (GARDENERS, HORTICULTURAL & LANDSCAPE LABORERS - AREA A:) ((2) Establishment Warranty Period)"
+      },
+      "set": {
+        "job.classification": "LABORER (GARDENERS, HORTICULTURAL & LANDSCAPE LABORERS - AREA A:) (2) Establishment Warranty Period"
+      },
+      "source_lines": "2504-2529",
+      "reason": "Parser wrapped a row text that already opens with a parenthesis, making a doubled parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0294-008",
+        "job.classification": "LABORER (GARDENERS, HORTICULTURAL & LANDSCAPE LABORERS - AREA B:) ((1) New Construction)"
+      },
+      "set": {
+        "job.classification": "LABORER (GARDENERS, HORTICULTURAL & LANDSCAPE LABORERS - AREA B:) (1) New Construction"
+      },
+      "source_lines": "2775-2800",
+      "reason": "Parser wrapped a row text that already opens with a parenthesis, making a doubled parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0294-008",
+        "job.classification": "LABORER (GARDENERS, HORTICULTURAL & LANDSCAPE LABORERS - AREA B:) ((2) Establishment Warranty Period)"
+      },
+      "set": {
+        "job.classification": "LABORER (GARDENERS, HORTICULTURAL & LANDSCAPE LABORERS - AREA B:) (2) Establishment Warranty Period"
+      },
+      "source_lines": "2775-2800",
+      "reason": "Parser wrapped a row text that already opens with a parenthesis, making a doubled parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0304-004",
+        "job.classification": "LABORER (GARDENERS, HORTICULTURAL & LANDSCAPE LABORERS - AREA A:) ((1) New Construction)"
+      },
+      "set": {
+        "job.classification": "LABORER (GARDENERS, HORTICULTURAL & LANDSCAPE LABORERS - AREA A:) (1) New Construction"
+      },
+      "source_lines": "3049-3074",
+      "reason": "Parser wrapped a row text that already opens with a parenthesis, making a doubled parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0304-004",
+        "job.classification": "LABORER (GARDENERS, HORTICULTURAL & LANDSCAPE LABORERS - AREA A:) ((2) Establishment Warranty Period)"
+      },
+      "set": {
+        "job.classification": "LABORER (GARDENERS, HORTICULTURAL & LANDSCAPE LABORERS - AREA A:) (2) Establishment Warranty Period"
+      },
+      "source_lines": "3049-3074",
+      "reason": "Parser wrapped a row text that already opens with a parenthesis, making a doubled parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0324-012",
+        "job.classification": "LABORER (GARDENERS, HORTICULURAL & LANDSCAPE LABORERS - AREA A:) ((1) New Construction)"
+      },
+      "set": {
+        "job.classification": "LABORER (GARDENERS, HORTICULURAL & LANDSCAPE LABORERS - AREA A:) (1) New Construction"
+      },
+      "source_lines": "3324-3350",
+      "reason": "Parser wrapped a row text that already opens with a parenthesis, making a doubled parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0324-012",
+        "job.classification": "LABORER (GARDENERS, HORTICULURAL & LANDSCAPE LABORERS - AREA A:) ((2) Establishment Warranty Period)"
+      },
+      "set": {
+        "job.classification": "LABORER (GARDENERS, HORTICULURAL & LANDSCAPE LABORERS - AREA A:) (2) Establishment Warranty Period"
+      },
+      "source_lines": "3324-3350",
+      "reason": "Parser wrapped a row text that already opens with a parenthesis, making a doubled parenthesis"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PAIN0016-003",
+        "location.county": "Fresno"
+      },
+      "source_lines": "3862-3876",
+      "reason": "Areas 1 and 2 name no such county; Fresno, Kings and Madera are priced by PAIN0294-004"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PAIN0016-003",
+        "location.county": "Kings"
+      },
+      "source_lines": "3862-3876",
+      "reason": "Areas 1 and 2 name no such county; Fresno, Kings and Madera are priced by PAIN0294-004"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PAIN0016-003",
+        "location.county": "Madera"
+      },
+      "source_lines": "3862-3876",
+      "reason": "Areas 1 and 2 name no such county; Fresno, Kings and Madera are priced by PAIN0294-004"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO1130-007",
+        "job.classification": "LABORER (GARDENERS, HORTICULTURAL & LANDSCAPE LABORERS - AREA B:) ((1) New Construction)"
+      },
+      "set": {
+        "job.classification": "LABORER (GARDENERS, HORTICULTURAL & LANDSCAPE LABORERS - AREA B:) (1) New Construction"
+      },
+      "source_lines": "3624-3650",
+      "reason": "Parser wrapped a row text that already opens with a parenthesis, making a doubled parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO1130-007",
+        "job.classification": "LABORER (GARDENERS, HORTICULTURAL & LANDSCAPE LABORERS - AREA B:) ((2) Establishment Warranty Period)"
+      },
+      "set": {
+        "job.classification": "LABORER (GARDENERS, HORTICULTURAL & LANDSCAPE LABORERS - AREA B:) (2) Establishment Warranty Period"
+      },
+      "source_lines": "3624-3650",
+      "reason": "Parser wrapped a row text that already opens with a parenthesis, making a doubled parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLUM0159-001",
+        "job.classification": "Plumber and steamfitter ((1) Refrigeration)"
+      },
+      "set": {
+        "job.classification": "Plumber and steamfitter (1) Refrigeration"
+      },
+      "source_lines": "4064-4075",
+      "reason": "Parser wrapped a row text that already opens with a parenthesis, making a doubled parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLUM0159-001",
+        "job.classification": "Plumber and steamfitter ((2) All other work)"
+      },
+      "set": {
+        "job.classification": "Plumber and steamfitter (2) All other work"
+      },
+      "source_lines": "4064-4075",
+      "reason": "Parser wrapped a row text that already opens with a parenthesis, making a doubled parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLUM0355-004",
+        "job.classification": "Underground Utility Worker (/Landscape Fitter)"
+      },
+      "set": {
+        "job.classification": "Underground Utility Worker/Landscape Fitter"
+      },
+      "source_lines": "4128-4139",
+      "reason": "Source wraps the name over two lines; the parser put the second line in parentheses"
+    }
+  ]
+}

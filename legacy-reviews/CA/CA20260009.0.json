@@ -1,0 +1,805 @@
+{
+  "source_sha256": "228656429456cb030439ecacc1321c666097abf0e98d4bebd34ab6464cd27d4b",
+  "edits": [
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-007",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 1)",
+        "location.county": "Fresno"
+      },
+      "each": [
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 1)",
+          "wage.rate": "67.54"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 1)",
+          "wage.rate": "67.54"
+        },
+        {
+          "location.county": "Tulare",
+          "location.county_fips": "06107",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 1)",
+          "wage.rate": "67.54"
+        },
+        {
+          "location.county": "Kern",
+          "location.county_fips": "06029",
+          "location.area": null,
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 1)",
+          "wage.rate": "67.54"
+        }
+      ],
+      "source_lines": "62-64, 245-300",
+      "reason": "AREA 2 receives $2.00 above AREA 1; Eastern parts of Fresno, Madera, Tulare are Area 2, and Kern is named in neither area"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-007",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 2)",
+        "location.county": "Fresno"
+      },
+      "each": [
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 2)",
+          "wage.rate": "66.09"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 2)",
+          "wage.rate": "66.09"
+        },
+        {
+          "location.county": "Tulare",
+          "location.county_fips": "06107",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 2)",
+          "wage.rate": "66.09"
+        },
+        {
+          "location.county": "Kern",
+          "location.county_fips": "06029",
+          "location.area": null,
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 2)",
+          "wage.rate": "66.09"
+        }
+      ],
+      "source_lines": "62-64, 245-300",
+      "reason": "AREA 2 receives $2.00 above AREA 1; Eastern parts of Fresno, Madera, Tulare are Area 2, and Kern is named in neither area"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-007",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 3)",
+        "location.county": "Fresno"
+      },
+      "each": [
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 3)",
+          "wage.rate": "64.69"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 3)",
+          "wage.rate": "64.69"
+        },
+        {
+          "location.county": "Tulare",
+          "location.county_fips": "06107",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 3)",
+          "wage.rate": "64.69"
+        },
+        {
+          "location.county": "Kern",
+          "location.county_fips": "06029",
+          "location.area": null,
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 3)",
+          "wage.rate": "64.69"
+        }
+      ],
+      "source_lines": "62-64, 245-300",
+      "reason": "AREA 2 receives $2.00 above AREA 1; Eastern parts of Fresno, Madera, Tulare are Area 2, and Kern is named in neither area"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-007",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 4)",
+        "location.county": "Fresno"
+      },
+      "each": [
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 4)",
+          "wage.rate": "63.36"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 4)",
+          "wage.rate": "63.36"
+        },
+        {
+          "location.county": "Tulare",
+          "location.county_fips": "06107",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 4)",
+          "wage.rate": "63.36"
+        },
+        {
+          "location.county": "Kern",
+          "location.county_fips": "06029",
+          "location.area": null,
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 4)",
+          "wage.rate": "63.36"
+        }
+      ],
+      "source_lines": "62-64, 245-300",
+      "reason": "AREA 2 receives $2.00 above AREA 1; Eastern parts of Fresno, Madera, Tulare are Area 2, and Kern is named in neither area"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-007",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 5)",
+        "location.county": "Fresno"
+      },
+      "each": [
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 5)",
+          "wage.rate": "62.15"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 5)",
+          "wage.rate": "62.15"
+        },
+        {
+          "location.county": "Tulare",
+          "location.county_fips": "06107",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 5)",
+          "wage.rate": "62.15"
+        },
+        {
+          "location.county": "Kern",
+          "location.county_fips": "06029",
+          "location.area": null,
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 5)",
+          "wage.rate": "62.15"
+        }
+      ],
+      "source_lines": "62-64, 245-300",
+      "reason": "AREA 2 receives $2.00 above AREA 1; Eastern parts of Fresno, Madera, Tulare are Area 2, and Kern is named in neither area"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-007",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 6)",
+        "location.county": "Fresno"
+      },
+      "each": [
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 6)",
+          "wage.rate": "60.88"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 6)",
+          "wage.rate": "60.88"
+        },
+        {
+          "location.county": "Tulare",
+          "location.county_fips": "06107",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 6)",
+          "wage.rate": "60.88"
+        },
+        {
+          "location.county": "Kern",
+          "location.county_fips": "06029",
+          "location.area": null,
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 6)",
+          "wage.rate": "60.88"
+        }
+      ],
+      "source_lines": "62-64, 245-300",
+      "reason": "AREA 2 receives $2.00 above AREA 1; Eastern parts of Fresno, Madera, Tulare are Area 2, and Kern is named in neither area"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-007",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 7)",
+        "location.county": "Fresno"
+      },
+      "each": [
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 7)",
+          "wage.rate": "59.79"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 7)",
+          "wage.rate": "59.79"
+        },
+        {
+          "location.county": "Tulare",
+          "location.county_fips": "06107",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 7)",
+          "wage.rate": "59.79"
+        },
+        {
+          "location.county": "Kern",
+          "location.county_fips": "06029",
+          "location.area": null,
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 7)",
+          "wage.rate": "59.79"
+        }
+      ],
+      "source_lines": "62-64, 245-300",
+      "reason": "AREA 2 receives $2.00 above AREA 1; Eastern parts of Fresno, Madera, Tulare are Area 2, and Kern is named in neither area"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-007",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 8)",
+        "location.county": "Fresno"
+      },
+      "each": [
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8)",
+          "wage.rate": "58.71"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8)",
+          "wage.rate": "58.71"
+        },
+        {
+          "location.county": "Tulare",
+          "location.county_fips": "06107",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8)",
+          "wage.rate": "58.71"
+        },
+        {
+          "location.county": "Kern",
+          "location.county_fips": "06029",
+          "location.area": null,
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8)",
+          "wage.rate": "58.71"
+        }
+      ],
+      "source_lines": "62-64, 245-300",
+      "reason": "AREA 2 receives $2.00 above AREA 1; Eastern parts of Fresno, Madera, Tulare are Area 2, and Kern is named in neither area"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-007",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 8-A)",
+        "location.county": "Fresno"
+      },
+      "each": [
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8-A)",
+          "wage.rate": "56.69"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8-A)",
+          "wage.rate": "56.69"
+        },
+        {
+          "location.county": "Tulare",
+          "location.county_fips": "06107",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8-A)",
+          "wage.rate": "56.69"
+        },
+        {
+          "location.county": "Kern",
+          "location.county_fips": "06029",
+          "location.area": null,
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8-A)",
+          "wage.rate": "56.69"
+        }
+      ],
+      "source_lines": "62-64, 245-300",
+      "reason": "AREA 2 receives $2.00 above AREA 1; Eastern parts of Fresno, Madera, Tulare are Area 2, and Kern is named in neither area"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-007",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Cranes)",
+        "location.county": "Fresno"
+      },
+      "each": [
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Cranes)",
+          "wage.rate": "68.39"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Cranes)",
+          "wage.rate": "68.39"
+        },
+        {
+          "location.county": "Tulare",
+          "location.county_fips": "06107",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Cranes)",
+          "wage.rate": "68.39"
+        },
+        {
+          "location.county": "Kern",
+          "location.county_fips": "06029",
+          "location.area": null,
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Cranes)",
+          "wage.rate": "68.39"
+        }
+      ],
+      "source_lines": "62-64, 245-300",
+      "reason": "AREA 2 receives $2.00 above AREA 1; Eastern parts of Fresno, Madera, Tulare are Area 2, and Kern is named in neither area"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-007",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Oiler)",
+        "location.county": "Fresno"
+      },
+      "each": [
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Oiler)",
+          "wage.rate": "45.79"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Oiler)",
+          "wage.rate": "45.79"
+        },
+        {
+          "location.county": "Tulare",
+          "location.county_fips": "06107",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Oiler)",
+          "wage.rate": "45.79"
+        },
+        {
+          "location.county": "Kern",
+          "location.county_fips": "06029",
+          "location.area": null,
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Oiler)",
+          "wage.rate": "45.79"
+        }
+      ],
+      "source_lines": "62-64, 245-300",
+      "reason": "AREA 2 receives $2.00 above AREA 1; Eastern parts of Fresno, Madera, Tulare are Area 2, and Kern is named in neither area"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-007",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Truck crane oiler)",
+        "location.county": "Fresno"
+      },
+      "each": [
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Truck crane oiler)",
+          "wage.rate": "48.08"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Truck crane oiler)",
+          "wage.rate": "48.08"
+        },
+        {
+          "location.county": "Tulare",
+          "location.county_fips": "06107",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Truck crane oiler)",
+          "wage.rate": "48.08"
+        },
+        {
+          "location.county": "Kern",
+          "location.county_fips": "06029",
+          "location.area": null,
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Truck crane oiler)",
+          "wage.rate": "48.08"
+        }
+      ],
+      "source_lines": "62-64, 245-300",
+      "reason": "AREA 2 receives $2.00 above AREA 1; Eastern parts of Fresno, Madera, Tulare are Area 2, and Kern is named in neither area"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-007",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Cranes)",
+        "location.county": "Fresno"
+      },
+      "each": [
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Cranes)",
+          "wage.rate": "66.70"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Cranes)",
+          "wage.rate": "66.70"
+        },
+        {
+          "location.county": "Tulare",
+          "location.county_fips": "06107",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Cranes)",
+          "wage.rate": "66.70"
+        },
+        {
+          "location.county": "Kern",
+          "location.county_fips": "06029",
+          "location.area": null,
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Cranes)",
+          "wage.rate": "66.70"
+        }
+      ],
+      "source_lines": "62-64, 245-300",
+      "reason": "AREA 2 receives $2.00 above AREA 1; Eastern parts of Fresno, Madera, Tulare are Area 2, and Kern is named in neither area"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-007",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Oiler)",
+        "location.county": "Fresno"
+      },
+      "each": [
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Oiler)",
+          "wage.rate": "44.83"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Oiler)",
+          "wage.rate": "44.83"
+        },
+        {
+          "location.county": "Tulare",
+          "location.county_fips": "06107",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Oiler)",
+          "wage.rate": "44.83"
+        },
+        {
+          "location.county": "Kern",
+          "location.county_fips": "06029",
+          "location.area": null,
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Oiler)",
+          "wage.rate": "44.83"
+        }
+      ],
+      "source_lines": "62-64, 245-300",
+      "reason": "AREA 2 receives $2.00 above AREA 1; Eastern parts of Fresno, Madera, Tulare are Area 2, and Kern is named in neither area"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-007",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Truck crane oiler)",
+        "location.county": "Fresno"
+      },
+      "each": [
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Truck crane oiler)",
+          "wage.rate": "47.07"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Truck crane oiler)",
+          "wage.rate": "47.07"
+        },
+        {
+          "location.county": "Tulare",
+          "location.county_fips": "06107",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Truck crane oiler)",
+          "wage.rate": "47.07"
+        },
+        {
+          "location.county": "Kern",
+          "location.county_fips": "06029",
+          "location.area": null,
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Truck crane oiler)",
+          "wage.rate": "47.07"
+        }
+      ],
+      "source_lines": "62-64, 245-300",
+      "reason": "AREA 2 receives $2.00 above AREA 1; Eastern parts of Fresno, Madera, Tulare are Area 2, and Kern is named in neither area"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-007",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Cranes)",
+        "location.county": "Fresno"
+      },
+      "each": [
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Cranes)",
+          "wage.rate": "65.06"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Cranes)",
+          "wage.rate": "65.06"
+        },
+        {
+          "location.county": "Tulare",
+          "location.county_fips": "06107",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Cranes)",
+          "wage.rate": "65.06"
+        },
+        {
+          "location.county": "Kern",
+          "location.county_fips": "06029",
+          "location.area": null,
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Cranes)",
+          "wage.rate": "65.06"
+        }
+      ],
+      "source_lines": "62-64, 245-300",
+      "reason": "AREA 2 receives $2.00 above AREA 1; Eastern parts of Fresno, Madera, Tulare are Area 2, and Kern is named in neither area"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-007",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Hydraulic)",
+        "location.county": "Fresno"
+      },
+      "each": [
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Hydraulic)",
+          "wage.rate": "46.44"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Hydraulic)",
+          "wage.rate": "46.44"
+        },
+        {
+          "location.county": "Tulare",
+          "location.county_fips": "06107",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Hydraulic)",
+          "wage.rate": "46.44"
+        },
+        {
+          "location.county": "Kern",
+          "location.county_fips": "06029",
+          "location.area": null,
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Hydraulic)",
+          "wage.rate": "46.44"
+        }
+      ],
+      "source_lines": "62-64, 245-300",
+      "reason": "AREA 2 receives $2.00 above AREA 1; Eastern parts of Fresno, Madera, Tulare are Area 2, and Kern is named in neither area"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-007",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Oiler)",
+        "location.county": "Fresno"
+      },
+      "each": [
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Oiler)",
+          "wage.rate": "44.55"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Oiler)",
+          "wage.rate": "44.55"
+        },
+        {
+          "location.county": "Tulare",
+          "location.county_fips": "06107",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Oiler)",
+          "wage.rate": "44.55"
+        },
+        {
+          "location.county": "Kern",
+          "location.county_fips": "06029",
+          "location.area": null,
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Oiler)",
+          "wage.rate": "44.55"
+        }
+      ],
+      "source_lines": "62-64, 245-300",
+      "reason": "AREA 2 receives $2.00 above AREA 1; Eastern parts of Fresno, Madera, Tulare are Area 2, and Kern is named in neither area"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-007",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Truck crane oiler)",
+        "location.county": "Fresno"
+      },
+      "each": [
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Truck crane oiler)",
+          "wage.rate": "46.83"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Truck crane oiler)",
+          "wage.rate": "46.83"
+        },
+        {
+          "location.county": "Tulare",
+          "location.county_fips": "06107",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Truck crane oiler)",
+          "wage.rate": "46.83"
+        },
+        {
+          "location.county": "Kern",
+          "location.county_fips": "06029",
+          "location.area": null,
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Truck crane oiler)",
+          "wage.rate": "46.83"
+        }
+      ],
+      "source_lines": "62-64, 245-300",
+      "reason": "AREA 2 receives $2.00 above AREA 1; Eastern parts of Fresno, Madera, Tulare are Area 2, and Kern is named in neither area"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-007",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 4 Cranes)",
+        "location.county": "Fresno"
+      },
+      "each": [
+        {
+          "location.county": "Fresno",
+          "location.county_fips": "06019",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 4 Cranes)",
+          "wage.rate": "47.76"
+        },
+        {
+          "location.county": "Madera",
+          "location.county_fips": "06039",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 4 Cranes)",
+          "wage.rate": "47.76"
+        },
+        {
+          "location.county": "Tulare",
+          "location.county_fips": "06107",
+          "location.area": "Eastern part",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 4 Cranes)",
+          "wage.rate": "47.76"
+        },
+        {
+          "location.county": "Kern",
+          "location.county_fips": "06029",
+          "location.area": null,
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 4 Cranes)",
+          "wage.rate": "47.76"
+        }
+      ],
+      "source_lines": "62-64, 245-300",
+      "reason": "AREA 2 receives $2.00 above AREA 1; Eastern parts of Fresno, Madera, Tulare are Area 2, and Kern is named in neither area"
+    }
+  ]
+}

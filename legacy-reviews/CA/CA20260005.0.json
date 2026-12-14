@@ -1,0 +1,1065 @@
+{
+  "source_sha256": "895a409d2f33c7359c4d24e3edcea2001638fe1e8b316cb1ba1f5fbae9c880ca",
+  "edits": [
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 1)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "location.county": "Del Norte",
+          "location.county_fips": "06015",
+          "location.area": "Remainder of county",
+          "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 2: GROUP 1)",
+          "wage.rate": "26.17"
+        }
+      ],
+      "source_lines": "214-225, 308-349",
+      "reason": "Area 2 receives $2.00 above Area 1; county's Area 2 part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 1)",
+        "location.county": "Del Norte"
+      },
+      "set": {
+        "location.area": "All of Del Norte County lying within Township 13N, Range 1E of the Humboldt Meridian"
+      },
+      "source_lines": "214-225, 308-349",
+      "reason": "Printed rate is Area 1 only; county's Area 1 part"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 1)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "location.county": "Humboldt",
+          "location.county_fips": "06023",
+          "location.area": "Remainder of county",
+          "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 2: GROUP 1)",
+          "wage.rate": "26.17"
+        }
+      ],
+      "source_lines": "214-225, 308-349",
+      "reason": "Area 2 receives $2.00 above Area 1; county's Area 2 part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 1)",
+        "location.county": "Humboldt"
+      },
+      "set": {
+        "location.area": "All of Humboldt County within the following lines: Beginning at the point of intersection of the Pacific Ocean with the northerly line of Township 12 North, Thence easterly to the northeast corner of Township 12N, Range 1E, Thence southerly to the northwest corner of Township 9N, Range 2E, Thence easterly to the northeast corner of Township 9N, Range 3E, Thence southerly to the northwest corner of Township 7N, Range 4E, Thence easterly to the northeast corner of Township 7N, Range 5E, Thence southerly to the southeast corner of Township 6N, Range 5E, Thence westerly to the northeast corner of Township 5N, Range 3E, Thence southerly to the northeast corner of Township 4S, Range 3E, Thence easterly to the northeast corner of Township 4S, Range 4E, Thence southerly to the intersection of the easterly line of Township 5S, Range 4E, with the southerly line of Humboldt County, Thence westerly along said county line to the westerly line of Township 5S, Range 3E, Thence northerly and leaving said county line to the southeast corner of Township 2S, Range 2E, Thence westerly to the southwest corner of Township 2S, Range 2E, Thence northerly to the southeast corner of Township 1N, Range 1E, Thence westerly along the southerly line of Township 1N to the intersection of the Pacific Ocean, Thence northerly along the Pacific Ocean to the point of beginning"
+      },
+      "source_lines": "214-225, 308-349",
+      "reason": "Printed rate is Area 1 only; county's Area 1 part"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 1)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "location.county": "Lake",
+          "location.county_fips": "06033",
+          "location.area": "Northern 1/3",
+          "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 2: GROUP 1)",
+          "wage.rate": "26.17"
+        }
+      ],
+      "source_lines": "214-225, 308-349",
+      "reason": "Area 2 receives $2.00 above Area 1; county's Area 2 part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 1)",
+        "location.county": "Lake"
+      },
+      "set": {
+        "location.area": "Southern 2/3"
+      },
+      "source_lines": "214-225, 308-349",
+      "reason": "Printed rate is Area 1 only; county's Area 1 part"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 1)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "location.county": "Mendocino",
+          "location.county_fips": "06045",
+          "location.area": "Remainder of County",
+          "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 2: GROUP 1)",
+          "wage.rate": "26.17"
+        }
+      ],
+      "source_lines": "214-225, 308-349",
+      "reason": "Area 2 receives $2.00 above Area 1; county's Area 2 part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 1)",
+        "location.county": "Mendocino"
+      },
+      "set": {
+        "location.area": "Southeastern part"
+      },
+      "source_lines": "214-225, 308-349",
+      "reason": "Printed rate is Area 1 only; county's Area 1 part"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 2)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "location.county": "Del Norte",
+          "location.county_fips": "06015",
+          "location.area": "Remainder of county",
+          "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 2: GROUP 2)",
+          "wage.rate": "25.04"
+        }
+      ],
+      "source_lines": "214-225, 308-349",
+      "reason": "Area 2 receives $2.00 above Area 1; county's Area 2 part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 2)",
+        "location.county": "Del Norte"
+      },
+      "set": {
+        "location.area": "All of Del Norte County lying within Township 13N, Range 1E of the Humboldt Meridian"
+      },
+      "source_lines": "214-225, 308-349",
+      "reason": "Printed rate is Area 1 only; county's Area 1 part"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 2)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "location.county": "Humboldt",
+          "location.county_fips": "06023",
+          "location.area": "Remainder of county",
+          "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 2: GROUP 2)",
+          "wage.rate": "25.04"
+        }
+      ],
+      "source_lines": "214-225, 308-349",
+      "reason": "Area 2 receives $2.00 above Area 1; county's Area 2 part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 2)",
+        "location.county": "Humboldt"
+      },
+      "set": {
+        "location.area": "All of Humboldt County within the following lines: Beginning at the point of intersection of the Pacific Ocean with the northerly line of Township 12 North, Thence easterly to the northeast corner of Township 12N, Range 1E, Thence southerly to the northwest corner of Township 9N, Range 2E, Thence easterly to the northeast corner of Township 9N, Range 3E, Thence southerly to the northwest corner of Township 7N, Range 4E, Thence easterly to the northeast corner of Township 7N, Range 5E, Thence southerly to the southeast corner of Township 6N, Range 5E, Thence westerly to the northeast corner of Township 5N, Range 3E, Thence southerly to the northeast corner of Township 4S, Range 3E, Thence easterly to the northeast corner of Township 4S, Range 4E, Thence southerly to the intersection of the easterly line of Township 5S, Range 4E, with the southerly line of Humboldt County, Thence westerly along said county line to the westerly line of Township 5S, Range 3E, Thence northerly and leaving said county line to the southeast corner of Township 2S, Range 2E, Thence westerly to the southwest corner of Township 2S, Range 2E, Thence northerly to the southeast corner of Township 1N, Range 1E, Thence westerly along the southerly line of Township 1N to the intersection of the Pacific Ocean, Thence northerly along the Pacific Ocean to the point of beginning"
+      },
+      "source_lines": "214-225, 308-349",
+      "reason": "Printed rate is Area 1 only; county's Area 1 part"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 2)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "location.county": "Lake",
+          "location.county_fips": "06033",
+          "location.area": "Northern 1/3",
+          "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 2: GROUP 2)",
+          "wage.rate": "25.04"
+        }
+      ],
+      "source_lines": "214-225, 308-349",
+      "reason": "Area 2 receives $2.00 above Area 1; county's Area 2 part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 2)",
+        "location.county": "Lake"
+      },
+      "set": {
+        "location.area": "Southern 2/3"
+      },
+      "source_lines": "214-225, 308-349",
+      "reason": "Printed rate is Area 1 only; county's Area 1 part"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 2)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "location.county": "Mendocino",
+          "location.county_fips": "06045",
+          "location.area": "Remainder of County",
+          "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 2: GROUP 2)",
+          "wage.rate": "25.04"
+        }
+      ],
+      "source_lines": "214-225, 308-349",
+      "reason": "Area 2 receives $2.00 above Area 1; county's Area 2 part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 2)",
+        "location.county": "Mendocino"
+      },
+      "set": {
+        "location.area": "Southeastern part"
+      },
+      "source_lines": "214-225, 308-349",
+      "reason": "Printed rate is Area 1 only; county's Area 1 part"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 3)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "location.county": "Del Norte",
+          "location.county_fips": "06015",
+          "location.area": "Remainder of county",
+          "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 2: GROUP 3)",
+          "wage.rate": "23.96"
+        }
+      ],
+      "source_lines": "214-225, 308-349",
+      "reason": "Area 2 receives $2.00 above Area 1; county's Area 2 part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 3)",
+        "location.county": "Del Norte"
+      },
+      "set": {
+        "location.area": "All of Del Norte County lying within Township 13N, Range 1E of the Humboldt Meridian"
+      },
+      "source_lines": "214-225, 308-349",
+      "reason": "Printed rate is Area 1 only; county's Area 1 part"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 3)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "location.county": "Humboldt",
+          "location.county_fips": "06023",
+          "location.area": "Remainder of county",
+          "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 2: GROUP 3)",
+          "wage.rate": "23.96"
+        }
+      ],
+      "source_lines": "214-225, 308-349",
+      "reason": "Area 2 receives $2.00 above Area 1; county's Area 2 part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 3)",
+        "location.county": "Humboldt"
+      },
+      "set": {
+        "location.area": "All of Humboldt County within the following lines: Beginning at the point of intersection of the Pacific Ocean with the northerly line of Township 12 North, Thence easterly to the northeast corner of Township 12N, Range 1E, Thence southerly to the northwest corner of Township 9N, Range 2E, Thence easterly to the northeast corner of Township 9N, Range 3E, Thence southerly to the northwest corner of Township 7N, Range 4E, Thence easterly to the northeast corner of Township 7N, Range 5E, Thence southerly to the southeast corner of Township 6N, Range 5E, Thence westerly to the northeast corner of Township 5N, Range 3E, Thence southerly to the northeast corner of Township 4S, Range 3E, Thence easterly to the northeast corner of Township 4S, Range 4E, Thence southerly to the intersection of the easterly line of Township 5S, Range 4E, with the southerly line of Humboldt County, Thence westerly along said county line to the westerly line of Township 5S, Range 3E, Thence northerly and leaving said county line to the southeast corner of Township 2S, Range 2E, Thence westerly to the southwest corner of Township 2S, Range 2E, Thence northerly to the southeast corner of Township 1N, Range 1E, Thence westerly along the southerly line of Township 1N to the intersection of the Pacific Ocean, Thence northerly along the Pacific Ocean to the point of beginning"
+      },
+      "source_lines": "214-225, 308-349",
+      "reason": "Printed rate is Area 1 only; county's Area 1 part"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 3)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "location.county": "Lake",
+          "location.county_fips": "06033",
+          "location.area": "Northern 1/3",
+          "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 2: GROUP 3)",
+          "wage.rate": "23.96"
+        }
+      ],
+      "source_lines": "214-225, 308-349",
+      "reason": "Area 2 receives $2.00 above Area 1; county's Area 2 part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 3)",
+        "location.county": "Lake"
+      },
+      "set": {
+        "location.area": "Southern 2/3"
+      },
+      "source_lines": "214-225, 308-349",
+      "reason": "Printed rate is Area 1 only; county's Area 1 part"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 3)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "location.county": "Mendocino",
+          "location.county_fips": "06045",
+          "location.area": "Remainder of County",
+          "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 2: GROUP 3)",
+          "wage.rate": "23.96"
+        }
+      ],
+      "source_lines": "214-225, 308-349",
+      "reason": "Area 2 receives $2.00 above Area 1; county's Area 2 part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 3)",
+        "location.county": "Mendocino"
+      },
+      "set": {
+        "location.area": "Southeastern part"
+      },
+      "source_lines": "214-225, 308-349",
+      "reason": "Printed rate is Area 1 only; county's Area 1 part"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 4)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "location.county": "Del Norte",
+          "location.county_fips": "06015",
+          "location.area": "Remainder of county",
+          "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 2: GROUP 4)",
+          "wage.rate": "22.93"
+        }
+      ],
+      "source_lines": "214-225, 308-349",
+      "reason": "Area 2 receives $2.00 above Area 1; county's Area 2 part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 4)",
+        "location.county": "Del Norte"
+      },
+      "set": {
+        "location.area": "All of Del Norte County lying within Township 13N, Range 1E of the Humboldt Meridian"
+      },
+      "source_lines": "214-225, 308-349",
+      "reason": "Printed rate is Area 1 only; county's Area 1 part"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 4)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "location.county": "Humboldt",
+          "location.county_fips": "06023",
+          "location.area": "Remainder of county",
+          "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 2: GROUP 4)",
+          "wage.rate": "22.93"
+        }
+      ],
+      "source_lines": "214-225, 308-349",
+      "reason": "Area 2 receives $2.00 above Area 1; county's Area 2 part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 4)",
+        "location.county": "Humboldt"
+      },
+      "set": {
+        "location.area": "All of Humboldt County within the following lines: Beginning at the point of intersection of the Pacific Ocean with the northerly line of Township 12 North, Thence easterly to the northeast corner of Township 12N, Range 1E, Thence southerly to the northwest corner of Township 9N, Range 2E, Thence easterly to the northeast corner of Township 9N, Range 3E, Thence southerly to the northwest corner of Township 7N, Range 4E, Thence easterly to the northeast corner of Township 7N, Range 5E, Thence southerly to the southeast corner of Township 6N, Range 5E, Thence westerly to the northeast corner of Township 5N, Range 3E, Thence southerly to the northeast corner of Township 4S, Range 3E, Thence easterly to the northeast corner of Township 4S, Range 4E, Thence southerly to the intersection of the easterly line of Township 5S, Range 4E, with the southerly line of Humboldt County, Thence westerly along said county line to the westerly line of Township 5S, Range 3E, Thence northerly and leaving said county line to the southeast corner of Township 2S, Range 2E, Thence westerly to the southwest corner of Township 2S, Range 2E, Thence northerly to the southeast corner of Township 1N, Range 1E, Thence westerly along the southerly line of Township 1N to the intersection of the Pacific Ocean, Thence northerly along the Pacific Ocean to the point of beginning"
+      },
+      "source_lines": "214-225, 308-349",
+      "reason": "Printed rate is Area 1 only; county's Area 1 part"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 4)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "location.county": "Lake",
+          "location.county_fips": "06033",
+          "location.area": "Northern 1/3",
+          "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 2: GROUP 4)",
+          "wage.rate": "22.93"
+        }
+      ],
+      "source_lines": "214-225, 308-349",
+      "reason": "Area 2 receives $2.00 above Area 1; county's Area 2 part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 4)",
+        "location.county": "Lake"
+      },
+      "set": {
+        "location.area": "Southern 2/3"
+      },
+      "source_lines": "214-225, 308-349",
+      "reason": "Printed rate is Area 1 only; county's Area 1 part"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 4)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "location.county": "Mendocino",
+          "location.county_fips": "06045",
+          "location.area": "Remainder of County",
+          "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 2: GROUP 4)",
+          "wage.rate": "22.93"
+        }
+      ],
+      "source_lines": "214-225, 308-349",
+      "reason": "Area 2 receives $2.00 above Area 1; county's Area 2 part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 4)",
+        "location.county": "Mendocino"
+      },
+      "set": {
+        "location.area": "Southeastern part"
+      },
+      "source_lines": "214-225, 308-349",
+      "reason": "Printed rate is Area 1 only; county's Area 1 part"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 5)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "location.county": "Del Norte",
+          "location.county_fips": "06015",
+          "location.area": "Remainder of county",
+          "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 2: GROUP 5)",
+          "wage.rate": "21.97"
+        }
+      ],
+      "source_lines": "214-225, 308-349",
+      "reason": "Area 2 receives $2.00 above Area 1; county's Area 2 part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 5)",
+        "location.county": "Del Norte"
+      },
+      "set": {
+        "location.area": "All of Del Norte County lying within Township 13N, Range 1E of the Humboldt Meridian"
+      },
+      "source_lines": "214-225, 308-349",
+      "reason": "Printed rate is Area 1 only; county's Area 1 part"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 5)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "location.county": "Humboldt",
+          "location.county_fips": "06023",
+          "location.area": "Remainder of county",
+          "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 2: GROUP 5)",
+          "wage.rate": "21.97"
+        }
+      ],
+      "source_lines": "214-225, 308-349",
+      "reason": "Area 2 receives $2.00 above Area 1; county's Area 2 part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 5)",
+        "location.county": "Humboldt"
+      },
+      "set": {
+        "location.area": "All of Humboldt County within the following lines: Beginning at the point of intersection of the Pacific Ocean with the northerly line of Township 12 North, Thence easterly to the northeast corner of Township 12N, Range 1E, Thence southerly to the northwest corner of Township 9N, Range 2E, Thence easterly to the northeast corner of Township 9N, Range 3E, Thence southerly to the northwest corner of Township 7N, Range 4E, Thence easterly to the northeast corner of Township 7N, Range 5E, Thence southerly to the southeast corner of Township 6N, Range 5E, Thence westerly to the northeast corner of Township 5N, Range 3E, Thence southerly to the northeast corner of Township 4S, Range 3E, Thence easterly to the northeast corner of Township 4S, Range 4E, Thence southerly to the intersection of the easterly line of Township 5S, Range 4E, with the southerly line of Humboldt County, Thence westerly along said county line to the westerly line of Township 5S, Range 3E, Thence northerly and leaving said county line to the southeast corner of Township 2S, Range 2E, Thence westerly to the southwest corner of Township 2S, Range 2E, Thence northerly to the southeast corner of Township 1N, Range 1E, Thence westerly along the southerly line of Township 1N to the intersection of the Pacific Ocean, Thence northerly along the Pacific Ocean to the point of beginning"
+      },
+      "source_lines": "214-225, 308-349",
+      "reason": "Printed rate is Area 1 only; county's Area 1 part"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 5)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "location.county": "Lake",
+          "location.county_fips": "06033",
+          "location.area": "Northern 1/3",
+          "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 2: GROUP 5)",
+          "wage.rate": "21.97"
+        }
+      ],
+      "source_lines": "214-225, 308-349",
+      "reason": "Area 2 receives $2.00 above Area 1; county's Area 2 part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 5)",
+        "location.county": "Lake"
+      },
+      "set": {
+        "location.area": "Southern 2/3"
+      },
+      "source_lines": "214-225, 308-349",
+      "reason": "Printed rate is Area 1 only; county's Area 1 part"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 5)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "location.county": "Mendocino",
+          "location.county_fips": "06045",
+          "location.area": "Remainder of County",
+          "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 2: GROUP 5)",
+          "wage.rate": "21.97"
+        }
+      ],
+      "source_lines": "214-225, 308-349",
+      "reason": "Area 2 receives $2.00 above Area 1; county's Area 2 part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 5)",
+        "location.county": "Mendocino"
+      },
+      "set": {
+        "location.area": "Southeastern part"
+      },
+      "source_lines": "214-225, 308-349",
+      "reason": "Printed rate is Area 1 only; county's Area 1 part"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 6)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "location.county": "Del Norte",
+          "location.county_fips": "06015",
+          "location.area": "Remainder of county",
+          "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 2: GROUP 6)",
+          "wage.rate": "20.99"
+        }
+      ],
+      "source_lines": "214-225, 308-349",
+      "reason": "Area 2 receives $2.00 above Area 1; county's Area 2 part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 6)",
+        "location.county": "Del Norte"
+      },
+      "set": {
+        "location.area": "All of Del Norte County lying within Township 13N, Range 1E of the Humboldt Meridian"
+      },
+      "source_lines": "214-225, 308-349",
+      "reason": "Printed rate is Area 1 only; county's Area 1 part"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 6)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "location.county": "Humboldt",
+          "location.county_fips": "06023",
+          "location.area": "Remainder of county",
+          "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 2: GROUP 6)",
+          "wage.rate": "20.99"
+        }
+      ],
+      "source_lines": "214-225, 308-349",
+      "reason": "Area 2 receives $2.00 above Area 1; county's Area 2 part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 6)",
+        "location.county": "Humboldt"
+      },
+      "set": {
+        "location.area": "All of Humboldt County within the following lines: Beginning at the point of intersection of the Pacific Ocean with the northerly line of Township 12 North, Thence easterly to the northeast corner of Township 12N, Range 1E, Thence southerly to the northwest corner of Township 9N, Range 2E, Thence easterly to the northeast corner of Township 9N, Range 3E, Thence southerly to the northwest corner of Township 7N, Range 4E, Thence easterly to the northeast corner of Township 7N, Range 5E, Thence southerly to the southeast corner of Township 6N, Range 5E, Thence westerly to the northeast corner of Township 5N, Range 3E, Thence southerly to the northeast corner of Township 4S, Range 3E, Thence easterly to the northeast corner of Township 4S, Range 4E, Thence southerly to the intersection of the easterly line of Township 5S, Range 4E, with the southerly line of Humboldt County, Thence westerly along said county line to the westerly line of Township 5S, Range 3E, Thence northerly and leaving said county line to the southeast corner of Township 2S, Range 2E, Thence westerly to the southwest corner of Township 2S, Range 2E, Thence northerly to the southeast corner of Township 1N, Range 1E, Thence westerly along the southerly line of Township 1N to the intersection of the Pacific Ocean, Thence northerly along the Pacific Ocean to the point of beginning"
+      },
+      "source_lines": "214-225, 308-349",
+      "reason": "Printed rate is Area 1 only; county's Area 1 part"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 6)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "location.county": "Lake",
+          "location.county_fips": "06033",
+          "location.area": "Northern 1/3",
+          "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 2: GROUP 6)",
+          "wage.rate": "20.99"
+        }
+      ],
+      "source_lines": "214-225, 308-349",
+      "reason": "Area 2 receives $2.00 above Area 1; county's Area 2 part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 6)",
+        "location.county": "Lake"
+      },
+      "set": {
+        "location.area": "Southern 2/3"
+      },
+      "source_lines": "214-225, 308-349",
+      "reason": "Printed rate is Area 1 only; county's Area 1 part"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 6)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "location.county": "Mendocino",
+          "location.county_fips": "06045",
+          "location.area": "Remainder of County",
+          "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 2: GROUP 6)",
+          "wage.rate": "20.99"
+        }
+      ],
+      "source_lines": "214-225, 308-349",
+      "reason": "Area 2 receives $2.00 above Area 1; county's Area 2 part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 6)",
+        "location.county": "Mendocino"
+      },
+      "set": {
+        "location.area": "Southeastern part"
+      },
+      "source_lines": "214-225, 308-349",
+      "reason": "Printed rate is Area 1 only; county's Area 1 part"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 7)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "location.county": "Del Norte",
+          "location.county_fips": "06015",
+          "location.area": "Remainder of county",
+          "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 2: GROUP 7)",
+          "wage.rate": "20.15"
+        }
+      ],
+      "source_lines": "214-225, 308-349",
+      "reason": "Area 2 receives $2.00 above Area 1; county's Area 2 part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 7)",
+        "location.county": "Del Norte"
+      },
+      "set": {
+        "location.area": "All of Del Norte County lying within Township 13N, Range 1E of the Humboldt Meridian"
+      },
+      "source_lines": "214-225, 308-349",
+      "reason": "Printed rate is Area 1 only; county's Area 1 part"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 7)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "location.county": "Humboldt",
+          "location.county_fips": "06023",
+          "location.area": "Remainder of county",
+          "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 2: GROUP 7)",
+          "wage.rate": "20.15"
+        }
+      ],
+      "source_lines": "214-225, 308-349",
+      "reason": "Area 2 receives $2.00 above Area 1; county's Area 2 part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 7)",
+        "location.county": "Humboldt"
+      },
+      "set": {
+        "location.area": "All of Humboldt County within the following lines: Beginning at the point of intersection of the Pacific Ocean with the northerly line of Township 12 North, Thence easterly to the northeast corner of Township 12N, Range 1E, Thence southerly to the northwest corner of Township 9N, Range 2E, Thence easterly to the northeast corner of Township 9N, Range 3E, Thence southerly to the northwest corner of Township 7N, Range 4E, Thence easterly to the northeast corner of Township 7N, Range 5E, Thence southerly to the southeast corner of Township 6N, Range 5E, Thence westerly to the northeast corner of Township 5N, Range 3E, Thence southerly to the northeast corner of Township 4S, Range 3E, Thence easterly to the northeast corner of Township 4S, Range 4E, Thence southerly to the intersection of the easterly line of Township 5S, Range 4E, with the southerly line of Humboldt County, Thence westerly along said county line to the westerly line of Township 5S, Range 3E, Thence northerly and leaving said county line to the southeast corner of Township 2S, Range 2E, Thence westerly to the southwest corner of Township 2S, Range 2E, Thence northerly to the southeast corner of Township 1N, Range 1E, Thence westerly along the southerly line of Township 1N to the intersection of the Pacific Ocean, Thence northerly along the Pacific Ocean to the point of beginning"
+      },
+      "source_lines": "214-225, 308-349",
+      "reason": "Printed rate is Area 1 only; county's Area 1 part"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 7)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "location.county": "Lake",
+          "location.county_fips": "06033",
+          "location.area": "Northern 1/3",
+          "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 2: GROUP 7)",
+          "wage.rate": "20.15"
+        }
+      ],
+      "source_lines": "214-225, 308-349",
+      "reason": "Area 2 receives $2.00 above Area 1; county's Area 2 part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 7)",
+        "location.county": "Lake"
+      },
+      "set": {
+        "location.area": "Southern 2/3"
+      },
+      "source_lines": "214-225, 308-349",
+      "reason": "Printed rate is Area 1 only; county's Area 1 part"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 7)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "location.county": "Mendocino",
+          "location.county_fips": "06045",
+          "location.area": "Remainder of County",
+          "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 2: GROUP 7)",
+          "wage.rate": "20.15"
+        }
+      ],
+      "source_lines": "214-225, 308-349",
+      "reason": "Area 2 receives $2.00 above Area 1; county's Area 2 part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 7)",
+        "location.county": "Mendocino"
+      },
+      "set": {
+        "location.area": "Southeastern part"
+      },
+      "source_lines": "214-225, 308-349",
+      "reason": "Printed rate is Area 1 only; county's Area 1 part"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 8)",
+        "location.county": "Del Norte"
+      },
+      "each": [
+        {
+          "location.county": "Del Norte",
+          "location.county_fips": "06015",
+          "location.area": "Remainder of county",
+          "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 2: GROUP 8)",
+          "wage.rate": "19.31"
+        }
+      ],
+      "source_lines": "214-225, 308-349",
+      "reason": "Area 2 receives $2.00 above Area 1; county's Area 2 part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 8)",
+        "location.county": "Del Norte"
+      },
+      "set": {
+        "location.area": "All of Del Norte County lying within Township 13N, Range 1E of the Humboldt Meridian"
+      },
+      "source_lines": "214-225, 308-349",
+      "reason": "Printed rate is Area 1 only; county's Area 1 part"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 8)",
+        "location.county": "Humboldt"
+      },
+      "each": [
+        {
+          "location.county": "Humboldt",
+          "location.county_fips": "06023",
+          "location.area": "Remainder of county",
+          "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 2: GROUP 8)",
+          "wage.rate": "19.31"
+        }
+      ],
+      "source_lines": "214-225, 308-349",
+      "reason": "Area 2 receives $2.00 above Area 1; county's Area 2 part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 8)",
+        "location.county": "Humboldt"
+      },
+      "set": {
+        "location.area": "All of Humboldt County within the following lines: Beginning at the point of intersection of the Pacific Ocean with the northerly line of Township 12 North, Thence easterly to the northeast corner of Township 12N, Range 1E, Thence southerly to the northwest corner of Township 9N, Range 2E, Thence easterly to the northeast corner of Township 9N, Range 3E, Thence southerly to the northwest corner of Township 7N, Range 4E, Thence easterly to the northeast corner of Township 7N, Range 5E, Thence southerly to the southeast corner of Township 6N, Range 5E, Thence westerly to the northeast corner of Township 5N, Range 3E, Thence southerly to the northeast corner of Township 4S, Range 3E, Thence easterly to the northeast corner of Township 4S, Range 4E, Thence southerly to the intersection of the easterly line of Township 5S, Range 4E, with the southerly line of Humboldt County, Thence westerly along said county line to the westerly line of Township 5S, Range 3E, Thence northerly and leaving said county line to the southeast corner of Township 2S, Range 2E, Thence westerly to the southwest corner of Township 2S, Range 2E, Thence northerly to the southeast corner of Township 1N, Range 1E, Thence westerly along the southerly line of Township 1N to the intersection of the Pacific Ocean, Thence northerly along the Pacific Ocean to the point of beginning"
+      },
+      "source_lines": "214-225, 308-349",
+      "reason": "Printed rate is Area 1 only; county's Area 1 part"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 8)",
+        "location.county": "Lake"
+      },
+      "each": [
+        {
+          "location.county": "Lake",
+          "location.county_fips": "06033",
+          "location.area": "Northern 1/3",
+          "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 2: GROUP 8)",
+          "wage.rate": "19.31"
+        }
+      ],
+      "source_lines": "214-225, 308-349",
+      "reason": "Area 2 receives $2.00 above Area 1; county's Area 2 part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 8)",
+        "location.county": "Lake"
+      },
+      "set": {
+        "location.area": "Southern 2/3"
+      },
+      "source_lines": "214-225, 308-349",
+      "reason": "Printed rate is Area 1 only; county's Area 1 part"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 8)",
+        "location.county": "Mendocino"
+      },
+      "each": [
+        {
+          "location.county": "Mendocino",
+          "location.county_fips": "06045",
+          "location.area": "Remainder of County",
+          "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 2: GROUP 8)",
+          "wage.rate": "19.31"
+        }
+      ],
+      "source_lines": "214-225, 308-349",
+      "reason": "Area 2 receives $2.00 above Area 1; county's Area 2 part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Power equipment operators: (AREA 2: $2.00 Premium of Area 1) (AREA 1: GROUP 8)",
+        "location.county": "Mendocino"
+      },
+      "set": {
+        "location.area": "Southeastern part"
+      },
+      "source_lines": "214-225, 308-349",
+      "reason": "Printed rate is Area 1 only; county's Area 1 part"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "Landscape Laborer (GARDENERS, HORTICULTURAL & New construction)"
+      },
+      "set": {
+        "job.classification": "Landscape Laborer (GARDENERS, HORTICULTURAL & LANDSCAPE LABORERS: New construction)"
+      },
+      "source_lines": "141-146",
+      "reason": "Parser dropped LANDSCAPE LABORERS: heading"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "FLOOR LAYER: Carpet (Lake & Mendocino)"
+      },
+      "set": {
+        "wage.fringe.holidays": null
+      },
+      "source_lines": "98-100, 299-306",
+      "reason": "Footnote b has no holidays; footnote a's list belongs to the elevator mechanic"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1986-001",
+        "job.classification": "FLOOR LAYER: Carpet (Lake & Mendocino)"
+      },
+      "set": {
+        "wage.fringe.fixed": "7.62"
+      },
+      "source_lines": "100, 305-306",
+      "reason": "Footnote b gives \\$7.47 under 5 years or \\$7.62 from 5 years; the model has one value, so take the higher (favor the worker) in place of 0.0; notes keep both"
+    }
+  ]
+}

@@ -1,0 +1,461 @@
+{
+  "source_sha256": "fa54250f5cacb4fe3602953921a69930b55791d9068c46237f9f22ce2b320683",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Parking Lot Striping; Highway Markers: (Compactor, top, traffic control, service and spreader)"
+      },
+      "set": {
+        "wage.fringe.holidays": null
+      },
+      "source_lines": "116-130, 241-245",
+      "reason": "Footnote b is a vacation fund, names no holidays"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Parking Lot Striping; Highway Markers: (Mixer operator)"
+      },
+      "set": {
+        "wage.fringe.holidays": null
+      },
+      "source_lines": "116-130, 241-245",
+      "reason": "Footnote b is a vacation fund, names no holidays"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Parking Lot Striping; Highway Markers: (Sandblaster; Striper; Wheel stop installer)"
+      },
+      "set": {
+        "wage.fringe.holidays": null
+      },
+      "source_lines": "116-130, 241-245",
+      "reason": "Footnote b is a vacation fund, names no holidays"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Parking Lot Striping; Highway Markers: (Slurry seal operation: Applicator operation; Shuttle; Squeegee)"
+      },
+      "set": {
+        "wage.fringe.holidays": null
+      },
+      "source_lines": "116-130, 241-245",
+      "reason": "Footnote b is a vacation fund, names no holidays"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Parking Lot Striping; Highway Markers: (Traffic delineating device applicator)"
+      },
+      "set": {
+        "wage.fringe.holidays": null
+      },
+      "source_lines": "116-130, 241-245",
+      "reason": "Footnote b is a vacation fund, names no holidays"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Parking Lot Striping; Highway Markers: (Traffic surface protective coating applicator)"
+      },
+      "set": {
+        "wage.fringe.holidays": null
+      },
+      "source_lines": "116-130, 241-245",
+      "reason": "Footnote b is a vacation fund, names no holidays"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Power equipment operators: (Area 1: Area lying westerly of the east line of Range 14E. GROUP 1)"
+      },
+      "set": {
+        "location.area": "Area lying westerly of the east line of Range 14E"
+      },
+      "source_lines": "140-177",
+      "reason": "Area row covers only that part of Amador County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Power equipment operators: (Area 1: Area lying westerly of the east line of Range 14E. GROUP 1-a)"
+      },
+      "set": {
+        "location.area": "Area lying westerly of the east line of Range 14E"
+      },
+      "source_lines": "140-177",
+      "reason": "Area row covers only that part of Amador County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Power equipment operators: (Area 1: Area lying westerly of the east line of Range 14E. GROUP 2)"
+      },
+      "set": {
+        "location.area": "Area lying westerly of the east line of Range 14E"
+      },
+      "source_lines": "140-177",
+      "reason": "Area row covers only that part of Amador County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Power equipment operators: (Area 1: Area lying westerly of the east line of Range 14E. GROUP 3)"
+      },
+      "set": {
+        "location.area": "Area lying westerly of the east line of Range 14E"
+      },
+      "source_lines": "140-177",
+      "reason": "Area row covers only that part of Amador County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Power equipment operators: (Area 1: Area lying westerly of the east line of Range 14E. GROUP 4)"
+      },
+      "set": {
+        "location.area": "Area lying westerly of the east line of Range 14E"
+      },
+      "source_lines": "140-177",
+      "reason": "Area row covers only that part of Amador County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Power equipment operators: (Area 1: Area lying westerly of the east line of Range 14E. GROUP 5)"
+      },
+      "set": {
+        "location.area": "Area lying westerly of the east line of Range 14E"
+      },
+      "source_lines": "140-177",
+      "reason": "Area row covers only that part of Amador County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Power equipment operators: (Area 1: Area lying westerly of the east line of Range 14E. GROUP 6)"
+      },
+      "set": {
+        "location.area": "Area lying westerly of the east line of Range 14E"
+      },
+      "source_lines": "140-177",
+      "reason": "Area row covers only that part of Amador County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Power equipment operators: (Area 1: Area lying westerly of the east line of Range 14E. GROUP 7)"
+      },
+      "set": {
+        "location.area": "Area lying westerly of the east line of Range 14E"
+      },
+      "source_lines": "140-177",
+      "reason": "Area row covers only that part of Amador County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Power equipment operators: (Area 1: Area lying westerly of the east line of Range 14E. GROUP 8)"
+      },
+      "set": {
+        "location.area": "Area lying westerly of the east line of Range 14E"
+      },
+      "source_lines": "140-177",
+      "reason": "Area row covers only that part of Amador County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Power equipment operators: (Area 1: Area lying westerly of the east line of Range 14E. GROUP 9)"
+      },
+      "set": {
+        "location.area": "Area lying westerly of the east line of Range 14E"
+      },
+      "source_lines": "140-177",
+      "reason": "Area row covers only that part of Amador County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Power equipment operators: (Area 1: Area lying westerly of the east line of Range 14E. GROUP 10)"
+      },
+      "set": {
+        "location.area": "Area lying westerly of the east line of Range 14E"
+      },
+      "source_lines": "140-177",
+      "reason": "Area row covers only that part of Amador County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Power equipment operators: (Area 1: Area lying westerly of the east line of Range 14E. GROUP 10-a)"
+      },
+      "set": {
+        "location.area": "Area lying westerly of the east line of Range 14E"
+      },
+      "source_lines": "140-177",
+      "reason": "Area row covers only that part of Amador County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Power equipment operators: (Area 1: Area lying westerly of the east line of Range 14E. GROUP 11)"
+      },
+      "set": {
+        "location.area": "Area lying westerly of the east line of Range 14E"
+      },
+      "source_lines": "140-177",
+      "reason": "Area row covers only that part of Amador County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Power equipment operators: (Area 1: Area lying westerly of the east line of Range 14E. GROUP 11-a)"
+      },
+      "set": {
+        "location.area": "Area lying westerly of the east line of Range 14E"
+      },
+      "source_lines": "140-177",
+      "reason": "Area row covers only that part of Amador County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Power equipment operators: (Area 1: Area lying westerly of the east line of Range 14E. GROUP 11-b)"
+      },
+      "set": {
+        "location.area": "Area lying westerly of the east line of Range 14E"
+      },
+      "source_lines": "140-177",
+      "reason": "Area row covers only that part of Amador County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Power equipment operators: (Area 1: Area lying westerly of the east line of Range 14E. GROUP 11-c)"
+      },
+      "set": {
+        "location.area": "Area lying westerly of the east line of Range 14E"
+      },
+      "source_lines": "140-177",
+      "reason": "Area row covers only that part of Amador County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Power equipment operators: (Area 2 (Remainder of County) GROUP 1)"
+      },
+      "set": {
+        "location.area": "Remainder of County"
+      },
+      "source_lines": "140-177",
+      "reason": "Area row covers only that part of Amador County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Power equipment operators: (Area 2 (Remainder of County) GROUP 1-a)"
+      },
+      "set": {
+        "location.area": "Remainder of County"
+      },
+      "source_lines": "140-177",
+      "reason": "Area row covers only that part of Amador County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Power equipment operators: (Area 2 (Remainder of County) GROUP 2)"
+      },
+      "set": {
+        "location.area": "Remainder of County"
+      },
+      "source_lines": "140-177",
+      "reason": "Area row covers only that part of Amador County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Power equipment operators: (Area 2 (Remainder of County) GROUP 3)"
+      },
+      "set": {
+        "location.area": "Remainder of County"
+      },
+      "source_lines": "140-177",
+      "reason": "Area row covers only that part of Amador County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Power equipment operators: (Area 2 (Remainder of County) GROUP 4)"
+      },
+      "set": {
+        "location.area": "Remainder of County"
+      },
+      "source_lines": "140-177",
+      "reason": "Area row covers only that part of Amador County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Power equipment operators: (Area 2 (Remainder of County) GROUP 5)"
+      },
+      "set": {
+        "location.area": "Remainder of County"
+      },
+      "source_lines": "140-177",
+      "reason": "Area row covers only that part of Amador County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Power equipment operators: (Area 2 (Remainder of County) GROUP 6)"
+      },
+      "set": {
+        "location.area": "Remainder of County"
+      },
+      "source_lines": "140-177",
+      "reason": "Area row covers only that part of Amador County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Power equipment operators: (Area 2 (Remainder of County) GROUP 7)"
+      },
+      "set": {
+        "location.area": "Remainder of County"
+      },
+      "source_lines": "140-177",
+      "reason": "Area row covers only that part of Amador County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Power equipment operators: (Area 2 (Remainder of County) GROUP 8)"
+      },
+      "set": {
+        "location.area": "Remainder of County"
+      },
+      "source_lines": "140-177",
+      "reason": "Area row covers only that part of Amador County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Power equipment operators: (Area 2 (Remainder of County) GROUP 9)"
+      },
+      "set": {
+        "location.area": "Remainder of County"
+      },
+      "source_lines": "140-177",
+      "reason": "Area row covers only that part of Amador County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Power equipment operators: (Area 2 (Remainder of County) GROUP 10)"
+      },
+      "set": {
+        "location.area": "Remainder of County"
+      },
+      "source_lines": "140-177",
+      "reason": "Area row covers only that part of Amador County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Power equipment operators: (Area 2 (Remainder of County) GROUP 10-a)"
+      },
+      "set": {
+        "location.area": "Remainder of County"
+      },
+      "source_lines": "140-177",
+      "reason": "Area row covers only that part of Amador County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Power equipment operators: (Area 2 (Remainder of County) GROUP 11)"
+      },
+      "set": {
+        "location.area": "Remainder of County"
+      },
+      "source_lines": "140-177",
+      "reason": "Area row covers only that part of Amador County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Power equipment operators: (Area 2 (Remainder of County) GROUP 11-a)"
+      },
+      "set": {
+        "location.area": "Remainder of County"
+      },
+      "source_lines": "140-177",
+      "reason": "Area row covers only that part of Amador County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Power equipment operators: (Area 2 (Remainder of County) GROUP 11-b)"
+      },
+      "set": {
+        "location.area": "Remainder of County"
+      },
+      "source_lines": "140-177",
+      "reason": "Area row covers only that part of Amador County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUCA1985-003",
+        "job.classification": "Power equipment operators: (Area 2 (Remainder of County) GROUP 11-c)"
+      },
+      "set": {
+        "location.area": "Remainder of County"
+      },
+      "source_lines": "140-177",
+      "reason": "Area row covers only that part of Amador County"
+    }
+  ]
+}

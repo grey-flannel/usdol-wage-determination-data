@@ -1,0 +1,125 @@
+{
+  "source_sha256": "dc124f61c271a7641060c043a63886e9768f00e8d304ee839ebf1d3b5bbb03f3",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0213-006",
+        "job.classification": "Drywall ((1) Work on Wood-Framed Single Family Homes, and Wood-Framed Apartment Buildings up to and including 4 Stories Drywall Installer/Lather)"
+      },
+      "set": {
+        "job.classification": "Drywall (1) Work on Wood-Framed Single Family Homes, and Wood-Framed Apartment Buildings up to and including 4 Stories Drywall Installer/Lather"
+      },
+      "source_lines": "149-163",
+      "reason": "Parser wrapped text that already opens with (1)/(2) in a second parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0213-006",
+        "job.classification": "Drywall ((1) Work on Wood-Framed Single Family Homes, and Wood-Framed Apartment Buildings up to and including 4 Stories Stocker/Scrapper)"
+      },
+      "set": {
+        "job.classification": "Drywall (1) Work on Wood-Framed Single Family Homes, and Wood-Framed Apartment Buildings up to and including 4 Stories Stocker/Scrapper"
+      },
+      "source_lines": "149-163",
+      "reason": "Parser wrapped text that already opens with (1)/(2) in a second parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0213-006",
+        "job.classification": "Drywall ((2) All other Work Drywall Installer/Lather)"
+      },
+      "set": {
+        "job.classification": "Drywall (2) All other Work Drywall Installer/Lather"
+      },
+      "source_lines": "149-163",
+      "reason": "Parser wrapped text that already opens with (1)/(2) in a second parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0213-006",
+        "job.classification": "Drywall ((2) All other Work Stocker/Scrapper)"
+      },
+      "set": {
+        "job.classification": "Drywall (2) All other Work Stocker/Scrapper"
+      },
+      "source_lines": "149-163",
+      "reason": "Parser wrapped text that already opens with (1)/(2) in a second parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0300-007",
+        "job.classification": "Laborers ((1) Cleanup, Fencing (Chain Link or Wood), Landscaping) (Residential, 3 Stories and under)"
+      },
+      "set": {
+        "job.classification": "Laborers (1) Cleanup, Fencing (Chain Link or Wood), Landscaping (Residential, 3 Stories and under)"
+      },
+      "source_lines": "1120-1131",
+      "reason": "Parser wrapped text that opens with (n) in a second parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0300-007",
+        "job.classification": "Laborers ((2) All Other Work) (Residential, 3 Stories and under)"
+      },
+      "set": {
+        "job.classification": "Laborers (2) All Other Work (Residential, 3 Stories and under)"
+      },
+      "source_lines": "1120-1131",
+      "reason": "Parser wrapped text that opens with (n) in a second parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO1184-001",
+        "job.classification": "Laborers: (HORIZONTAL DIRECTIONAL DRILLING) ((1) Drilling Crew Laborer)"
+      },
+      "set": {
+        "job.classification": "Laborers: (HORIZONTAL DIRECTIONAL DRILLING) (1) Drilling Crew Laborer"
+      },
+      "source_lines": "1504-1520",
+      "reason": "Parser wrapped text that opens with (n) in a second parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO1184-001",
+        "job.classification": "Laborers: (HORIZONTAL DIRECTIONAL DRILLING) ((2) Vehicle Operator/Hauler)"
+      },
+      "set": {
+        "job.classification": "Laborers: (HORIZONTAL DIRECTIONAL DRILLING) (2) Vehicle Operator/Hauler"
+      },
+      "source_lines": "1504-1520",
+      "reason": "Parser wrapped text that opens with (n) in a second parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO1184-001",
+        "job.classification": "Laborers: (HORIZONTAL DIRECTIONAL DRILLING) ((3) Horizontal Directional Drill Operator)"
+      },
+      "set": {
+        "job.classification": "Laborers: (HORIZONTAL DIRECTIONAL DRILLING) (3) Horizontal Directional Drill Operator"
+      },
+      "source_lines": "1504-1520",
+      "reason": "Parser wrapped text that opens with (n) in a second parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO1184-001",
+        "job.classification": "Laborers: (HORIZONTAL DIRECTIONAL DRILLING) ((4) Electronic Tracking Locator)"
+      },
+      "set": {
+        "job.classification": "Laborers: (HORIZONTAL DIRECTIONAL DRILLING) (4) Electronic Tracking Locator"
+      },
+      "source_lines": "1504-1520",
+      "reason": "Parser wrapped text that opens with (n) in a second parenthesis"
+    }
+  ]
+}

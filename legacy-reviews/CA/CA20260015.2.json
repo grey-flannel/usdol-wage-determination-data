@@ -1,0 +1,1085 @@
+{
+  "source_sha256": "df33e8bc6addb030edb056edf295f77fe6b1589fc941129f59586798dcaff2a9",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0213-001",
+        "job.classification": "CARPENTER ((1) Carpenter, Cabinet Installer, Insulation Installer, Hardwood Floor Worker and acoustical installer)"
+      },
+      "set": {
+        "job.classification": "CARPENTER (1) Carpenter, Cabinet Installer, Insulation Installer, Hardwood Floor Worker and acoustical installer"
+      },
+      "source_lines": "89-120",
+      "reason": "Parser wrapped the source's numbered item in an extra parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0213-001",
+        "job.classification": "CARPENTER ((2) Millwright)"
+      },
+      "set": {
+        "job.classification": "CARPENTER (2) Millwright"
+      },
+      "source_lines": "89-120",
+      "reason": "Parser wrapped the source's numbered item in an extra parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0213-001",
+        "job.classification": "CARPENTER ((3) Piledrivermen/Derrick Bargeman, Bridge or Dock Carpenter, Heavy Framer, Rock Bargeman or Scowman, Rockslinger, Shingler (Commercial))"
+      },
+      "set": {
+        "job.classification": "CARPENTER (3) Piledrivermen/Derrick Bargeman, Bridge or Dock Carpenter, Heavy Framer, Rock Bargeman or Scowman, Rockslinger, Shingler (Commercial)"
+      },
+      "source_lines": "89-120",
+      "reason": "Parser wrapped the source's numbered item in an extra parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0213-001",
+        "job.classification": "CARPENTER ((4) Pneumatic Nailer, Power Stapler)"
+      },
+      "set": {
+        "job.classification": "CARPENTER (4) Pneumatic Nailer, Power Stapler"
+      },
+      "source_lines": "89-120",
+      "reason": "Parser wrapped the source's numbered item in an extra parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0213-001",
+        "job.classification": "CARPENTER ((5) Sawfiler)"
+      },
+      "set": {
+        "job.classification": "CARPENTER (5) Sawfiler"
+      },
+      "source_lines": "89-120",
+      "reason": "Parser wrapped the source's numbered item in an extra parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0213-001",
+        "job.classification": "CARPENTER ((6) Scaffold Builder)"
+      },
+      "set": {
+        "job.classification": "CARPENTER (6) Scaffold Builder"
+      },
+      "source_lines": "89-120",
+      "reason": "Parser wrapped the source's numbered item in an extra parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0213-001",
+        "job.classification": "CARPENTER ((7) Table Power Saw Operator)"
+      },
+      "set": {
+        "job.classification": "CARPENTER (7) Table Power Saw Operator"
+      },
+      "source_lines": "89-120",
+      "reason": "Parser wrapped the source's numbered item in an extra parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0213-002",
+        "job.classification": "Diver ((1) Wet)"
+      },
+      "set": {
+        "job.classification": "Diver (1) Wet"
+      },
+      "source_lines": "122-131",
+      "reason": "Parser wrapped the source's numbered item in an extra parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0213-002",
+        "job.classification": "Diver ((2) Standby)"
+      },
+      "set": {
+        "job.classification": "Diver (2) Standby"
+      },
+      "source_lines": "122-131",
+      "reason": "Parser wrapped the source's numbered item in an extra parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0213-002",
+        "job.classification": "Diver ((3) Tender)"
+      },
+      "set": {
+        "job.classification": "Diver (3) Tender"
+      },
+      "source_lines": "122-131",
+      "reason": "Parser wrapped the source's numbered item in an extra parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0213-002",
+        "job.classification": "Diver ((4) Assistant Tender)"
+      },
+      "set": {
+        "job.classification": "Diver (4) Assistant Tender"
+      },
+      "source_lines": "122-131",
+      "reason": "Parser wrapped the source's numbered item in an extra parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) ((1) Leverman)"
+      },
+      "set": {
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (1) Leverman"
+      },
+      "source_lines": "220-234",
+      "reason": "Parser wrapped the source's numbered item in an extra parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) ((2) Dredge dozer)"
+      },
+      "set": {
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (2) Dredge dozer"
+      },
+      "source_lines": "220-234",
+      "reason": "Parser wrapped the source's numbered item in an extra parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) ((3) Deckmate)"
+      },
+      "set": {
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (3) Deckmate"
+      },
+      "source_lines": "220-234",
+      "reason": "Parser wrapped the source's numbered item in an extra parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) ((4) Winch operator (stern winch on dredge))"
+      },
+      "set": {
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (4) Winch operator (stern winch on dredge)"
+      },
+      "source_lines": "220-234",
+      "reason": "Parser wrapped the source's numbered item in an extra parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) ((5) Fireman-Oiler, Deckhand, Bargeman, Leveehand)"
+      },
+      "set": {
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (5) Fireman-Oiler, Deckhand, Bargeman, Leveehand"
+      },
+      "source_lines": "220-234",
+      "reason": "Parser wrapped the source's numbered item in an extra parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) ((6) Barge Mate)"
+      },
+      "set": {
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (6) Barge Mate"
+      },
+      "source_lines": "220-234",
+      "reason": "Parser wrapped the source's numbered item in an extra parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO1184-001",
+        "job.classification": "Laborers: (HORIZONTAL DIRECTIONAL DRILLING) ((1) Drilling Crew Laborer)"
+      },
+      "set": {
+        "job.classification": "Laborers: (HORIZONTAL DIRECTIONAL DRILLING) (1) Drilling Crew Laborer"
+      },
+      "source_lines": "972-989",
+      "reason": "Parser wrapped the source's numbered item in an extra parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO1184-001",
+        "job.classification": "Laborers: (HORIZONTAL DIRECTIONAL DRILLING) ((2) Vehicle Operator/Hauler)"
+      },
+      "set": {
+        "job.classification": "Laborers: (HORIZONTAL DIRECTIONAL DRILLING) (2) Vehicle Operator/Hauler"
+      },
+      "source_lines": "972-989",
+      "reason": "Parser wrapped the source's numbered item in an extra parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO1184-001",
+        "job.classification": "Laborers: (HORIZONTAL DIRECTIONAL DRILLING) ((3) Horizontal Directional Drill Operator)"
+      },
+      "set": {
+        "job.classification": "Laborers: (HORIZONTAL DIRECTIONAL DRILLING) (3) Horizontal Directional Drill Operator"
+      },
+      "source_lines": "972-989",
+      "reason": "Parser wrapped the source's numbered item in an extra parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO1184-001",
+        "job.classification": "Laborers: (HORIZONTAL DIRECTIONAL DRILLING) ((4) Electronic Tracking Locator)"
+      },
+      "set": {
+        "job.classification": "Laborers: (HORIZONTAL DIRECTIONAL DRILLING) (4) Electronic Tracking Locator"
+      },
+      "source_lines": "972-989",
+      "reason": "Parser wrapped the source's numbered item in an extra parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PAIN0036-007",
+        "job.classification": "Painters: ((1) Repaint Including Lead Abatement)"
+      },
+      "set": {
+        "job.classification": "Painters: (1) Repaint Including Lead Abatement"
+      },
+      "source_lines": "1036-1062",
+      "reason": "Parser wrapped the source's numbered item in an extra parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PAIN0036-007",
+        "job.classification": "Painters: ((2) High Iron & Steel)"
+      },
+      "set": {
+        "job.classification": "Painters: (2) High Iron & Steel"
+      },
+      "source_lines": "1036-1062",
+      "reason": "Parser wrapped the source's numbered item in an extra parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PAIN0036-007",
+        "job.classification": "Painters: ((3) Journeyman Painter including Lead Abatement)"
+      },
+      "set": {
+        "job.classification": "Painters: (3) Journeyman Painter including Lead Abatement"
+      },
+      "source_lines": "1036-1062",
+      "reason": "Parser wrapped the source's numbered item in an extra parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PAIN0036-007",
+        "job.classification": "Painters: ((4) Industrial)"
+      },
+      "set": {
+        "job.classification": "Painters: (4) Industrial"
+      },
+      "source_lines": "1036-1062",
+      "reason": "Parser wrapped the source's numbered item in an extra parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PAIN0036-007",
+        "job.classification": "Painters: ((5) All other work)"
+      },
+      "set": {
+        "job.classification": "Painters: (5) All other work"
+      },
+      "source_lines": "1036-1062",
+      "reason": "Parser wrapped the source's numbered item in an extra parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SFCA0669-010"
+      },
+      "set": {
+        "location.area": "Excluding Port Hueneme, Port Mugu, the City of Santa Paula, and that part of Ventura County within 25 miles of the city limits of Los Angeles"
+      },
+      "source_lines": "1149-1160",
+      "reason": "Block heading limits it to these places (or everything but them)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SFCA0709-001"
+      },
+      "set": {
+        "location.area": "Port Hueneme, Port Mugu, the City of Santa Paula, and that part of Ventura County within 25 miles of the city limits of Los Angeles"
+      },
+      "source_lines": "1161-1171",
+      "reason": "Block heading limits it to these places (or everything but them)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0012-024"
+      },
+      "set": {
+        "location.area": "Remainder of county"
+      },
+      "source_lines": "711-756",
+      "reason": "Ventura is only partly in the second $1.00 engineers zone (SAN LUIS OBISPO, KERN, SANTA BARBARA & VENTURA); the rest takes the base rate"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (All Other Work) (GROUP 1)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "64.40"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (All Other Work) (GROUP 2)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "65.18"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (All Other Work) (GROUP 3)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "65.67"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (All Other Work) (GROUP 4)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "66.96"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (All Other Work) (GROUP 6)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "67.18"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (All Other Work) (GROUP 8)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "67.29"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (All Other Work) (GROUP 10)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "67.41"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (All Other Work) (GROUP 12)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "67.58"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (All Other Work) (GROUP 13)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "67.68"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (All Other Work) (GROUP 14)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "67.71"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (All Other Work) (GROUP 15)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "67.79"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (All Other Work) (GROUP 16)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "67.91"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (All Other Work) (GROUP 17)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "68.08"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (All Other Work) (GROUP 18)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "68.18"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (All Other Work) (GROUP 19)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "68.29"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (All Other Work) (GROUP 20)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "68.41"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (All Other Work) (GROUP 21)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "68.58"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (All Other Work) (GROUP 22)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "68.68"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (All Other Work) (GROUP 23)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "68.79"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (All Other Work) (GROUP 24)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "68.91"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (All Other Work) (GROUP 25)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "69.08"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (Cranes, Piledriving & Hoisting) (GROUP 1)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "65.75"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (Cranes, Piledriving & Hoisting) (GROUP 2)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "66.53"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (Cranes, Piledriving & Hoisting) (GROUP 3)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "66.82"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (Cranes, Piledriving & Hoisting) (GROUP 4)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "66.96"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (Cranes, Piledriving & Hoisting) (GROUP 5)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "67.18"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (Cranes, Piledriving & Hoisting) (GROUP 6)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "67.29"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (Cranes, Piledriving & Hoisting) (GROUP 7)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "67.41"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (Cranes, Piledriving & Hoisting) (GROUP 8)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "67.58"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (Cranes, Piledriving & Hoisting) (GROUP 9)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "67.75"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (Cranes, Piledriving & Hoisting) (GROUP 10)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "68.75"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (Cranes, Piledriving & Hoisting) (GROUP 11)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "69.75"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (Cranes, Piledriving & Hoisting) (GROUP 12)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "70.75"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (Cranes, Piledriving & Hoisting) (GROUP 13)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "71.75"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel Work) (GROUP 1)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "66.25"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel Work) (GROUP 2)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "67.03"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel Work) (GROUP 3)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "67.32"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel Work) (GROUP 4)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "67.46"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel Work) (GROUP 5)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "67.68"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel Work) (GROUP 6)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "67.79"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0012-024",
+        "job.classification": "OPERATOR: Power Equipment (Tunnel Work) (GROUP 7)"
+      },
+      "each": [
+        {
+          "location.area": "Portion in the $1.00 Engineers Zone",
+          "wage.rate": "67.91"
+        }
+      ],
+      "source_lines": "711-756",
+      "reason": "Portion of Ventura in the $1.00 engineers zone is paid the printed rate plus $1.00"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "construction_type": "building",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (1) Leverman"
+      },
+      "source_lines": "7-8",
+      "reason": "Header lists dredging under Heavy (Heavy and Dredging); dredging rows are heavy only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "construction_type": "building",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (2) Dredge dozer"
+      },
+      "source_lines": "7-8",
+      "reason": "Header lists dredging under Heavy (Heavy and Dredging); dredging rows are heavy only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "construction_type": "building",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (3) Deckmate"
+      },
+      "source_lines": "7-8",
+      "reason": "Header lists dredging under Heavy (Heavy and Dredging); dredging rows are heavy only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "construction_type": "building",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (4) Winch operator (stern winch on dredge)"
+      },
+      "source_lines": "7-8",
+      "reason": "Header lists dredging under Heavy (Heavy and Dredging); dredging rows are heavy only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "construction_type": "building",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (5) Fireman-Oiler, Deckhand, Bargeman, Leveehand"
+      },
+      "source_lines": "7-8",
+      "reason": "Header lists dredging under Heavy (Heavy and Dredging); dredging rows are heavy only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "construction_type": "building",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (6) Barge Mate"
+      },
+      "source_lines": "7-8",
+      "reason": "Header lists dredging under Heavy (Heavy and Dredging); dredging rows are heavy only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "construction_type": "highway",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (1) Leverman"
+      },
+      "source_lines": "7-8",
+      "reason": "Header lists dredging under Heavy (Heavy and Dredging); dredging rows are heavy only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "construction_type": "highway",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (2) Dredge dozer"
+      },
+      "source_lines": "7-8",
+      "reason": "Header lists dredging under Heavy (Heavy and Dredging); dredging rows are heavy only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "construction_type": "highway",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (3) Deckmate"
+      },
+      "source_lines": "7-8",
+      "reason": "Header lists dredging under Heavy (Heavy and Dredging); dredging rows are heavy only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "construction_type": "highway",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (4) Winch operator (stern winch on dredge)"
+      },
+      "source_lines": "7-8",
+      "reason": "Header lists dredging under Heavy (Heavy and Dredging); dredging rows are heavy only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "construction_type": "highway",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (5) Fireman-Oiler, Deckhand, Bargeman, Leveehand"
+      },
+      "source_lines": "7-8",
+      "reason": "Header lists dredging under Heavy (Heavy and Dredging); dredging rows are heavy only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0012-004",
+        "construction_type": "highway",
+        "job.classification": "OPERATOR: Power Equipment (DREDGING) (6) Barge Mate"
+      },
+      "source_lines": "7-8",
+      "reason": "Header lists dredging under Heavy (Heavy and Dredging); dredging rows are heavy only"
+    }
+  ]
+}

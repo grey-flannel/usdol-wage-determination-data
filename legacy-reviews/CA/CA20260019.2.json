@@ -1,0 +1,2095 @@
+{
+  "source_sha256": "d6e2c7b418fde98cb8f68815b4d90e4df758ccf6cd0f07bbdb33d45a515b2100",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "BRCA0003-002",
+        "job.classification": "BRICKLAYER ((8) Alameda, Contra Costa, San Benito, Santa Clara)"
+      },
+      "set": {
+        "job.classification": "BRICKLAYER (8) Alameda, Contra Costa, San Benito, Santa Clara"
+      },
+      "source_lines": "79-87",
+      "reason": "Parser doubled the parenthesis around the source's own '(n)' group label"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "BRCA0003-002",
+        "job.classification": "BRICKLAYER ((9) El Dorado, Placer, Sacramento, Sutter)"
+      },
+      "set": {
+        "job.classification": "BRICKLAYER (9) El Dorado, Placer, Sacramento, Sutter"
+      },
+      "source_lines": "79-87",
+      "reason": "Parser doubled the parenthesis around the source's own '(n)' group label"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "BRCA0003-002",
+        "job.classification": "BRICKLAYER ((7) Marin, Napa, San Francisco, San Mateo, Solano, Sonoma)"
+      },
+      "set": {
+        "job.classification": "BRICKLAYER (7) Marin, Napa, San Francisco, San Mateo, Solano, Sonoma"
+      },
+      "source_lines": "79-87",
+      "reason": "Parser doubled the parenthesis around the source's own '(n)' group label"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "BRCA0003-002",
+        "job.classification": "BRICKLAYER ((16) Monterey, Santa Cruz)"
+      },
+      "set": {
+        "job.classification": "BRICKLAYER (16) Monterey, Santa Cruz"
+      },
+      "source_lines": "79-87",
+      "reason": "Parser doubled the parenthesis around the source's own '(n)' group label"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 1)",
+        "location.county": "El Dorado"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "67.54",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 1)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of El Dorado County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 2)",
+        "location.county": "El Dorado"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "66.09",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 2)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of El Dorado County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 3)",
+        "location.county": "El Dorado"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "64.69",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 3)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of El Dorado County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 4)",
+        "location.county": "El Dorado"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "63.36",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 4)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of El Dorado County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 5)",
+        "location.county": "El Dorado"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "62.15",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 5)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of El Dorado County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 6)",
+        "location.county": "El Dorado"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "60.88",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 6)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of El Dorado County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 7)",
+        "location.county": "El Dorado"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "59.79",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 7)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of El Dorado County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 8)",
+        "location.county": "El Dorado"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "58.71",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of El Dorado County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 8-A)",
+        "location.county": "El Dorado"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "56.69",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8-A)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of El Dorado County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Cranes)",
+        "location.county": "El Dorado"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "68.39",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Cranes)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of El Dorado County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Oiler)",
+        "location.county": "El Dorado"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "45.79",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Oiler)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of El Dorado County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Truck crane oiler)",
+        "location.county": "El Dorado"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "48.08",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Truck crane oiler)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of El Dorado County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Cranes)",
+        "location.county": "El Dorado"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "66.70",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Cranes)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of El Dorado County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Oiler)",
+        "location.county": "El Dorado"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "44.83",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Oiler)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of El Dorado County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Truck crane oiler)",
+        "location.county": "El Dorado"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "47.07",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Truck crane oiler)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of El Dorado County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Cranes)",
+        "location.county": "El Dorado"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "65.06",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Cranes)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of El Dorado County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Hydraulic)",
+        "location.county": "El Dorado"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "46.44",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Hydraulic)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of El Dorado County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Oiler)",
+        "location.county": "El Dorado"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "44.55",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Oiler)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of El Dorado County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Truck crane oiler)",
+        "location.county": "El Dorado"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "46.83",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Truck crane oiler)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of El Dorado County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 4 Cranes)",
+        "location.county": "El Dorado"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "47.76",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 4 Cranes)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of El Dorado County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 1)",
+        "location.county": "Monterey"
+      },
+      "each": [
+        {
+          "location.area": "Southwestern part",
+          "wage.rate": "67.54",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 1)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Monterey County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 2)",
+        "location.county": "Monterey"
+      },
+      "each": [
+        {
+          "location.area": "Southwestern part",
+          "wage.rate": "66.09",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 2)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Monterey County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 3)",
+        "location.county": "Monterey"
+      },
+      "each": [
+        {
+          "location.area": "Southwestern part",
+          "wage.rate": "64.69",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 3)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Monterey County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 4)",
+        "location.county": "Monterey"
+      },
+      "each": [
+        {
+          "location.area": "Southwestern part",
+          "wage.rate": "63.36",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 4)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Monterey County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 5)",
+        "location.county": "Monterey"
+      },
+      "each": [
+        {
+          "location.area": "Southwestern part",
+          "wage.rate": "62.15",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 5)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Monterey County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 6)",
+        "location.county": "Monterey"
+      },
+      "each": [
+        {
+          "location.area": "Southwestern part",
+          "wage.rate": "60.88",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 6)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Monterey County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 7)",
+        "location.county": "Monterey"
+      },
+      "each": [
+        {
+          "location.area": "Southwestern part",
+          "wage.rate": "59.79",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 7)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Monterey County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 8)",
+        "location.county": "Monterey"
+      },
+      "each": [
+        {
+          "location.area": "Southwestern part",
+          "wage.rate": "58.71",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Monterey County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 8-A)",
+        "location.county": "Monterey"
+      },
+      "each": [
+        {
+          "location.area": "Southwestern part",
+          "wage.rate": "56.69",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8-A)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Monterey County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Cranes)",
+        "location.county": "Monterey"
+      },
+      "each": [
+        {
+          "location.area": "Southwestern part",
+          "wage.rate": "68.39",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Cranes)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Monterey County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Oiler)",
+        "location.county": "Monterey"
+      },
+      "each": [
+        {
+          "location.area": "Southwestern part",
+          "wage.rate": "45.79",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Oiler)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Monterey County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Truck crane oiler)",
+        "location.county": "Monterey"
+      },
+      "each": [
+        {
+          "location.area": "Southwestern part",
+          "wage.rate": "48.08",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Truck crane oiler)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Monterey County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Cranes)",
+        "location.county": "Monterey"
+      },
+      "each": [
+        {
+          "location.area": "Southwestern part",
+          "wage.rate": "66.70",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Cranes)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Monterey County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Oiler)",
+        "location.county": "Monterey"
+      },
+      "each": [
+        {
+          "location.area": "Southwestern part",
+          "wage.rate": "44.83",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Oiler)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Monterey County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Truck crane oiler)",
+        "location.county": "Monterey"
+      },
+      "each": [
+        {
+          "location.area": "Southwestern part",
+          "wage.rate": "47.07",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Truck crane oiler)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Monterey County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Cranes)",
+        "location.county": "Monterey"
+      },
+      "each": [
+        {
+          "location.area": "Southwestern part",
+          "wage.rate": "65.06",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Cranes)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Monterey County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Hydraulic)",
+        "location.county": "Monterey"
+      },
+      "each": [
+        {
+          "location.area": "Southwestern part",
+          "wage.rate": "46.44",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Hydraulic)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Monterey County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Oiler)",
+        "location.county": "Monterey"
+      },
+      "each": [
+        {
+          "location.area": "Southwestern part",
+          "wage.rate": "44.55",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Oiler)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Monterey County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Truck crane oiler)",
+        "location.county": "Monterey"
+      },
+      "each": [
+        {
+          "location.area": "Southwestern part",
+          "wage.rate": "46.83",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Truck crane oiler)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Monterey County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 4 Cranes)",
+        "location.county": "Monterey"
+      },
+      "each": [
+        {
+          "location.area": "Southwestern part",
+          "wage.rate": "47.76",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 4 Cranes)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Monterey County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 1)",
+        "location.county": "Placer"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "67.54",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 1)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Placer County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 2)",
+        "location.county": "Placer"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "66.09",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 2)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Placer County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 3)",
+        "location.county": "Placer"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "64.69",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 3)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Placer County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 4)",
+        "location.county": "Placer"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "63.36",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 4)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Placer County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 5)",
+        "location.county": "Placer"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "62.15",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 5)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Placer County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 6)",
+        "location.county": "Placer"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "60.88",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 6)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Placer County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 7)",
+        "location.county": "Placer"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "59.79",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 7)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Placer County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 8)",
+        "location.county": "Placer"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "58.71",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Placer County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 8-A)",
+        "location.county": "Placer"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "56.69",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8-A)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Placer County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Cranes)",
+        "location.county": "Placer"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "68.39",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Cranes)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Placer County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Oiler)",
+        "location.county": "Placer"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "45.79",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Oiler)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Placer County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Truck crane oiler)",
+        "location.county": "Placer"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "48.08",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Truck crane oiler)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Placer County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Cranes)",
+        "location.county": "Placer"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "66.70",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Cranes)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Placer County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Oiler)",
+        "location.county": "Placer"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "44.83",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Oiler)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Placer County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Truck crane oiler)",
+        "location.county": "Placer"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "47.07",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Truck crane oiler)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Placer County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Cranes)",
+        "location.county": "Placer"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "65.06",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Cranes)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Placer County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Hydraulic)",
+        "location.county": "Placer"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "46.44",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Hydraulic)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Placer County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Oiler)",
+        "location.county": "Placer"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "44.55",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Oiler)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Placer County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Truck crane oiler)",
+        "location.county": "Placer"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "46.83",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Truck crane oiler)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Placer County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 4 Cranes)",
+        "location.county": "Placer"
+      },
+      "each": [
+        {
+          "location.area": "Remainder",
+          "wage.rate": "47.76",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 4 Cranes)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Placer County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 1)",
+        "location.county": "Sonoma"
+      },
+      "each": [
+        {
+          "location.area": "Reaminder",
+          "wage.rate": "67.54",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 1)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Sonoma County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 2)",
+        "location.county": "Sonoma"
+      },
+      "each": [
+        {
+          "location.area": "Reaminder",
+          "wage.rate": "66.09",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 2)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Sonoma County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 3)",
+        "location.county": "Sonoma"
+      },
+      "each": [
+        {
+          "location.area": "Reaminder",
+          "wage.rate": "64.69",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 3)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Sonoma County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 4)",
+        "location.county": "Sonoma"
+      },
+      "each": [
+        {
+          "location.area": "Reaminder",
+          "wage.rate": "63.36",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 4)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Sonoma County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 5)",
+        "location.county": "Sonoma"
+      },
+      "each": [
+        {
+          "location.area": "Reaminder",
+          "wage.rate": "62.15",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 5)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Sonoma County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 6)",
+        "location.county": "Sonoma"
+      },
+      "each": [
+        {
+          "location.area": "Reaminder",
+          "wage.rate": "60.88",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 6)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Sonoma County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 7)",
+        "location.county": "Sonoma"
+      },
+      "each": [
+        {
+          "location.area": "Reaminder",
+          "wage.rate": "59.79",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 7)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Sonoma County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 8)",
+        "location.county": "Sonoma"
+      },
+      "each": [
+        {
+          "location.area": "Reaminder",
+          "wage.rate": "58.71",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Sonoma County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 8-A)",
+        "location.county": "Sonoma"
+      },
+      "each": [
+        {
+          "location.area": "Reaminder",
+          "wage.rate": "56.69",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8-A)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Sonoma County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Cranes)",
+        "location.county": "Sonoma"
+      },
+      "each": [
+        {
+          "location.area": "Reaminder",
+          "wage.rate": "68.39",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Cranes)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Sonoma County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Oiler)",
+        "location.county": "Sonoma"
+      },
+      "each": [
+        {
+          "location.area": "Reaminder",
+          "wage.rate": "45.79",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Oiler)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Sonoma County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Truck crane oiler)",
+        "location.county": "Sonoma"
+      },
+      "each": [
+        {
+          "location.area": "Reaminder",
+          "wage.rate": "48.08",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Truck crane oiler)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Sonoma County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Cranes)",
+        "location.county": "Sonoma"
+      },
+      "each": [
+        {
+          "location.area": "Reaminder",
+          "wage.rate": "66.70",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Cranes)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Sonoma County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Oiler)",
+        "location.county": "Sonoma"
+      },
+      "each": [
+        {
+          "location.area": "Reaminder",
+          "wage.rate": "44.83",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Oiler)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Sonoma County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Truck crane oiler)",
+        "location.county": "Sonoma"
+      },
+      "each": [
+        {
+          "location.area": "Reaminder",
+          "wage.rate": "47.07",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Truck crane oiler)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Sonoma County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Cranes)",
+        "location.county": "Sonoma"
+      },
+      "each": [
+        {
+          "location.area": "Reaminder",
+          "wage.rate": "65.06",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Cranes)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Sonoma County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Hydraulic)",
+        "location.county": "Sonoma"
+      },
+      "each": [
+        {
+          "location.area": "Reaminder",
+          "wage.rate": "46.44",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Hydraulic)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Sonoma County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Oiler)",
+        "location.county": "Sonoma"
+      },
+      "each": [
+        {
+          "location.area": "Reaminder",
+          "wage.rate": "44.55",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Oiler)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Sonoma County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Truck crane oiler)",
+        "location.county": "Sonoma"
+      },
+      "each": [
+        {
+          "location.area": "Reaminder",
+          "wage.rate": "46.83",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Truck crane oiler)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Sonoma County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 4 Cranes)",
+        "location.county": "Sonoma"
+      },
+      "each": [
+        {
+          "location.area": "Reaminder",
+          "wage.rate": "47.76",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 4 Cranes)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Area 2 part of Sonoma County is priced at Area 1 plus $2.00 and has no record"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PAIN0016-011",
+        "location.county": "Marin"
+      },
+      "source_lines": "2500-2514",
+      "reason": "Neither area's county list names Marin; the block covers only the counties it lists"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PAIN0016-011",
+        "location.county": "Yolo"
+      },
+      "source_lines": "2500-2514",
+      "reason": "Neither area's county list names Yolo; the block covers only the counties it lists"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLUM0038-003",
+        "job.classification": "PLUMBER (Plumber, Steamfitter, Refrigeration Fitter) ((1) Wood Frame Construction in San Francisco, and all work in Marin & Sonoma Counties)"
+      },
+      "set": {
+        "job.classification": "PLUMBER (Plumber, Steamfitter, Refrigeration Fitter) (1) Wood Frame Construction in San Francisco, and all work in Marin & Sonoma Counties"
+      },
+      "source_lines": "2673-2688",
+      "reason": "Parser wrapped a label that already opens with a parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLUM0038-003",
+        "job.classification": "PLUMBER (Plumber, Steamfitter, Refrigeration Fitter) ((2) New Construction in San Francisco County)"
+      },
+      "set": {
+        "job.classification": "PLUMBER (Plumber, Steamfitter, Refrigeration Fitter) (2) New Construction in San Francisco County"
+      },
+      "source_lines": "2673-2688",
+      "reason": "Parser wrapped a label that already opens with a parenthesis"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 1)",
+        "location.county": "Sutter"
+      },
+      "each": [
+        {
+          "wage.rate": "67.54",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 1)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Sutter is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 2)",
+        "location.county": "Sutter"
+      },
+      "each": [
+        {
+          "wage.rate": "66.09",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 2)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Sutter is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 3)",
+        "location.county": "Sutter"
+      },
+      "each": [
+        {
+          "wage.rate": "64.69",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 3)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Sutter is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 4)",
+        "location.county": "Sutter"
+      },
+      "each": [
+        {
+          "wage.rate": "63.36",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 4)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Sutter is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 5)",
+        "location.county": "Sutter"
+      },
+      "each": [
+        {
+          "wage.rate": "62.15",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 5)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Sutter is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 6)",
+        "location.county": "Sutter"
+      },
+      "each": [
+        {
+          "wage.rate": "60.88",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 6)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Sutter is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 7)",
+        "location.county": "Sutter"
+      },
+      "each": [
+        {
+          "wage.rate": "59.79",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 7)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Sutter is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 8)",
+        "location.county": "Sutter"
+      },
+      "each": [
+        {
+          "wage.rate": "58.71",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Sutter is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 8-A)",
+        "location.county": "Sutter"
+      },
+      "each": [
+        {
+          "wage.rate": "56.69",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8-A)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Sutter is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Cranes)",
+        "location.county": "Sutter"
+      },
+      "each": [
+        {
+          "wage.rate": "68.39",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Cranes)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Sutter is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Oiler)",
+        "location.county": "Sutter"
+      },
+      "each": [
+        {
+          "wage.rate": "45.79",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Oiler)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Sutter is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Truck crane oiler)",
+        "location.county": "Sutter"
+      },
+      "each": [
+        {
+          "wage.rate": "48.08",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Truck crane oiler)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Sutter is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Cranes)",
+        "location.county": "Sutter"
+      },
+      "each": [
+        {
+          "wage.rate": "66.70",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Cranes)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Sutter is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Oiler)",
+        "location.county": "Sutter"
+      },
+      "each": [
+        {
+          "wage.rate": "44.83",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Oiler)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Sutter is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Truck crane oiler)",
+        "location.county": "Sutter"
+      },
+      "each": [
+        {
+          "wage.rate": "47.07",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Truck crane oiler)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Sutter is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Cranes)",
+        "location.county": "Sutter"
+      },
+      "each": [
+        {
+          "wage.rate": "65.06",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Cranes)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Sutter is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Hydraulic)",
+        "location.county": "Sutter"
+      },
+      "each": [
+        {
+          "wage.rate": "46.44",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Hydraulic)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Sutter is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Oiler)",
+        "location.county": "Sutter"
+      },
+      "each": [
+        {
+          "wage.rate": "44.55",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Oiler)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Sutter is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Truck crane oiler)",
+        "location.county": "Sutter"
+      },
+      "each": [
+        {
+          "wage.rate": "46.83",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Truck crane oiler)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Sutter is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-009",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 4 Cranes)",
+        "location.county": "Sutter"
+      },
+      "each": [
+        {
+          "wage.rate": "47.76",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 4 Cranes)"
+        }
+      ],
+      "source_lines": "676-926",
+      "reason": "Sutter is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-010",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 1)",
+        "location.county": "San Mateo"
+      },
+      "each": [
+        {
+          "wage.rate": "67.54",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 1)"
+        }
+      ],
+      "source_lines": "927-1143",
+      "reason": "San Mateo is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-010",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 2)",
+        "location.county": "San Mateo"
+      },
+      "each": [
+        {
+          "wage.rate": "66.09",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 2)"
+        }
+      ],
+      "source_lines": "927-1143",
+      "reason": "San Mateo is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-010",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 3)",
+        "location.county": "San Mateo"
+      },
+      "each": [
+        {
+          "wage.rate": "64.69",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 3)"
+        }
+      ],
+      "source_lines": "927-1143",
+      "reason": "San Mateo is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-010",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 4)",
+        "location.county": "San Mateo"
+      },
+      "each": [
+        {
+          "wage.rate": "63.36",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 4)"
+        }
+      ],
+      "source_lines": "927-1143",
+      "reason": "San Mateo is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-010",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 5)",
+        "location.county": "San Mateo"
+      },
+      "each": [
+        {
+          "wage.rate": "62.15",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 5)"
+        }
+      ],
+      "source_lines": "927-1143",
+      "reason": "San Mateo is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-010",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 6)",
+        "location.county": "San Mateo"
+      },
+      "each": [
+        {
+          "wage.rate": "60.88",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 6)"
+        }
+      ],
+      "source_lines": "927-1143",
+      "reason": "San Mateo is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-010",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 7)",
+        "location.county": "San Mateo"
+      },
+      "each": [
+        {
+          "wage.rate": "59.79",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 7)"
+        }
+      ],
+      "source_lines": "927-1143",
+      "reason": "San Mateo is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-010",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 8)",
+        "location.county": "San Mateo"
+      },
+      "each": [
+        {
+          "wage.rate": "58.71",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8)"
+        }
+      ],
+      "source_lines": "927-1143",
+      "reason": "San Mateo is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-010",
+        "job.classification": "OPERATOR: Power Equipment (AREA 1:) (GROUP 8-A)",
+        "location.county": "San Mateo"
+      },
+      "each": [
+        {
+          "wage.rate": "56.69",
+          "job.classification": "OPERATOR: Power Equipment (AREA 2:) (GROUP 8-A)"
+        }
+      ],
+      "source_lines": "927-1143",
+      "reason": "San Mateo is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-010",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Cranes)",
+        "location.county": "San Mateo"
+      },
+      "each": [
+        {
+          "wage.rate": "68.39",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Cranes)"
+        }
+      ],
+      "source_lines": "927-1143",
+      "reason": "San Mateo is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-010",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Oiler)",
+        "location.county": "San Mateo"
+      },
+      "each": [
+        {
+          "wage.rate": "37.59",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Oiler)"
+        }
+      ],
+      "source_lines": "927-1143",
+      "reason": "San Mateo is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-010",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 1 Truck crane oiler)",
+        "location.county": "San Mateo"
+      },
+      "each": [
+        {
+          "wage.rate": "40.05",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 1 Truck crane oiler)"
+        }
+      ],
+      "source_lines": "927-1143",
+      "reason": "San Mateo is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-010",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Cranes)",
+        "location.county": "San Mateo"
+      },
+      "each": [
+        {
+          "wage.rate": "66.70",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Cranes)"
+        }
+      ],
+      "source_lines": "927-1143",
+      "reason": "San Mateo is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-010",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Oiler)",
+        "location.county": "San Mateo"
+      },
+      "each": [
+        {
+          "wage.rate": "37.34",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Oiler)"
+        }
+      ],
+      "source_lines": "927-1143",
+      "reason": "San Mateo is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-010",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 2 Truck crane oiler)",
+        "location.county": "San Mateo"
+      },
+      "each": [
+        {
+          "wage.rate": "39.83",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 2 Truck crane oiler)"
+        }
+      ],
+      "source_lines": "927-1143",
+      "reason": "San Mateo is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-010",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Cranes)",
+        "location.county": "San Mateo"
+      },
+      "each": [
+        {
+          "wage.rate": "65.06",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Cranes)"
+        }
+      ],
+      "source_lines": "927-1143",
+      "reason": "San Mateo is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-010",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Hydraulic)",
+        "location.county": "San Mateo"
+      },
+      "each": [
+        {
+          "wage.rate": "39.20",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Hydraulic)"
+        }
+      ],
+      "source_lines": "927-1143",
+      "reason": "San Mateo is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-010",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Oiler)",
+        "location.county": "San Mateo"
+      },
+      "each": [
+        {
+          "wage.rate": "37.11",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Oiler)"
+        }
+      ],
+      "source_lines": "927-1143",
+      "reason": "San Mateo is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-010",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 3 Truck crane oiler)",
+        "location.county": "San Mateo"
+      },
+      "each": [
+        {
+          "wage.rate": "39.58",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 3 Truck crane oiler)"
+        }
+      ],
+      "source_lines": "927-1143",
+      "reason": "San Mateo is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0003-010",
+        "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 1:) (GROUP 4 Cranes)",
+        "location.county": "San Mateo"
+      },
+      "each": [
+        {
+          "wage.rate": "39.86",
+          "job.classification": "OPERATOR: Power Equipment (Cranes and Attachments - AREA 2:) (GROUP 4 Cranes)"
+        }
+      ],
+      "source_lines": "927-1143",
+      "reason": "San Mateo is a header county named in neither area list nor the split list; Area 2 (Area 1 plus $2.00) kept beside Area 1, favoring the worker"
+    }
+  ]
+}

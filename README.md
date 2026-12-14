@@ -277,6 +277,14 @@ Of Maryland's 67, only MD20260043.0 needs a correction: its survey block wraps `
 a line of its own, so the parser read that row with no classification and the
 `SKID STEER (Bobcat)` row after it without its `POWER EQUIPMENT OPERATOR` heading.
 
+Of California's 65, 54 need corrections, which take them from 115,393 records to 119,872.
+Most price operating engineer premiums the source gives in prose: `ENGI0003` prints only
+Area 1 rates and gives Area 2 \$2.00 more, and `ENGI0012`'s `ENGINEERS ZONES` add \$1.00 or
+\$2.00 in named counties, so each Area 2 or zone county, or county part, gets its own records
+at the printed rate plus the premium (two rules the brief now states). Dredging rows, which
+the header puts under heavy construction, are kept for heavy only, and the rest are areas,
+labels and holidays.
+
 ### Reviewing a state
 
 `tools/review-status.py ST` reads the manifest, `data/legacy-review/ST/` and
