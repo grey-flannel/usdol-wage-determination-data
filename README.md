@@ -236,8 +236,8 @@ documents corrected, 2,839 records to 2,834), New Jersey (29 of 76, 4,176 to 4,1
 Colorado (11 of 30, 7,284 to 7,273) followed. Rhode Island's 9 and Delaware's 12 needed
 no corrections, and New Hampshire's two of 33 fix labels only, leaving its record count as it was.
 Indiana has corrections in 27 of 54 (26,581 records to 26,058), mostly remainder blocks
-narrowed to the counties the other blocks of their craft leave. Kentucky's 122 needed no
-corrections.
+narrowed to the counties the other blocks of their craft leave. Kentucky's 122 and Maine's 50
+needed no corrections.
 
 ### Reviewing a state
 
