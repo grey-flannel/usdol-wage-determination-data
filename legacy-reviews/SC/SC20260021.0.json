@@ -1,0 +1,17 @@
+{
+  "source_sha256": "c272deecee48ec74e1350a728cb2205f880b3a25bec40ede7974a6fe2f302012",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUSC2011-017",
+        "job.classification": "LABORER: Mason Tender-Brick/Concrete/Cement/S tone"
+      },
+      "set": {
+        "job.classification": "LABORER: Mason Tender-Brick/Concrete/Cement/Stone"
+      },
+      "source_lines": "51-53",
+      "reason": "Source wraps Stone across two lines; parser joined it with a space"
+    }
+  ]
+}

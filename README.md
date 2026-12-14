@@ -266,6 +266,13 @@ Of Louisiana's 67, only LA20260008.0 and LA20260008.1 need corrections: three cr
 written for East and West Baton Rouge were priced in all 23 parishes, and West Baton Rouge isn't
 in the decision, so each keeps them for East Baton Rouge alone, going from 404 records to 338.
 
+Of South Carolina's 67, 22 need corrections, all but one in classification text the source
+garbles: 15 survey blocks wrap `Cement/Stone` mid-word in the mason tender row, and six
+`SUSC2017` blocks print an underscore before their indented labels (`_Backhoe`). The other,
+SC20260002.0, adds heavy and highway records for `Laborers: (Concrete & Building)`, where
+`Building` is the job, not a type, and gives the truck driver rows their weekly health and
+welfare footnote, going from 363 records to 369.
+
 ### Reviewing a state
 
 `tools/review-status.py ST` reads the manifest, `data/legacy-review/ST/` and
