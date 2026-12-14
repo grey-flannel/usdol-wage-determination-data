@@ -1,0 +1,16 @@
+{
+  "source_sha256": "4d2343271f6b8d8a048264c45c9c7e620e3740726eca48aeffb88138ae5b3ae3",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLUM0013-005"
+      },
+      "set": {
+        "location.area": "FAYETTE, JUNIUS, ROMULUS, SENECA FALLS, TYRE, VARICK AND WATERLOO TOWNSHIPS"
+      },
+      "source_lines": "315-318",
+      "reason": "Block lists only these townships"
+    }
+  ]
+}

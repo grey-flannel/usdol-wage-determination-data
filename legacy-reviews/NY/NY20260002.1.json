@@ -1,0 +1,384 @@
+{
+  "source_sha256": "757574a250f68e9b5d0f39675ab5401d455b2d957240ddbce60254959778268d",
+  "edits": [
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PLUM0112-019",
+        "location.county": "Albany"
+      },
+      "source_lines": "1008-1016",
+      "reason": "Block names only the Townships of Canajoharie and Minden, which are in Montgomery County",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PLUM0112-019",
+        "location.county": "Columbia"
+      },
+      "source_lines": "1008-1016",
+      "reason": "Block names only the Townships of Canajoharie and Minden, which are in Montgomery County",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PLUM0112-019",
+        "location.county": "Fulton"
+      },
+      "source_lines": "1008-1016",
+      "reason": "Block names only the Townships of Canajoharie and Minden, which are in Montgomery County",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PLUM0112-019",
+        "location.county": "Greene"
+      },
+      "source_lines": "1008-1016",
+      "reason": "Block names only the Townships of Canajoharie and Minden, which are in Montgomery County",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PLUM0112-019",
+        "location.county": "Rensselaer"
+      },
+      "source_lines": "1008-1016",
+      "reason": "Block names only the Townships of Canajoharie and Minden, which are in Montgomery County",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PLUM0112-019",
+        "location.county": "Saratoga"
+      },
+      "source_lines": "1008-1016",
+      "reason": "Block names only the Townships of Canajoharie and Minden, which are in Montgomery County",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PLUM0112-019",
+        "location.county": "Schenectady"
+      },
+      "source_lines": "1008-1016",
+      "reason": "Block names only the Townships of Canajoharie and Minden, which are in Montgomery County",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PLUM0112-019",
+        "location.county": "Schoharie"
+      },
+      "source_lines": "1008-1016",
+      "reason": "Block names only the Townships of Canajoharie and Minden, which are in Montgomery County",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PLUM0112-019",
+        "location.county": "Washington"
+      },
+      "source_lines": "1008-1016",
+      "reason": "Block names only the Townships of Canajoharie and Minden, which are in Montgomery County",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLUM0112-019",
+        "location.county": "Montgomery"
+      },
+      "set": {
+        "location.area": "Townships of Canajoharie and Minden"
+      },
+      "source_lines": "1008-1016",
+      "reason": "Block names only these towns, both in Montgomery County",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PAIN0201-001",
+        "job.classification": "Painters: (Lead Abatement Workers, Structural Steel Zone 1)",
+        "location.county": "Columbia"
+      },
+      "source_lines": "966-983",
+      "reason": "Zone 1 is the entire counties of Albany, Fulton, Montgomery, Rensselaer, Schoharie, Schenectady and Saratoga only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PAIN0201-001",
+        "job.classification": "Painters: (Lead Abatement Workers, Structural Steel Zone 1)",
+        "location.county": "Greene"
+      },
+      "source_lines": "966-983",
+      "reason": "Zone 1 is the entire counties of Albany, Fulton, Montgomery, Rensselaer, Schoharie, Schenectady and Saratoga only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PAIN0201-001",
+        "job.classification": "Painters: (Lead Abatement Workers, Structural Steel Zone 1)",
+        "location.county": "Washington"
+      },
+      "source_lines": "966-983",
+      "reason": "Zone 1 is the entire counties of Albany, Fulton, Montgomery, Rensselaer, Schoharie, Schenectady and Saratoga only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PAIN0201-001",
+        "job.classification": "Painters: (Painters, Drywall Finishers, Spray Zone 1)",
+        "location.county": "Columbia"
+      },
+      "source_lines": "966-983",
+      "reason": "Zone 1 is the entire counties of Albany, Fulton, Montgomery, Rensselaer, Schoharie, Schenectady and Saratoga only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PAIN0201-001",
+        "job.classification": "Painters: (Painters, Drywall Finishers, Spray Zone 1)",
+        "location.county": "Greene"
+      },
+      "source_lines": "966-983",
+      "reason": "Zone 1 is the entire counties of Albany, Fulton, Montgomery, Rensselaer, Schoharie, Schenectady and Saratoga only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PAIN0201-001",
+        "job.classification": "Painters: (Painters, Drywall Finishers, Spray Zone 1)",
+        "location.county": "Washington"
+      },
+      "source_lines": "966-983",
+      "reason": "Zone 1 is the entire counties of Albany, Fulton, Montgomery, Rensselaer, Schoharie, Schenectady and Saratoga only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PAIN0201-001",
+        "job.classification": "Painters: (Lead Abatement Workers, Structural Steel Zone 2)",
+        "location.county": "Albany"
+      },
+      "source_lines": "966-983",
+      "reason": "Zone 2 is all of Washington County only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PAIN0201-001",
+        "job.classification": "Painters: (Lead Abatement Workers, Structural Steel Zone 2)",
+        "location.county": "Columbia"
+      },
+      "source_lines": "966-983",
+      "reason": "Zone 2 is all of Washington County only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PAIN0201-001",
+        "job.classification": "Painters: (Lead Abatement Workers, Structural Steel Zone 2)",
+        "location.county": "Fulton"
+      },
+      "source_lines": "966-983",
+      "reason": "Zone 2 is all of Washington County only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PAIN0201-001",
+        "job.classification": "Painters: (Lead Abatement Workers, Structural Steel Zone 2)",
+        "location.county": "Greene"
+      },
+      "source_lines": "966-983",
+      "reason": "Zone 2 is all of Washington County only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PAIN0201-001",
+        "job.classification": "Painters: (Lead Abatement Workers, Structural Steel Zone 2)",
+        "location.county": "Montgomery"
+      },
+      "source_lines": "966-983",
+      "reason": "Zone 2 is all of Washington County only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PAIN0201-001",
+        "job.classification": "Painters: (Lead Abatement Workers, Structural Steel Zone 2)",
+        "location.county": "Rensselaer"
+      },
+      "source_lines": "966-983",
+      "reason": "Zone 2 is all of Washington County only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PAIN0201-001",
+        "job.classification": "Painters: (Lead Abatement Workers, Structural Steel Zone 2)",
+        "location.county": "Saratoga"
+      },
+      "source_lines": "966-983",
+      "reason": "Zone 2 is all of Washington County only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PAIN0201-001",
+        "job.classification": "Painters: (Lead Abatement Workers, Structural Steel Zone 2)",
+        "location.county": "Schenectady"
+      },
+      "source_lines": "966-983",
+      "reason": "Zone 2 is all of Washington County only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PAIN0201-001",
+        "job.classification": "Painters: (Lead Abatement Workers, Structural Steel Zone 2)",
+        "location.county": "Schoharie"
+      },
+      "source_lines": "966-983",
+      "reason": "Zone 2 is all of Washington County only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PAIN0201-001",
+        "job.classification": "Painters: (Painters, Drywall Finishers, Spray Zone 2)",
+        "location.county": "Albany"
+      },
+      "source_lines": "966-983",
+      "reason": "Zone 2 is all of Washington County only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PAIN0201-001",
+        "job.classification": "Painters: (Painters, Drywall Finishers, Spray Zone 2)",
+        "location.county": "Columbia"
+      },
+      "source_lines": "966-983",
+      "reason": "Zone 2 is all of Washington County only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PAIN0201-001",
+        "job.classification": "Painters: (Painters, Drywall Finishers, Spray Zone 2)",
+        "location.county": "Fulton"
+      },
+      "source_lines": "966-983",
+      "reason": "Zone 2 is all of Washington County only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PAIN0201-001",
+        "job.classification": "Painters: (Painters, Drywall Finishers, Spray Zone 2)",
+        "location.county": "Greene"
+      },
+      "source_lines": "966-983",
+      "reason": "Zone 2 is all of Washington County only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PAIN0201-001",
+        "job.classification": "Painters: (Painters, Drywall Finishers, Spray Zone 2)",
+        "location.county": "Montgomery"
+      },
+      "source_lines": "966-983",
+      "reason": "Zone 2 is all of Washington County only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PAIN0201-001",
+        "job.classification": "Painters: (Painters, Drywall Finishers, Spray Zone 2)",
+        "location.county": "Rensselaer"
+      },
+      "source_lines": "966-983",
+      "reason": "Zone 2 is all of Washington County only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PAIN0201-001",
+        "job.classification": "Painters: (Painters, Drywall Finishers, Spray Zone 2)",
+        "location.county": "Saratoga"
+      },
+      "source_lines": "966-983",
+      "reason": "Zone 2 is all of Washington County only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PAIN0201-001",
+        "job.classification": "Painters: (Painters, Drywall Finishers, Spray Zone 2)",
+        "location.county": "Schenectady"
+      },
+      "source_lines": "966-983",
+      "reason": "Zone 2 is all of Washington County only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PAIN0201-001",
+        "job.classification": "Painters: (Painters, Drywall Finishers, Spray Zone 2)",
+        "location.county": "Schoharie"
+      },
+      "source_lines": "966-983",
+      "reason": "Zone 2 is all of Washington County only"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC1249-003",
+        "location.county": "Columbia"
+      },
+      "source_lines": "153-170, 172-195",
+      "reason": "ELEC1249-003 names no counties; ELEC1249-007 prices the same lighting and traffic signal job for Columbia County, so 003 covers only the remaining counties"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ELEV0035-001"
+      },
+      "each": [
+        {
+          "job.classification": "Elevator Constructor (Over 5 years)",
+          "wage.fringe.percentage": "0.08"
+        }
+      ],
+      "source_lines": "318-334",
+      "reason": "Footnote a. gives vacation of 8% over 5 years; the parser did not split the row as it does for ELEV0138-004"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEV0035-001",
+        "job.classification": "Elevator Constructor"
+      },
+      "set": {
+        "job.classification": "Elevator Constructor (Under 5 years)",
+        "wage.fringe.percentage": "0.06"
+      },
+      "source_lines": "318-334",
+      "reason": "Footnote a. gives vacation of 6% under 5 years"
+    }
+  ]
+}

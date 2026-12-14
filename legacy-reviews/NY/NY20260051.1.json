@@ -1,0 +1,17 @@
+{
+  "source_sha256": "1d24c40247e4fb8c1ee3c73408e552f163e8747e9b1f75d9fdae486f62719dcc",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0241-005",
+        "location.county": "Tompkins"
+      },
+      "set": {
+        "location.area": "Remainder of county"
+      },
+      "source_lines": "35-47",
+      "reason": "ELEC0043-002 prices Groton Township only for electricians; ELEC0241-005 covers the rest of Tompkins"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "source_sha256": "9367435fdcfc604e8e51129c06c547609ee319500a0c2aad4f3dc01a97fb6b23",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLUM0373-002",
+        "location.county": "Orange"
+      },
+      "set": {
+        "location.area": "Towns of Lakeville, Four Corners, Sterling Forest, Tuxedo Park, Southfields, Arden, Newburgh Junction, Greenwood Lake, Monroe, Harriman, Woodbury Falls, Woodbury, Woodbury Station, Central Valley, and the Palisades Interstate Park and Bear Mountain Park"
+      },
+      "source_lines": "1401-1405",
+      "reason": "Block lists only these Orange County towns"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0137-007",
+        "location.county": "Dutchess"
+      },
+      "set": {
+        "location.area": "Poughkeepsie and South thereof"
+      },
+      "source_lines": "475-477",
+      "reason": "Block covers only Poughkeepsie and south of it; Dutchess is crossed by that line",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0137-007",
+        "location.county": "Sullivan"
+      },
+      "set": {
+        "location.area": "Poughkeepsie and South thereof"
+      },
+      "source_lines": "475-477",
+      "reason": "Block covers only Poughkeepsie and south of it; Sullivan is crossed by that line",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0137-007",
+        "location.county": "Ulster"
+      },
+      "set": {
+        "location.area": "Poughkeepsie and South thereof"
+      },
+      "source_lines": "475-477",
+      "reason": "Block covers only Poughkeepsie and south of it; Ulster is crossed by that line",
+      "basis": "geography"
+    }
+  ]
+}

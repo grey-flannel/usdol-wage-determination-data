@@ -1,0 +1,37 @@
+{
+  "source_sha256": "758823e0c62fe4e907b688e671a2d204049757fea7917b8b7a35ce06505dddce",
+  "edits": [
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "PAIN0004-015",
+        "construction_type": "building",
+        "job.classification": "Painters: (BUILDING CONSTRUCTION) (HEAVY & HIGHWAY CONSTRUCTION Bridges) (DANSVILLE, NUNDA, OSSIAN, PORTAGE, SPARTA, SPRINGWATER AND WEST SPRATA)"
+      },
+      "source_lines": "676-693",
+      "reason": "Bridges row sits under the HEAVY & HIGHWAY CONSTRUCTION heading, so it covers heavy and highway only"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PAIN0004-015"
+      },
+      "set": {
+        "location.area": "DANSVILLE, NUNDA, OSSIAN, PORTAGE, SPARTA, SPRINGWATER AND WEST SPRATA"
+      },
+      "source_lines": "676-693",
+      "reason": "Block names only these towns of Livingston County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PAIN0004-028"
+      },
+      "set": {
+        "location.area": "Remainder of county"
+      },
+      "source_lines": "695-712",
+      "reason": "Block names no towns beside PAIN0004-015, which prices named towns, so it covers the rest"
+    }
+  ]
+}

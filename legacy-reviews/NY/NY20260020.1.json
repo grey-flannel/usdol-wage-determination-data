@@ -1,0 +1,102 @@
+{
+  "source_sha256": "b7f2c9c1087a16606971aef3f67753475ddf6fef2e57410cc0a555f6bdb09ef4",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0754-001",
+        "construction_type": "building"
+      },
+      "set": {
+        "wage.fringe.holidays": [
+          "New Year's Day",
+          "Memorial Day",
+          "Independence Day",
+          "Labor Day",
+          "Election Day",
+          "Veterans Day",
+          "Thanksgiving Day",
+          "Christmas Day"
+        ]
+      },
+      "source_lines": "628-728",
+      "reason": "Building & residential footnote a has no Washington's Birthday; it belongs to the heavy & highway footnote"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0754-001",
+        "construction_type": "residential"
+      },
+      "set": {
+        "wage.fringe.holidays": [
+          "New Year's Day",
+          "Memorial Day",
+          "Independence Day",
+          "Labor Day",
+          "Election Day",
+          "Veterans Day",
+          "Thanksgiving Day",
+          "Christmas Day"
+        ]
+      },
+      "source_lines": "628-728",
+      "reason": "Building & residential footnote a has no Washington's Birthday; it belongs to the heavy & highway footnote"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0754-001",
+        "construction_type": "heavy"
+      },
+      "set": {
+        "wage.fringe.holidays": [
+          "New Year's Day",
+          "Washington's Birthday",
+          "Memorial Day",
+          "Independence Day",
+          "Labor Day",
+          "Election Day",
+          "Veterans Day",
+          "Thanksgiving Day",
+          "Christmas Day"
+        ]
+      },
+      "source_lines": "628-728",
+      "reason": "Heavy & highway footnote a lists paid holidays; rows carried none"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0754-001",
+        "construction_type": "highway"
+      },
+      "set": {
+        "wage.fringe.holidays": [
+          "New Year's Day",
+          "Washington's Birthday",
+          "Memorial Day",
+          "Independence Day",
+          "Labor Day",
+          "Election Day",
+          "Veterans Day",
+          "Thanksgiving Day",
+          "Christmas Day"
+        ]
+      },
+      "source_lines": "628-728",
+      "reason": "Heavy & highway footnote a lists paid holidays; rows carried none"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEV0001-002"
+      },
+      "set": {
+        "location.area": "Remainder of county"
+      },
+      "source_lines": "252-293",
+      "reason": "ELEV0138-002 prices the Town of Stony Point for the same job; this block covers the rest of Rockland"
+    }
+  ]
+}

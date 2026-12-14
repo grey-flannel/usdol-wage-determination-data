@@ -1,0 +1,27 @@
+{
+  "source_sha256": "87ad2c18b7d2bc0e292ae36804e6203104619f3f0650641c388dd6df4c945a02",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0276-003"
+      },
+      "set": {
+        "location.area": "Remainder of county"
+      },
+      "source_lines": "25-52",
+      "reason": "CARP0276-018 prices the same carpenter and piledriver jobs for the Township of Alfred; -003 covers the rest"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "TEAM0317-001"
+      },
+      "set": {
+        "location.area": "Remainder of county"
+      },
+      "source_lines": "568-620",
+      "reason": "TEAM0317-005 prices the same truck driver groups for the Townships of Almond, Alfred, Burns and West Almond; -001 covers the rest"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "source_sha256": "b113b75d6fa76ffc8dfeaa2467745a3fb638bbb5c616ece45255235a14cd72b5",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0325-004"
+      },
+      "set": {
+        "location.area": "BERKSHIRE, NEWARK VALLEY, OWEGO, RICHFORD AND TIOGA TOWNSHIPS"
+      },
+      "source_lines": "156-165",
+      "reason": "Block names only these townships of Tioga County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLUM0267-005"
+      },
+      "set": {
+        "location.area": "THE TOWNS OF BARTON, BERKSHIRE, CANDOR, NICHOLS, RICHFORD, SPENCER AND TIOGA"
+      },
+      "source_lines": "634-644",
+      "reason": "Block names only these towns of Tioga County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "BRNY0008-003",
+        "job.classification": "BRICKLAYER (BUILDING CONSTRUCTION Bricklayers, Cement Masons, Plasterers, Stone Masons, Tile Setters, Terrazzo Workers, Marble Masons, Pointers, Caulkers, Tuckers)"
+      },
+      "set": {
+        "location.area": "Remainder of county"
+      },
+      "source_lines": "101-120",
+      "reason": "BRNY0003-014 prices the same bricklayer job for named towns, so the unlocated block covers the remainder"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "BRNY0008-003",
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER (HEAVY & HIGHWAY CONSTRUCTION)"
+      },
+      "set": {
+        "location.area": "Remainder of county"
+      },
+      "source_lines": "101-120",
+      "reason": "BRNY0003-014 and BRNY0003-015 price heavy and highway cement masons for named towns, so the unlocated block covers the remainder"
+    }
+  ]
+}

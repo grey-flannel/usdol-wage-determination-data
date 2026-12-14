@@ -1,0 +1,41 @@
+{
+  "source_sha256": "22589a531ddd9848eb8130fbe6a641e2411be5825f9ff7bc7267b47c6ea89e38",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLUM0112-010",
+        "location.county": "Broome"
+      },
+      "set": {
+        "location.area": "Townships of Lisle, Triangle, Barker, Nanticoke, Newark Valley, Owego, Maine, Union, Vestal, Kirkwood, Conklin, Chenango, Fenton, Colesville, Windsor and Stanford"
+      },
+      "source_lines": "667-682",
+      "reason": "Block prices only these Broome townships"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLUM0112-010",
+        "location.county": "Chenango"
+      },
+      "set": {
+        "location.area": "Townships of Linklaen, Otselic, Smyrna, Sherburne, Columbus, Pitcher, Pharsalia, Plymouth, North Norwich, New Berlin, German, McDonough, Preston, Norwich, Smithville, Oxford, Guilford"
+      },
+      "source_lines": "667-682",
+      "reason": "Block prices only these Chenango townships"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0785-012",
+        "location.county": "Chenango"
+      },
+      "set": {
+        "location.area": "Remainder of County"
+      },
+      "source_lines": "576-579",
+      "reason": "Block says Remainder of Counties; LABO0017-003 prices Columbus, Sherburne and New Berlin"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "source_sha256": "cd878193d80f976dae200a74a70e9f93b6245182762e3706dbbb698949f6213c",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEV0001-002"
+      },
+      "set": {
+        "location.area": "Remainder of county"
+      },
+      "source_lines": "261-283",
+      "reason": "ELEV0138-003 prices elevator mechanics in named towns of Westchester; this block names no towns and covers the rest"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "source_sha256": "781e2d3d7f74d41520ceebaa2c363f91b2f5b0c34e95c6320dc7eb883a41d5f0",
+  "edits": [
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ELEC0106-001",
+        "location.county": "Allegany"
+      },
+      "each": [
+        {
+          "location.county": "Cattaraugus",
+          "location.county_fips": "36009",
+          "location.area": "Remainder of County"
+        }
+      ],
+      "source_lines": "73-83",
+      "reason": "Heading's unclosed township list runs into CATTARAUGUS (Remainder of County), which the parser left out"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0106-001",
+        "location.county": "Allegany"
+      },
+      "set": {
+        "location.area": "Townships of Alma, Belfast, Belmont, Bolivar, Coneadea, Centerville, Clarksville, Cuba, Friendship, Genesee, New Hudson, Rushford, Scio and Wirt"
+      },
+      "source_lines": "73-83",
+      "reason": "Allegany area took the Cattaraugus heading with it"
+    }
+  ]
+}

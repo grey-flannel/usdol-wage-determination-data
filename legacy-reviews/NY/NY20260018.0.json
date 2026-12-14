@@ -1,0 +1,17 @@
+{
+  "source_sha256": "fd5b1fb365746336c129aae8f0c9c8637e4b966ab0882dc9f2f29dd6ccd71838",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLUM0267-001",
+        "location.county": "Steuben"
+      },
+      "set": {
+        "location.area": "TOWNS OF ADDISON, BATH, BRADFORD, CAMPBELL, CANTON, CORNING, ERWIN, HORNBY, LINDLEY, PULTENEY, RATHBONE, THURSTON, TUSCARORA, URBANA AND WAYNE COUNTIES"
+      },
+      "source_lines": "403-405",
+      "reason": "Block lists only these towns; the records had no area"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "source_sha256": "28e1351f7680000beaba0b69cd9513ec0f5827fd84c4a2c8af8348b7f79d1b40",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLUM0112-004",
+        "location.county": "Lewis"
+      },
+      "set": {
+        "location.area": "Townships of Lewis, Leyden, Lyonsdale, West Turin"
+      },
+      "source_lines": "PLUM0112-004 header",
+      "reason": "Block names only these townships of Lewis County"
+    }
+  ]
+}

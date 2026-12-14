@@ -1,0 +1,28 @@
+{
+  "source_sha256": "b27acdd902a02d6ad478da297162fb69b8b645efbeb97eb9a290c3fae06f1ca3",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0276-007",
+        "job.classification": "Carpenters, including Drywall Hanging (BUILDING CONSTRUCTION Entire County, excluding the Towns of Phelps, Seneca and Geneva)"
+      },
+      "set": {
+        "location.area": "Entire County, excluding the Towns of Phelps, Seneca and Geneva"
+      },
+      "source_lines": "20-32",
+      "reason": "Row covers the county except three towns"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0840-002"
+      },
+      "set": {
+        "location.area": "TOWNSPHIP OF FARMINGTON, MANCHESTER, PHELPS, HOPEWELL, GENEVA, GORHAM, SENECA AND CANANDAIGUA"
+      },
+      "source_lines": "56-61",
+      "reason": "Block lists only these towns; ELEC0086-005 is the remainder of the county"
+    }
+  ]
+}

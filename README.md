@@ -285,6 +285,10 @@ at the printed rate plus the premium (two rules the brief now states). Dredging 
 the header puts under heavy construction, are kept for heavy only, and the rest are areas,
 labels and holidays.
 
+Of New York's 138, 40 need corrections, mostly `Remainder of county` and town-list areas;
+NY20260002's two modifications drop zone and county rows written for other counties, taking
+each from 2,018 records to 1,950.
+
 ### Reviewing a state
 
 `tools/review-status.py ST` reads the manifest, `data/legacy-review/ST/` and

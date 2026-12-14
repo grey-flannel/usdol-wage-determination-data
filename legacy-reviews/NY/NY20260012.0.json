@@ -1,0 +1,41 @@
+{
+  "source_sha256": "b2d71fc1aa929f9b54e46a682504f53dde4c712568fb12bcc77b0e831fb971eb",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC1049-002",
+        "job.classification": "Line Construction: (Substation and Switching structures pipe type cable maintenance jobs or projects; Railroad electrical distribution/ transmission systems maintenance (when work is not performed by railroad employees) Overhead and Underground transmission/distribution line work. Fiber optic, telephone cable and equipment; Heavy Equipment Operator)"
+      },
+      "set": {
+        "job.classification": "Line Construction: (Substation and Switching structures pipe type cable installation and maintenance jobs or projects; Railroad electrical distribution/ transmission systems maintenance (when work is not performed by railroad employees) Overhead and Underground transmission/distribution line work. Fiber optic, telephone cable and equipment; Heavy Equipment Operator)"
+      },
+      "source_lines": "107-123",
+      "reason": "Parser dropped 'installation and' from the shared heading, which the Groundman row keeps"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC1049-002",
+        "job.classification": "Line Construction: (Substation and Switching structures pipe type cable maintenance jobs or projects; Railroad electrical distribution/ transmission systems maintenance (when work is not performed by railroad employees) Overhead and Underground transmission/distribution line work. Fiber optic, telephone cable and equipment; Lineman & Cable Splicer)"
+      },
+      "set": {
+        "job.classification": "Line Construction: (Substation and Switching structures pipe type cable installation and maintenance jobs or projects; Railroad electrical distribution/ transmission systems maintenance (when work is not performed by railroad employees) Overhead and Underground transmission/distribution line work. Fiber optic, telephone cable and equipment; Lineman & Cable Splicer)"
+      },
+      "source_lines": "107-123",
+      "reason": "Parser dropped 'installation and' from the shared heading, which the Groundman row keeps"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC1049-002",
+        "job.classification": "Line Construction: (Substation and Switching structures pipe type cable maintenance jobs or projects; Railroad electrical distribution/ transmission systems maintenance (when work is not performed by railroad employees) Overhead and Underground transmission/distribution line work. Fiber optic, telephone cable and equipment; Material Man)"
+      },
+      "set": {
+        "job.classification": "Line Construction: (Substation and Switching structures pipe type cable installation and maintenance jobs or projects; Railroad electrical distribution/ transmission systems maintenance (when work is not performed by railroad employees) Overhead and Underground transmission/distribution line work. Fiber optic, telephone cable and equipment; Material Man)"
+      },
+      "source_lines": "107-123",
+      "reason": "Parser dropped 'installation and' from the shared heading, which the Groundman row keeps"
+    }
+  ]
+}
