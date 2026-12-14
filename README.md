@@ -244,6 +244,10 @@ Wisconsin's 11 of 45 mostly fix doubled parentheses in labels; WI20260011.0 also
 truck driver list's `WASHINGTON` (not a decision county) as Washburn and leaves Adams to its
 own laborer rate, and WI20260013.0 restores St. Croix, misspelled `CROX`, to a carpenter block,
 leaving 9,670 records.
+The 31 documents of American Samoa, the Northern Mariana Islands, Guam, Hawaii, the Virgin
+Islands, the District of Columbia and Wyoming needed corrections only in four of the
+District's, which fix a broken heading and a doubled parenthesis in two labels, leaving the
+record counts as they were.
 
 ### Reviewing a state
 

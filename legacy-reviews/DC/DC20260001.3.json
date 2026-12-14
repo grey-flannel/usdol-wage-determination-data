@@ -1,0 +1,101 @@
+{
+  "source_sha256": "f3cbb8dd2896a2fb880565aba2a1b8705b333aceca7678bcd2c2066e6c72cfc6",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0077-003",
+        "job.classification": "Power equipment operators: (SEWER, GAS AND WATER LINE (CONSTRUCTION) GROUP 1)"
+      },
+      "set": {
+        "job.classification": "Power equipment operators: (SEWER, GAS AND WATER LINE CONSTRUCTION) (GROUP 1)"
+      },
+      "source_lines": "206-212",
+      "reason": "Parser moved CONSTRUCTION into its own parentheses"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0077-003",
+        "job.classification": "Power equipment operators: (SEWER, GAS AND WATER LINE (CONSTRUCTION) GROUP 2)"
+      },
+      "set": {
+        "job.classification": "Power equipment operators: (SEWER, GAS AND WATER LINE CONSTRUCTION) (GROUP 2)"
+      },
+      "source_lines": "206-212",
+      "reason": "Parser moved CONSTRUCTION into its own parentheses"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0077-003",
+        "job.classification": "Power equipment operators: (SEWER, GAS AND WATER LINE (CONSTRUCTION) GROUP 3)"
+      },
+      "set": {
+        "job.classification": "Power equipment operators: (SEWER, GAS AND WATER LINE CONSTRUCTION) (GROUP 3)"
+      },
+      "source_lines": "206-212",
+      "reason": "Parser moved CONSTRUCTION into its own parentheses"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0077-003",
+        "job.classification": "Power equipment operators: (SEWER, GAS AND WATER LINE (CONSTRUCTION) GROUP 4)"
+      },
+      "set": {
+        "job.classification": "Power equipment operators: (SEWER, GAS AND WATER LINE CONSTRUCTION) (GROUP 4)"
+      },
+      "source_lines": "206-212",
+      "reason": "Parser moved CONSTRUCTION into its own parentheses"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0077-003",
+        "job.classification": "Power equipment operators: (SEWER, GAS AND WATER LINE (CONSTRUCTION) GROUP 5)"
+      },
+      "set": {
+        "job.classification": "Power equipment operators: (SEWER, GAS AND WATER LINE CONSTRUCTION) (GROUP 5)"
+      },
+      "source_lines": "206-212",
+      "reason": "Parser moved CONSTRUCTION into its own parentheses"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0077-003",
+        "job.classification": "Power equipment operators: (SEWER, GAS AND WATER LINE (CONSTRUCTION) GROUP 6)"
+      },
+      "set": {
+        "job.classification": "Power equipment operators: (SEWER, GAS AND WATER LINE CONSTRUCTION) (GROUP 6)"
+      },
+      "source_lines": "206-212",
+      "reason": "Parser moved CONSTRUCTION into its own parentheses"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0011-006",
+        "job.classification": "Laborers: (TUNNEL, RAISE AND SHAFT (COMPRESSED AIR) FOR HEAVY CONSTRUCTION ONLY Gauge Pressure Work Period ((Pounds) (Hours) 1-14 7)"
+      },
+      "set": {
+        "job.classification": "Laborers: (TUNNEL, RAISE AND SHAFT (COMPRESSED AIR) FOR HEAVY CONSTRUCTION ONLY Gauge Pressure Work Period (Pounds) (Hours) 1-14 7)"
+      },
+      "source_lines": "378-384",
+      "reason": "Parser wrapped the source's (Pounds) in a second parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0011-006",
+        "job.classification": "Laborers: (TUNNEL, RAISE AND SHAFT (COMPRESSED AIR) FOR HEAVY CONSTRUCTION ONLY Gauge Pressure Work Period ((Pounds) (Hours) 14-18 6)"
+      },
+      "set": {
+        "job.classification": "Laborers: (TUNNEL, RAISE AND SHAFT (COMPRESSED AIR) FOR HEAVY CONSTRUCTION ONLY Gauge Pressure Work Period (Pounds) (Hours) 14-18 6)"
+      },
+      "source_lines": "378-384",
+      "reason": "Parser wrapped the source's (Pounds) in a second parenthesis"
+    }
+  ]
+}
