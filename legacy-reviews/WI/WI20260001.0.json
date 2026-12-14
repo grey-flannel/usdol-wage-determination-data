@@ -1,0 +1,126 @@
+{
+  "source_sha256": "899c0c8627f0fb0c1bead71a51627cff432959bdbd7e6be3961fbc0fcaf0ba0c",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "job.classification": "LABORER ((1) General Laborer (Including Plaster Tender))"
+      },
+      "set": {
+        "job.classification": "LABORER (1) General Laborer (Including Plaster Tender)"
+      },
+      "source_lines": "96-109",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "job.classification": "LABORER ((2) Air & Electric Equipment, Mortar Mixer, Scaffold Builder, Erector, and Swing Stage)"
+      },
+      "set": {
+        "job.classification": "LABORER (2) Air & Electric Equipment, Mortar Mixer, Scaffold Builder, Erector, and Swing Stage"
+      },
+      "source_lines": "96-109",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "job.classification": "LABORER ((3) Jackhammer Operator, Gunnite Machine Man)"
+      },
+      "set": {
+        "job.classification": "LABORER (3) Jackhammer Operator, Gunnite Machine Man"
+      },
+      "source_lines": "96-109",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "job.classification": "LABORER ((4) Caisson Worker - Topman)"
+      },
+      "set": {
+        "job.classification": "LABORER (4) Caisson Worker - Topman"
+      },
+      "source_lines": "96-109",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "job.classification": "LABORER ((5) Construction Specialist)"
+      },
+      "set": {
+        "job.classification": "LABORER (5) Construction Specialist"
+      },
+      "source_lines": "96-109",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "job.classification": "LABORER ((6) Nozzleman)"
+      },
+      "set": {
+        "job.classification": "LABORER (6) Nozzleman"
+      },
+      "source_lines": "96-109",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "job.classification": "LABORER ((7) Caisson Work)"
+      },
+      "set": {
+        "job.classification": "LABORER (7) Caisson Work"
+      },
+      "source_lines": "96-109",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "job.classification": "LABORER ((8) Barco Tamper)"
+      },
+      "set": {
+        "job.classification": "LABORER (8) Barco Tamper"
+      },
+      "source_lines": "96-109",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "job.classification": "Painters: ((1) Brush, Roller)"
+      },
+      "set": {
+        "job.classification": "Painters: (1) Brush, Roller"
+      },
+      "source_lines": "126-129",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "job.classification": "Painters: ((2) Spray & Sandblast)"
+      },
+      "set": {
+        "job.classification": "Painters: (2) Spray & Sandblast"
+      },
+      "source_lines": "126-129",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "job.classification": "Painters: ((3) Drywall Taper/Finisher)"
+      },
+      "set": {
+        "job.classification": "Painters: (3) Drywall Taper/Finisher"
+      },
+      "source_lines": "126-129",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    }
+  ]
+}

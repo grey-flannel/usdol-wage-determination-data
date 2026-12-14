@@ -1,0 +1,29 @@
+{
+  "source_sha256": "3a7aab11400c4748aa0f014d47a06b8f58822fcd9de66a0302734fa431396ca4",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SHEE0018-026",
+        "job.classification": "SHEET METAL WORKER (Including HVAC Duct Installation; Excluding HVAC System Installation) ((1) Three stories & under)"
+      },
+      "set": {
+        "job.classification": "SHEET METAL WORKER (Including HVAC Duct Installation; Excluding HVAC System Installation) (1) Three stories & under"
+      },
+      "source_lines": "63-67",
+      "reason": "Parser wrapped a label that already opens with a parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SHEE0018-026",
+        "job.classification": "SHEET METAL WORKER (Including HVAC Duct Installation; Excluding HVAC System Installation) ((2) Four stories)"
+      },
+      "set": {
+        "job.classification": "SHEET METAL WORKER (Including HVAC Duct Installation; Excluding HVAC System Installation) (2) Four stories"
+      },
+      "source_lines": "63-68",
+      "reason": "Parser wrapped a label that already opens with a parenthesis"
+    }
+  ]
+}

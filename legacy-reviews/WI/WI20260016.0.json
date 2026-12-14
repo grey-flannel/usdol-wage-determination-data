@@ -1,0 +1,29 @@
+{
+  "source_sha256": "13090bdaaa467e9abbb1ce88e85da6def8f059c753d3fe75681404b57870b199",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLUM0400-001",
+        "job.classification": "PLUMBER/PIPEFITTER (Including HVAC work) ((1) Small buildings (except industrial and power plants) where plumbing or heating is $50,000 or less)"
+      },
+      "set": {
+        "job.classification": "PLUMBER/PIPEFITTER (Including HVAC work) (1) Small buildings (except industrial and power plants) where plumbing or heating is $50,000 or less"
+      },
+      "source_lines": "251-257",
+      "reason": "Parser wrapped text already opening with a parenthesis, making ((1)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLUM0400-001",
+        "job.classification": "PLUMBER/PIPEFITTER (Including HVAC work) ((2) All other work)"
+      },
+      "set": {
+        "job.classification": "PLUMBER/PIPEFITTER (Including HVAC work) (2) All other work"
+      },
+      "source_lines": "251-258",
+      "reason": "Parser wrapped text already opening with a parenthesis, making ((2)"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "source_sha256": "0a7f557c98d78dd81fa4b881bd70d5b275dfc28da0ab9a84adc685b8c2ed66f0",
+  "edits": [
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "CARP1056-003",
+        "location.county": "Pierce"
+      },
+      "each": [
+        {
+          "location.county": "St Croix",
+          "location.county_fips": "55109",
+          "location.area": "E. OF HWY. 65"
+        }
+      ],
+      "source_lines": "57-63",
+      "reason": "Heading names St. Croix (E. of Hwy. 65) as well as Pierce"
+    }
+  ]
+}

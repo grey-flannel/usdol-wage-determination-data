@@ -1,0 +1,77 @@
+{
+  "source_sha256": "97a75fa3db612df322a363d161a3073ff70428eddfbcdac384b66f86d981a233",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0953-001",
+        "job.classification": "Line Construction: ((1) Lineman)"
+      },
+      "set": {
+        "job.classification": "Line Construction: (1) Lineman"
+      },
+      "source_lines": "457-464",
+      "reason": "Parser wrapped text that already opens with a parenthesis, doubling it"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0953-001",
+        "job.classification": "Line Construction: ((2) Heavy Equipment Operator)"
+      },
+      "set": {
+        "job.classification": "Line Construction: (2) Heavy Equipment Operator"
+      },
+      "source_lines": "457-464",
+      "reason": "Parser wrapped text that already opens with a parenthesis, doubling it"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0953-001",
+        "job.classification": "Line Construction: ((3) Equipment Operator)"
+      },
+      "set": {
+        "job.classification": "Line Construction: (3) Equipment Operator"
+      },
+      "source_lines": "457-464",
+      "reason": "Parser wrapped text that already opens with a parenthesis, doubling it"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0953-001",
+        "job.classification": "Line Construction: ((4) Heavy Groundman Driver)"
+      },
+      "set": {
+        "job.classification": "Line Construction: (4) Heavy Groundman Driver"
+      },
+      "source_lines": "457-464",
+      "reason": "Parser wrapped text that already opens with a parenthesis, doubling it"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0953-001",
+        "job.classification": "Line Construction: ((5) Light Groundman Driver)"
+      },
+      "set": {
+        "job.classification": "Line Construction: (5) Light Groundman Driver"
+      },
+      "source_lines": "457-464",
+      "reason": "Parser wrapped text that already opens with a parenthesis, doubling it"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0953-001",
+        "job.classification": "Line Construction: ((6) Groundsman)"
+      },
+      "set": {
+        "job.classification": "Line Construction: (6) Groundsman"
+      },
+      "source_lines": "457-464",
+      "reason": "Parser wrapped text that already opens with a parenthesis, doubling it"
+    }
+  ]
+}

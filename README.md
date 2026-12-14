@@ -240,6 +240,10 @@ narrowed to the counties the other blocks of their craft leave. Kentucky's 122 a
 needed no corrections, and Nevada's eight of 12 fix doubled parentheses in labels only.
 Vermont's 14 of 48 drop the underscore the source prints at the start of some indented labels,
 a print artifact the brief now names, leaving the records as many as they were.
+Wisconsin's 11 of 45 mostly fix doubled parentheses in labels; WI20260011.0 also reads a
+truck driver list's `WASHINGTON` (not a decision county) as Washburn and leaves Adams to its
+own laborer rate, and WI20260013.0 restores St. Croix, misspelled `CROX`, to a carpenter block,
+leaving 9,670 records.
 
 ### Reviewing a state
 
