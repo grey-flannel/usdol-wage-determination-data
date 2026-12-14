@@ -1,0 +1,65 @@
+{
+  "source_sha256": "f13d97a225aa0e60922da6b00cdf9ce8fe629e0cbcf438db2e58738864e2b0ac",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0012-006",
+        "job.classification": "POWER EQUIPMENT OPERATOR ((6) Loader)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR (6) Loader"
+      },
+      "source_lines": "28-29",
+      "reason": "Parser doubled the parenthesis around the group number"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0012-006",
+        "job.classification": "POWER EQUIPMENT OPERATOR ((8) Paver (Asphalt, Aggregate, and Concrete))"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR (8) Paver (Asphalt, Aggregate, and Concrete)"
+      },
+      "source_lines": "30-31",
+      "reason": "Parser doubled the parenthesis around the group number"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0169-001",
+        "job.classification": "LABORER ((1) Common or General)"
+      },
+      "set": {
+        "job.classification": "LABORER (1) Common or General"
+      },
+      "source_lines": "37-38",
+      "reason": "Parser doubled the parenthesis around the group number"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0169-001",
+        "job.classification": "LABORER ((3) Mason Tender- Cement/Concrete)"
+      },
+      "set": {
+        "job.classification": "LABORER (3) Mason Tender- Cement/Concrete"
+      },
+      "source_lines": "39-40",
+      "reason": "Parser doubled the parenthesis around the group number"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0169-001",
+        "job.classification": "LABORER ((4) Pipelayer)"
+      },
+      "set": {
+        "job.classification": "LABORER (4) Pipelayer"
+      },
+      "source_lines": "41",
+      "reason": "Parser doubled the parenthesis around the group number"
+    }
+  ]
+}

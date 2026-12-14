@@ -1,0 +1,53 @@
+{
+  "source_sha256": "77de1e7f2f6a9cba0aedda97c3ee612f6f667b309e1ff59f7c025d647e6dac9a",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0012-006",
+        "job.classification": "POWER EQUIPMENT OPERATOR ((6) Loader)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR (6) Loader"
+      },
+      "source_lines": "45-46",
+      "reason": "Source prints (6) with one parenthesis; the parser wrapped it again"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0012-006",
+        "job.classification": "POWER EQUIPMENT OPERATOR ((8) Paver (Asphalt, Aggregate, and Concrete))"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR (8) Paver (Asphalt, Aggregate, and Concrete)"
+      },
+      "source_lines": "45-48",
+      "reason": "Parser-made doubled parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0169-002",
+        "job.classification": "LABORER ((3) Mason Tender- Cement/Concrete)"
+      },
+      "set": {
+        "job.classification": "LABORER (3) Mason Tender- Cement/Concrete"
+      },
+      "source_lines": "54-56",
+      "reason": "Parser-made doubled parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0169-002",
+        "job.classification": "LABORER ((4) Pipelayer)"
+      },
+      "set": {
+        "job.classification": "LABORER (4) Pipelayer"
+      },
+      "source_lines": "54-57",
+      "reason": "Parser-made doubled parenthesis"
+    }
+  ]
+}
