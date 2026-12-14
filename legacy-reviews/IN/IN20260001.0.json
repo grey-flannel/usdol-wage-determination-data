@@ -1,0 +1,101 @@
+{
+  "source_sha256": "71a609b89bd90706ae05f58578fade1c8df31e201a564484fef63b98b7abd453",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "BOIL0001-005",
+        "location.county": "Lake"
+      },
+      "set": {
+        "location.area": "City of Hammond; North of 114th Street"
+      },
+      "source_lines": "57-64",
+      "reason": "Block covers only the City of Hammond north of 114th Street in Lake County"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "BOIL0374-003",
+        "location.county": "Porter"
+      },
+      "each": [
+        {
+          "location.county": "Lake",
+          "location.county_fips": "18089",
+          "location.area": "Remainder of county"
+        }
+      ],
+      "source_lines": "65-70",
+      "reason": "Block names no counties, so it covers the header counties; Lake is left to it outside BOIL0001-005's Hammond area"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SFIN0669-002",
+        "location.county": "Porter"
+      },
+      "set": {
+        "location.area": "Remainder of county"
+      },
+      "source_lines": "1109-1114",
+      "reason": "SFIN0281-001 prices Porter County north of U.S. Route 30, so this block covers only the rest of Porter"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "IRON0395-001",
+        "location.county": "La Porte"
+      },
+      "set": {
+        "location.area": "FROM LAKE MICHIGAN ON NORTH TO 50 MILES S. OF LAKE MICHIGAN ON THE S. AND FROM IN/IL STATE LINE ON W. TO 3 MILES E. OF IN."
+      },
+      "source_lines": "487-499",
+      "reason": "IRON0292-001 prices the remainder of La Porte County, so this block covers only part of it, the part its header describes"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLAS0406-001",
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER (BUILDING CONSTRUCTION)",
+        "location.county": "Porter"
+      },
+      "set": {
+        "location.area": "Remainder of county"
+      },
+      "source_lines": "1023-1053",
+      "reason": "PLAS0438-001 prices the cement mason in the eastern portion of Porter County, so this block's cement mason rows cover only the rest of Porter"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLAS0406-001",
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER (HEAVY & HIGHWAY CONSTRUCTION)",
+        "location.county": "Porter"
+      },
+      "set": {
+        "location.area": "Remainder of county"
+      },
+      "source_lines": "1023-1053",
+      "reason": "PLAS0438-001 prices the cement mason in the eastern portion of Porter County, so this block's cement mason rows cover only the rest of Porter"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "LABO0081-004",
+        "construction_type": "heavy"
+      },
+      "source_lines": "735-746",
+      "reason": "The block's group list is headed '(Building Construction)'; LABO0081-001 prices heavy and highway laborers for the same counties"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "LABO0081-004",
+        "construction_type": "highway"
+      },
+      "source_lines": "735-746",
+      "reason": "The block's group list is headed '(Building Construction)'; LABO0081-001 prices heavy and highway laborers for the same counties"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "source_sha256": "3c49e0fc20d26da5f590c784268700e46c76194cb9d16ce7d019e048cf870677",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLAS0692-011",
+        "location.county": "Franklin"
+      },
+      "set": {
+        "location.area": "Remainder of county"
+      },
+      "source_lines": "822-877",
+      "reason": "PLAS0692-033 (cement mason) and PLAS0132-007 (plasterer) price the southern half of Franklin County, so this block's rows cover only the rest of Franklin"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "IRON0147-003",
+        "location.county": "Randolph"
+      },
+      "set": {
+        "location.area": "Remainder of county"
+      },
+      "source_lines": "487-556",
+      "reason": "IRON0022-002 prices the SW tip of Randolph County and IRON0290-003 its south part including Union City, so this block covers only the rest of Randolph"
+    }
+  ]
+}

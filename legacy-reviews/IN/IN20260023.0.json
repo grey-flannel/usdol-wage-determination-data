@@ -1,0 +1,16 @@
+{
+  "source_sha256": "313893cadb29792a1ff7088f4c159dfd283474bf2add8e2376f1f8a1b7b5323f",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0103-019"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (1) Bobcat/Skid Steer/ Skid Loader and Grader/Blade"
+      },
+      "source_lines": "26-29",
+      "reason": "Parser wrapped text that already opens with a parenthesis"
+    }
+  ]
+}

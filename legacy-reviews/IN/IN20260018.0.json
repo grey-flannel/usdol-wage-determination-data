@@ -1,0 +1,29 @@
+{
+  "source_sha256": "036a16e5fbb1c3065a7ce7a20cfe7e2af083d6324732a547a2421e4612f5e335",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0103-011",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((1) Bobcat/Skid Steer/Skid Loader and Grader/Blade)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (1) Bobcat/Skid Steer/Skid Loader and Grader/Blade"
+      },
+      "source_lines": "24-26",
+      "reason": "Parser doubled the parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0103-011",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((2) Roller)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (2) Roller"
+      },
+      "source_lines": "24-27",
+      "reason": "Parser doubled the parenthesis"
+    }
+  ]
+}

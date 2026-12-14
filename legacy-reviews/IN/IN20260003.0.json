@@ -1,0 +1,17 @@
+{
+  "source_sha256": "b1b34fe2f0f0a44d7188b5bb885d3bb574cbcb0b5098c350a63617d04e8750f9",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLUM0136-002",
+        "location.county": "Putnam"
+      },
+      "set": {
+        "location.area": "Remainder of county"
+      },
+      "source_lines": "639-646",
+      "reason": "REMAINING COUNTIES block; PLUM0157-001 prices Putnam (Part) and PLUM0440-001 prices Putnam east of Road 43, so this covers only what they leave"
+    }
+  ]
+}

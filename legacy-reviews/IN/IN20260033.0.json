@@ -1,0 +1,38 @@
+{
+  "source_sha256": "baa1c869861f281836f211e046eab935eaac6b11efa26065292d3bcf041dc4e5",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0150-029"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (2) Loader"
+      },
+      "source_lines": "34-35",
+      "reason": "Parser doubled the parenthesis around the (2) group label"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0041-007"
+      },
+      "set": {
+        "job.classification": "LABORER (2) Mason Tender - Cement/Concrete"
+      },
+      "source_lines": "41-43",
+      "reason": "Parser doubled the parenthesis around the (2) group label"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0741-006"
+      },
+      "set": {
+        "job.classification": "LABORER (1) Pipelayer"
+      },
+      "source_lines": "49-50",
+      "reason": "Parser doubled the parenthesis around the (1) group label"
+    }
+  ]
+}

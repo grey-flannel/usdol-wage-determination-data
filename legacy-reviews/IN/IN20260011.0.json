@@ -1,0 +1,29 @@
+{
+  "source_sha256": "60c6c0ad13bbad83ee44b00b215924c29875c975ac2bb82bae83e9ce8140aae1",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "IRON0070-008",
+        "location.county": "Perry"
+      },
+      "set": {
+        "location.area": "Eastern 1/2 of Perry"
+      },
+      "source_lines": "40-47",
+      "reason": "Block covers all of Crawford and only the eastern half of Perry"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "IRON0103-009",
+        "location.county": "Perry"
+      },
+      "set": {
+        "location.area": "Western 1/2 of Perry County"
+      },
+      "source_lines": "48-55",
+      "reason": "Block covers only the western half of Perry"
+    }
+  ]
+}
