@@ -238,6 +238,8 @@ no corrections, and New Hampshire's two of 33 fix labels only, leaving its recor
 Indiana has corrections in 27 of 54 (26,581 records to 26,058), mostly remainder blocks
 narrowed to the counties the other blocks of their craft leave. Kentucky's 122 and Maine's 50
 needed no corrections, and Nevada's eight of 12 fix doubled parentheses in labels only.
+Vermont's 14 of 48 drop the underscore the source prints at the start of some indented labels,
+a print artifact the brief now names, leaving the records as many as they were.
 
 ### Reviewing a state
 

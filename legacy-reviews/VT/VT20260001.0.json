@@ -1,0 +1,29 @@
+{
+  "source_sha256": "16b5ffac8f31855a5a1f431096a01b4a20ee9cb32d1428f58c1bc0689c9353ce",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUVT1990-001",
+        "job.classification": "Power equipment operators: (_Backhoe)"
+      },
+      "set": {
+        "job.classification": "Power equipment operators: (Backhoe)"
+      },
+      "source_lines": "28-29",
+      "reason": "Leading underscore is a print artifact of the indent"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUVT1990-001",
+        "job.classification": "Power equipment operators: (_Bulldozer)"
+      },
+      "set": {
+        "job.classification": "Power equipment operators: (Bulldozer)"
+      },
+      "source_lines": "28-30",
+      "reason": "Leading underscore is a print artifact of the indent"
+    }
+  ]
+}

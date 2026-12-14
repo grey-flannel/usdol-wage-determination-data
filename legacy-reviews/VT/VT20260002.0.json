@@ -1,0 +1,89 @@
+{
+  "source_sha256": "ce051a241082f229557249af7ef3eb7b4974287c105882fb0e4dd82dddb5a59f",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUVT1990-011",
+        "job.classification": "Laborers: (_General)"
+      },
+      "set": {
+        "job.classification": "Laborers: (General)"
+      },
+      "source_lines": "28-40",
+      "reason": "Underscore before the subclassification is a print artifact"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUVT1990-011",
+        "job.classification": "Laborers: (_Raker)"
+      },
+      "set": {
+        "job.classification": "Laborers: (Raker)"
+      },
+      "source_lines": "28-40",
+      "reason": "Underscore before the subclassification is a print artifact"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUVT1990-011",
+        "job.classification": "Power equipment operators: (_Backhoe)"
+      },
+      "set": {
+        "job.classification": "Power equipment operators: (Backhoe)"
+      },
+      "source_lines": "28-40",
+      "reason": "Underscore before the subclassification is a print artifact"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUVT1990-011",
+        "job.classification": "Power equipment operators: (_Bulldozer)"
+      },
+      "set": {
+        "job.classification": "Power equipment operators: (Bulldozer)"
+      },
+      "source_lines": "28-40",
+      "reason": "Underscore before the subclassification is a print artifact"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUVT1990-011",
+        "job.classification": "Power equipment operators: (_Loader)"
+      },
+      "set": {
+        "job.classification": "Power equipment operators: (Loader)"
+      },
+      "source_lines": "28-40",
+      "reason": "Underscore before the subclassification is a print artifact"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUVT1990-011",
+        "job.classification": "Power equipment operators: (_Paver)"
+      },
+      "set": {
+        "job.classification": "Power equipment operators: (Paver)"
+      },
+      "source_lines": "28-40",
+      "reason": "Underscore before the subclassification is a print artifact"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUVT1990-011",
+        "job.classification": "Power equipment operators: (_Roller)"
+      },
+      "set": {
+        "job.classification": "Power equipment operators: (Roller)"
+      },
+      "source_lines": "28-40",
+      "reason": "Underscore before the subclassification is a print artifact"
+    }
+  ]
+}
