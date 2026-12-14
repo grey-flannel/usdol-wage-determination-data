@@ -257,6 +257,10 @@ metal worker's label, leaving the record counts as they were.
 Of South Dakota's 46, 32 need the same correction: the parser doubles the parenthesis in two
 operating engineer labels, `((1) Tower Crane)` and `((3) Hydro Crane; ...)`, and the record
 counts stay as they were.
+Of New Mexico's 54, 25 need corrections: 24 have the same doubled parenthesis in operating
+engineer labels, and NM20260033.0's survey block had five rows written for Bernalillo alone
+priced in Sandoval, Torrance and Valencia too, which have rows of their own, taking it from 79
+records to 64.
 
 ### Reviewing a state
 

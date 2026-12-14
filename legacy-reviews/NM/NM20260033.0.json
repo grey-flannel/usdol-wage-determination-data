@@ -1,0 +1,155 @@
+{
+  "source_sha256": "e5241d3136b97ccc238b93d8c5f5f4c1f181f39b70546ae964ce63d3c84bb82e",
+  "edits": [
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "SUNM2011-001",
+        "job.classification": "CARPENTER (Including Form Work) (Bernalllilo)",
+        "location.county": "Sandoval"
+      },
+      "source_lines": "27-31",
+      "reason": "Row priced for Bernalillo only; other counties have their own row"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "SUNM2011-001",
+        "job.classification": "CARPENTER (Including Form Work) (Bernalllilo)",
+        "location.county": "Torrance"
+      },
+      "source_lines": "27-31",
+      "reason": "Row priced for Bernalillo only; other counties have their own row"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "SUNM2011-001",
+        "job.classification": "CARPENTER (Including Form Work) (Bernalllilo)",
+        "location.county": "Valencia"
+      },
+      "source_lines": "27-31",
+      "reason": "Row priced for Bernalillo only; other counties have their own row"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "SUNM2011-001",
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER (Bernallilo)",
+        "location.county": "Sandoval"
+      },
+      "source_lines": "33-36",
+      "reason": "Row priced for Bernalillo only; other counties have their own row"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "SUNM2011-001",
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER (Bernallilo)",
+        "location.county": "Torrance"
+      },
+      "source_lines": "33-36",
+      "reason": "Row priced for Bernalillo only; other counties have their own row"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "SUNM2011-001",
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER (Bernallilo)",
+        "location.county": "Valencia"
+      },
+      "source_lines": "33-36",
+      "reason": "Row priced for Bernalillo only; other counties have their own row"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "SUNM2011-001",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Bobcat/Skid Loader Bernallilo)",
+        "location.county": "Sandoval"
+      },
+      "source_lines": "54-57",
+      "reason": "Row priced for Bernalillo only; other counties have their own row"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "SUNM2011-001",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Bobcat/Skid Loader Bernallilo)",
+        "location.county": "Torrance"
+      },
+      "source_lines": "54-57",
+      "reason": "Row priced for Bernalillo only; other counties have their own row"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "SUNM2011-001",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Bobcat/Skid Loader Bernallilo)",
+        "location.county": "Valencia"
+      },
+      "source_lines": "54-57",
+      "reason": "Row priced for Bernalillo only; other counties have their own row"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "SUNM2011-001",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Loader (Front End) Bernallilo)",
+        "location.county": "Sandoval"
+      },
+      "source_lines": "60-63",
+      "reason": "Row priced for Bernalillo only; other counties have their own row"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "SUNM2011-001",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Loader (Front End) Bernallilo)",
+        "location.county": "Torrance"
+      },
+      "source_lines": "60-63",
+      "reason": "Row priced for Bernalillo only; other counties have their own row"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "SUNM2011-001",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Loader (Front End) Bernallilo)",
+        "location.county": "Valencia"
+      },
+      "source_lines": "60-63",
+      "reason": "Row priced for Bernalillo only; other counties have their own row"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "SUNM2011-001",
+        "job.classification": "TRUCK DRIVER (Dump Truck Bernallilo)",
+        "location.county": "Sandoval"
+      },
+      "source_lines": "70-73",
+      "reason": "Row priced for Bernalillo only; other counties have their own row"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "SUNM2011-001",
+        "job.classification": "TRUCK DRIVER (Dump Truck Bernallilo)",
+        "location.county": "Torrance"
+      },
+      "source_lines": "70-73",
+      "reason": "Row priced for Bernalillo only; other counties have their own row"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "SUNM2011-001",
+        "job.classification": "TRUCK DRIVER (Dump Truck Bernallilo)",
+        "location.county": "Valencia"
+      },
+      "source_lines": "70-73",
+      "reason": "Row priced for Bernalillo only; other counties have their own row"
+    }
+  ]
+}

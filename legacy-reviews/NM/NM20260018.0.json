@@ -1,0 +1,41 @@
+{
+  "source_sha256": "00ec778ab58197ac0070c7096f43b45a15c61a8f4aea5931a4dd9c1313ed594e",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0953-007",
+        "job.classification": "Power Equipment Operator ((2) Roller(Dirt and Grade Compaction))"
+      },
+      "set": {
+        "job.classification": "Power Equipment Operator (2) Roller(Dirt and Grade Compaction)"
+      },
+      "source_lines": "57-59",
+      "reason": "Parser doubled the opening parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0953-007",
+        "job.classification": "Power Equipment Operator ((4) Bobcat/Skid Loader, Loader (Front End))"
+      },
+      "set": {
+        "job.classification": "Power Equipment Operator (4) Bobcat/Skid Loader, Loader (Front End)"
+      },
+      "source_lines": "57-61",
+      "reason": "Parser doubled the opening parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0953-007",
+        "job.classification": "Power Equipment Operator ((8) Crane)"
+      },
+      "set": {
+        "job.classification": "Power Equipment Operator (8) Crane"
+      },
+      "source_lines": "57-62",
+      "reason": "Parser doubled the opening parenthesis"
+    }
+  ]
+}
