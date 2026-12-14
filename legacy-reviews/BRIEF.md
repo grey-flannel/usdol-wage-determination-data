@@ -62,11 +62,14 @@ Your final message: the number of edits and a one-line list of them.
 
 A block may name towns and no county. If you know for certain which of the decision's counties every one of those towns is in, you may drop the block's records for the other counties and set the towns as the area, but add `"basis": "geography"` to each such edit and list them in the review file. If any town is doubtful, or the towns span counties you can't split, leave the records and note it under "Unsure".
 
+The same goes for a block priced by a line rather than by counties (`North of the 63rd Parallel`, `East of the 141st Meridian`, a highway or river): drop the records of a county you are certain lies wholly outside the zone, leave a county wholly inside it whole, and give a county the line crosses the zone, in the source's words, as its `location.area`. Treat a county you aren't certain of as crossed. Mark each such edit `"basis": "geography"`.
+
 ## Clarifications from the first batch
 
 - Text follows the source. If the source itself prints a typo (`capacity))`, `East Hartfod`), the record keeps it. Fix classification text only where the parser, not the source, garbled it.
 - A block that lists towns covers only those towns, even when the decision has a single county and every town is in it. Its records need the town list as `location.area`.
 - The remainder rule works inside a county too. A block naming no towns, beside blocks of the same job that price named towns of a county (or the county excluding some towns), covers only the towns they leave: set those towns as its `location.area` when the other lists make them plain, else `Remainder of county`. Do not leave it whole: that overlaps the other blocks' rates.
 - A bare job (`Ironworker`, `ROOFER`) beside blocks of its craft that price kinds under that job's heading (`Ironworkers: Precast and structural`, `Roofers: Composition`) is the same job for the remainder rule: it covers only the counties, or parts of counties, those blocks leave. Rates being equal is no reason to keep the overlap.
+- The remainder rule does not narrow a survey block (`SU...` identifier) that names no counties: it stays statewide beside union blocks of the same job (issue #50).
 - A `((` the parser made by wrapping text that already opens with a parenthesis (`Operator: ((1) Backhoe ...)`, `INSULATOR ((Includes ...)`) is parser garble: set the classification with one parenthesis. Where the source itself prints `((` or `))`, keep it.
 - An underscore the source prints at the start of an indented label (`_Backhoe`, `_2-axle`, `_(includes drywall finishing)`) is a print artifact, not text: drop it from the classification wherever it appears, as New Hampshire's reviews do.

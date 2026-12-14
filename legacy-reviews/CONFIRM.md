@@ -6,7 +6,7 @@ For document NAME you also have `NAME.edits.json` (the proposed edits, numbered 
 
 Do three things:
 
-1. Judge every proposed edit against `NAME.source.txt`, reading the cited lines yourself. `confirm` it only if the source plainly supports it and the new values (area text, county, FIPS, holidays) are exact. `reject` it if it is wrong, unsupported, restyles text the source prints that way, or drops records on a doubtful reading (favor the worker). For an edit marked `"basis": "geography"`, confirm only if you are certain every town named is in the county it was assigned to.
+1. Judge every proposed edit against `NAME.source.txt`, reading the cited lines yourself. `confirm` it only if the source plainly supports it and the new values (area text, county, FIPS, holidays) are exact. `reject` it if it is wrong, unsupported, restyles text the source prints that way, or drops records on a doubtful reading (favor the worker). For an edit marked `"basis": "geography"`, confirm only if you are certain every town named is in the county it was assigned to. For a zone bounded by a line, confirm a drop only if you are certain the whole county lies outside the zone, and an area only if the line crosses the county.
 2. Settle every item the first reviewer left under "Unsure": either write it as a missed edit or say in `unsure` why the records stand. An unsure item nobody settles is how a correction gets lost.
 3. Check the whole document yourself, block by block, as BRIEF.md describes, for anything the first reviewer missed, and write those as new edits in the same format. Do not repeat an edit already proposed. Match values must come from `NAME.records.json` as it stands before any edit, except that your new edits are applied after the confirmed ones.
 
