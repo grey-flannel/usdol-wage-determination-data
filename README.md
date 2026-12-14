@@ -109,7 +109,7 @@ The data set directory holds:
   before the dashed line under it, footnotes included. Records split from one row, like an
   elevator mechanic's two vacation tiers, share its block. The welder record has the lines
   of the `WELDERS - Receive rate prescribed for craft` note, and the note's sentence, on one
-  line without its `WELDERS - ` lead-in, in `notes`.
+  line without its `WELDERS -` lead-in, in `notes`.
 - `records/<STATE>.parquet`: the same rows flattened into the model's `TUPLE_COLUMNS`, as
   `write-to-csv.py` writes them (dots become underscores), with dates, decimals, the
   periodic fringe totals, the holiday list and the two source line numbers typed.
@@ -528,8 +528,8 @@ Four more scripts support bulk work and exploration:
     line between two lines at the margin, ahead of the row they make up, is the middle of its
     classification (`HIGHWAY/PARKING LOT STRIPING:` over `Truck Driver (Line Striping`, indented, over
     `Truck)`). Depth is counted from the block's first line under `Rates Fringes`, so rows
-    printed at the same depth as the first (`  Tile finisher` over `  Tile setter`) are rows
-    of their own. Indented rows
+    printed at the same depth as the first (`Tile finisher` over `Tile setter`, both
+    indented two spaces) are rows of their own. Indented rows
     right under a row at the margin share its classification. An indented row's text goes
     in parentheses after the classification with its own parentheses kept (`POWER
     EQUIPMENT OPERATOR (Hoist (Single Drum), Forklift (under 20 ft, ...))`). Indented text
@@ -883,5 +883,5 @@ provided without warranty of any kind.
 
 Credit is requested and not required. Suggested wording: "USDOL wage determination data
 from grey-flannel/usdol-wage-determination-data
-(https://github.com/grey-flannel/usdol-wage-determination-data), parsed from documents
+(<https://github.com/grey-flannel/usdol-wage-determination-data>), parsed from documents
 on SAM.gov." The source documents are U.S. government works.
