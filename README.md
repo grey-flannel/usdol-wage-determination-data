@@ -273,6 +273,10 @@ SC20260002.0, adds heavy and highway records for `Laborers: (Concrete & Building
 `Building` is the job, not a type, and gives the truck driver rows their weekly health and
 welfare footnote, going from 363 records to 369.
 
+Of Maryland's 67, only MD20260043.0 needs a correction: its survey block wraps `SCREED` onto
+a line of its own, so the parser read that row with no classification and the
+`SKID STEER (Bobcat)` row after it without its `POWER EQUIPMENT OPERATOR` heading.
+
 ### Reviewing a state
 
 `tools/review-status.py ST` reads the manifest, `data/legacy-review/ST/` and
