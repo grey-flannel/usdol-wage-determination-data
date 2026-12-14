@@ -1,0 +1,29 @@
+{
+  "source_sha256": "3e93736f125849aff87ed0d4f448383aac38d4c245ccd9fc96350a1850430bbc",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUNH1994-001",
+        "job.classification": "Painter (_(includes drywall finishing))"
+      },
+      "set": {
+        "job.classification": "Painter (includes drywall finishing)"
+      },
+      "source_lines": "32-34",
+      "reason": "Leading underscore is a print artifact and the parser doubled the parentheses"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUNH1994-001",
+        "job.classification": "Truck driver (_2-axle)"
+      },
+      "set": {
+        "job.classification": "Truck driver (2-axle)"
+      },
+      "source_lines": "38-39",
+      "reason": "Leading underscore is a print artifact and the parser doubled the parentheses"
+    }
+  ]
+}

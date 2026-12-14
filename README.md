@@ -233,7 +233,8 @@ model's level for records whose document two independent readers checked against
 Connecticut's 45 legacy documents were reviewed first, as a pilot: 17 of them have
 corrections, which take their records from 2,952 to 2,960. Massachusetts (8 of 25
 documents corrected, 2,839 records to 2,834), New Jersey (29 of 76, 4,176 to 4,172) and
-Colorado (11 of 30, 7,284 to 7,273) followed.
+Colorado (11 of 30, 7,284 to 7,273) followed. Rhode Island's 9 and Delaware's 12 needed
+no corrections, and New Hampshire's two of 33 fix labels only, leaving its record count as it was.
 
 ### Reviewing a state
 
@@ -247,8 +248,8 @@ it. A session repeats these steps until every document is done:
 1. Run `review-status.py ST`.
 1. `build`: `build-review-files.py` on the names listed.
 1. `first read` and `second read`: one Sonnet agent per document with the prompts below,
-   in batches of background agents. Readers get no git or network and write only their own
-   files.
+   as background agents, about 10 at a time. Readers get no git or network and write only
+   their own files.
 1. `carry`: `carry-review.py LEAD SIBLING` for each pair listed. When it refuses, run
    `build-review-files.py SIBLING`, which puts the sibling under `first read`.
 1. `build carried`: `build-review-files.py` on them, then `apply-review.py NAME --check`.

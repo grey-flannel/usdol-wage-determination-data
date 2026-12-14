@@ -1,0 +1,53 @@
+{
+  "source_sha256": "1d82c72147a46ed3089c85f36d5f24c05f55d794ad32ff1bc6d489a5cba35b28",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUNH1994-002",
+        "job.classification": "Carpenter (includes (drywall hanging))"
+      },
+      "set": {
+        "job.classification": "Carpenter (includes drywall hanging)"
+      },
+      "source_lines": "24-25",
+      "reason": "Parser added inner parentheses; source prints Carpenter (includes drywall hanging)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUNH1994-002",
+        "job.classification": "Plumber (includes HVAC (piping))"
+      },
+      "set": {
+        "job.classification": "Plumber (includes HVAC piping)"
+      },
+      "source_lines": "37-38",
+      "reason": "Parser added inner parentheses; source prints Plumber (includes HVAC piping)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUNH1994-002",
+        "job.classification": "Painter (_(does not include drywall finishing))"
+      },
+      "set": {
+        "job.classification": "Painter (does not include drywall finishing)"
+      },
+      "source_lines": "33-35",
+      "reason": "Leading underscore is a print artifact and the parser doubled the parentheses"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUNH1994-002",
+        "job.classification": "Power equipment operators: (_Backhoe)"
+      },
+      "set": {
+        "job.classification": "Power equipment operators: (Backhoe)"
+      },
+      "source_lines": "40-41",
+      "reason": "Leading underscore is a print artifact and the parser doubled the parentheses"
+    }
+  ]
+}
