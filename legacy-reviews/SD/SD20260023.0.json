@@ -1,0 +1,29 @@
+{
+  "source_sha256": "24c16bf14d4e6c6ae932768730a388a5e94e69743a8a9de46b2e4088a724f7bd",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0049-009",
+        "job.classification": "POWER EQUIPMENT OPERATOR ((1) Tower Crane)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR (1) Tower Crane"
+      },
+      "source_lines": "64",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0049-009",
+        "job.classification": "POWER EQUIPMENT OPERATOR ((3) Hydro Crane; Crane (All Other Types))"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR (3) Hydro Crane; Crane (All Other Types)"
+      },
+      "source_lines": "65-66",
+      "reason": "Parser doubled the parenthesis around a label that already opens with one"
+    }
+  ]
+}

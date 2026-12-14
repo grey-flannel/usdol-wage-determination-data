@@ -254,6 +254,9 @@ dropping boroughs wholly outside the zone and giving those the line crosses the 
 area, which takes those two from 5,302 records to 4,444.
 Of Puerto Rico's 40, only PR20260001.0 needs a correction, a doubled parenthesis in the sheet
 metal worker's label, leaving the record counts as they were.
+Of South Dakota's 46, 32 need the same correction: the parser doubles the parenthesis in two
+operating engineer labels, `((1) Tower Crane)` and `((3) Hydro Crane; ...)`, and the record
+counts stay as they were.
 
 ### Reviewing a state
 
