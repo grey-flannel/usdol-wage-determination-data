@@ -1466,3 +1466,150 @@ def test_rows_naming_a_type_the_decision_lacks_stay_beside_the_job_for_other_cou
         'PAINTERS: CATTARAUGUS, CHAUTAUQUA & ERIE COUNTIES...', 'PAINTERS: CATTARAUGUS & CHAUTAUQUA COUNTIES.......'))
     document = document.replace('Construction Types: Building', 'Construction Types: Heavy and Highway')
     assert [row.wage['rate'] for row in get_job_wages('NY', unquote_document(document))] == ['38.50', '33.00', '34.00']
+
+
+# Area premiums
+
+
+def test_area_premium_lists():
+    # CA20260018.10: Area 1 and Area 2 lists with parts in parentheses. Piledrivers carry no premium sentence.
+    rows = parse_rows('CA', 'Alameda, Calaveras and Monterey', '''
+ ENGI0003-001 06/29/2026
+                                                     Rates                  Fringes
+OPERATOR:  POWER EQUIPMENT- CRANES AND ATTACHMENTS
+- AREA 1: GROUP 1 (CRANES)- CLAMSHELL AND DRAGLINE
+OVER 7 CU. YDS.; CRANE, OVER 100 TONS; DERRICK,
+OVER 100 TONS; DERRICK BARGE PEDESTAL-MOUNTED, OVER
+100 TONS; SELF-PROPELLED BOOM-TYPE LIFTING DEVICE,
+OVER 100 TONS. (AREA 1: LISTED WAGE RATES. AREA 2:
+RECEIVES AN ADDITIONAL $2.00 PER HOUR ABOVE AREA 1
+RATES.) (AREA 1: ALAMEDA, CALAVERAS (EXCEPT EASTERN
+PART), CONTRA COSTA, FRESNO (EXCEPT EASTERN PART),
+KINGS, MADERA (EXCEPT EASTERN PART), MARIPOSA
+(EXCEPT EASTERN PART), MERCED, MONTEREY (EXCEPT
+SOUTHWESTERN PART), SAN BENITO, SAN FANCISCO, SAN
+JOAQUIN, SAN MATEO, SANTA CLARA, SANTA CRUZ,
+STANISLAUS, TUOLUMNE (EXCEPT EASTERN PART)
+COUNTIES. AREA 2: CALAVERAS (EASTERN PART), FRESNO
+(EASTERN PART), MADERA (EASTERN PART), MARIPOSA
+(EASTERN PART), MONTEREY (SOUTHWESTERN PART),
+TUOLUMNE (EASTERN PART) COUNTIES)...................$ 72.00                  34.12
+OPERATOR:  POWER EQUIPMENT, PILEDRIVING: GROUP 1
+(LIFTING DEVICES)- DERRICK BARGE PEDESTAL MOUNTED
+OVER 100 TONS; CLAMSHELL OVER 7 CU. YDS.;
+SELF-PROPELLED BOOM-TYHPE LIFTING DEVICE OVER 100
+TONS; TRUCK CRANE OR CRAWLER, LAND OR BARGE MOUNTED
+OVER 100 TONS.......................................$ 56.05                  32.74
+----------------------------------------------------------------
+''')
+    printed, area_2, piledriver = rows
+    assert printed.wage['rate'] == '72.00'
+    assert printed.counties == {'Alameda', 'Calaveras', 'Monterey'}
+    assert printed.areas == {'Calaveras': 'EXCEPT EASTERN PART', 'Monterey': 'EXCEPT SOUTHWESTERN PART'}
+    assert area_2.wage['rate'] == '74.00'
+    assert area_2.job['classification'].startswith('OPERATOR: POWER EQUIPMENT- CRANES AND ATTACHMENTS - AREA 2:')
+    assert area_2.counties == {'Calaveras', 'Monterey'}
+    assert area_2.areas == {'Calaveras': 'EASTERN PART', 'Monterey': 'SOUTHWESTERN PART'}
+    assert piledriver.wage['rate'] == '56.05'
+    assert 'AREA 2' not in piledriver.job['classification']
+
+
+def test_area_premium_inline_parts():
+    # CA20260007.7: each split county gives its parts inline, Lassen with no 'AREA 1'; the border counties named
+    # inside a part aren't counties of the list. Modoc is named in neither area, so it gets both rates.
+    rows = parse_rows('CA', 'Lassen, Modoc, Shasta, Tehama, Trinity and Yuba', '''
+ ENGI0003-038 06/29/2026
+                                                     Rates                  Fringes
+OPERATOR:  POWER EQUIPMENT, AREA 1: GROUP 1 -
+OPERATOR OF HELICOPTER (WHEN USED IN ERECTION
+WORK); HYDRAULIC EXCAVATOR, 7 CU. YDS. AND OVER;
+POWER SHOVELS, OVER 7 CU. YDS. (FOOTNOTE: WORK
+SUSPENDED BY ROPES OR CABLES, OR WORK ON A YO-YO
+CAT: $0.60 PER HOUR ADDITIONAL.) (AREA 1 WAGE RATES
+AS PUBLISHED. AREA 2 RECEIVES AN ADDITIONAL $2.00
+PER HOUR ABOVE AREA 1 RATES) (AREA DEFINITIONS:
+AREA 1 - AMADOR, BUTTE, MARIN, NAPA, SACRAMENTO,
+SOLANO, SUTTER, YOLO, YUBA. THE REMAINING COUNTIES
+ARE SPLIT BETWEEN AREA 1 AND AREA 2: ALPINE - AREA
+1, NORTHERNMOST PART; AREA 2, REMAINDER. COLUSA -
+AREA 1, EASTERN PART; AREA 2, REMAINDER. EL DORADO
+- AREA 1, NORTH CENTRAL PART; AREA 2, REMAINDER.
+GLENN - AREA 1, EASTERN PART; AREA 2, REMAINDER.
+LASSEN - WESTERN PART ALONG THE SOURTHERN PORTION
+OF THE BORDER WITH SHASTA COUNTY; AREA 2,
+REMAINDER. NEVADA - AREA 1, ALL BUT THE NORTHERN
+PORTION ALONG HTE BORDER OF SIEERA COUNTY; AREA 2,
+REMAINDER. PLACER - AREA 1, ALL BUT THE CENTRAL
+PORTION; AREA 2, REMAINDER. PLUMAS - AREA 1,
+WESTERN PORTION; AREA 2, REMAINDER. SHASTA - AREA
+1, ALL BUT THE NORTHESTERN CORNER; AREA 2,
+REMAINDER. SIERRA - AREA 1, WESTERN PART; AREA 2,
+REMAINDER. SISKIYOU - AREA 1, CENTRAL PART; AREA 2,
+REMAINDER. SONOMA - AREA 1, ALL BUT THE
+NORTHWESTERN CORNER; AREA 2, REMAINDER. TEHAMA -
+AREA 1, ALL BUT THE WESTERN BORDER WITH MENDOCINO
+AND TRINITY COUNTIES; AREA 2, REMAINDER. TRINITY -
+AREA 1, EAST CENTRAL PART AND THE NORTHESTERN
+BORDER WITH SHASTA COUNTY; AREA 2, REMAINDER.)......$ 70.37                  34.12
+----------------------------------------------------------------
+''')
+    printed, area_2 = rows
+    assert printed.wage['rate'] == '70.37'
+    assert printed.counties == {'Lassen', 'Modoc', 'Shasta', 'Tehama', 'Trinity', 'Yuba'}
+    assert printed.areas == {
+        'Lassen': 'WESTERN PART ALONG THE SOURTHERN PORTION OF THE BORDER WITH SHASTA COUNTY',
+        'Shasta': 'ALL BUT THE NORTHESTERN CORNER',
+        'Tehama': 'ALL BUT THE WESTERN BORDER WITH MENDOCINO AND TRINITY COUNTIES',
+        'Trinity': 'EAST CENTRAL PART AND THE NORTHESTERN BORDER WITH SHASTA COUNTY'}
+    assert area_2.wage['rate'] == '72.37'
+    assert area_2.job['classification'].startswith('OPERATOR: POWER EQUIPMENT, AREA 2: GROUP 1 - OPERATOR OF')
+    assert area_2.counties == {'Lassen', 'Modoc', 'Shasta', 'Tehama', 'Trinity'}
+    assert area_2.areas == {'Lassen': 'REMAINDER', 'Shasta': 'REMAINDER', 'Tehama': 'REMAINDER',
+                            'Trinity': 'REMAINDER'}
+
+
+def test_area_premium_cut_off_part():
+    # CA20260019.8: the premium sentence and descriptions in the footnotes, and El Dorado's Area 2 part cut off.
+    # Sutter is named in neither area.
+    rows = parse_rows('CA', 'El Dorado, Napa and Sutter', '''
+ ENGI0003-009 06/30/2025
+                                                     Rates                  Fringes
+OPERATOR:  POWER EQUIPMENT, AREA 1:: GROUP 8-A:
+Elevator operator; Skidsteer loader-Bobcat 743
+series or smaller, and similar (without
+attachments); Mini excavator under 25 H.P.
+(backhoe-trencher); Tub grinder wood chipper (EL
+DORADO, MONTEREY, NAPA,  PLACER, SACRAMENTO, SAN
+BENITO, SANTA CRUZ, SONOMA, SUTTER,  YOLO AND YUBA
+COUNTIES   FOOTNOTE: Work suspended by ropes or
+cables, or work on a Yo-Yo Cat: $.60 per hour
+additional.  ""AREA 1"" WAGE RATES ARE LISTED  ""AREA
+2"" RECEIVES AN ADDITIONAL $2.00 PER HOUR ABOVE AREA
+1 RATES.  (SEE AREA DESCRIPTIONS BELOW) AREA 1:
+ALAMEDA, CONTRA COSTA, MARIN,  NAPA, SACRAMENTO,
+SAN BENITO, SAN FRANCISCO, SANTA CLARA, SANTA CRUZ,
+SOLANO, YOLO, AND YUBA COUNTIES THE REMAINING
+COUNTIES ARE SPLIT BETWEEN AREA 1 AND AREA 2 AS
+NOTED
+ELDORADO
+Area 1: North Central
+Area 2:
+MONTEREY COUNTY
+Area 1: Remainder
+Area 2: Southwestern
+PLACER
+Area 1: All but the Central
+Area 2:
+SONOMA
+Area 1: All but the Northwestern
+Area 2: Reaminder...................................$ 54.69                  34.69
+----------------------------------------------------------------
+''')
+    printed, area_2 = rows
+    assert printed.wage['rate'] == '54.69'
+    assert printed.counties == {'El Dorado', 'Napa', 'Sutter'}
+    assert printed.areas == {'El Dorado': 'North Central'}
+    assert area_2.wage['rate'] == '56.69'
+    assert area_2.job['classification'].startswith('OPERATOR: POWER EQUIPMENT, AREA 2:: GROUP 8-A')
+    assert area_2.counties == {'El Dorado', 'Sutter'}
+    assert area_2.areas == {'El Dorado': 'Area 2 portion'}

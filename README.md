@@ -699,6 +699,16 @@ Four more scripts support bulk work and exploration:
     hour, is added to `wage.fringe.fixed`, and the footnote stays in `notes`. Amounts added
     to the rate for some kinds of work (`$2.00 ADDED TO BASE RATE FOR ALL HAZARDOUS WASTE
     WORK`) stay in `notes` only.
+  - California's operating engineers (`ENGI0003`) print only Area 1 rates, and each row
+    they apply to says `"AREA 2" RECEIVES AN ADDITIONAL $2.00 PER HOUR ABOVE AREA 1 RATES`
+    and describes the areas (piledrivers and steel erectors, which the areas don't cover,
+    don't). Area 1 counties keep the printed rate. A county split between the areas keeps
+    it with its Area 1 part as `location.area`, and gets a copy at the printed rate plus
+    the premium, `AREA 1` changed to `AREA 2`, with its Area 2 part. A county named in
+    neither area gets the copy too, and one wholly in Area 2 gets only the copy. SAM.gov
+    cuts some descriptions off (`ELDORADO Area 1: North Central Area 2:`); a missing part
+    is written `Area 2 portion` (or `Area 1 portion`). The legacy modifications get the
+    same records from their reviews.
   - A footnote amount paid by the day, week or month with no condition (`A. $456.70 PER
     WEEK, PLUS $67.10 PER DAY`, `PENSION: $182.20 PER WEEK`) goes to
     `wage.fringe.periodic`, and the footnote stays in `notes`. The amount has to open a

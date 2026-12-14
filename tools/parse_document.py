@@ -2011,7 +2011,113 @@ def get_flat_job_wages(state, document):
     job_wages = drop_other_type_rows(job_wages, construction_types, counties)
     resolve_remaining_counties(job_wages, counties)
     resolve_unscoped_blocks(job_wages, counties)
-    return job_wages
+    return add_area_premium_rows(state, job_wages, counties)
+
+
+# A row that prints one area's rate and prices the other by a premium in prose (California's operating engineers:
+# '"AREA 2" RECEIVES AN ADDITIONAL $2.00 PER HOUR ABOVE AREA 1 RATES'), followed by the area descriptions
+AREA_PREMIUM = re.compile(r'"?AREA 2"?:?\s+RECEIVES\s+AN?D?\s+ADDITIONAL\s+\$\s*(\d+\.\d\d)\s+PER\s+HOUR\s+ABOVE\s+'
+                          r'"?AREA 1"?(?:\s+RATES)?', re.IGNORECASE)
+AREA_MARKER = re.compile(r'(?<![A-Z])AREA\s+([12])(?![0-9])', re.IGNORECASE)
+AREA_ONE = re.compile(r'(?<![A-Z])AREA\s+1(?![0-9])', re.IGNORECASE)
+AREAS_SPLIT_SENTENCE = re.compile(r'THE\s+REMAINING\s+COUNTIES\s+ARE\s+SPLIT\s+BETWEEN\s+AREA\s+1\s+AND\s+AREA\s+2'
+                                  r'(?:\s+AS\s+NOTED)?\s*:?', re.IGNORECASE)
+
+
+def clean_area_part(text):
+    """The part of a county an area description gives, as written: 'COUNTY-EXTREME SOUTHWEST CORNER, ' and
+    '(EXCEPT EASTERN PART), ' give the part, 'COUNTIES. ' gives '' (the whole county)."""
+    text = re.sub(r'^[\s,;:.()\-]*(?:COUNT(?:Y|IES)(?![A-Z]))?[\s,;:.(\-]*(?:(?:AND|&)(?![A-Z]))?', '', text,
+                  flags=re.IGNORECASE)
+    text = re.split(r'[;,)]|\.(?:\s|$)', text, maxsplit=1)[0]
+    return re.sub(r'[\s.:]+$', '', collapse_whitespace(text))
+
+
+def get_area_descriptions(text, counties):
+    """{county: {area: part}} from the area descriptions after an area premium sentence, with '' for a whole county.
+
+    Reads lists headed by an area ('AREA 1: ALAMEDA, CALAVERAS (EXCEPT EASTERN PART), ...'), counties given their
+    parts inline ('ALPINE - AREA 1, NORTHERNMOST PART; AREA 2, REMAINDER', 'ELDORADO Area 1: North Central Area 2:'),
+    where text ahead of the first inline area belongs to the area of the list it stands in, and skips counties named
+    as a border ('THE BORDER WITH SHASTA COUNTY').
+    """
+    # Parts are kept as written, and found in the text in capitals, which is as long
+    text = AREAS_SPLIT_SENTENCE.sub(lambda m: ';' + ' ' * (len(m[0]) - 1), text)
+    mentions = []
+    for county, start, end in find_county_mentions(text.upper(), counties):
+        clause = re.split(r'[;.]', text[mentions[-1][2] if mentions else 0:start])[-1]
+        if not re.search(r'(?<![A-Z])BORDER(?![A-Z])', clause, flags=re.IGNORECASE):
+            mentions.append((county, start, end))
+    if not mentions:
+        return {}
+    descriptions = collections.defaultdict(dict)
+    markers = list(AREA_MARKER.finditer(text, 0, mentions[0][1]))
+    context = int(markers[-1][1]) if markers else 1
+    for index, (county, _, end) in enumerate(mentions):
+        segment = text[end:mentions[index + 1][1] if index + 1 < len(mentions) else len(text)]
+        markers = list(AREA_MARKER.finditer(segment))
+        # An area right before the next county heads the list that follows
+        next_context = context
+        if markers and index + 1 < len(mentions) and not re.sub(r'[\s,:\-]', '', segment[markers[-1].end():]):
+            next_context = int(markers[-1][1])
+            segment = segment[:markers[-1].start()]
+            markers = markers[:-1]
+        lead = clean_area_part(segment[:markers[0].start()] if markers else segment)
+        if lead or not markers:
+            descriptions[county][context] = lead
+        for marker, following in itertools.zip_longest(markers, markers[1:]):
+            descriptions[county][int(marker[1])] = clean_area_part(
+                segment[marker.end():following.start() if following else len(segment)])
+        context = next_context
+    return dict(descriptions)
+
+
+def add_area_premium_rows(state, job_wages, counties):
+    """Give the second area of a row that prices it by a premium in prose its own records.
+
+    SAM.gov prints the premium sentence and the area descriptions on every row they apply to, and not on the work
+    they exempt ('These areas do not apply to Piledrivers and Steel Erectors'). Counties the descriptions put wholly
+    in Area 1 keep the printed rate. A county split between the areas keeps the printed row with its Area 1 part as
+    the area, and gets a copy at the printed rate plus the premium, AREA 1 changed to AREA 2, with its Area 2 part; a
+    part SAM.gov cut off ('Area 2:' with nothing after it) is 'Area 2 portion'. A county named in neither area gets
+    the copy too, as a missing rate is worse than an extra record, and one wholly in Area 2 gets only the copy.
+    """
+    result = []
+    for job_wage in job_wages:
+        classification = job_wage.job['classification']
+        row_text = f'{classification} {job_wage.notes or ""}'
+        premiums = list(AREA_PREMIUM.finditer(row_text))
+        if not premiums:
+            result.append(job_wage)
+            continue
+        # The descriptions can name counties outside the decision, which end the part of the county before them
+        descriptions = get_area_descriptions(row_text[premiums[-1].end():],
+                                             sorted({*counties, *STATE_COUNTIES.get(state, ())}))
+        printed_areas, premium_areas = {}, {}
+        for county in sorted(job_wage.counties if job_wage.counties is not None else counties):
+            parts = descriptions.get(county, {})
+            if parts.get(1) == '' and 2 not in parts:
+                printed_areas[county] = None
+            elif parts.get(2) == '' and 1 not in parts:
+                premium_areas[county] = None
+            elif parts:
+                printed_areas[county] = parts.get(1) or 'Area 1 portion'
+                premium_areas[county] = parts.get(2) or 'Area 2 portion'
+            else:
+                printed_areas[county] = premium_areas[county] = None
+        premium_rate = str(decimal.Decimal(job_wage.wage['rate']) + decimal.Decimal(premiums[-1][1]))
+        premium_classification = (AREA_ONE.sub('AREA 2', classification, count=1) if AREA_ONE.search(classification)
+                                  else f'{classification} (AREA 2)')
+        for areas, rate, area_classification in ((printed_areas, job_wage.wage['rate'], classification),
+                                                 (premium_areas, premium_rate, premium_classification)):
+            if areas:
+                row = copy.deepcopy(job_wage)
+                row.counties = frozenset(areas)
+                row.areas = {**(job_wage.areas or {}), **{c: a for c, a in areas.items() if a}} or None
+                row.wage['rate'] = rate
+                row.job['classification'] = area_classification
+                result.append(row)
+    return result
 
 
 # Legacy layout
