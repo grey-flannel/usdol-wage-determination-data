@@ -29,6 +29,12 @@ def read_document(key, path=documents_path):
     return (path / f'{key}.txt').read_text()
 
 
+@pytest.fixture(autouse=True)
+def no_committed_reviews(tmp_path_factory, monkeypatch):
+    # The fake documents aren't the reviewed ones, so a committed review of the same key would fail them
+    monkeypatch.setattr(refresh_module, 'DEFAULT_REVIEWS', tmp_path_factory.mktemp('no-reviews'))
+
+
 NM_MOD_1 = read_document('NM20260044.1')
 # An earlier modification of the same decision: the real document with an earlier publication date
 NM_MOD_0 = NM_MOD_1.replace('NM20260044 05/18/2026', 'NM20260044 01/05/2026')

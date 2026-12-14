@@ -467,18 +467,20 @@ def parse_states(dataset_path, keys_by_state, decisions, end_dates, index, parse
 
 
 def refresh(dataset_path, sam_client=None, index=None, max_fetch=None, now=None, log=print,
-            reviews_path=DEFAULT_REVIEWS, workers=1, cache_path=None, code_digest=None, states=None):
+            reviews_path=None, workers=1, cache_path=None, code_digest=None, states=None):
     """Run the pipeline over a data set directory and return the new manifest.
 
     Pass a SamClient to fetch the index and documents, or an index (list of search results) to work offline.
-    reviews_path holds the document reviews, as {state}/{key}.json. workers is how many states are parsed at once,
-    each in a worker process; fetching stays in this process. With 1, the default, no worker process is started.
+    reviews_path holds the document reviews, as {state}/{key}.json, DEFAULT_REVIEWS when None. workers is how many
+    states are parsed at once, each in a worker process; fetching stays in this process. With 1, the default, no
+    worker process is started.
     cache_path, if given, is a directory of parse results to reuse (parse_cached_document); code_digest stands in for
     the digest of the code there (get_code_digest), for tests. A cached result gives the same outputs as a fresh one.
 
     states, if given, limits parsing to those states, offline only. Every other state's record files and manifest
     entries are left as the previous run wrote them, and the changes compare only the states parsed.
     """
+    reviews_path = DEFAULT_REVIEWS if reviews_path is None else reviews_path
     if states is not None and sam_client is not None:
         raise ValueError('a run limited to some states must be offline')
     dataset_path = pathlib.Path(dataset_path)
