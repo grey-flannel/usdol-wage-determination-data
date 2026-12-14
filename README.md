@@ -252,6 +252,8 @@ Alaska's five need corrections in three: two fix labels, and AK20260001.0 and AK
 map blocks priced north or south of the 63rd parallel or east of a meridian to boroughs,
 dropping boroughs wholly outside the zone and giving those the line crosses the zone as their
 area, which takes those two from 5,302 records to 4,444.
+Of Puerto Rico's 40, only PR20260001.0 needs a correction, a doubled parenthesis in the sheet
+metal worker's label, leaving the record counts as they were.
 
 ### Reviewing a state
 

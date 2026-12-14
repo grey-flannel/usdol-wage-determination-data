@@ -1,0 +1,16 @@
+{
+  "source_sha256": "bdf90134a30b746b92b7374525ea5fca1d2fa7c38ae02c7f08df8b3d570898c3",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "job.classification": "Sheet metal worker (Including (HVAC duct work))"
+      },
+      "set": {
+        "job.classification": "Sheet metal worker (Including HVAC duct work)"
+      },
+      "source_lines": "35-36",
+      "reason": "Parser wrapped text that already runs on in the classification, doubling the parenthesis"
+    }
+  ]
+}
