@@ -248,6 +248,10 @@ The 31 documents of American Samoa, the Northern Mariana Islands, Guam, Hawaii, 
 Islands, the District of Columbia and Wyoming needed corrections only in four of the
 District's, which fix a broken heading and a doubled parenthesis in two labels, leaving the
 record counts as they were.
+Alaska's five need corrections in three: two fix labels, and AK20260001.0 and AK20260005.0
+map blocks priced north or south of the 63rd parallel or east of a meridian to boroughs,
+dropping boroughs wholly outside the zone and giving those the line crosses the zone as their
+area, which takes those two from 5,302 records to 4,444.
 
 ### Reviewing a state
 
