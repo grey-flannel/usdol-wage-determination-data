@@ -262,6 +262,10 @@ engineer labels, and NM20260033.0's survey block had five rows written for Berna
 priced in Sandoval, Torrance and Valencia too, which have rows of their own, taking it from 79
 records to 64.
 
+Of Louisiana's 67, only LA20260008.0 and LA20260008.1 need corrections: three crane rows
+written for East and West Baton Rouge were priced in all 23 parishes, and West Baton Rouge isn't
+in the decision, so each keeps them for East Baton Rouge alone, going from 404 records to 338.
+
 ### Reviewing a state
 
 `tools/review-status.py ST` reads the manifest, `data/legacy-review/ST/` and
