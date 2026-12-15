@@ -343,6 +343,11 @@ Clark County.
 
 None of North Carolina's 98 needs a correction; they hold 13,768 records.
 
+Of Ohio's 105, three have corrections, leaving the 10,637 records the same in number. The
+electrician rate for buildings over four units in OH20260024.0 and OH20260025.0 gets the
+townships it is limited to as its area, and an internal USDOL remark comes out of
+OH20260064.0's pipefitter classification.
+
 ### Reviewing a state
 
 `tools/review-status.py ST` reads the manifest, `data/legacy-review/ST/` and
