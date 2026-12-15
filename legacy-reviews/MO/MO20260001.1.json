@@ -1,0 +1,35 @@
+{
+  "source_sha256": "101bbe5d0a8951fd6258625d53bcc8a0d6e874b94708314f9e07bf29fa324071",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "IRON0010-012",
+        "location.county": "Randolph",
+        "wage.rate": "36.00"
+      },
+      "set": {
+        "location.area": null
+      },
+      "source_lines": "757-790",
+      "reason": "First row lists RANDLOPH (misspelled Randolph) as a whole county as well as portions of RANDOLPH; favor the worker, whole county"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "PAIN0002-006",
+        "location.county": "Randolph"
+      },
+      "each": [
+        {
+          "location.county": "Cooper",
+          "location.county_fips": "29053",
+          "location.area": "City of Booneville"
+        }
+      ],
+      "source_lines": "1486-1494",
+      "reason": "Row list adds the City of Booneville, which is in Cooper County",
+      "basis": "geography"
+    }
+  ]
+}

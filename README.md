@@ -297,6 +297,11 @@ in their notes get a record for each zone a county reaches, as the flat modifica
 rest are Navajo Indian Reservation areas, crane rows' doubled parentheses and `Central Ave,`
 read for `Central Ave.`.
 
+Of Missouri's 80, only MO20260001's two modifications need corrections, taking each from 5,874
+records to 5,884: the painter block covering the City of Booneville gets Cooper County records
+with Booneville as their area, and the ironworker row naming `RANDLOPH` takes Randolph County
+whole.
+
 ### Reviewing a state
 
 `tools/review-status.py ST` reads the manifest, `data/legacy-review/ST/` and
