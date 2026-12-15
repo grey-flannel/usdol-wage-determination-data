@@ -341,6 +341,8 @@ notes. MT20260007.0 and MT20260008.0 split Roosevelt County by the Fort Peck Ind
 Reservation, and an MT20260075.0 electrician block headed `Lewis, Clark` covers Lewis and
 Clark County.
 
+None of North Carolina's 98 needs a correction; they hold 13,768 records.
+
 ### Reviewing a state
 
 `tools/review-status.py ST` reads the manifest, `data/legacy-review/ST/` and
