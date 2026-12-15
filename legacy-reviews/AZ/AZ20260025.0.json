@@ -1,0 +1,154 @@
+{
+  "source_sha256": "bf470998280744a00fb2cc0e96dca5d50428b6e497a97e87890078e17c6a4ac6",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0428-003",
+        "job.classification": "POWER EQUIPMENT OPERATOR (CRANE) ((2) under 15 tons)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR (CRANE) (2) under 15 tons"
+      },
+      "source_lines": "52-57",
+      "reason": "Parser garble: doubled opening parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0428-003",
+        "job.classification": "POWER EQUIPMENT OPERATOR (CRANE) ((3) 15 tons to 100 tons, Tower Crane)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR (CRANE) (3) 15 tons to 100 tons, Tower Crane"
+      },
+      "source_lines": "52-57",
+      "reason": "Parser garble: doubled opening parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0428-003",
+        "job.classification": "POWER EQUIPMENT OPERATOR (CRANE) ((4) 100 tons and over)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR (CRANE) (4) 100 tons and over"
+      },
+      "source_lines": "52-57",
+      "reason": "Parser garble: doubled opening parenthesis"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "BRAZ0003-009",
+        "job.classification": "BRICKLAYER (Zone A: 0-60 miles from the intersection of Central Ave, and Washington St., Phoenix, AZ)",
+        "location.county": "Graham"
+      },
+      "source_lines": "23-39",
+      "reason": "Graham County lies 93.8 to 185.6 miles (straight line) from Central Ave. and Washington St., Phoenix; Zone A is 0-60 miles, so the county is wholly outside it",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "BRAZ0003-009",
+        "job.classification": "BRICKLAYER (Zone B: 61-75 miles from the intersection of Central Ave, and Washington St., Phoenix, AZ)",
+        "location.county": "Graham"
+      },
+      "source_lines": "23-39",
+      "reason": "Graham County lies 93.8 to 185.6 miles (straight line) from Central Ave. and Washington St., Phoenix; Zone B is 61-75 miles, so the county is wholly outside it",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "BRAZ0003-009",
+        "job.classification": "BRICKLAYER (Zone C: 75-100 miles from the intersection of Central Ave, and Washington St., Phoenix, AZ)",
+        "location.county": "Graham"
+      },
+      "set": {
+        "location.area": "Zone C: 75-100 miles from the intersection of Central Ave. and Washington St., Phoenix, AZ"
+      },
+      "source_lines": "23-39",
+      "reason": "Graham County lies 93.8 to 185.6 miles (straight line) from Central Ave. and Washington St., Phoenix; Zone C is 75-100 miles, so the county is crossed by its boundary",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "BRAZ0003-009",
+        "job.classification": "BRICKLAYER (Zone D: 101-200 miles from the intersection of Central Ave, and Washington St., Phoenix, AZ)",
+        "location.county": "Graham"
+      },
+      "set": {
+        "location.area": "Zone D: 101-200 miles from the intersection of Central Ave. and Washington St., Phoenix, AZ"
+      },
+      "source_lines": "23-39",
+      "reason": "Graham County lies 93.8 to 185.6 miles (straight line) from Central Ave. and Washington St., Phoenix; Zone D is 101-200 miles, so the county is crossed by its boundary",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "BRAZ0003-009",
+        "job.classification": "BRICKLAYER (Zone E: Over 200 miles from the intersection of Central Ave, and Washington St., Phoenix, AZ)",
+        "location.county": "Graham"
+      },
+      "source_lines": "23-39",
+      "reason": "Graham County lies 93.8 to 185.6 miles (straight line) from Central Ave. and Washington St., Phoenix; Zone E is Over 200 miles, so the county is wholly outside it",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PAIN0086-006",
+        "job.classification": "DRYWALL FINISHER/TAPER (ZONE A: Free Zone: A distance of 0 to 100 miles from the old Phoenix courthouse)",
+        "location.county": "Graham"
+      },
+      "set": {
+        "location.area": "ZONE A: Free Zone: A distance of 0 to 100 miles from the old Phoenix courthouse"
+      },
+      "source_lines": "97-112",
+      "reason": "Graham County lies 93.8 to 185.6 miles (straight line) from the old Phoenix courthouse (Washington St. at 1st Ave., within 0.2 mile of Central and Washington); ZONE A is 0 to 100 miles, so the county is crossed by its boundary",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PAIN0086-006",
+        "job.classification": "DRYWALL FINISHER/TAPER (ZONE B: A distance of 101 miles and over from the old Phoenix courthouse)",
+        "location.county": "Graham"
+      },
+      "set": {
+        "location.area": "ZONE B: A distance of 101 miles and over from the old Phoenix courthouse"
+      },
+      "source_lines": "97-112",
+      "reason": "Graham County lies 93.8 to 185.6 miles (straight line) from the old Phoenix courthouse (Washington St. at 1st Ave., within 0.2 mile of Central and Washington); ZONE B is 101 miles and over, so the county is crossed by its boundary",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "BRAZ0003-009",
+        "job.classification": "BRICKLAYER (Zone C: 75-100 miles from the intersection of Central Ave, and Washington St., Phoenix, AZ)"
+      },
+      "set": {
+        "job.classification": "BRICKLAYER (Zone C: 75-100 miles from the intersection of Central Ave. and Washington St., Phoenix, AZ)"
+      },
+      "source_lines": "23-38",
+      "reason": "The source prints `Central Ave.`; the parser turned the period into a comma."
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "BRAZ0003-009",
+        "job.classification": "BRICKLAYER (Zone D: 101-200 miles from the intersection of Central Ave, and Washington St., Phoenix, AZ)"
+      },
+      "set": {
+        "job.classification": "BRICKLAYER (Zone D: 101-200 miles from the intersection of Central Ave. and Washington St., Phoenix, AZ)"
+      },
+      "source_lines": "23-38",
+      "reason": "The source prints `Central Ave.`; the parser turned the period into a comma."
+    }
+  ]
+}

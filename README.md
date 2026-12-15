@@ -289,6 +289,12 @@ Of New York's 138, 40 need corrections, mostly `Remainder of county` and town-li
 NY20260002's two modifications drop zone and county rows written for other counties, taking
 each from 2,018 records to 1,950.
 
+Of Arizona's 53, 14 need corrections, taking them from 2,405 records to 2,382. The bricklayer
+and drywall finisher rows priced by radius zone from central Phoenix keep only the zones a
+county reaches (measured on the Census county boundaries) and give a county a zone crosses
+that zone as its area; the rest are Navajo Indian Reservation areas, crane rows' doubled
+parentheses and `Central Ave,` read for `Central Ave.`.
+
 ### Reviewing a state
 
 `tools/review-status.py ST` reads the manifest, `data/legacy-review/ST/` and

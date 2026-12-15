@@ -1,0 +1,145 @@
+{
+  "source_sha256": "743e3732384c6eda9d08f4cf1143228ee8bc68ad7c17212a096af406d5efd94f",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0518-011",
+        "location.county": "Navajo"
+      },
+      "set": {
+        "location.area": "South and East of boundary beginning at a point where clear Creek crosses the Coconino-Navajo County Line, extending North-easterly along Clear Creek and North-easterly to Cottonwood Wash, along Cottonwood Wash North-easterly to intersection with Navajo Reservation, East along Navajo Reservation Boundary line to intersection with Navajo/Apache County lines"
+      },
+      "source_lines": "40-48",
+      "reason": "Block covers only the part of Navajo County inside the printed boundary"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "BRAZ0003-009",
+        "job.classification": "BRICKLAYER (Zone A: 0-60 miles from the intersection of Central Ave, and Washington St., Phoenix, AZ)",
+        "location.county": "Navajo"
+      },
+      "source_lines": "24-40",
+      "reason": "Navajo County lies 85.1 to 271.8 miles (straight line) from Central Ave. and Washington St., Phoenix; Zone A is 0-60 miles, so the county is wholly outside it",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "BRAZ0003-009",
+        "job.classification": "BRICKLAYER (Zone B: 61-75 miles from the intersection of Central Ave, and Washington St., Phoenix, AZ)",
+        "location.county": "Navajo"
+      },
+      "source_lines": "24-40",
+      "reason": "Navajo County lies 85.1 to 271.8 miles (straight line) from Central Ave. and Washington St., Phoenix; Zone B is 61-75 miles, so the county is wholly outside it",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "BRAZ0003-009",
+        "job.classification": "BRICKLAYER (Zone C: 75-100 miles from the intersection of Central Ave, and Washington St., Phoenix, AZ)",
+        "location.county": "Navajo"
+      },
+      "set": {
+        "location.area": "Zone C: 75-100 miles from the intersection of Central Ave. and Washington St., Phoenix, AZ"
+      },
+      "source_lines": "24-40",
+      "reason": "Navajo County lies 85.1 to 271.8 miles (straight line) from Central Ave. and Washington St., Phoenix; Zone C is 75-100 miles, so the county is crossed by its boundary",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "BRAZ0003-009",
+        "job.classification": "BRICKLAYER (Zone D: 101-200 miles from the intersection of Central Ave, and Washington St., Phoenix, AZ)",
+        "location.county": "Navajo"
+      },
+      "set": {
+        "location.area": "Zone D: 101-200 miles from the intersection of Central Ave. and Washington St., Phoenix, AZ"
+      },
+      "source_lines": "24-40",
+      "reason": "Navajo County lies 85.1 to 271.8 miles (straight line) from Central Ave. and Washington St., Phoenix; Zone D is 101-200 miles, so the county is crossed by its boundary",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "BRAZ0003-009",
+        "job.classification": "BRICKLAYER (Zone E: Over 200 miles from the intersection of Central Ave, and Washington St., Phoenix, AZ)",
+        "location.county": "Navajo"
+      },
+      "set": {
+        "location.area": "Zone E: Over 200 miles from the intersection of Central Ave. and Washington St., Phoenix, AZ"
+      },
+      "source_lines": "24-40",
+      "reason": "Navajo County lies 85.1 to 271.8 miles (straight line) from Central Ave. and Washington St., Phoenix; Zone E is Over 200 miles, so the county is crossed by its boundary",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PAIN0086-006",
+        "job.classification": "DRYWALL FINISHER/TAPER (ZONE A: Free Zone: A distance of 0 to 100 miles from the old Phoenix courthouse)",
+        "location.county": "Navajo"
+      },
+      "set": {
+        "location.area": "ZONE A: Free Zone: A distance of 0 to 100 miles from the old Phoenix courthouse"
+      },
+      "source_lines": "112-127",
+      "reason": "Navajo County lies 85.1 to 271.8 miles (straight line) from the old Phoenix courthouse (Washington St. at 1st Ave., within 0.2 mile of Central and Washington); ZONE A is 0 to 100 miles, so the county is crossed by its boundary",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PAIN0086-006",
+        "job.classification": "DRYWALL FINISHER/TAPER (ZONE B: A distance of 101 miles and over from the old Phoenix courthouse)",
+        "location.county": "Navajo"
+      },
+      "set": {
+        "location.area": "ZONE B: A distance of 101 miles and over from the old Phoenix courthouse"
+      },
+      "source_lines": "112-127",
+      "reason": "Navajo County lies 85.1 to 271.8 miles (straight line) from the old Phoenix courthouse (Washington St. at 1st Ave., within 0.2 mile of Central and Washington); ZONE B is 101 miles and over, so the county is crossed by its boundary",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "BRAZ0003-009",
+        "job.classification": "BRICKLAYER (Zone C: 75-100 miles from the intersection of Central Ave, and Washington St., Phoenix, AZ)"
+      },
+      "set": {
+        "job.classification": "BRICKLAYER (Zone C: 75-100 miles from the intersection of Central Ave. and Washington St., Phoenix, AZ)"
+      },
+      "source_lines": "23-38",
+      "reason": "The source prints `Central Ave.`; the parser turned the period into a comma."
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "BRAZ0003-009",
+        "job.classification": "BRICKLAYER (Zone D: 101-200 miles from the intersection of Central Ave, and Washington St., Phoenix, AZ)"
+      },
+      "set": {
+        "job.classification": "BRICKLAYER (Zone D: 101-200 miles from the intersection of Central Ave. and Washington St., Phoenix, AZ)"
+      },
+      "source_lines": "23-38",
+      "reason": "The source prints `Central Ave.`; the parser turned the period into a comma."
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "BRAZ0003-009",
+        "job.classification": "BRICKLAYER (Zone E: Over 200 miles from the intersection of Central Ave, and Washington St., Phoenix, AZ)"
+      },
+      "set": {
+        "job.classification": "BRICKLAYER (Zone E: Over 200 miles from the intersection of Central Ave. and Washington St., Phoenix, AZ)"
+      },
+      "source_lines": "23-38",
+      "reason": "The source prints `Central Ave.`; the parser turned the period into a comma."
+    }
+  ]
+}
