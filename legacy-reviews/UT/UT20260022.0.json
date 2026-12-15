@@ -1,0 +1,17 @@
+{
+  "source_sha256": "9fb484292512eb82a61905ab8f8356c56e665c06a91b4c544bbe7b635f1df967",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-047",
+        "job.classification": "OPERATOR: Power Equipment ((3)Backhoe) (Excluding Natural Gas Pipeline Construction)"
+      },
+      "set": {
+        "job.classification": "OPERATOR: Power Equipment (3)Backhoe (Excluding Natural Gas Pipeline Construction)"
+      },
+      "source_lines": "17-23",
+      "reason": "Parser wrapped the row's own (3) in a second parenthesis"
+    }
+  ]
+}

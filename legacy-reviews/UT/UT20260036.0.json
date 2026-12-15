@@ -1,0 +1,89 @@
+{
+  "source_sha256": "80481669009055c3f4a0ea47ed860f05017e9779f398122aa31d8174f3964f6c",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-052",
+        "job.classification": "OPERATOR: Power Equipment ((1) Mechanic)"
+      },
+      "set": {
+        "job.classification": "OPERATOR: Power Equipment (1) Mechanic"
+      },
+      "source_lines": "18-34",
+      "reason": "Parser wrapped the row's own leading (n) in a second parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-052",
+        "job.classification": "OPERATOR: Power Equipment ((2a) Blade/Grader)"
+      },
+      "set": {
+        "job.classification": "OPERATOR: Power Equipment (2a) Blade/Grader"
+      },
+      "source_lines": "18-34",
+      "reason": "Parser wrapped the row's own leading (n) in a second parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-052",
+        "job.classification": "OPERATOR: Power Equipment ((3) Backhoe/Excavator, Front End Loader (Over 5 cu. yds. ))"
+      },
+      "set": {
+        "job.classification": "OPERATOR: Power Equipment (3) Backhoe/Excavator, Front End Loader (Over 5 cu. yds. )"
+      },
+      "source_lines": "18-34",
+      "reason": "Parser wrapped the row's own leading (n) in a second parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-052",
+        "job.classification": "OPERATOR: Power Equipment ((4) Asphalt Paver, Backhoe Loader Combo, Bulldozer, Front End Loader (2 to 5 cu. yds.), Oil Distributor)"
+      },
+      "set": {
+        "job.classification": "OPERATOR: Power Equipment (4) Asphalt Paver, Backhoe Loader Combo, Bulldozer, Front End Loader (2 to 5 cu. yds.), Oil Distributor"
+      },
+      "source_lines": "18-34",
+      "reason": "Parser wrapped the row's own leading (n) in a second parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-052",
+        "job.classification": "OPERATOR: Power Equipment ((5) Asphalt Roller, Front End Loader (Under 2 cu. yds.))"
+      },
+      "set": {
+        "job.classification": "OPERATOR: Power Equipment (5) Asphalt Roller, Front End Loader (Under 2 cu. yds.)"
+      },
+      "source_lines": "18-34",
+      "reason": "Parser wrapped the row's own leading (n) in a second parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-052",
+        "job.classification": "OPERATOR: Power Equipment ((6) Screed)"
+      },
+      "set": {
+        "job.classification": "OPERATOR: Power Equipment (6) Screed"
+      },
+      "source_lines": "18-34",
+      "reason": "Parser wrapped the row's own leading (n) in a second parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0003-052",
+        "job.classification": "OPERATOR: Power Equipment ((7) Roller (Dirt and Grade Compaction))"
+      },
+      "set": {
+        "job.classification": "OPERATOR: Power Equipment (7) Roller (Dirt and Grade Compaction)"
+      },
+      "source_lines": "18-34",
+      "reason": "Parser wrapped the row's own leading (n) in a second parenthesis"
+    }
+  ]
+}

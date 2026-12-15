@@ -318,6 +318,10 @@ reaches, with a zone the county only partly lies in as its area. In the other tw
 misspells a county: NE20260028.0's mechanic rate (`Cass Couty`) leaves the three counties it
 wasn't written for, and NE20260033.0's grader rate (`Wagne Coutneis`) gets Wayne County.
 
+Of Utah's 83, 15 have corrections, all to classification text and none moving a record count:
+parentheses the parser doubled in operator and laborer rows, and a `Trackhoe` the source
+breaks across two lines.
+
 ### Reviewing a state
 
 `tools/review-status.py ST` reads the manifest, `data/legacy-review/ST/` and
