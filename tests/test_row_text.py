@@ -4,7 +4,10 @@ Each rate block is copied from the source document named in the test, under a he
 '''
 
 
-from parse_document import get_county_areas, get_holidays, get_job_wages, unquote_document
+import pytest
+
+from parse_document import (find_base_points, get_county_areas, get_holidays, get_job_wages, get_zone_distances,
+                            unquote_document)
 
 
 def flat_document(state, counties, block):
@@ -1675,6 +1678,29 @@ RESPECTIVE CITY HALL................................$ 52.92                  16.
         ('53.92', 'LABORER: ZONE 2: GROUP 3 GENERAL OR COMMON LABORER'): (
             {'King', 'San Juan'}, {'King': zone_2, 'San Juan': zone_2}),
         ('54.22', 'LABORER: ZONE 3: GROUP 3 GENERAL OR COMMON LABORER'): ({'King'}, {'King': zone_3})}
+
+
+def test_farthest_zone_is_the_one_some_spot_reaches():
+    # OR20260001.6's truck driver base points. Each of them is more than 49 miles from some part of Coos County,
+    # but no spot in the county is 36 miles from the nearest one, so it doesn't reach the zone past 40 miles.
+    points = find_base_points('ALBANY, ASTORIA, BAKER, BEND, BINGEN, BROOKINGS, BURNS, COOS BAY, '
+                                             'CORVALLIS, EUGENE, GOLDENDALE, GRANTS PASS, HERMISTON, HOOD RIVER, '
+                                             'KLAMATH FALLS, LAGRANDE, LAKEVIEW, LONGVIEW, MADRAS, MEDFORD, '
+                                             'MCMINNVILLE, NEWPORT, OREGON CITY, ONTARIO, PENDLETON, PORTLAND, '
+                                             'PORT ORFORD, REEDSPORT, ROSEBURG, SALEM, THE DALLES, TILLAMOOK, '
+                                             'VANCOUVER')
+    nearest, farthest = get_zone_distances('OR', 'Coos', points)
+    assert nearest == 0
+    assert farthest < 36
+    assert 49 < min(get_zone_distances('OR', 'Coos', {point})[1] for point in points)
+
+
+@pytest.mark.parametrize('counties', [
+    'ADAMS, CHELAN, KITTITAS, LINCOLN, WALLA WALLA, AND YAKIMA COUNTIES',  # WA20260001.2
+    'CHELAN (WEST OF THE 120TH MERIDIAN), CLALLAM, WHATCOM AND YAKIMA (WEST OF THE 120TH MERIDIAN) COUNTIES'])
+def test_counties_are_not_base_points(counties):
+    text = f'({counties}) ZONE 2 - $3.00 BASE POINTS: SPOKANE, PASCO, LEWISTON; WENATCHEE'
+    assert find_base_points(text) == {'SPOKANE WA', 'PASCO WA', 'LEWISTON ID', 'WENATCHEE WA'}
 
 
 def test_zone_rows_keep_the_counties_they_reach():

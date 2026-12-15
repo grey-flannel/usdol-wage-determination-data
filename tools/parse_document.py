@@ -17,7 +17,7 @@ import itertools
 import math
 import re
 
-from county_distances import BASE_POINT_NAMES, COUNTY_DISTANCES
+from county_distances import BASE_POINT_NAMES, COUNTY_DISTANCES, FARTHEST_DISTANCES
 from county_places import CITY_COUNTIES, TOWNSHIP_COUNTIES
 from state_counties import STATE_COUNTIES
 
@@ -2334,6 +2334,9 @@ ZONE_RANGES = (
     (re.compile(rf'(?:WITHIN|UP\s+TO|LESS\s+THAN)\s+(?:AN?\s+)?(?:[A-Z-]+\s+\(\s*)?{ZONE_NUMBER}{ZONE_MILES}',
                 re.IGNORECASE), 0),
 )
+# A list of counties in a row's zone text, some of them named like a base point ('CHELAN, ... AND YAKIMA COUNTIES')
+ZONE_COUNTY_LIST = re.compile(r"(?:(?<![A-Z.'])[A-Z][A-Z.' ]*(?:\([^()]*\)\s*)?,\s*)+(?:(?:AND|&)\s+)?"
+                              r"[A-Z][A-Z.' ]*(?:\([^()]*\)\s*)?\s*COUNTIES")
 ZONE_PERCENT = re.compile(r'ADD\s+(\d+(?:\.\d+)?)\s*%', re.IGNORECASE)
 ZONE_AMOUNT = re.compile(r'\$\s*(\d*\.\d+|\d+)')
 ZONE_FREE = re.compile(r'(?<![A-Z])FREE(?![A-Z])|BASE\s+RATE(?!\s+PLUS)|PUBLISHED\s+RATE|'
@@ -2387,8 +2390,9 @@ def get_base_point_pattern():
 
 
 def find_base_points(text):
-    """The base points named in a row's zone text, other than as a county."""
-    return frozenset(BASE_POINT_NAMES[match[1]] for match in get_base_point_pattern().finditer(text.upper()))
+    """The base points named in a row's zone text, other than as a county or in a list of counties."""
+    text = ZONE_COUNTY_LIST.sub(' ', text.upper())
+    return frozenset(BASE_POINT_NAMES[match[1]] for match in get_base_point_pattern().finditer(text))
 
 
 def read_zones(text):
@@ -2468,8 +2472,9 @@ def county_letters(name):
 
 
 def get_zone_distances(state, county, points):
-    """The nearest and (no less than) the farthest distance from the county to its nearest base point, or None when
-    the county isn't in the table. A state with no county within 150 miles of a point is that far from it."""
+    """The nearest and the farthest distance from the county to its nearest base point, or None when the county isn't
+    in the table. A state with no county within 150 miles of a point is that far from it. The farthest distance from a
+    list of points FARTHEST_DISTANCES doesn't have is the smallest of the single points', which is no less than it."""
     name = get_census_county_names(state).get(county_letters(county))
     if name is None:
         return None
@@ -2478,6 +2483,7 @@ def get_zone_distances(state, county, points):
         by_state = COUNTY_DISTANCES[point].get(state)
         point_nearest, point_farthest = by_state[name] if by_state else (150.0, math.inf)
         nearest, farthest = min(nearest, point_nearest), min(farthest, point_farthest)
+    farthest = FARTHEST_DISTANCES.get(frozenset(points), {}).get(state, {}).get(name, farthest)
     return nearest, farthest
 
 

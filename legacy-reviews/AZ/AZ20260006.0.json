@@ -88,7 +88,7 @@
         }
       ],
       "source_lines": "208-217",
-      "reason": "Pima County is 0 to 139.1 miles from the nearest base point, so it reaches Zone 2, priced in the notes as a premium",
+      "reason": "Pima County is 0 to 121.8 miles from the nearest base point, so it reaches Zone 2, priced in the notes as a premium",
       "basis": "geography"
     },
     {
@@ -106,7 +106,7 @@
         }
       ],
       "source_lines": "208-217",
-      "reason": "Pima County is 0 to 139.1 miles from the nearest base point, so it reaches Zone 3, priced in the notes as a premium",
+      "reason": "Pima County is 0 to 121.8 miles from the nearest base point, so it reaches Zone 3, priced in the notes as a premium",
       "basis": "geography"
     },
     {
@@ -124,25 +124,7 @@
         }
       ],
       "source_lines": "208-217",
-      "reason": "Pinal County is 12 to 103.7 miles from the nearest base point, so it reaches Zone 2, priced in the notes as a premium",
-      "basis": "geography"
-    },
-    {
-      "op": "add",
-      "match": {
-        "rate_identifier": "IRON0075-001",
-        "job.classification": "IRONWORKER",
-        "location.county": "Pinal"
-      },
-      "each": [
-        {
-          "wage.rate": "38.00",
-          "job.classification": "IRONWORKER (Zone 3)",
-          "location.area": "Zone 3: 100 to 150 miles - Add $5.00"
-        }
-      ],
-      "source_lines": "208-217",
-      "reason": "Pinal County is 12 to 103.7 miles from the nearest base point, so it reaches Zone 3, priced in the notes as a premium",
+      "reason": "Pinal County is 12 to 73.9 miles from the nearest base point, so it reaches Zone 2, priced in the notes as a premium",
       "basis": "geography"
     },
     {
@@ -224,7 +206,7 @@
         "location.area": "Zone 1: 0 to 50 miles from City Hall in Phoenix or Tucson"
       },
       "source_lines": "208-217",
-      "reason": "Pima County is 0 to 139.1 miles from the nearest base point, so only part of it is in Zone 1",
+      "reason": "Pima County is 0 to 121.8 miles from the nearest base point, so only part of it is in Zone 1",
       "basis": "geography"
     },
     {
@@ -238,7 +220,7 @@
         "location.area": "Zone 1: 0 to 50 miles from City Hall in Phoenix or Tucson"
       },
       "source_lines": "208-217",
-      "reason": "Pinal County is 12 to 103.7 miles from the nearest base point, so only part of it is in Zone 1",
+      "reason": "Pinal County is 12 to 73.9 miles from the nearest base point, so only part of it is in Zone 1",
       "basis": "geography"
     },
     {

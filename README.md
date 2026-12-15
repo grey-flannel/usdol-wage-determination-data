@@ -289,7 +289,7 @@ Of New York's 138, 40 need corrections, mostly `Remainder of county` and town-li
 NY20260002's two modifications drop zone and county rows written for other counties, taking
 each from 2,018 records to 1,950.
 
-Of Arizona's 53, 15 need corrections, taking them from 2,405 records to 2,456. The bricklayer
+Of Arizona's 53, 15 need corrections, taking them from 2,405 records to 2,455. The bricklayer
 and drywall finisher rows priced by radius zone from central Phoenix keep only the zones a
 county reaches (measured on the Census county boundaries) and give a county a zone crosses
 that zone as its area. The ironworker and electrician rows that give their zones as premiums
@@ -326,7 +326,7 @@ Of Oklahoma's 84, seven have corrections, each a doubled parenthesis in a truck 
 
 North Dakota's 89 need none.
 
-Of Oregon's 87, six have corrections, taking them from 7,427 records to 9,232. OR20260001.0 and
+Of Oregon's 87, six have corrections, taking them from 7,427 records to 8,970. OR20260001.0 and
 .1, the statewide highway decision, get records for the zone premiums of their electricians,
 laborers and truck drivers, with the distances the flat parser uses (its operating engineer
 and cement mason zones stay in the notes). In OR20260081.0 the dredging zones are in road
@@ -950,13 +950,17 @@ Four more scripts support bulk work and exploration:
 - County distances from zone pay base points come from the Census Bureau's 2020 county
   boundaries (1:500,000) (`tools/county_distances.py`, rewritten with
   `uv run tools/write-county-distances.py`). The table holds each county's nearest and
-  farthest straight-line distance from each base point. A base point is the Census 2020
+  farthest straight-line distance from each base point and, for each list of base points
+  the documents use, the farthest any spot of the county is from its nearest point of the
+  list. A base point is the Census 2020
   Gazetteer internal point of the town the source names. Where the source prints an
   address, or the town is too large for its internal point to stand for downtown (Phoenix,
   Tucson, Lincoln, Butte, Portland, Seattle, Spokane, Tacoma), the base point is the
   Census Geocoder's match for that address, or for the city hall, courthouse or main post
   office. Each point's source is recorded in the table. A new base point goes in
-  `BASE_POINTS` in the writer.
+  `BASE_POINTS` in the writer, and a new list of them in `POINT_LISTS`; until then a county
+  is priced by the smallest of the single points' farthest distances, which can give it a
+  zone it doesn't reach.
 - The counties of cities, towns and townships come from the Census Bureau's 2020 place and
   county subdivision code files (`tools/county_places.py`, rewritten with
   `uv run tools/write-county-places.py`). A flat row that names places and no county, such as

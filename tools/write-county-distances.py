@@ -12,11 +12,17 @@ point out of its town. With no argument the Census files are downloaded; CENSUS_
 
 For each base point it writes, for every county of each state with a county within 150 miles of the point, the
 nearest and farthest straight-line distance from the point to the county, in miles, rounded outward to a tenth.
-parse_document.add_zone_rows reads the table.
+
+For each list of base points in POINT_LISTS it also writes the farthest any spot of the county is from its nearest
+point of the list, which the distances from the single points only bound: a county between two points can reach far
+from each without any of it being far from both. It is measured on the outline, sampled every tenth of a mile, and at
+the spots inside the county equally far from three points, the only places inside it where the distance can peak.
+parse_document.add_zone_rows reads both tables.
 """
 
 import csv
 import io
+import itertools
 import math
 import struct
 import sys
@@ -33,6 +39,7 @@ GEOCODER_URL = 'https://geocoding.geo.census.gov/geocoder/locations/onelineaddre
 EARTH_RADIUS_MILES = 3958.8
 STATE_RADIUS_MILES = 150
 GEOCODE_RADIUS_MILES = 4
+SAMPLE_MILES = 0.1
 
 # (key, state, Gazetteer place name, names the documents use for it, address or None, where the address comes from).
 # The documents' names must each belong to one base point. Add a point when a new zone schedule names one.
@@ -120,6 +127,42 @@ BASE_POINTS = (
     ('YAKIMA WA', 'WA', 'Yakima city', ('YAKIMA',), None, None),
 )
 
+# The lists of base points the documents' zone schedules measure from, where they name more than one. A schedule with a
+# list that isn't here is priced by the bound the single points give, so add the list when a new one appears.
+POINT_LISTS = (
+    ('PHOENIX AZ', 'TUCSON AZ'),
+    ('LEWISTON ID', 'PASCO WA', 'SPOKANE WA'),
+    ('LEWISTON ID', 'PASCO WA', 'SPOKANE WA', 'WENATCHEE WA'),
+    ('BOISE ID', 'IDAHO FALLS ID', 'POCATELLO ID', 'TWIN FALLS ID'),
+    ('BILLINGS MT', 'BOZEMAN MT', 'BUTTE MT', 'GREAT FALLS MT', 'HELENA MT', 'KALISPELL MT', 'MISSOULA MT'),
+    ('ASTORIA OR', 'HOOD RIVER OR', 'PORTLAND OR', 'SEASIDE OR', 'THE DALLES OR', 'TILLAMOOK OR'),
+    ('GRANTS PASS OR', 'KLAMATH FALLS OR', 'MEDFORD OR', 'ROSEBURG OR'),
+    ('ALBANY OR', 'ASTORIA OR', 'BAKER CITY OR', 'BEND OR', 'BURNS OR', 'COOS BAY OR', 'EUGENE OR', 'GRANTS PASS OR',
+     'HERMISTON OR', 'KLAMATH FALLS OR', 'MEDFORD OR', 'PENDLETON OR', 'PORTLAND OR', 'ROSEBURG OR', 'SALEM OR',
+     'THE DALLES OR'),
+    ('ALBANY OR', 'ASTORIA OR', 'BAKER CITY OR', 'BEND OR', 'BINGEN WA', 'BROOKINGS OR', 'BURNS OR', 'COOS BAY OR',
+     'CORVALLIS OR', 'EUGENE OR', 'GOLDENDALE WA', 'GRANTS PASS OR', 'HERMISTON OR', 'HOOD RIVER OR',
+     'KLAMATH FALLS OR', 'LA GRANDE OR', 'LAKEVIEW OR', 'LONGVIEW WA', 'MADRAS OR', 'MCMINNVILLE OR', 'MEDFORD OR',
+     'NEWPORT OR', 'ONTARIO OR', 'OREGON CITY OR', 'PENDLETON OR', 'PORT ORFORD OR', 'PORTLAND OR', 'REEDSPORT OR',
+     'ROSEBURG OR', 'SALEM OR', 'THE DALLES OR', 'TILLAMOOK OR', 'VANCOUVER WA'),
+    ('BEND OR', 'CORVALLIS OR', 'EUGENE OR', 'MEDFORD OR', 'PORTLAND OR', 'SALEM OR', 'THE DALLES OR',
+     'VANCOUVER WA'),
+    ('ASTORIA OR', 'LONGVIEW WA', 'THE DALLES OR', 'VANCOUVER WA'),
+    ('CENTRALIA WA', 'OLYMPIA WA', 'TACOMA WA'),
+    ('ABERDEEN WA', 'BELLINGHAM WA', 'BREMERTON WA', 'CENTRALIA WA', 'CHELAN WA', 'EVERETT WA', 'KENT WA',
+     'MOUNT VERNON WA', 'OLYMPIA WA', 'PORT ANGELES WA', 'PORT TOWNSEND WA', 'SEATTLE WA', 'SHELTON WA',
+     'SUNNYSIDE WA', 'TACOMA WA', 'WENATCHEE WA', 'YAKIMA WA'),
+    ('ABERDEEN WA', 'ANACORTES WA', 'BELLEVUE WA', 'BELLINGHAM WA', 'BREMERTON WA', 'CENTRALIA WA', 'EVERETT WA',
+     'KENT WA', 'MOUNT VERNON WA', 'OLYMPIA WA', 'PORT ANGELES WA', 'PORT TOWNSEND WA', 'RAYMOND WA', 'SEATTLE WA',
+     'SHELTON WA', 'TACOMA WA'),
+    ('ABERDEEN WA', 'BELLINGHAM WA', 'BREMERTON WA', 'CENTRALIA WA', 'EVERETT WA', 'KENT WA', 'MOUNT VERNON WA',
+     'OLYMPIA WA', 'PORT ANGELES WA', 'PORT TOWNSEND WA', 'SEATTLE WA', 'SHELTON WA', 'TACOMA WA'),
+    ('ABERDEEN WA', 'BELLINGHAM WA', 'BREMERTON WA', 'EVERETT WA', 'KENT WA', 'MOUNT VERNON WA', 'PORT ANGELES WA',
+     'PORT TOWNSEND WA', 'SEATTLE WA', 'SHELTON WA', 'WENATCHEE WA', 'YAKIMA WA'),
+    ('ABERDEEN WA', 'BELLINGHAM WA', 'BREMERTON WA', 'EVERETT WA', 'KENT WA', 'MOUNT VERNON WA', 'PORT ANGELES WA',
+     'PORT TOWNSEND WA', 'SHELTON WA', 'WENATCHEE WA', 'YAKIMA WA'),
+)
+
 
 def read_census_file(directory, url, name):
     if directory:
@@ -198,6 +241,55 @@ def get_county_distances(rings, point):
     return (0.0 if inside else nearest), farthest
 
 
+def to_vector(latitude, longitude):
+    latitude, longitude = math.radians(latitude), math.radians(longitude)
+    return (math.cos(latitude) * math.cos(longitude), math.cos(latitude) * math.sin(longitude), math.sin(latitude))
+
+
+def get_nearest_distance(vector, points):
+    """Distance from a spot to the nearest of the points, all unit vectors."""
+    return 2 * EARTH_RADIUS_MILES * math.asin(min(1.0, min(math.dist(vector, point) for point in points) / 2))
+
+
+def get_equidistant_spots(points):
+    """The (latitude, longitude) of each spot whose three nearest points are equally far from it."""
+    spots = []
+    for a, b, c in itertools.combinations(points, 3):
+        u, v = [j - i for i, j in zip(a, b, strict=True)], [j - i for i, j in zip(a, c, strict=True)]
+        normal = (u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0])
+        length = math.hypot(*normal)
+        if not length:
+            continue
+        sign = math.copysign(length, sum(i * j for i, j in zip(normal, a, strict=True)))
+        spot = tuple(i / sign for i in normal)
+        if min(math.dist(spot, point) for point in points) > math.dist(spot, a) - 1e-9:
+            spots.append((math.degrees(math.asin(spot[2])), math.degrees(math.atan2(spot[1], spot[0]))))
+    return spots
+
+
+def is_inside(rings, latitude, longitude):
+    inside = False
+    for ring in rings:
+        for (x1, y1), (x2, y2) in itertools.pairwise(ring):
+            if (y1 > latitude) != (y2 > latitude) and x1 + (latitude - y1) * (x2 - x1) / (y2 - y1) > longitude:
+                inside = not inside
+    return inside
+
+
+def get_farthest_distance(rings, points, spots):
+    """The farthest any spot of the county is from the nearest of the points."""
+    farthest = max((get_nearest_distance(to_vector(*spot), points) for spot in spots if is_inside(rings, *spot)),
+                   default=0.0)
+    for ring in rings:
+        for (x1, y1), (x2, y2) in itertools.pairwise(ring):
+            length = EARTH_RADIUS_MILES * math.dist(to_vector(y1, x1), to_vector(y2, x2))
+            steps = math.ceil(length / SAMPLE_MILES) or 1
+            for step in range(steps):
+                spot = to_vector(y1 + (y2 - y1) * step / steps, x1 + (x2 - x1) * step / steps)
+                farthest = max(farthest, get_nearest_distance(spot, points))
+    return farthest
+
+
 def geocode(address):
     response = httpx.get(GEOCODER_URL, params={'address': address, 'benchmark': 'Public_AR_Current',
                                                'format': 'json'}, timeout=60.0)
@@ -242,7 +334,8 @@ def main():
              'and its Gazetteer places and Geocoder. BASE_POINTS gives each point\'s latitude, longitude and source;',
              'BASE_POINT_NAMES the names the documents use for them; COUNTY_DISTANCES, by point and state, the nearest',
              'and farthest distance to each county of every state with a county within 150 miles of the point, by',
-             'its Census name. parse_document.add_zone_rows reads them.', '"""', '', '', 'BASE_POINTS = {']
+             'its Census name; FARTHEST_DISTANCES, by list of points and state, the farthest any spot of the county is',
+             'from its nearest point. parse_document.add_zone_rows reads them.', '"""', '', '', 'BASE_POINTS = {']
     points = {}
     for entry in BASE_POINTS:
         point, source = get_base_point(entry, places)
@@ -253,6 +346,7 @@ def main():
     lines += ['}', '', 'BASE_POINT_NAMES = {']
     lines += [f'    {name!r}: {entry[0]!r},' for entry in BASE_POINTS for name in entry[3]]
     lines += ['}', '', 'COUNTY_DISTANCES = {']
+    states = {}
     for key, point in points.items():
         distances = {}
         for county, rings in zip(counties, polygons, strict=True):
@@ -262,9 +356,26 @@ def main():
         lines.append(f'    {key!r}: {{')
         for state, by_county in sorted(distances.items()):
             if min(nearest for nearest, _ in by_county.values()) <= STATE_RADIUS_MILES:
+                states.setdefault(key, set()).add(state)
                 lines.append(f'        {state!r}: {{')
                 lines += [f'            {name!r}: {value!r},' for name, value in sorted(by_county.items())]
                 lines.append('        },')
+        lines.append('    },')
+    lines += ['}', '', 'FARTHEST_DISTANCES = {']
+    for keys in POINT_LISTS:
+        vectors = [to_vector(*points[key]) for key in keys]
+        spots = get_equidistant_spots(vectors)
+        near_states = set().union(*(states[key] for key in keys))
+        distances = {}
+        for county, rings in zip(counties, polygons, strict=True):
+            if county['STUSPS'] in near_states:
+                farthest = get_farthest_distance(rings, vectors, spots)
+                distances.setdefault(county['STUSPS'], {})[county['NAME']] = math.ceil(farthest * 10) / 10
+        lines += ['    frozenset({'] + [f'        {key!r},' for key in sorted(keys)] + ['    }): {']
+        for state, by_county in sorted(distances.items()):
+            lines.append(f'        {state!r}: {{')
+            lines += [f'            {name!r}: {value!r},' for name, value in sorted(by_county.items())]
+            lines.append('        },')
         lines.append('    },')
     lines.append('}')
     (Path(__file__).parent / 'county_distances.py').write_text('\n'.join(lines) + '\n')
