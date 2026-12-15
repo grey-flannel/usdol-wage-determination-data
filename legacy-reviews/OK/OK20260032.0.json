@@ -1,0 +1,17 @@
+{
+  "source_sha256": "94534441e21f02802617a1e147dec1f266258541d0e620e91ea89a4e18ea4626",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "TEAM0516-006",
+        "job.classification": "TRUCK DRIVER ((3) Flatbed Truck)"
+      },
+      "set": {
+        "job.classification": "TRUCK DRIVER (3) Flatbed Truck"
+      },
+      "source_lines": "73-74",
+      "reason": "Parser wrapped text that already opens with a parenthesis"
+    }
+  ]
+}
