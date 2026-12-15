@@ -6,6 +6,8 @@ Each rate block is copied from the source document named in the test, under a he
 
 import pytest
 
+from build_records import create_wage_determinations, serialize_wage_determinations
+from dataset import check_document
 from parse_document import (find_base_points, get_county_areas, get_holidays, get_job_wages, get_zone_distances,
                             unquote_document)
 
@@ -1678,6 +1680,36 @@ RESPECTIVE CITY HALL................................$ 52.92                  16.
         ('53.92', 'LABORER: ZONE 2: GROUP 3 GENERAL OR COMMON LABORER'): (
             {'King', 'San Juan'}, {'King': zone_2, 'San Juan': zone_2}),
         ('54.22', 'LABORER: ZONE 3: GROUP 3 GENERAL OR COMMON LABORER'): ({'King'}, {'King': zone_3})}
+
+
+def test_a_list_of_base_points_without_exact_distances_is_flagged():
+    # WA20260034.3's list, and the same one with a city dropped, as a later modification might print it
+    block = '''
+ LABO0252-008 06/01/2026
+                                                     Rates                  Fringes
+LABORER: ZONE 1: GROUP 3 GENERAL OR COMMON LABORER  
+                    ZONE DIFFERENTIAL (ADD TO ZONE 
+1 RATES):  ZONE 2 - $1.00  ZONE 3 - $1.30  BASE 
+POINTS: BELLINGHAM, MT. VERNON, EVERETT, SEATTLE, 
+KENT, TACOMA, OLYMPIA, CENTRALIA, ABERDEEN, 
+SHELTON, PT. TOWNSEND, PT. ANGELES, AND BREMERTON   
+ ZONE 1 - PROJECTS WITHIN 25 RADIUS MILES OF THE 
+RESPECTIVE CITY HALL   ZONE 2 - MORE THAN 25 BUT 
+LESS THAN 45 RADIUS MILES FROM THE RESPECTIVE CITY 
+HALL   ZONE 3 - MORE THAN 45 RADIUS MILES FROM THE 
+RESPECTIVE CITY HALL................................$ 52.92                  16.70
+----------------------------------------------------------------
+'''
+
+    def get_zone_flags(block):
+        document = flat_document('WA', 'King and San Juan', block)
+        records = serialize_wage_determinations(create_wage_determinations('WA20260001', 1, True, document))
+        return [flag for flag in check_document('WA', document, records) if flag['check'] == 'zone-base-points']
+
+    assert get_zone_flags(block) == []
+    assert get_zone_flags(block.replace('KENT, ', '')) == [{'check': 'zone-base-points', 'point_lists': [
+        ['ABERDEEN WA', 'BELLINGHAM WA', 'BREMERTON WA', 'CENTRALIA WA', 'EVERETT WA', 'MOUNT VERNON WA', 'OLYMPIA WA',
+         'PORT ANGELES WA', 'PORT TOWNSEND WA', 'SEATTLE WA', 'SHELTON WA', 'TACOMA WA']]}]
 
 
 def test_farthest_zone_is_the_one_some_spot_reaches():

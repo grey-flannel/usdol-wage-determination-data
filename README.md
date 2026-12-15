@@ -161,6 +161,10 @@ kept finding misread; a reviewed one with no flags is `reviewed`. The manifest g
 - `county-without-records` and `construction-type-without-records`: every header county
   (other than one a header line excludes outright) and construction type has a record.
 - `county-fips`: every county with records has a Census FIPS code (see Document Layouts).
+- `zone-base-points`: every list of cities that zone pay is measured from has exact distances
+  in `tools/county_distances.py`. Without them a county can get records for a zone it doesn't
+  reach. To clear the flag, add the list it names to `POINT_LISTS` in
+  `tools/write-county-distances.py` and rerun that script.
 
 `.github/workflows/refresh.yml` runs the refresh daily and on demand. It restores the data
 set from the manifest and `documents.tar.gz` of the latest release tagged `data-*`, runs

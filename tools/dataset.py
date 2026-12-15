@@ -6,7 +6,7 @@ import unicodedata
 
 from county_fips import CENSUS_COUNTIES
 from parse_document import get_construction_types, get_counties, get_excluded_scopes, name_independent_cities
-from parse_document import unquote_document
+from parse_document import get_unmeasured_point_lists, is_flat_layout, unquote_document
 
 
 # Classifications in the active corpus run to 1,028 characters at the 99th percentile, 2,059 at the 99.9th and 4,117
@@ -168,6 +168,11 @@ def check_document(state, document, records, index_entry=None, fallback_counties
     without_fips = {record['location']['county'] for record in records if 'county_fips' not in record['location']}
     if without_fips:
         flags.append({'check': 'county-fips', 'counties': [c for c in counties if c in without_fips]})
+    # A list of base points with no exact farthest distances can give a county a pay zone it doesn't reach. Only the
+    # flat layout's zones are measured by the parser.
+    point_lists = get_unmeasured_point_lists(records) if is_flat_layout(document) else []
+    if point_lists:
+        flags.append({'check': 'zone-base-points', 'point_lists': point_lists})
     covered_construction_types = {record['construction_type'] for record in records}
     uncovered_construction_types = [t for t in construction_types if t not in covered_construction_types]
     if uncovered_construction_types:

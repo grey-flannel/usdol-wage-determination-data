@@ -2566,6 +2566,25 @@ def narrow_zone_row(state, job_wage, counties, band, points):
     return get_zone_row(job_wage, kept, areas)
 
 
+def get_block_zones(readings):
+    """(bands in order, base points, each row's own zone) of a block from its rows' readings. The bands are None when
+    the block can't be measured; a row's own zone is its label or the one zone its text defines."""
+    block_bands, points, own_zones = {}, set(), []
+    for reading in readings:
+        defined = get_defined_bands(reading)
+        for band in defined:
+            block_bands.setdefault(band.label, band)
+        points |= reading[2] if reading else set()
+        own_zones.append(reading and (reading[0] or (defined[0].label if len(defined) == 1 else None)))
+    return complete_zone_bands(block_bands, priced=False) if points else None, points, own_zones
+
+
+def get_premium_bands(reading):
+    """The bands a row priced by zone premiums is split into, or None for any other row."""
+    bands = complete_zone_bands(reading[1]) if reading and reading[2] else None
+    return bands if bands and len(bands) > 1 and reading[0] in (bands[0].label, None) else None
+
+
 def add_zone_rows(state, job_wages, counties):
     """Price zone pay measured in straight-line miles from named base points, county by county.
 
@@ -2581,14 +2600,7 @@ def add_zone_rows(state, job_wages, counties):
     for _, block in itertools.groupby(job_wages, key=lambda row: (row.rate_identifier, row.source_lines)):
         block = list(block)
         readings = [read_zones(f'{row.job["classification"]} {row.notes or ""}') for row in block]
-        block_bands, points, own_zones = {}, set(), []
-        for reading in readings:
-            defined = get_defined_bands(reading)
-            for band in defined:
-                block_bands.setdefault(band.label, band)
-            points |= reading[2] if reading else set()
-            own_zones.append(reading and (reading[0] or (defined[0].label if len(defined) == 1 else None)))
-        ordered = complete_zone_bands(block_bands, priced=False) if points else None
+        ordered, points, own_zones = get_block_zones(readings)
         if not ordered:
             result.extend(block)
             continue
@@ -2604,13 +2616,36 @@ def add_zone_rows(state, job_wages, counties):
             result.extend([row for row in narrowed if row] if kept >= covered else block)
             continue
         for row, reading in zip(block, readings, strict=True):
-            bands = complete_zone_bands(reading[1]) if reading and reading[2] else None
-            if bands and len(bands) > 1 and reading[0] in (bands[0].label, None):
+            bands = get_premium_bands(reading)
+            if bands:
                 result.extend(split_zone_premium_row(state, row, counties, bands, reading[2],
                                                      reading[0] and f'ZONE {reading[0]}'))
             else:
                 result.append(row)
     return result
+
+
+def get_unmeasured_point_lists(records):
+    """The lists of base points the records' zones are measured from that FARTHEST_DISTANCES doesn't have, each
+    sorted: get_zone_distances only bounds a county's farthest distance from those, so a county can have records for
+    a zone it doesn't reach. A row priced by premium is measured from its own points, the rows of a block with a row
+    for each zone from all of the block's (see add_zone_rows)."""
+    blocks = collections.defaultdict(set)
+    for record in records:
+        blocks[record['rate_identifier']].add(f'{record["job"]["classification"]} {record.get("notes") or ""}')
+    unmeasured = set()
+    for texts in blocks.values():
+        readings = [read_zones(text) for text in sorted(texts)]
+        ordered, points, own_zones = get_block_zones(readings)
+        if not ordered:
+            continue
+        # Whatever its label, since add_zone_rows relabels a copy with the zone it is priced for
+        lists = {frozenset(reading[2]) for reading in readings
+                 if reading and reading[2] and len(complete_zone_bands(reading[1]) or []) > 1}
+        if len({zone for zone in own_zones if zone}) >= 2:
+            lists.add(frozenset(points))
+        unmeasured |= {points for points in lists if len(points) > 1 and points not in FARTHEST_DISTANCES}
+    return sorted(sorted(points) for points in unmeasured)
 
 
 # Legacy layout
