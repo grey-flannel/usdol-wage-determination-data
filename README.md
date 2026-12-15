@@ -326,6 +326,13 @@ Of Oklahoma's 84, seven have corrections, each a doubled parenthesis in a truck 
 
 North Dakota's 89 need none.
 
+Of Oregon's 87, six have corrections, taking them from 7,427 records to 9,232. OR20260001.0 and
+.1, the statewide highway decision, get records for the zone premiums of their electricians,
+laborers and truck drivers, with the distances the flat parser uses (its operating engineer
+and cement mason zones stay in the notes). In OR20260081.0 the dredging zones are in road
+miles from Portland; a road is never shorter than a straight line, so a county leaves the
+zones it is too far away for. The others give part-county electrician rows their area.
+
 ### Reviewing a state
 
 `tools/review-status.py ST` reads the manifest, `data/legacy-review/ST/` and
