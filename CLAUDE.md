@@ -30,6 +30,7 @@ uv run tools/carry-review.py CT20260001.1 CT20260001.0 # reuses a review for ano
 uv run tools/write-review.py CT20260001.1              # promotes the agreed edits into legacy-reviews/
 uv run tools/review-status.py CT                       # each legacy document's review stage, next batches, cross-checks
 tools/copy-wage-determinations.bash    # promotes verified records into wage-determinations/<model-version>/ and their documents into tests/documents/
+uv run tools/build_website.py data/dataset site [--gzip]   # the search website; serve with python3 -m http.server --directory site
 ```
 
 Less-used helpers: `get-index.py` (pulls the full SAM.gov search index into `data/index.json`, ~76 MB), `download-documents.py` (bulk-downloads raw documents listed in the index), `check-wage-determination.py` (prints parsed rows and opens the source doc in Sublime for manual review), `get-records.py` and `get-summaries.py` (ad-hoc exploration).
@@ -45,6 +46,14 @@ Less-used helpers: `get-index.py` (pulls the full SAM.gov search index into `dat
 - Every run reparses every document, so a parser change shows up in the next release's `changes.md` under records changed. Run `refresh.py --offline-index` over a seeded data set to see what a parser change moves across the corpus (under 2 minutes with all cores), and always over the whole corpus before committing a parser change. `--cache DIR` makes reruns faster (about 30 seconds warm): `parse_cached_document` keeps what `parse_document` returns, the entry and records before `stamp_document_entry` adds verification and provenance, in `DIR/<digest[:2]>/<digest>.json.gz`, keyed by a digest of the source text, the other inputs (active, end date, index entry, fallback counties, review), the installed model version, `CACHE_FORMAT` and `get_code_digest` (every `tools/*.py` and `uv.lock`), so a code change misses, a commit that changes no code still stamps the new commit, and an unreadable entry is a miss. Nothing prunes the directory; delete it whenever. The cache is a way for stale or tampered records to reach a release, so it stays opt-in and local: never pass it in a workflow (the `verify` job runs with no cache of any kind). `--states NY,CT` (offline only; the CLI refuses it otherwise and `refresh()` raises, so a partial run is never a release) parses just those states and leaves every other state's record files and manifest entries as the previous run wrote them, so `changes.json` shows only what moved in the states parsed; the summary says the run was partial and counts only those states. It is for iterating; the whole-corpus run still decides.
 - The structural checks were tuned against the 4,234 latest modifications (17 flagged, and 26 more by `county-fips` for county names with no Census code). A check that flags a large share of the corpus has stopped meaning anything; tighten it rather than accept the noise.
 - `create-wage-determinations.py` is the manual path for the hand-verified set and shares `next_year_decision_number` with the pipeline.
+
+## Website
+
+The search site at usdol-wage-determinations.com is static; README.md's Website section covers the layout, hosting and setup.
+
+- `tools/build_website.py` copies `web/` (plain HTML/JS, no framework, no build step) and writes `data/active.json`, `data/all.json` and one content-addressed file per document, whose rows expand back to exactly the records (`tests/test_website.py`). A field in `DOCUMENT_FIELDS` must be the same on every record of a document, or the build fails.
+- The page runs under a strict CSP (`infra/site.tf`): no inline scripts, styles or handlers, and nothing from another origin. Build DOM with `textContent`, never `innerHTML` with data.
+- `infra/` is Terraform for two accounts: the site (765826401107, profile `gfc-data`) and DNS (435951944217, `gfc-dns`, the `aws.dns` provider). `.github/workflows/website.yml` deploys through an OIDC role that trusts only the `website` environment; keep it that way, and never give that role or environment to the fix agent or `verify` jobs.
 
 ## Legacy review
 

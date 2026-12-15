@@ -1,0 +1,92 @@
+"""The search website built from a data set: its document files hold every record, and its indexes find them."""
+
+import collections
+import gzip
+
+import orjson
+import pytest
+
+from build_website import DOCUMENT_FIELDS, build_website
+from refresh import refresh
+from test_refresh import NOW, no_committed_reviews, read_records, three_states  # noqa: F401 - the fixture applies here
+
+
+@pytest.fixture
+def dataset(tmp_path):
+    fake = three_states()
+    # NY20260002.0 and .1 are missing on SAM.gov, so the data set has documents with no records
+    refresh(tmp_path / 'dataset', fake.client(), now=NOW, log=lambda _: None)
+    return tmp_path / 'dataset'
+
+
+def expand(document):
+    """The records a document file stands for, rebuilt as the model writes them."""
+    shared = {name: document[name] for name in DOCUMENT_FIELDS if name in document}
+    for row in document['rows']:
+        row = dict(row)
+        scopes = row.pop('scopes')
+        provenance = dict(document['provenance'])
+        if 'source_lines' in row:
+            provenance['source_lines'] = row.pop('source_lines')
+        for scope in scopes:
+            for construction_type in scope['construction_types']:
+                for location in scope['locations']:
+                    yield {**shared, **row, 'construction_type': construction_type, 'location': location,
+                           'provenance': provenance}
+
+
+def canonical(records):
+    return collections.Counter(orjson.dumps(record, option=orjson.OPT_SORT_KEYS) for record in records)
+
+
+def read_json(path):
+    return orjson.loads(path.read_bytes())
+
+
+def test_document_files_hold_every_record_and_the_index_finds_them(dataset, tmp_path):
+    site = tmp_path / 'site'
+    build_website(dataset, site)
+    assert (site / 'index.html').exists()
+    manifest = read_json(dataset / 'manifest.json')
+    every = read_json(site / 'data' / 'all.json')
+    active = read_json(site / 'data' / 'active.json')
+    assert [d['key'] for d in every['documents']] == sorted(manifest['documents'])
+    assert [d['key'] for d in active['documents']] == ['AL20260001.1', 'NM20260044.1', 'NY20260002.2']
+    for state in ('AL', 'NM', 'NY'):
+        records = read_records(dataset, state)
+        expanded = []
+        for summary in every['documents']:
+            if summary['state'] != state or 'file' not in summary:
+                continue
+            document = read_json(site / 'data' / 'documents' / summary['file'])
+            document_records = list(expand(document))
+            assert len(document_records) == summary['records'] == manifest['documents'][summary['key']]['record_count']
+            assert {every['counties'][i] for i in summary['counties']} == \
+                {r['location']['county'] for r in document_records}
+            assert {every['classifications'][i] for i in summary['classifications']} == \
+                {r['job']['classification'] for r in document_records}
+            expanded += document_records
+        assert canonical(expanded) == canonical(records)
+    missing = {d['key']: d for d in every['documents'] if 'file' not in d}
+    assert set(missing) == {'NY20260002.0', 'NY20260002.1'}
+    assert {d['outcome'] for d in missing.values()} == {'missing'}
+
+
+def test_the_gzipped_site_holds_the_same_data(dataset, tmp_path):
+    build_website(dataset, tmp_path / 'plain')
+    build_website(dataset, tmp_path / 'gzipped', compress=True)
+    plain = sorted(path.relative_to(tmp_path / 'plain') for path in (tmp_path / 'plain').rglob('*') if path.is_file())
+    for name in plain:
+        content = (tmp_path / 'gzipped' / name).read_bytes()
+        if name.parts[0] == 'data':
+            content = gzip.decompress(content)
+        assert content == (tmp_path / 'plain' / name).read_bytes()
+
+
+def test_a_document_whose_records_disagree_on_a_shared_field_fails(dataset, tmp_path):
+    records = read_records(dataset, 'NM')
+    records[-1]['publication_date'] = '2020-01-01'
+    with gzip.open(dataset / 'records' / 'NM.jsonl.gz', 'wb') as records_file:
+        records_file.write(b''.join(orjson.dumps(record) + b'\n' for record in records))
+    with pytest.raises(ValueError, match='differ in publication_date'):
+        build_website(dataset, tmp_path / 'site')

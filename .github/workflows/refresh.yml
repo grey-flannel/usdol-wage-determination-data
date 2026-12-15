@@ -29,8 +29,7 @@ jobs:
       - name: Restore the data set from the latest data release
         run: |
           mkdir -p "$DATASET"
-          tag=$(gh release list --exclude-drafts --limit 1000 --json tagName,createdAt \
-            --jq '[.[] | select(.tagName | startswith("data-"))] | sort_by(.createdAt) | last | .tagName // empty')
+          tag=$(tools/latest-data-release.bash)
           if [ -z "$tag" ]; then
             echo "No data release yet, so this run fetches everything"
             exit 0

@@ -6,8 +6,9 @@ documents from [SAM.gov](https://sam.gov), parse the fixed-width text, and write
 JSON record per construction type, county and job, shaped by the
 [usdol-wage-determination-model](https://github.com/grey-flannel/usdol-wage-determination-model)
 package. A daily job publishes every modification of every active decision as a GitHub
-release (see Refresh Pipeline), and a hand-checked set of decisions is kept in the
-repository as a regression baseline.
+release (see Refresh Pipeline), which <https://usdol-wage-determinations.com> makes
+searchable (see Website), and a hand-checked set of decisions is kept in the repository as
+a regression baseline.
 
 To use the published data, see the [data dictionary](docs/data-dictionary.md), which
 describes the release files and every record field and column.
@@ -184,6 +185,70 @@ uv run tools/file_issues.py data/dataset/failures.json --dry-run
 The workflow uses only the built-in `GITHUB_TOKEN`. GitHub disables scheduled workflows in
 a repository with no activity for 60 days; re-enable it from the Actions tab if that
 happens.
+
+## Website
+
+<https://usdol-wage-determinations.com> searches the latest data release by state, county,
+classification and decision number, showing active modifications by default and every
+modification on request. It is static: `tools/build_website.py` turns a data set into the
+pages in `web/` (plain HTML and JavaScript), two search indexes and one file per document,
+and the browser does the searching.
+
+```bash
+uv run tools/build_website.py data/dataset site
+python3 -m http.server --directory site
+```
+
+The output holds:
+
+- `index.html`, `app.js` and `style.css`, copied from `web/`.
+- `data/active.json` and `data/all.json`: each document's key, dates, verification,
+  construction types, counties and classifications, the last two as positions in tables
+  the index gives once. Documents with no records are listed with their outcome.
+- `data/documents/{ST}/{decision}.{mod}.{digest}.json`: a document's records folded back
+  into its rows. The fields every record of the document shares are given once, and each
+  row lists the construction types and locations it applies in, so expanding the rows
+  gives back exactly the records (`tests/test_website.py` checks this). A file's name
+  carries a digest of its content, so it never changes once written.
+
+The site is an S3 bucket behind CloudFront, defined in `infra/` with Terraform. It lives in
+its own AWS account (765826401107); the domain's hosted zone stays in the DNS account
+(435951944217), where Terraform writes the certificate's validation records and the
+site's aliases through a second provider. `www.` redirects to the bare domain.
+
+`.github/workflows/website.yml` deploys after each successful refresh run, on pushes to
+main that change `web/` or the build, and on demand. It builds from the latest data
+release with `--gzip`, which writes the data files gzipped for S3 to serve with
+`Content-Encoding: gzip` (CloudFront compresses nothing over 10 MB, which `all.json` is).
+Document files are cached for a year and everything else for a minute; it uploads new
+document files first, then the indexes and pages, and deletes stale document files last.
+It authenticates through GitHub's OIDC provider to a role that can only list, write and
+delete objects in the bucket, and that trusts only jobs in the repository's `website`
+environment, whose deployments are limited to main. Other jobs can mint OIDC tokens too
+(the fix agent's, for Anthropic), but their tokens name a branch, not that environment.
+
+One-time setup:
+
+1. Log in to the AWS CLI profiles `gfc-data` (the website account) and `gfc-dns` (the
+   DNS account).
+1. Create the Terraform state bucket:
+
+   ```bash
+   aws --profile gfc-data s3api create-bucket \
+     --bucket usdol-wage-determinations-terraform-state
+   aws --profile gfc-data s3api put-bucket-versioning \
+     --bucket usdol-wage-determinations-terraform-state --versioning-configuration Status=Enabled
+   ```
+
+1. Apply. Creating the distribution takes several minutes, and the apex and `www`
+   records fail to create if the zone already has A or AAAA records for those names.
+
+   ```bash
+   cd infra && terraform init && terraform apply
+   ```
+
+1. Create the repository's `website` environment, limited to the main branch (Settings,
+   Environments). The workflow names the bucket and role itself, since neither is secret.
 
 ## Legacy Review
 

@@ -6,8 +6,7 @@
 set -euo pipefail
 
 dataset=${1:?usage: restore-dataset.bash DIR}
-tag=$(gh release list --exclude-drafts --limit 1000 --json tagName,createdAt \
-  --jq '[.[] | select(.tagName | startswith("data-"))] | sort_by(.createdAt) | last | .tagName // empty')
+tag=$("$(dirname "$0")/latest-data-release.bash")
 if [ -z "$tag" ]; then
   echo "No data release to restore from" >&2
   exit 1

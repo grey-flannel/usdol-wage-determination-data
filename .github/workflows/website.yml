@@ -1,0 +1,75 @@
+name: website
+
+on:
+  workflow_run:
+    workflows: [refresh]
+    types: [completed]
+  push:
+    branches: [main]
+    paths:
+      - web/**
+      - tools/build_website.py
+      - .github/workflows/website.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # The deploy role trusts only this environment, which only main may deploy to (infra/deploy.tf)
+    environment: website
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DATASET: data/dataset
+      SITE: site
+      BUCKET: usdol-wage-determinations-site-765826401107
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.2  # setup-uv publishes no floating major tag
+      - run: uv sync --locked
+
+      - name: Download the latest data release's manifest and records
+        run: |
+          tag=$(tools/latest-data-release.bash)
+          if [ -z "$tag" ]; then
+            echo "No data release to build the site from" >&2
+            exit 1
+          fi
+          echo "Building from $tag"
+          gh release download "$tag" --pattern manifest.json --dir "$DATASET"
+          gh release download "$tag" --pattern '*.jsonl.gz' --dir "$DATASET/records"
+
+      - name: Build
+        run: uv run tools/build_website.py "$DATASET" "$SITE" --gzip
+
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::765826401107:role/usdol-wage-determinations-deploy
+          aws-region: us-east-1
+
+      # Document files are named by their content, so one already in the bucket is the same file: upload only new ones,
+      # then the indexes that name them, then the pages, and only then delete the files no index names any more
+      - name: Upload
+        run: |
+          gzipped=(--content-type application/json --content-encoding gzip)
+          aws s3 sync "$SITE/data/documents" "s3://$BUCKET/data/documents" --size-only "${gzipped[@]}" \
+            --cache-control 'public, max-age=31536000, immutable'
+          for index in active all; do
+            aws s3 cp "$SITE/data/$index.json" "s3://$BUCKET/data/$index.json" "${gzipped[@]}" \
+              --cache-control 'public, max-age=60'
+          done
+          aws s3 sync "$SITE" "s3://$BUCKET" --exclude 'data/*' --delete --cache-control 'public, max-age=60'
+          aws s3 sync "$SITE/data/documents" "s3://$BUCKET/data/documents" --size-only --delete
