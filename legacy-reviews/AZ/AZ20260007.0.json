@@ -38,6 +38,705 @@
       "source_lines": "150-163",
       "reason": "Apache County comes to 17.1 miles of Gallup city hall, but Gallup city limits reach within about 11 miles of the state line and \"from Gallup\" is not pinned to a point, so the 10-mile Zone 1 boundary may cross the county: treated as crossed, kept with the zone as area",
       "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ELEC0570-004",
+        "job.classification": "ELECTRICIAN",
+        "location.county": "Cochise"
+      },
+      "each": [
+        {
+          "wage.rate": "36.50",
+          "job.classification": "ELECTRICIAN (Zone B)",
+          "location.area": "Zone B: 40 to 74 mile radius from the town hall in Tucson- an additional $ 3.50 per hour"
+        }
+      ],
+      "source_lines": "130-146",
+      "reason": "Cochise County is 30.6 to 128.8 miles from the nearest base point, so it reaches Zone B, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ELEC0570-004",
+        "job.classification": "ELECTRICIAN",
+        "location.county": "Cochise"
+      },
+      "each": [
+        {
+          "wage.rate": "40.50",
+          "job.classification": "ELECTRICIAN (Zone C)",
+          "location.area": "Zone C: 75 mile radius from the town hall in Tucson to the outer limits of the geographic jurisdiction- an additional $ 7.50 per hour"
+        }
+      ],
+      "source_lines": "130-146",
+      "reason": "Cochise County is 30.6 to 128.8 miles from the nearest base point, so it reaches Zone C, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ELEC0570-004",
+        "job.classification": "ELECTRICIAN",
+        "location.county": "Graham"
+      },
+      "each": [
+        {
+          "wage.rate": "36.50",
+          "job.classification": "ELECTRICIAN (Zone B)",
+          "location.area": "Zone B: 40 to 74 mile radius from the town hall in Tucson- an additional $ 3.50 per hour"
+        }
+      ],
+      "source_lines": "130-146",
+      "reason": "Graham County is 33.6 to 130.9 miles from the nearest base point, so it reaches Zone B, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ELEC0570-004",
+        "job.classification": "ELECTRICIAN",
+        "location.county": "Graham"
+      },
+      "each": [
+        {
+          "wage.rate": "40.50",
+          "job.classification": "ELECTRICIAN (Zone C)",
+          "location.area": "Zone C: 75 mile radius from the town hall in Tucson to the outer limits of the geographic jurisdiction- an additional $ 7.50 per hour"
+        }
+      ],
+      "source_lines": "130-146",
+      "reason": "Graham County is 33.6 to 130.9 miles from the nearest base point, so it reaches Zone C, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ELEC0570-004",
+        "job.classification": "ELECTRICIAN",
+        "location.county": "La Paz"
+      },
+      "each": [
+        {
+          "wage.rate": "40.50",
+          "job.classification": "ELECTRICIAN (Zone C)"
+        }
+      ],
+      "source_lines": "130-146",
+      "reason": "La Paz County is 158.5 to 238 miles from the nearest base point, so it reaches Zone C, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ELEC0570-004",
+        "job.classification": "ELECTRICIAN",
+        "location.county": "Santa Cruz"
+      },
+      "each": [
+        {
+          "wage.rate": "36.50",
+          "job.classification": "ELECTRICIAN (Zone B)",
+          "location.area": "Zone B: 40 to 74 mile radius from the town hall in Tucson- an additional $ 3.50 per hour"
+        }
+      ],
+      "source_lines": "130-146",
+      "reason": "Santa Cruz County is 34.2 to 68.6 miles from the nearest base point, so it reaches Zone B, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0570-004",
+        "job.classification": "ELECTRICIAN",
+        "location.county": "Cochise"
+      },
+      "set": {
+        "location.area": "Zone A: the area within a thirty-nine (39) mile radius from a basing point at the Tucson Town Hall"
+      },
+      "source_lines": "130-146",
+      "reason": "Cochise County is 30.6 to 128.8 miles from the nearest base point, so only part of it is in Zone A",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0570-004",
+        "job.classification": "ELECTRICIAN",
+        "location.county": "Graham"
+      },
+      "set": {
+        "location.area": "Zone A: the area within a thirty-nine (39) mile radius from a basing point at the Tucson Town Hall"
+      },
+      "source_lines": "130-146",
+      "reason": "Graham County is 33.6 to 130.9 miles from the nearest base point, so only part of it is in Zone A",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0570-004",
+        "job.classification": "ELECTRICIAN",
+        "location.county": "Santa Cruz"
+      },
+      "set": {
+        "location.area": "Zone A: the area within a thirty-nine (39) mile radius from a basing point at the Tucson Town Hall"
+      },
+      "source_lines": "130-146",
+      "reason": "Santa Cruz County is 34.2 to 68.6 miles from the nearest base point, so only part of it is in Zone A",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0570-004",
+        "job.classification": "ELECTRICIAN",
+        "location.county": "La Paz"
+      },
+      "source_lines": "130-146",
+      "reason": "La Paz County is 158.5 to 238 miles from the nearest base point, wholly past Zone A",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-001",
+        "job.classification": "IRONWORKER",
+        "location.county": "Apache"
+      },
+      "each": [
+        {
+          "wage.rate": "38.00",
+          "job.classification": "IRONWORKER (Zone 3)",
+          "location.area": "Zone 3: 100 to 150 miles - Add $5.00"
+        }
+      ],
+      "source_lines": "286-295",
+      "reason": "Apache County is 110.1 to 299.1 miles from the nearest base point, so it reaches Zone 3, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-001",
+        "job.classification": "IRONWORKER",
+        "location.county": "Apache"
+      },
+      "each": [
+        {
+          "wage.rate": "39.50",
+          "job.classification": "IRONWORKER (Zone 4)",
+          "location.area": "Zone 4: 150 miles & over - Add $6.50"
+        }
+      ],
+      "source_lines": "286-295",
+      "reason": "Apache County is 110.1 to 299.1 miles from the nearest base point, so it reaches Zone 4, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-001",
+        "job.classification": "IRONWORKER",
+        "location.county": "Cochise"
+      },
+      "each": [
+        {
+          "wage.rate": "37.00",
+          "job.classification": "IRONWORKER (Zone 2)",
+          "location.area": "Zone 2: 050 to 100 miles - Add $4.00"
+        }
+      ],
+      "source_lines": "286-295",
+      "reason": "Cochise County is 30.6 to 128.8 miles from the nearest base point, so it reaches Zone 2, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-001",
+        "job.classification": "IRONWORKER",
+        "location.county": "Cochise"
+      },
+      "each": [
+        {
+          "wage.rate": "38.00",
+          "job.classification": "IRONWORKER (Zone 3)",
+          "location.area": "Zone 3: 100 to 150 miles - Add $5.00"
+        }
+      ],
+      "source_lines": "286-295",
+      "reason": "Cochise County is 30.6 to 128.8 miles from the nearest base point, so it reaches Zone 3, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-001",
+        "job.classification": "IRONWORKER",
+        "location.county": "Coconino"
+      },
+      "each": [
+        {
+          "wage.rate": "37.00",
+          "job.classification": "IRONWORKER (Zone 2)",
+          "location.area": "Zone 2: 050 to 100 miles - Add $4.00"
+        }
+      ],
+      "source_lines": "286-295",
+      "reason": "Coconino County is 73.4 to 256.8 miles from the nearest base point, so it reaches Zone 2, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-001",
+        "job.classification": "IRONWORKER",
+        "location.county": "Coconino"
+      },
+      "each": [
+        {
+          "wage.rate": "38.00",
+          "job.classification": "IRONWORKER (Zone 3)",
+          "location.area": "Zone 3: 100 to 150 miles - Add $5.00"
+        }
+      ],
+      "source_lines": "286-295",
+      "reason": "Coconino County is 73.4 to 256.8 miles from the nearest base point, so it reaches Zone 3, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-001",
+        "job.classification": "IRONWORKER",
+        "location.county": "Coconino"
+      },
+      "each": [
+        {
+          "wage.rate": "39.50",
+          "job.classification": "IRONWORKER (Zone 4)",
+          "location.area": "Zone 4: 150 miles & over - Add $6.50"
+        }
+      ],
+      "source_lines": "286-295",
+      "reason": "Coconino County is 73.4 to 256.8 miles from the nearest base point, so it reaches Zone 4, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-001",
+        "job.classification": "IRONWORKER",
+        "location.county": "Gila"
+      },
+      "each": [
+        {
+          "wage.rate": "37.00",
+          "job.classification": "IRONWORKER (Zone 2)",
+          "location.area": "Zone 2: 050 to 100 miles - Add $4.00"
+        }
+      ],
+      "source_lines": "286-295",
+      "reason": "Gila County is 44.8 to 125.3 miles from the nearest base point, so it reaches Zone 2, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-001",
+        "job.classification": "IRONWORKER",
+        "location.county": "Gila"
+      },
+      "each": [
+        {
+          "wage.rate": "38.00",
+          "job.classification": "IRONWORKER (Zone 3)",
+          "location.area": "Zone 3: 100 to 150 miles - Add $5.00"
+        }
+      ],
+      "source_lines": "286-295",
+      "reason": "Gila County is 44.8 to 125.3 miles from the nearest base point, so it reaches Zone 3, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-001",
+        "job.classification": "IRONWORKER",
+        "location.county": "Graham"
+      },
+      "each": [
+        {
+          "wage.rate": "37.00",
+          "job.classification": "IRONWORKER (Zone 2)",
+          "location.area": "Zone 2: 050 to 100 miles - Add $4.00"
+        }
+      ],
+      "source_lines": "286-295",
+      "reason": "Graham County is 33.6 to 130.9 miles from the nearest base point, so it reaches Zone 2, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-001",
+        "job.classification": "IRONWORKER",
+        "location.county": "Graham"
+      },
+      "each": [
+        {
+          "wage.rate": "38.00",
+          "job.classification": "IRONWORKER (Zone 3)",
+          "location.area": "Zone 3: 100 to 150 miles - Add $5.00"
+        }
+      ],
+      "source_lines": "286-295",
+      "reason": "Graham County is 33.6 to 130.9 miles from the nearest base point, so it reaches Zone 3, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-001",
+        "job.classification": "IRONWORKER",
+        "location.county": "Greenlee"
+      },
+      "each": [
+        {
+          "wage.rate": "38.00",
+          "job.classification": "IRONWORKER (Zone 3)",
+          "location.area": "Zone 3: 100 to 150 miles - Add $5.00"
+        }
+      ],
+      "source_lines": "286-295",
+      "reason": "Greenlee County is 104.1 to 155 miles from the nearest base point, so it reaches Zone 3, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-001",
+        "job.classification": "IRONWORKER",
+        "location.county": "Greenlee"
+      },
+      "each": [
+        {
+          "wage.rate": "39.50",
+          "job.classification": "IRONWORKER (Zone 4)",
+          "location.area": "Zone 4: 150 miles & over - Add $6.50"
+        }
+      ],
+      "source_lines": "286-295",
+      "reason": "Greenlee County is 104.1 to 155 miles from the nearest base point, so it reaches Zone 4, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-001",
+        "job.classification": "IRONWORKER",
+        "location.county": "La Paz"
+      },
+      "each": [
+        {
+          "wage.rate": "37.00",
+          "job.classification": "IRONWORKER (Zone 2)",
+          "location.area": "Zone 2: 050 to 100 miles - Add $4.00"
+        }
+      ],
+      "source_lines": "286-295",
+      "reason": "La Paz County is 72.5 to 154.1 miles from the nearest base point, so it reaches Zone 2, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-001",
+        "job.classification": "IRONWORKER",
+        "location.county": "La Paz"
+      },
+      "each": [
+        {
+          "wage.rate": "38.00",
+          "job.classification": "IRONWORKER (Zone 3)",
+          "location.area": "Zone 3: 100 to 150 miles - Add $5.00"
+        }
+      ],
+      "source_lines": "286-295",
+      "reason": "La Paz County is 72.5 to 154.1 miles from the nearest base point, so it reaches Zone 3, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-001",
+        "job.classification": "IRONWORKER",
+        "location.county": "La Paz"
+      },
+      "each": [
+        {
+          "wage.rate": "39.50",
+          "job.classification": "IRONWORKER (Zone 4)",
+          "location.area": "Zone 4: 150 miles & over - Add $6.50"
+        }
+      ],
+      "source_lines": "286-295",
+      "reason": "La Paz County is 72.5 to 154.1 miles from the nearest base point, so it reaches Zone 4, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-001",
+        "job.classification": "IRONWORKER",
+        "location.county": "Navajo"
+      },
+      "each": [
+        {
+          "wage.rate": "37.00",
+          "job.classification": "IRONWORKER (Zone 2)",
+          "location.area": "Zone 2: 050 to 100 miles - Add $4.00"
+        }
+      ],
+      "source_lines": "286-295",
+      "reason": "Navajo County is 85.1 to 271.9 miles from the nearest base point, so it reaches Zone 2, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-001",
+        "job.classification": "IRONWORKER",
+        "location.county": "Navajo"
+      },
+      "each": [
+        {
+          "wage.rate": "38.00",
+          "job.classification": "IRONWORKER (Zone 3)",
+          "location.area": "Zone 3: 100 to 150 miles - Add $5.00"
+        }
+      ],
+      "source_lines": "286-295",
+      "reason": "Navajo County is 85.1 to 271.9 miles from the nearest base point, so it reaches Zone 3, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-001",
+        "job.classification": "IRONWORKER",
+        "location.county": "Navajo"
+      },
+      "each": [
+        {
+          "wage.rate": "39.50",
+          "job.classification": "IRONWORKER (Zone 4)",
+          "location.area": "Zone 4: 150 miles & over - Add $6.50"
+        }
+      ],
+      "source_lines": "286-295",
+      "reason": "Navajo County is 85.1 to 271.9 miles from the nearest base point, so it reaches Zone 4, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-001",
+        "job.classification": "IRONWORKER",
+        "location.county": "Santa Cruz"
+      },
+      "each": [
+        {
+          "wage.rate": "37.00",
+          "job.classification": "IRONWORKER (Zone 2)",
+          "location.area": "Zone 2: 050 to 100 miles - Add $4.00"
+        }
+      ],
+      "source_lines": "286-295",
+      "reason": "Santa Cruz County is 34.2 to 68.6 miles from the nearest base point, so it reaches Zone 2, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-001",
+        "job.classification": "IRONWORKER",
+        "location.county": "Yavapai"
+      },
+      "each": [
+        {
+          "wage.rate": "37.00",
+          "job.classification": "IRONWORKER (Zone 2)",
+          "location.area": "Zone 2: 050 to 100 miles - Add $4.00"
+        }
+      ],
+      "source_lines": "286-295",
+      "reason": "Yavapai County is 32.1 to 160.6 miles from the nearest base point, so it reaches Zone 2, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-001",
+        "job.classification": "IRONWORKER",
+        "location.county": "Yavapai"
+      },
+      "each": [
+        {
+          "wage.rate": "38.00",
+          "job.classification": "IRONWORKER (Zone 3)",
+          "location.area": "Zone 3: 100 to 150 miles - Add $5.00"
+        }
+      ],
+      "source_lines": "286-295",
+      "reason": "Yavapai County is 32.1 to 160.6 miles from the nearest base point, so it reaches Zone 3, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-001",
+        "job.classification": "IRONWORKER",
+        "location.county": "Yavapai"
+      },
+      "each": [
+        {
+          "wage.rate": "39.50",
+          "job.classification": "IRONWORKER (Zone 4)",
+          "location.area": "Zone 4: 150 miles & over - Add $6.50"
+        }
+      ],
+      "source_lines": "286-295",
+      "reason": "Yavapai County is 32.1 to 160.6 miles from the nearest base point, so it reaches Zone 4, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "IRON0075-001",
+        "job.classification": "IRONWORKER",
+        "location.county": "Cochise"
+      },
+      "set": {
+        "location.area": "Zone 1: 0 to 50 miles from City Hall in Phoenix or Tucson"
+      },
+      "source_lines": "286-295",
+      "reason": "Cochise County is 30.6 to 128.8 miles from the nearest base point, so only part of it is in Zone 1",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "IRON0075-001",
+        "job.classification": "IRONWORKER",
+        "location.county": "Gila"
+      },
+      "set": {
+        "location.area": "Zone 1: 0 to 50 miles from City Hall in Phoenix or Tucson"
+      },
+      "source_lines": "286-295",
+      "reason": "Gila County is 44.8 to 125.3 miles from the nearest base point, so only part of it is in Zone 1",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "IRON0075-001",
+        "job.classification": "IRONWORKER",
+        "location.county": "Graham"
+      },
+      "set": {
+        "location.area": "Zone 1: 0 to 50 miles from City Hall in Phoenix or Tucson"
+      },
+      "source_lines": "286-295",
+      "reason": "Graham County is 33.6 to 130.9 miles from the nearest base point, so only part of it is in Zone 1",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "IRON0075-001",
+        "job.classification": "IRONWORKER",
+        "location.county": "Santa Cruz"
+      },
+      "set": {
+        "location.area": "Zone 1: 0 to 50 miles from City Hall in Phoenix or Tucson"
+      },
+      "source_lines": "286-295",
+      "reason": "Santa Cruz County is 34.2 to 68.6 miles from the nearest base point, so only part of it is in Zone 1",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "IRON0075-001",
+        "job.classification": "IRONWORKER",
+        "location.county": "Yavapai"
+      },
+      "set": {
+        "location.area": "Zone 1: 0 to 50 miles from City Hall in Phoenix or Tucson"
+      },
+      "source_lines": "286-295",
+      "reason": "Yavapai County is 32.1 to 160.6 miles from the nearest base point, so only part of it is in Zone 1",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "IRON0075-001",
+        "job.classification": "IRONWORKER",
+        "location.county": "Apache"
+      },
+      "source_lines": "286-295",
+      "reason": "Apache County is 110.1 to 299.1 miles from the nearest base point, wholly past Zone 1",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "IRON0075-001",
+        "job.classification": "IRONWORKER",
+        "location.county": "Coconino"
+      },
+      "source_lines": "286-295",
+      "reason": "Coconino County is 73.4 to 256.8 miles from the nearest base point, wholly past Zone 1",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "IRON0075-001",
+        "job.classification": "IRONWORKER",
+        "location.county": "Greenlee"
+      },
+      "source_lines": "286-295",
+      "reason": "Greenlee County is 104.1 to 155 miles from the nearest base point, wholly past Zone 1",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "IRON0075-001",
+        "job.classification": "IRONWORKER",
+        "location.county": "La Paz"
+      },
+      "source_lines": "286-295",
+      "reason": "La Paz County is 72.5 to 154.1 miles from the nearest base point, wholly past Zone 1",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "IRON0075-001",
+        "job.classification": "IRONWORKER",
+        "location.county": "Navajo"
+      },
+      "source_lines": "286-295",
+      "reason": "Navajo County is 85.1 to 271.9 miles from the nearest base point, wholly past Zone 1",
+      "basis": "geography"
     }
   ]
 }

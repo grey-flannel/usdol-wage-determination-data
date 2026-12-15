@@ -14,8 +14,10 @@ import decimal
 import functools
 import html
 import itertools
+import math
 import re
 
+from county_distances import BASE_POINT_NAMES, COUNTY_DISTANCES
 from state_counties import STATE_COUNTIES
 
 
@@ -2011,7 +2013,7 @@ def get_flat_job_wages(state, document):
     job_wages = drop_other_type_rows(job_wages, construction_types, counties)
     resolve_remaining_counties(job_wages, counties)
     resolve_unscoped_blocks(job_wages, counties)
-    return add_area_premium_rows(state, job_wages, counties)
+    return add_zone_rows(state, add_area_premium_rows(state, job_wages, counties), counties)
 
 
 # A row that prints one area's rate and prices the other by a premium in prose (California's operating engineers:
@@ -2116,6 +2118,304 @@ def add_area_premium_rows(state, job_wages, counties):
                 row.areas = {**(job_wage.areas or {}), **{c: a for c, a in areas.items() if a}} or None
                 row.wage['rate'] = rate
                 row.job['classification'] = area_classification
+                result.append(row)
+    return result
+
+
+# Zone pay measured in straight-line miles from named base points: a row prices its lowest zone and gives the others
+# as premiums ('ZONE B: 61-75 MILES- BASE RATE PLUS $2.00 PER HOUR'), or a block prints a row for each zone
+# ('IRONWORKER, REINFORCING ZONE 2 - (ADD $0.40 PER HOUR TO BASE RATE) 10 TO 50 MILE RADIUS OF UNION HALL, ...').
+# A zone marker after TO, OVER or ABOVE names the zone a premium is added to, not one being defined, and one after
+# RECEIVE ends a definition rather than starting one.
+ZONE_MARKER = re.compile(r'(?<![A-Z])(?<!TO )(?<!OVER )(?<!ABOVE )(?<!RECEIVE )ZONE\s+([0-9]{1,2}|[A-F])(?![A-Z0-9])',
+                         re.IGNORECASE)
+ZONE_WORD = re.compile(r'(?<![A-Z])ZONE(?![A-Z])', re.IGNORECASE)
+ZONE_HEADING = re.compile(r'ZONE\s+(?:PAY|DIFFERENTIALS?|DEFINITIONS?|CENTERS?)|BASE\s*POINTS?', re.IGNORECASE)
+# Measures that straight-line distance from a base point can't settle: road miles (and a misspelling of them), the
+# distance to the worker's home, zones ending in the pay they receive, and pay by the day
+UNMEASURED_ZONES = re.compile(r'R(?:OA|AO)D\s+MILES|RESIDENCE|SHORTEST\s+PRACTICAL|(?<!NOT )MILES\s+DRIVEN|'
+                              r'RECEIVE\s+ZONE|\$\s*[\d.,]+\s*/?\s*(?:PER\s+)?DAY(?![A-Z])', re.IGNORECASE)
+ZONE_NUMBER = r'(\d+(?:\.\d+)?)'
+ZONE_MILES = r'\s*\)?\s*(?:RADIUS\s+|AIR\s+)?MILES?'
+ZONE_RANGES = (
+    (re.compile(rf'MORE\s+THAN\s+{ZONE_NUMBER}(?:{ZONE_MILES})?\s+(?:BUT|AND)\s+LESS\s+THAN\s+{ZONE_NUMBER}{ZONE_MILES}',
+                re.IGNORECASE), 2),
+    (re.compile(rf'{ZONE_NUMBER}\s*(?:-|TO)\s*{ZONE_NUMBER}{ZONE_MILES}', re.IGNORECASE), 2),
+    (re.compile(rf'(?:OVER|MORE\s+THAN|BEYOND|>)\s*{ZONE_NUMBER}{ZONE_MILES}', re.IGNORECASE), 1),
+    (re.compile(rf'{ZONE_NUMBER}{ZONE_MILES}\s*(?:RADIUS\s*)?(?:&|AND)\s*(?:OVER|MORE|BEYOND)', re.IGNORECASE), 1),
+    (re.compile(rf'{ZONE_NUMBER}{ZONE_MILES}\s+RADIUS\b.*?OUTER\s+LIMITS', re.IGNORECASE), 1),
+    (re.compile(rf'(?:WITHIN|UP\s+TO|LESS\s+THAN)\s+(?:AN?\s+)?(?:[A-Z-]+\s+\(\s*)?{ZONE_NUMBER}{ZONE_MILES}',
+                re.IGNORECASE), 0),
+)
+ZONE_PERCENT = re.compile(r'ADD\s+(\d+(?:\.\d+)?)\s*%', re.IGNORECASE)
+ZONE_AMOUNT = re.compile(r'\$\s*(\d*\.\d+|\d+)')
+ZONE_FREE = re.compile(r'(?<![A-Z])FREE(?![A-Z])|BASE\s+RATE(?!\s+PLUS)|PUBLISHED\s+RATE|'
+                       r'NO\s+(?:BASE\s+RATE\s+INCREASE|ZONE\s+PAY)', re.IGNORECASE)
+# How far a county's distances may be off and still be read as reaching a zone: the base point stands for a city
+# hall, post office or courthouse, and the county outlines are drawn at 1:500,000
+ZONE_TOLERANCE_MILES = 2
+
+
+@dataclasses.dataclass
+class ZoneBand:
+    label: str
+    low: float | None = None
+    high: float | None = None  # None: no upper limit
+    premium: tuple | None = None  # ('$', amount) or ('%', percentage)
+    text: str = ''
+
+
+def read_zone_range(text):
+    """(low, high, end of the match) of the first range of miles in the text, high None for no upper limit."""
+    for pattern, kind in ZONE_RANGES:
+        if match := pattern.search(text):
+            numbers = [float(number) for number in match.groups()]
+            low, high = (numbers[0], numbers[1]) if kind == 2 else (numbers[0], None) if kind == 1 else (0, numbers[0])
+            return low, high, match.end()
+    return None
+
+
+def read_zone_premium(text):
+    """(premium, end of the match) of the first premium in the text: ('%', percentage) or ('$', amount)."""
+    for pattern, kind in ((ZONE_PERCENT, '%'), (ZONE_AMOUNT, '$'), (ZONE_FREE, None)):
+        if match := pattern.search(text):
+            return (kind, decimal.Decimal(match[1])) if kind else ('$', decimal.Decimal(0)), match.end()
+    return None
+
+
+def get_zone_band_text(marker, segment, ends):
+    """A zone's definition as written: its marker and text through its range and premium, with the place the range
+    is measured from or the unit of the premium that follows them, not the notes that run on after it."""
+    end = max(ends)
+    tail = re.match(r'\s*(?:/\s*|PER\s+)HOUR(?:\s+(?:OVER|ABOVE)\s+ZONE\s+\w+)?|'
+                    r'\s*(?:RADIUS\s+)?(?:FROM|OF|IN)\s[^$:;*\[\]]*', segment[end:], flags=re.IGNORECASE)
+    text = collapse_whitespace(marker + segment[:end + (tail.end() if tail else 0)])
+    return re.sub(r'[\s(:;,.*\-]+$', '', text)
+
+
+@functools.cache
+def get_base_point_pattern():
+    names = sorted(BASE_POINT_NAMES, key=len, reverse=True)
+    return re.compile(r'(?<![A-Z])(' + '|'.join(re.escape(name) for name in names) + r')(?![A-Z])(?!\s+COUNT)')
+
+
+def find_base_points(text):
+    """The base points named in a row's zone text, other than as a county."""
+    return frozenset(BASE_POINT_NAMES[match[1]] for match in get_base_point_pattern().finditer(text.upper()))
+
+
+def read_zones(text):
+    """(label, bands, base points) from a row's zone text, or None when there is none it can measure.
+
+    The label is a zone named ahead of any zone definition or heading ('LABORER: ZONE 1: GROUP 3', '(ZONE A) ZONE
+    PAY:'). Bands are by zone, each with the range and premium read from the text after its markers, up to the next
+    marker or the end of a sentence; a zone can be given its premium and its range in different places ('ZONE 2 -
+    $1.00 ... ZONE 2 - MORE THAN 25 BUT LESS THAN 45 RADIUS MILES').
+    """
+    start = ZONE_WORD.search(text)
+    if not start:
+        return None
+    zone_text = text[start.start():]
+    if UNMEASURED_ZONES.search(zone_text):
+        return None
+    markers = list(ZONE_MARKER.finditer(zone_text))
+    if not markers:
+        return None
+    label, bands = None, {}
+    for index, marker in enumerate(markers):
+        end = markers[index + 1].start() if index + 1 < len(markers) else len(zone_text)
+        segment = re.split(r'\.\s', zone_text[marker.end():end], maxsplit=1)[0]
+        zone = marker[1].upper()
+        zone_range = read_zone_range(segment)
+        if (index == 0 and zone_range is None and not ZONE_HEADING.search(zone_text, 0, marker.start())):
+            label = zone
+            continue
+        band = bands.setdefault(zone, ZoneBand(zone))
+        premium = read_zone_premium(segment)
+        if zone_range and band.low is None:
+            band.low, band.high = zone_range[:2]
+            band.text = get_zone_band_text(marker[0], segment, [zone_range[2]] + ([premium[1]] if premium else []))
+        if band.premium is None and premium:
+            band.premium = premium[0]
+    return label, bands, find_base_points(zone_text)
+
+
+def get_defined_bands(reading):
+    """The zones a row's zone text gives a range of miles."""
+    return [band for band in reading[1].values() if band.low is not None] if reading else []
+
+
+def complete_zone_bands(bands, priced=True):
+    """The bands in order of distance, with the zone short of the first one when the text starts past 0 miles ('ZONE
+    1: 31-50 MILES $1.50/HOUR'), and the lowest zone free when no premium is given for it; None when a zone has no
+    range or, for zones priced by premium, a zone past the first has no premium."""
+    if not bands or any(band.low is None for band in bands.values()):
+        return None
+    ordered = sorted(bands.values(), key=lambda band: band.low)
+    if ordered[0].low > 0:
+        first = ordered[0].label
+        label = (chr(ord(first) - 1) if first.isalpha() and first > 'A'
+                 else str(int(first) - 1) if first.isdigit() and int(first) > 1 else None)
+        name = f'ZONE {label}' if label else 'FREE ZONE'
+        ordered.insert(0, ZoneBand(label or '', 0.0, ordered[0].low, ('$', decimal.Decimal(0)),
+                                   f'{name}: within {ordered[0].low:g} miles'))
+    if ordered[0].premium is None:
+        ordered[0] = dataclasses.replace(ordered[0], premium=('$', decimal.Decimal(0)))
+    if priced and any(band.premium is None for band in ordered):
+        return None
+    return ordered
+
+
+@functools.cache
+def get_census_county_names(state):
+    names = {}
+    for point in COUNTY_DISTANCES.values():
+        for name in point.get(state, ()):
+            names[county_letters(name)] = name
+    return names
+
+
+def county_letters(name):
+    name = re.sub(r'^SAINTE?\b', 'ST', name.upper())
+    return re.sub(r'[^A-Z]', '', name)
+
+
+def get_zone_distances(state, county, points):
+    """The nearest and (no less than) the farthest distance from the county to its nearest base point, or None when
+    the county isn't in the table. A state with no county within 150 miles of a point is that far from it."""
+    name = get_census_county_names(state).get(county_letters(county))
+    if name is None:
+        return None
+    nearest, farthest = math.inf, math.inf
+    for point in points:
+        by_state = COUNTY_DISTANCES[point].get(state)
+        point_nearest, point_farthest = by_state[name] if by_state else (150.0, math.inf)
+        nearest, farthest = min(nearest, point_nearest), min(farthest, point_farthest)
+    return nearest, farthest
+
+
+def reaches_zone(distances, band):
+    nearest, farthest = distances
+    high = math.inf if band.high is None else band.high
+    return nearest - ZONE_TOLERANCE_MILES <= high and farthest + ZONE_TOLERANCE_MILES >= band.low
+
+
+def is_within_zone(distances, band):
+    nearest, farthest = distances
+    high = math.inf if band.high is None else band.high
+    return nearest + ZONE_TOLERANCE_MILES >= band.low and farthest - ZONE_TOLERANCE_MILES <= high
+
+
+def add_zone_premium(rate, premium):
+    kind, value = premium
+    amount = decimal.Decimal(rate)
+    if kind == '%':
+        return str((amount * (1 + value / 100)).quantize(decimal.Decimal('0.01'), rounding=decimal.ROUND_HALF_UP))
+    return str(amount + value)
+
+
+def get_zone_row(job_wage, counties, areas, rate=None, suffix='', label=None):
+    """A copy of the row for some of its counties, with their zone areas after any area they had, and, for a zone
+    priced by a premium, its rate and the zone in place of the row's own zone label (or after the classification)."""
+    row = copy.deepcopy(job_wage)
+    row.counties = frozenset(counties)
+    merged = dict(job_wage.areas or {})
+    for county, area in areas.items():
+        merged[county] = f'{merged[county]}, {area}' if merged.get(county) else area
+    row.areas = {county: area for county, area in merged.items() if county in row.counties} or None
+    if rate is not None:
+        row.wage['rate'] = rate
+        classification = row.job['classification']
+        row.job['classification'] = (classification.replace(label, suffix, 1) if label and label in classification
+                                     else f'{classification} ({suffix})')
+    return row
+
+
+def split_zone_premium_row(state, job_wage, counties, bands, points, label=None):
+    """The row's records by zone: a county gets the zones it reaches, each copy at the rate plus its premium (the
+    lowest zone's being the printed row), and a county more than one zone reaches has the zone as its area. A county
+    the table doesn't know keeps the printed row alone."""
+    by_band = collections.defaultdict(dict)
+    for county in sorted(job_wage.counties if job_wage.counties is not None else counties):
+        distances = get_zone_distances(state, county, points)
+        reached = [band for band in bands if reaches_zone(distances, band)] if distances else [bands[0]]
+        for band in reached:
+            by_band[band.label][county] = band.text if len(reached) > 1 else None
+    if set(by_band) == {bands[0].label} and not any(by_band[bands[0].label].values()):
+        return [job_wage]
+    rows = []
+    for band in bands:
+        if band.label in by_band:
+            areas = {county: area for county, area in by_band[band.label].items() if area}
+            if band.premium[1]:
+                rows.append(get_zone_row(job_wage, by_band[band.label], areas,
+                                         add_zone_premium(job_wage.wage['rate'], band.premium),
+                                         f'ZONE {band.label}' if band.label else 'ZONE PAY', label))
+            else:
+                rows.append(get_zone_row(job_wage, by_band[band.label], areas))
+    return rows
+
+
+def narrow_zone_row(state, job_wage, counties, band, points):
+    """The row limited to the counties its zone reaches, a county it only partly covers having the zone as its area;
+    None when it reaches none. A county the table doesn't know keeps the row."""
+    kept, areas = [], {}
+    for county in sorted(job_wage.counties if job_wage.counties is not None else counties):
+        distances = get_zone_distances(state, county, points)
+        if distances is None or reaches_zone(distances, band):
+            kept.append(county)
+            if distances is not None and not is_within_zone(distances, band):
+                areas[county] = band.text
+    if not kept:
+        return None
+    if job_wage.counties is None and len(kept) == len(counties) and not areas:
+        return job_wage
+    return get_zone_row(job_wage, kept, areas)
+
+
+def add_zone_rows(state, job_wages, counties):
+    """Price zone pay measured in straight-line miles from named base points, county by county.
+
+    A block whose rows are each priced for one zone (each named by a label or the one zone its text defines, two
+    zones or more among them) keeps each row only in the counties its zone reaches; any other row whose text gives
+    zone premiums becomes a record for each zone a county reaches (split_zone_premium_row). The zones of a block are
+    read from all its rows, so a row labeled ZONE 1 whose block defines only zones 2 and 3 takes the distance short of
+    zone 2. A zone a county only partly lies in is its area. Zones measured in road miles, to the worker's home or
+    from a base point the table doesn't have stay in the notes, as before; so does a block that would leave a county
+    without a row.
+    """
+    result = []
+    for _, block in itertools.groupby(job_wages, key=lambda row: (row.rate_identifier, row.source_lines)):
+        block = list(block)
+        readings = [read_zones(f'{row.job["classification"]} {row.notes or ""}') for row in block]
+        block_bands, points, own_zones = {}, set(), []
+        for reading in readings:
+            defined = get_defined_bands(reading)
+            for band in defined:
+                block_bands.setdefault(band.label, band)
+            points |= reading[2] if reading else set()
+            own_zones.append(reading and (reading[0] or (defined[0].label if len(defined) == 1 else None)))
+        ordered = complete_zone_bands(block_bands, priced=False) if points else None
+        if not ordered:
+            result.extend(block)
+            continue
+        if len({zone for zone in own_zones if zone}) >= 2:
+            narrowed = []
+            for row, reading, own in zip(block, readings, own_zones, strict=True):
+                defined = get_defined_bands(reading)
+                band = (defined[0] if len(defined) == 1
+                        else next((band for band in ordered if band.label == own), None) if own else None)
+                narrowed.append(narrow_zone_row(state, row, counties, band, points) if band else row)
+            kept = {county for row in narrowed if row for county in (row.counties or counties)}
+            covered = {county for row in block for county in (row.counties or counties)}
+            result.extend([row for row in narrowed if row] if kept >= covered else block)
+            continue
+        for row, reading in zip(block, readings, strict=True):
+            bands = complete_zone_bands(reading[1]) if reading and reading[2] else None
+            if bands and len(bands) > 1 and reading[0] in (bands[0].label, None):
+                result.extend(split_zone_premium_row(state, row, counties, bands, reading[2],
+                                                     reading[0] and f'ZONE {reading[0]}'))
+            else:
                 result.append(row)
     return result
 

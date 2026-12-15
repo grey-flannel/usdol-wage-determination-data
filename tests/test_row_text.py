@@ -1613,3 +1613,108 @@ Area 2: Reaminder...................................$ 54.69                  34.
     assert area_2.job['classification'].startswith('OPERATOR: POWER EQUIPMENT, AREA 2:: GROUP 8-A')
     assert area_2.counties == {'El Dorado', 'Sutter'}
     assert area_2.areas == {'El Dorado': 'Area 2 portion'}
+
+
+# Zone pay
+
+
+def zone_rows(rows):
+    return {(row.wage['rate'], row.job['classification']): (row.counties, row.areas) for row in rows}
+
+
+def test_zone_premiums_by_county():
+    # AZ20260029.2: zones measured from central Phoenix. Greenlee lies wholly in zone D; La Paz reaches zones B
+    # to D, each its own record with the zone as its area.
+    rows = parse_rows('AZ', 'Greenlee and La Paz', '''
+ BRAZ0003-009 07/01/2024
+                                                     Rates                  Fringes
+BRICKLAYER    ZONE PAY:   (RADIUS MILES FROM THE 
+INTERSECTION OF CENTRAL AVE. AND WASHINGTON ST., 
+PHOENIX, AZ)   ZONE A: 0-60 MILES- BASE RATE  ZONE 
+B: 61-75 MILES- BASE RATE PLUS $2.00 PER HOUR  ZONE 
+C: 75-100 MILES- BASE RATE PLUS $3.00 PER HOUR  
+ZONE D: 101-200 MILES- BASE RATE PLUS $3.50 PER 
+HOUR  ZONE E: OVER 200 MILES- BASE RATE PLUS $6.50 
+PER HOUR............................................$ 32.29                  9.97
+----------------------------------------------------------------
+''')
+    assert zone_rows(rows) == {
+        ('34.29', 'BRICKLAYER (ZONE B)'): (
+            {'La Paz'}, {'La Paz': 'ZONE B: 61-75 MILES- BASE RATE PLUS $2.00 PER HOUR'}),
+        ('35.29', 'BRICKLAYER (ZONE C)'): (
+            {'La Paz'}, {'La Paz': 'ZONE C: 75-100 MILES- BASE RATE PLUS $3.00 PER HOUR'}),
+        ('35.79', 'BRICKLAYER (ZONE D)'): ({'Greenlee', 'La Paz'},
+                                           {'La Paz': 'ZONE D: 101-200 MILES- BASE RATE PLUS $3.50 PER HOUR'})}
+
+
+def test_zone_premiums_from_listed_base_points():
+    # WA20260034.3: the premiums and the ranges given apart, measured from the nearest of a list of cities. The
+    # copies name their zone in place of the row's ZONE 1. San Juan County is 14 to 35 miles from the nearest.
+    rows = parse_rows('WA', 'King and San Juan', '''
+ LABO0252-008 06/01/2026
+                                                     Rates                  Fringes
+LABORER: ZONE 1: GROUP 3 GENERAL OR COMMON LABORER  
+                    ZONE DIFFERENTIAL (ADD TO ZONE 
+1 RATES):  ZONE 2 - $1.00  ZONE 3 - $1.30  BASE 
+POINTS: BELLINGHAM, MT. VERNON, EVERETT, SEATTLE, 
+KENT, TACOMA, OLYMPIA, CENTRALIA, ABERDEEN, 
+SHELTON, PT. TOWNSEND, PT. ANGELES, AND BREMERTON   
+ ZONE 1 - PROJECTS WITHIN 25 RADIUS MILES OF THE 
+RESPECTIVE CITY HALL   ZONE 2 - MORE THAN 25 BUT 
+LESS THAN 45 RADIUS MILES FROM THE RESPECTIVE CITY 
+HALL   ZONE 3 - MORE THAN 45 RADIUS MILES FROM THE 
+RESPECTIVE CITY HALL................................$ 52.92                  16.70
+----------------------------------------------------------------
+''')
+    zone_1 = 'ZONE 1 - PROJECTS WITHIN 25 RADIUS MILES OF THE RESPECTIVE CITY HALL'
+    zone_2 = 'ZONE 2 - MORE THAN 25 BUT LESS THAN 45 RADIUS MILES FROM THE RESPECTIVE CITY HALL'
+    zone_3 = 'ZONE 3 - MORE THAN 45 RADIUS MILES FROM THE RESPECTIVE CITY HALL'
+    assert zone_rows(rows) == {
+        ('52.92', 'LABORER: ZONE 1: GROUP 3 GENERAL OR COMMON LABORER'): (
+            {'King', 'San Juan'}, {'King': zone_1, 'San Juan': zone_1}),
+        ('53.92', 'LABORER: ZONE 2: GROUP 3 GENERAL OR COMMON LABORER'): (
+            {'King', 'San Juan'}, {'King': zone_2, 'San Juan': zone_2}),
+        ('54.22', 'LABORER: ZONE 3: GROUP 3 GENERAL OR COMMON LABORER'): ({'King'}, {'King': zone_3})}
+
+
+def test_zone_rows_keep_the_counties_they_reach():
+    # KY20260042.3: a row for each zone, zone 1 defined only as the distance short of zone 2. Boyd County holds the
+    # union hall and lies within 19 miles of it; Barren County is more than 190 miles away.
+    rows = parse_rows('KY', 'Barren and Boyd', '''
+ IRON0769-005 06/01/2026
+                                                     Rates                  Fringes
+IRONWORKER, REINFORCING (ZONE 1)....................$ 40.55                  30.24
+IRONWORKER, REINFORCING ZONE 2 - (ADD $0.40 PER 
+HOUR TO BASE RATE) 10 TO 50 MILE RADIUS OF UNION 
+HALL, 1643 GREENUP AVE, ASHLAND, KY.................$ 40.95                  30.24
+IRONWORKER, REINFORCING ZONE 3 - (ADD $2.00 PER 
+HOUR TO BASE RATE) 50 MILE RADIUS & OVER OF UNION 
+HALL, 1643 GREENUP AVE, ASHLAND, KY.................$ 43.70                  30.24
+----------------------------------------------------------------
+''')
+    assert [(row.wage['rate'], row.counties, row.areas) for row in rows] == [
+        ('40.55', {'Boyd'}, {'Boyd': 'ZONE 1: within 10 miles'}),
+        ('40.95', {'Boyd'}, {'Boyd': 'ZONE 2 - (ADD $0.40 PER HOUR TO BASE RATE) 10 TO 50 MILE RADIUS OF UNION HALL, '
+                                     '1643 GREENUP AVE, ASHLAND, KY'}),
+        ('43.70', {'Barren'}, None)]
+
+
+def test_road_mile_zones_stay_in_the_notes():
+    # MT20260052.3: zones in road miles can't be read from the county outlines
+    rows = parse_rows('MT', 'Cascade and Teton', '''
+ LABO1686-005 05/01/2021
+                                                     Rates                  Fringes
+LABORER, ZONE 1: COMMON OR GENERAL, MASON 
+TENDER-BRICK  ZONE DEFINITIONS FOR LABORERS    THE 
+ZONE HOURLY RATES APPLICABLE TO EACH PROJECT SHALL 
+BE DETERMINED BY MEASURING THE ROAD MILES OVER THE 
+SHORTEST PRACTICAL MAINTAINED ROUTE FROM THE COUNTY 
+COURTHOUSE OF THE FOLLOWING LISTED TOWN TO THE 
+CENTER OF THE JOB:    BILLINGS, BOZEMAN, BUTTE, 
+HELENA, GREAT FALLS, MISSOULA, KALISPELL  TRAVEL 
+ZONES:   ZONE 1:   0 TO 30 MILES, BASE PAY  ZONE 2: 
+ 30-60, ADD $3.05 TO BASE PAY      ZONE 3:  OVER 60 
+MILES, ADD $4.85 TO BASE PAY........................$ 23.05                  12.72
+----------------------------------------------------------------
+''')
+    assert [(row.wage['rate'], row.counties, row.areas) for row in rows] == [('23.05', None, None)]

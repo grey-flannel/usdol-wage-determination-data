@@ -61,6 +61,53 @@
       "source_lines": "102-117",
       "reason": "Apache County lies 126.0 to 299.0 miles (straight line) from the old Phoenix courthouse (Washington St. at 1st Ave., within 0.2 mile of Central and Washington); ZONE A is 0 to 100 miles, so the county is wholly outside it",
       "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-002",
+        "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL",
+        "location.county": "Apache"
+      },
+      "each": [
+        {
+          "wage.rate": "38.00",
+          "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL (Zone 3)",
+          "location.area": "Zone 3: 100 to 150 miles - Add $5.00"
+        }
+      ],
+      "source_lines": "75-85",
+      "reason": "Apache County is 110.1 to 299.1 miles from the nearest base point, so it reaches Zone 3, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-002",
+        "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL",
+        "location.county": "Apache"
+      },
+      "each": [
+        {
+          "wage.rate": "39.50",
+          "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL (Zone 4)",
+          "location.area": "Zone 4: 150 miles & over - Add $6.50"
+        }
+      ],
+      "source_lines": "75-85",
+      "reason": "Apache County is 110.1 to 299.1 miles from the nearest base point, so it reaches Zone 4, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "IRON0075-002",
+        "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL",
+        "location.county": "Apache"
+      },
+      "source_lines": "75-85",
+      "reason": "Apache County is 110.1 to 299.1 miles from the nearest base point, wholly past Zone 1",
+      "basis": "geography"
     }
   ]
 }

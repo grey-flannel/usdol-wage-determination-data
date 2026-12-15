@@ -243,6 +243,174 @@
       "source_lines": "97-112",
       "reason": "La Paz County lies 72.7 to 154.1 miles (straight line) from the old Phoenix courthouse (Washington St. at 1st Ave., within 0.2 mile of Central and Washington); ZONE B is 101 miles and over, so the county is crossed by its boundary",
       "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ELEC0570-003",
+        "job.classification": "ELECTRICIAN (Includes Alarm Installation and Low Voltage Wiring)",
+        "location.county": "Greenlee"
+      },
+      "each": [
+        {
+          "wage.rate": "40.50",
+          "job.classification": "ELECTRICIAN (Includes Alarm Installation and Low Voltage Wiring) (Zone C)"
+        }
+      ],
+      "source_lines": "48-64",
+      "reason": "Greenlee County is 104.1 to 155 miles from the nearest base point, so it reaches Zone C, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ELEC0570-003",
+        "job.classification": "ELECTRICIAN (Includes Alarm Installation and Low Voltage Wiring)",
+        "location.county": "La Paz"
+      },
+      "each": [
+        {
+          "wage.rate": "40.50",
+          "job.classification": "ELECTRICIAN (Includes Alarm Installation and Low Voltage Wiring) (Zone C)"
+        }
+      ],
+      "source_lines": "48-64",
+      "reason": "La Paz County is 158.5 to 238 miles from the nearest base point, so it reaches Zone C, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0570-003",
+        "job.classification": "ELECTRICIAN (Includes Alarm Installation and Low Voltage Wiring)",
+        "location.county": "Greenlee"
+      },
+      "source_lines": "48-64",
+      "reason": "Greenlee County is 104.1 to 155 miles from the nearest base point, wholly past Zone A",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0570-003",
+        "job.classification": "ELECTRICIAN (Includes Alarm Installation and Low Voltage Wiring)",
+        "location.county": "La Paz"
+      },
+      "source_lines": "48-64",
+      "reason": "La Paz County is 158.5 to 238 miles from the nearest base point, wholly past Zone A",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-002",
+        "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL",
+        "location.county": "Greenlee"
+      },
+      "each": [
+        {
+          "wage.rate": "38.00",
+          "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL (Zone 3)",
+          "location.area": "Zone 3: 100 to 150 miles - Add $5.00"
+        }
+      ],
+      "source_lines": "78-88",
+      "reason": "Greenlee County is 104.1 to 155 miles from the nearest base point, so it reaches Zone 3, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-002",
+        "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL",
+        "location.county": "Greenlee"
+      },
+      "each": [
+        {
+          "wage.rate": "39.50",
+          "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL (Zone 4)",
+          "location.area": "Zone 4: 150 miles & over - Add $6.50"
+        }
+      ],
+      "source_lines": "78-88",
+      "reason": "Greenlee County is 104.1 to 155 miles from the nearest base point, so it reaches Zone 4, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-002",
+        "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL",
+        "location.county": "La Paz"
+      },
+      "each": [
+        {
+          "wage.rate": "37.00",
+          "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL (Zone 2)",
+          "location.area": "Zone 2: 050 to 100 miles - Add $4.00"
+        }
+      ],
+      "source_lines": "78-88",
+      "reason": "La Paz County is 72.5 to 154.1 miles from the nearest base point, so it reaches Zone 2, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-002",
+        "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL",
+        "location.county": "La Paz"
+      },
+      "each": [
+        {
+          "wage.rate": "38.00",
+          "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL (Zone 3)",
+          "location.area": "Zone 3: 100 to 150 miles - Add $5.00"
+        }
+      ],
+      "source_lines": "78-88",
+      "reason": "La Paz County is 72.5 to 154.1 miles from the nearest base point, so it reaches Zone 3, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-002",
+        "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL",
+        "location.county": "La Paz"
+      },
+      "each": [
+        {
+          "wage.rate": "39.50",
+          "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL (Zone 4)",
+          "location.area": "Zone 4: 150 miles & over - Add $6.50"
+        }
+      ],
+      "source_lines": "78-88",
+      "reason": "La Paz County is 72.5 to 154.1 miles from the nearest base point, so it reaches Zone 4, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "IRON0075-002",
+        "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL",
+        "location.county": "Greenlee"
+      },
+      "source_lines": "78-88",
+      "reason": "Greenlee County is 104.1 to 155 miles from the nearest base point, wholly past Zone 1",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "IRON0075-002",
+        "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL",
+        "location.county": "La Paz"
+      },
+      "source_lines": "78-88",
+      "reason": "La Paz County is 72.5 to 154.1 miles from the nearest base point, wholly past Zone 1",
+      "basis": "geography"
     }
   ]
 }

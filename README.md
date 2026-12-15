@@ -289,11 +289,13 @@ Of New York's 138, 40 need corrections, mostly `Remainder of county` and town-li
 NY20260002's two modifications drop zone and county rows written for other counties, taking
 each from 2,018 records to 1,950.
 
-Of Arizona's 53, 14 need corrections, taking them from 2,405 records to 2,382. The bricklayer
+Of Arizona's 53, 15 need corrections, taking them from 2,405 records to 2,456. The bricklayer
 and drywall finisher rows priced by radius zone from central Phoenix keep only the zones a
 county reaches (measured on the Census county boundaries) and give a county a zone crosses
-that zone as its area; the rest are Navajo Indian Reservation areas, crane rows' doubled
-parentheses and `Central Ave,` read for `Central Ave.`.
+that zone as its area. The ironworker and electrician rows that give their zones as premiums
+in their notes get a record for each zone a county reaches, as the flat modifications do. The
+rest are Navajo Indian Reservation areas, crane rows' doubled parentheses and `Central Ave,`
+read for `Central Ave.`.
 
 ### Reviewing a state
 
@@ -715,6 +717,19 @@ Four more scripts support bulk work and exploration:
     cuts some descriptions off (`ELDORADO Area 1: North Central Area 2:`); a missing part
     is written `Area 2 portion` (or `Area 1 portion`). The legacy modifications get the
     same records from their reviews.
+  - Zone pay measured in straight-line miles from named base points (`ZONE B: 61-75
+    MILES- BASE RATE PLUS \$2.00 PER HOUR` from central Phoenix, `ZONE 2 - \$1.00` from
+    the nearest of a list of Washington city halls, `ADD 9%` from Gallup) is priced county
+    by county. Each county gets a record for every zone it reaches, at the printed rate plus
+    that zone's premium, with the zone in place of the row's own zone label or after the
+    classification. A county more than one zone reaches has the zone as `location.area`,
+    and one wholly past the first zone loses the printed rate. Where a block prints a row
+    for each zone (`IRONWORKER, REINFORCING ZONE 2 - ... 10 TO 50 MILE RADIUS OF UNION
+    HALL`), each row keeps only the counties its zone reaches. A county counts as reaching
+    a zone within 2 miles of it. The distances come from `tools/county_distances.py` (see
+    Data Issues). Zones in road miles, measured to the worker's home, paid by the day, or
+    from a base point the table doesn't have stay in `notes` only. The legacy modifications
+    get the same records from their reviews.
   - A footnote amount paid by the day, week or month with no condition (`A. $456.70 PER
     WEEK, PLUS $67.10 PER DAY`, `PENSION: $182.20 PER WEEK`) goes to
     `wage.fringe.periodic`, and the footnote stays in `notes`. The amount has to open a
@@ -896,6 +911,16 @@ Four more scripts support bulk work and exploration:
   `Yellowstone National Park` in Montana, since merged into its neighbors; the Northern
   Mariana Islands' statewide `Mariana`; and Virginia's `James*` and `Charles*`, SAM.gov's
   misreading of James City and Charles City Counties as independent cities.
+- County distances from zone pay base points come from the Census Bureau's 2020 county
+  boundaries (1:500,000) (`tools/county_distances.py`, rewritten with
+  `uv run tools/write-county-distances.py`). The table holds each county's nearest and
+  farthest straight-line distance from each base point. A base point is the Census 2020
+  Gazetteer internal point of the town the source names. Where the source prints an
+  address, or the town is too large for its internal point to stand for downtown (Phoenix,
+  Tucson, Lincoln, Butte, Portland, Seattle, Spokane, Tacoma), the base point is the
+  Census Geocoder's match for that address, or for the city hall, courthouse or main post
+  office. Each point's source is recorded in the table. A new base point goes in
+  `BASE_POINTS` in the writer.
 - The scope rules are heuristics over free text. Check new decisions against the source
   before publishing them.
 

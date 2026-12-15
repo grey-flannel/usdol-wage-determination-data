@@ -149,6 +149,106 @@
       },
       "source_lines": "23-38",
       "reason": "The source prints `Central Ave.`; the parser turned the period into a comma."
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ELEC0570-012",
+        "job.classification": "ELECTRICIAN (Alarm Installation and Low Voltage Wiring Only)",
+        "location.county": "Graham"
+      },
+      "each": [
+        {
+          "wage.rate": "36.50",
+          "job.classification": "ELECTRICIAN (Alarm Installation and Low Voltage Wiring Only) (Zone B)",
+          "location.area": "Zone B: 40 to 74 mile radius from the town hall in Tucson- an additional $ 3.50 per hour"
+        }
+      ],
+      "source_lines": "48-64",
+      "reason": "Graham County is 33.6 to 130.9 miles from the nearest base point, so it reaches Zone B, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ELEC0570-012",
+        "job.classification": "ELECTRICIAN (Alarm Installation and Low Voltage Wiring Only)",
+        "location.county": "Graham"
+      },
+      "each": [
+        {
+          "wage.rate": "40.50",
+          "job.classification": "ELECTRICIAN (Alarm Installation and Low Voltage Wiring Only) (Zone C)",
+          "location.area": "Zone C: 75 mile radius from the town hall in Tucson to the outer limits of the geographic jurisdiction- an additional $ 7.50 per hour"
+        }
+      ],
+      "source_lines": "48-64",
+      "reason": "Graham County is 33.6 to 130.9 miles from the nearest base point, so it reaches Zone C, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0570-012",
+        "job.classification": "ELECTRICIAN (Alarm Installation and Low Voltage Wiring Only)",
+        "location.county": "Graham"
+      },
+      "set": {
+        "location.area": "Zone A: the area within a thirty-nine (39) mile radius from a base point at the Tucson Town Hall"
+      },
+      "source_lines": "48-64",
+      "reason": "Graham County is 33.6 to 130.9 miles from the nearest base point, so only part of it is in Zone A",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-002",
+        "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL",
+        "location.county": "Graham"
+      },
+      "each": [
+        {
+          "wage.rate": "37.00",
+          "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL (Zone 2)",
+          "location.area": "Zone 2: 050 to 100 miles - Add $4.00"
+        }
+      ],
+      "source_lines": "78-88",
+      "reason": "Graham County is 33.6 to 130.9 miles from the nearest base point, so it reaches Zone 2, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-002",
+        "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL",
+        "location.county": "Graham"
+      },
+      "each": [
+        {
+          "wage.rate": "38.00",
+          "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL (Zone 3)",
+          "location.area": "Zone 3: 100 to 150 miles - Add $5.00"
+        }
+      ],
+      "source_lines": "78-88",
+      "reason": "Graham County is 33.6 to 130.9 miles from the nearest base point, so it reaches Zone 3, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "IRON0075-002",
+        "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL",
+        "location.county": "Graham"
+      },
+      "set": {
+        "location.area": "Zone 1: 0 to 50 miles from City Hall in Phoenix or Tucson"
+      },
+      "source_lines": "78-88",
+      "reason": "Graham County is 33.6 to 130.9 miles from the nearest base point, so only part of it is in Zone 1",
+      "basis": "geography"
     }
   ]
 }

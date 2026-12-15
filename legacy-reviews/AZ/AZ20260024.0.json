@@ -155,6 +155,56 @@
       "source_lines": "87-102",
       "reason": "Gila County lies 44.7 to 125.1 miles (straight line) from the old Phoenix courthouse (Washington St. at 1st Ave., within 0.2 mile of Central and Washington); ZONE B is 101 miles and over, so the county is crossed by its boundary",
       "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-002",
+        "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL",
+        "location.county": "Gila"
+      },
+      "each": [
+        {
+          "wage.rate": "37.00",
+          "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL (Zone 2)",
+          "location.area": "Zone 2: 050 to 100 miles - Add $4.00"
+        }
+      ],
+      "source_lines": "67-77",
+      "reason": "Gila County is 44.8 to 125.3 miles from the nearest base point, so it reaches Zone 2, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-002",
+        "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL",
+        "location.county": "Gila"
+      },
+      "each": [
+        {
+          "wage.rate": "38.00",
+          "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL (Zone 3)",
+          "location.area": "Zone 3: 100 to 150 miles - Add $5.00"
+        }
+      ],
+      "source_lines": "67-77",
+      "reason": "Gila County is 44.8 to 125.3 miles from the nearest base point, so it reaches Zone 3, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "IRON0075-002",
+        "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL",
+        "location.county": "Gila"
+      },
+      "set": {
+        "location.area": "Zone 1: 0 to 50 miles from City Hall in Phoenix or Tucson"
+      },
+      "source_lines": "67-77",
+      "reason": "Gila County is 44.8 to 125.3 miles from the nearest base point, so only part of it is in Zone 1",
+      "basis": "geography"
     }
   ]
 }

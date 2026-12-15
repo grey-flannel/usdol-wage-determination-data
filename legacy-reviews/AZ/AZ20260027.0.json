@@ -140,6 +140,71 @@
       },
       "source_lines": "23-38",
       "reason": "The source prints `Central Ave.`; the parser turned the period into a comma."
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-002",
+        "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL",
+        "location.county": "Navajo"
+      },
+      "each": [
+        {
+          "wage.rate": "37.00",
+          "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL (Zone 2)",
+          "location.area": "Zone 2: 050 to 100 miles - Add $4.00"
+        }
+      ],
+      "source_lines": "92-102",
+      "reason": "Navajo County is 85.1 to 271.9 miles from the nearest base point, so it reaches Zone 2, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-002",
+        "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL",
+        "location.county": "Navajo"
+      },
+      "each": [
+        {
+          "wage.rate": "38.00",
+          "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL (Zone 3)",
+          "location.area": "Zone 3: 100 to 150 miles - Add $5.00"
+        }
+      ],
+      "source_lines": "92-102",
+      "reason": "Navajo County is 85.1 to 271.9 miles from the nearest base point, so it reaches Zone 3, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0075-002",
+        "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL",
+        "location.county": "Navajo"
+      },
+      "each": [
+        {
+          "wage.rate": "39.50",
+          "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL (Zone 4)",
+          "location.area": "Zone 4: 150 miles & over - Add $6.50"
+        }
+      ],
+      "source_lines": "92-102",
+      "reason": "Navajo County is 85.1 to 271.9 miles from the nearest base point, so it reaches Zone 4, priced in the notes as a premium",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "IRON0075-002",
+        "job.classification": "IRONWORKER, REINFORCING AND STRUCTURAL",
+        "location.county": "Navajo"
+      },
+      "source_lines": "92-102",
+      "reason": "Navajo County is 85.1 to 271.9 miles from the nearest base point, wholly past Zone 1",
+      "basis": "geography"
     }
   ]
 }
