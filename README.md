@@ -324,6 +324,8 @@ breaks across two lines.
 
 Of Oklahoma's 84, seven have corrections, each a doubled parenthesis in a truck driver row.
 
+North Dakota's 89 need none.
+
 ### Reviewing a state
 
 `tools/review-status.py ST` reads the manifest, `data/legacy-review/ST/` and
