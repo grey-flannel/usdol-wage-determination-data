@@ -33,7 +33,9 @@ td.nowrap { white-space: nowrap; }
 .superseded td { color: var(--muted); }
 details { margin: .15rem 0; }
 summary { cursor: pointer; }
-#legend { margin-top: 1rem; font-size: .9rem; }
+#legend, #bulk { margin-top: 1rem; font-size: .9rem; }
+#bulk ul { columns: 16rem; margin: .4rem 0; }
+#state-downloads { margin: .75rem 0 0; }
 dl { margin: .5rem 0; display: grid; grid-template-columns: max-content 1fr; gap: .15rem 1rem; }
 dt { font-weight: 600; } dd { margin: 0; }
 .head { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: baseline; margin-bottom: .5rem; }

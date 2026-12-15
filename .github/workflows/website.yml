@@ -41,7 +41,7 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2  # setup-uv publishes no floating major tag
       - run: uv sync --locked
 
-      - name: Download the latest data release's manifest and records
+      - name: Download the latest data release's manifest and record files
         run: |
           tag=$(tools/latest-data-release.bash)
           if [ -z "$tag" ]; then
@@ -50,7 +50,7 @@ jobs:
           fi
           echo "Building from $tag"
           gh release download "$tag" --pattern manifest.json --dir "$DATASET"
-          gh release download "$tag" --pattern '*.jsonl.gz' --dir "$DATASET/records"
+          gh release download "$tag" --pattern '*.jsonl.gz' --pattern '*.parquet' --dir "$DATASET/records"
 
       - name: Build
         run: uv run tools/build_website.py "$DATASET" "$SITE" --gzip
@@ -60,16 +60,19 @@ jobs:
           role-to-assume: arn:aws:iam::765826401107:role/usdol-wage-determinations-deploy
           aws-region: us-east-1
 
-      # Document files are named by their content, so one already in the bucket is the same file: upload only new ones,
-      # then the indexes that name them, then the pages, and only then delete the files no index names any more
+      # Document files and downloads are named by their content, so one already in the bucket is the same file: upload
+      # only new ones, then the indexes that name them, then the pages, and only then delete the files no index names
       - name: Upload
         run: |
           gzipped=(--content-type application/json --content-encoding gzip)
-          aws s3 sync "$SITE/data/documents" "s3://$BUCKET/data/documents" --size-only "${gzipped[@]}" \
-            --cache-control 'public, max-age=31536000, immutable'
+          immutable=(--size-only --cache-control 'public, max-age=31536000, immutable')
+          aws s3 sync "$SITE/data/documents" "s3://$BUCKET/data/documents" "${gzipped[@]}" "${immutable[@]}"
+          aws s3 sync "$SITE/downloads" "s3://$BUCKET/downloads" "${immutable[@]}"
           for index in active all; do
             aws s3 cp "$SITE/data/$index.json" "s3://$BUCKET/data/$index.json" "${gzipped[@]}" \
               --cache-control 'public, max-age=60'
           done
-          aws s3 sync "$SITE" "s3://$BUCKET" --exclude 'data/*' --delete --cache-control 'public, max-age=60'
+          aws s3 sync "$SITE" "s3://$BUCKET" --exclude 'data/*' --exclude 'downloads/*' --delete \
+            --cache-control 'public, max-age=60'
           aws s3 sync "$SITE/data/documents" "s3://$BUCKET/data/documents" --size-only --delete
+          aws s3 sync "$SITE/downloads" "s3://$BUCKET/downloads" --size-only --delete

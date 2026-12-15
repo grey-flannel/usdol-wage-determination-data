@@ -1,12 +1,18 @@
 """The search website built from a data set: its document files hold every record, and its indexes find them."""
 
 import collections
+import csv
 import gzip
+import io
+import shutil
+import subprocess  # noqa: S404 - runs node over the page's own records module
 
 import orjson
 import pytest
 
-from build_website import DOCUMENT_FIELDS, build_website
+from usdol_wage_determination_model import TUPLE_COLUMNS, WageDetermination
+
+from build_website import DOCUMENT_FIELDS, WEB_PATH, build_website
 from refresh import refresh
 from test_refresh import NOW, no_committed_reviews, read_records, three_states  # noqa: F401 - the fixture applies here
 
@@ -90,3 +96,51 @@ def test_a_document_whose_records_disagree_on_a_shared_field_fails(dataset, tmp_
         records_file.write(b''.join(orjson.dumps(record) + b'\n' for record in records))
     with pytest.raises(ValueError, match='differ in publication_date'):
         build_website(dataset, tmp_path / 'site')
+
+
+def test_every_state_file_is_offered_for_download(dataset, tmp_path):
+    site = tmp_path / 'site'
+    build_website(dataset, site)
+    downloads = read_json(site / 'data' / 'active.json')['downloads']
+    assert sorted(downloads) == ['AL', 'NM', 'NY']
+    for state, files in downloads.items():
+        for suffix in ('jsonl.gz', 'parquet'):
+            content = (site / 'downloads' / files[suffix]['file']).read_bytes()
+            assert content == (dataset / 'records' / f'{state}.{suffix}').read_bytes()
+            assert files[suffix]['size'] == len(content)
+
+
+# The page's records module, run under node: a document file's records as JSON Lines and as CSV
+NODE_SCRIPT = """
+import { readFileSync } from 'node:fs';
+import { expandRecords, toCsv, toJsonLines } from './records.mjs';
+const records = expandRecords(JSON.parse(readFileSync(process.argv[2], 'utf8')));
+process.stdout.write(JSON.stringify({ jsonl: toJsonLines(records), csv: toCsv(records) }));
+"""
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='needs node')
+def test_the_page_writes_a_documents_records_as_the_release_does(dataset, tmp_path):
+    site = tmp_path / 'site'
+    build_website(dataset, site)
+    shutil.copy(WEB_PATH / 'records.js', tmp_path / 'records.mjs')
+    (tmp_path / 'expand.mjs').write_text(NODE_SCRIPT)
+    summaries = [d for d in read_json(site / 'data' / 'all.json')['documents'] if 'file' in d]
+    assert summaries
+    for summary in summaries:
+        released = [line + b'\n' for line in gzip.decompress(
+            (dataset / 'records' / f'{summary["state"]}.jsonl.gz').read_bytes()).splitlines()
+            if orjson.loads(line)['decision_number'] + '.' + str(orjson.loads(line)['modification_number'])
+            == summary['key']]
+        # node from PATH, over the test's own files
+        output = orjson.loads(subprocess.run(  # noqa: S603
+            ['node', 'expand.mjs', str(site / 'data' / 'documents' / summary['file'])],  # noqa: S607
+            cwd=tmp_path, capture_output=True, check=True).stdout)
+        lines = output['jsonl'].encode().splitlines(keepends=True)
+        # The same records, written byte for byte as the release writes them, though grouped by row
+        assert collections.Counter(lines) == collections.Counter(released)
+        expected = io.StringIO()
+        writer = csv.writer(expected)
+        writer.writerow(TUPLE_COLUMNS)
+        writer.writerows(WageDetermination(**orjson.loads(line)).model_dump_tuple() for line in lines)
+        assert output['csv'] == expected.getvalue()

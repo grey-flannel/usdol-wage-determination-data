@@ -199,9 +199,14 @@ uv run tools/build_website.py data/dataset site
 python3 -m http.server --directory site
 ```
 
+Each state's record files can be downloaded from the site as the release has them, and
+an open document's records (all of them, or only the rows a search shows) as CSV or JSON
+Lines, which `web/records.js` writes from the document file exactly as `write-to-csv.py`
+and the release would (`tests/test_website.py` runs it under node and compares).
+
 The output holds:
 
-- `index.html`, `app.js` and `style.css`, copied from `web/`.
+- `index.html`, `app.js`, `records.js` and `style.css`, copied from `web/`.
 - `data/active.json` and `data/all.json`: each document's key, dates, verification,
   construction types, counties and classifications, the last two as positions in tables
   the index gives once. Documents with no records are listed with their outcome.
@@ -210,6 +215,8 @@ The output holds:
   row lists the construction types and locations it applies in, so expanding the rows
   gives back exactly the records (`tests/test_website.py` checks this). A file's name
   carries a digest of its content, so it never changes once written.
+- `downloads/{ST}.{digest}.jsonl.gz` and `.parquet`: each state's record files, copied
+  from the data set and listed in the indexes.
 
 The site is an S3 bucket behind CloudFront, defined in `infra/` with Terraform. It lives in
 its own AWS account (765826401107); the domain's hosted zone stays in the DNS account
@@ -220,8 +227,8 @@ site's aliases through a second provider. `www.` redirects to the bare domain.
 main that change `web/` or the build, and on demand. It builds from the latest data
 release with `--gzip`, which writes the data files gzipped for S3 to serve with
 `Content-Encoding: gzip` (CloudFront compresses nothing over 10 MB, which `all.json` is).
-Document files are cached for a year and everything else for a minute; it uploads new
-document files first, then the indexes and pages, and deletes stale document files last.
+Document files and downloads are cached for a year and everything else for a minute; it
+uploads new ones first, then the indexes and pages, and deletes stale ones last.
 It authenticates through GitHub's OIDC provider to a role that can only list, write and
 delete objects in the bucket, and that trusts only jobs in the repository's `website`
 environment, whose deployments are limited to main. Other jobs can mint OIDC tokens too

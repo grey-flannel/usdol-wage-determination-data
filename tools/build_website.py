@@ -2,18 +2,21 @@
 
 Usage: build_website.py DATASET OUTPUT [--gzip]
 
-DATASET is a refreshed data set directory (manifest.json and records/{ST}.jsonl.gz, as refresh.py writes them and
-the data releases carry them). OUTPUT is emptied and filled with the site, ready to sync to the bucket:
+DATASET is a refreshed data set directory (manifest.json and records/{ST}.jsonl.gz and .parquet, as refresh.py
+writes them and the data releases carry them). OUTPUT is emptied and filled with the site, ready to sync to the bucket:
 
-    index.html, app.js, style.css    copied from web/
+    index.html, *.js, style.css      copied from web/
     data/active.json                 search index of the active modifications
     data/all.json                    search index of every modification
     data/documents/{ST}/{decision}.{mod}.{hash}.json
+    downloads/{ST}.{hash}.jsonl.gz   each state's record files, as the release has them
+    downloads/{ST}.{hash}.parquet
 
 A document file holds the document's records folded back into its rows, which is lossless: every record is a row
 with one of the row's scopes' construction types and locations, and the document's own fields. Its name carries a
-digest of its content, so the files never change once written and the bucket can let them be cached for good, while
-the indexes, which name the current files, are cached briefly.
+digest of its content, as a download's does, so the files never change once written and the bucket can let them be
+cached for good, while the indexes, which name the current files, are cached briefly. The page expands a document's
+rows into its records, as JSON Lines or CSV, in web/records.js.
 
 --gzip writes every file under data/ gzipped, under the same name, for the bucket to serve with
 Content-Encoding: gzip: CloudFront compresses nothing over 10 MB, which the index of every modification is.
@@ -34,6 +37,11 @@ WEB_PATH = pathlib.Path(__file__).parent.parent / 'web'
 DOCUMENT_FIELDS = ('decision_number', 'modification_number', 'publication_date', 'effective', 'active',
                    'restrictions', 'minimum_wages', 'verification')
 DIGEST_LENGTH = 16
+DOWNLOAD_SUFFIXES = ('.jsonl.gz', '.parquet')
+
+
+def get_digest(content):
+    return hashlib.sha256(content).hexdigest()[:DIGEST_LENGTH]
 
 
 def write_data(path, content, compress):
@@ -113,7 +121,7 @@ def summarize_document(key, entry, records, file_name):
     return {name: value for name, value in summary.items() if value is not None}
 
 
-def write_index(path, manifest, summaries, compress):
+def write_index(path, manifest, summaries, downloads, compress):
     """An index of the documents, giving each county and classification once and naming them by position."""
     tables = {'counties': {}, 'classifications': {}}
     documents = []
@@ -128,9 +136,26 @@ def write_index(path, manifest, summaries, compress):
         'model_version': manifest['model_version'],
         'parser_commit': manifest['parser_commit'],
         **{name: list(positions) for name, positions in tables.items()},
+        'downloads': downloads,
         'documents': documents,
     }
     write_data(path, orjson.dumps(index), compress)
+
+
+def copy_downloads(records_path, downloads_path):
+    """Copy each state's record files, named by their content, and list them by state and suffix with their sizes."""
+    downloads = {}
+    downloads_path.mkdir(parents=True)
+    for path in sorted(records_path.iterdir()):
+        suffix = next((suffix for suffix in DOWNLOAD_SUFFIXES if path.name.endswith(suffix)), None)
+        if suffix is None:
+            continue
+        state = path.name.removesuffix(suffix)
+        content = path.read_bytes()
+        file_name = f'{state}.{get_digest(content)}{suffix}'
+        (downloads_path / file_name).write_bytes(content)
+        downloads.setdefault(state, {})[suffix.lstrip('.')] = {'file': file_name, 'size': len(content)}
+    return downloads
 
 
 def build_website(dataset_path, output_path, compress=False, web_path=WEB_PATH):
@@ -146,7 +171,7 @@ def build_website(dataset_path, output_path, compress=False, web_path=WEB_PATH):
         for key, records in read_documents(records_path):
             content = orjson.dumps(fold_records(key, records))
             state = entries[key]['state']
-            file_name = f'{state}/{key}.{hashlib.sha256(content).hexdigest()[:DIGEST_LENGTH]}.json'
+            file_name = f'{state}/{key}.{get_digest(content)}.json'
             write_data(documents_path / file_name, content, compress)
             summaries[key] = summarize_document(key, entries[key], records, file_name)
     # A document with no records (missing on SAM.gov, or failed) is still listed, so a search for it says why
@@ -156,8 +181,10 @@ def build_website(dataset_path, output_path, compress=False, web_path=WEB_PATH):
                        'active': entry.get('active', False), 'outcome': entry['outcome']}
             summaries[key] = {name: value for name, value in summary.items() if value is not None}
     ordered = [summaries[key] for key in sorted(summaries)]
-    write_index(output_path / 'data' / 'all.json', manifest, ordered, compress)
-    write_index(output_path / 'data' / 'active.json', manifest, [s for s in ordered if s['active']], compress)
+    downloads = copy_downloads(dataset_path / 'records', output_path / 'downloads')
+    write_index(output_path / 'data' / 'all.json', manifest, ordered, downloads, compress)
+    write_index(output_path / 'data' / 'active.json', manifest, [s for s in ordered if s['active']], downloads,
+                compress)
     return summaries
 
 

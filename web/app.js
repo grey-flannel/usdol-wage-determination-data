@@ -1,4 +1,6 @@
 // Search front end. All data is text from government documents: it only ever goes in through textContent.
+import { expandRecords, toCsv, toJsonLines } from './records.js';
+
 const RESULT_CAP = 200;
 const ROW_CHUNK = 100;
 const LOCATION_INLINE = 4;
@@ -206,6 +208,7 @@ async function runSearch() {
   fillCounties();
   $('results').hidden = false;
   renderResults(search(index, query), query);
+  renderDownloads(query);
 }
 
 function fillStates() {
@@ -313,6 +316,61 @@ function rowNode(row, countyFilter) {
     el('td', {}, whereNode(row, countyFilter)), el('td', {}, detailsNode(row)));
 }
 
+// ---- Downloads ----
+
+function sizeText(bytes) {
+  if (bytes >= 1e6) return `${(bytes / 1e6).toFixed(1)} MB`;
+  return `${Math.max(1, Math.round(bytes / 1e3))} KB`;
+}
+
+function stateDownloads(state) {
+  const files = current.raw.downloads[state];
+  const parts = [['jsonl.gz', 'JSON Lines'], ['parquet', 'Parquet']].filter(([suffix]) => files[suffix])
+    .map(([suffix, name]) => el('a', { href: `downloads/${files[suffix].file}`, download: `${state}.${suffix}`,
+      text: `${name} (${sizeText(files[suffix].size)})` }));
+  return parts.flatMap((part, i) => (i ? [' · ', part] : [part]));
+}
+
+function renderDownloads(query) {
+  const downloads = (current && current.raw.downloads) || {};
+  const states = Object.keys(downloads).sort();
+  const chosen = $('state-downloads');
+  chosen.replaceChildren();
+  if (query.s && downloads[query.s]) chosen.append(`Every ${query.s} record: `, ...stateDownloads(query.s));
+  chosen.hidden = !chosen.firstChild;
+  $('bulk-list').replaceChildren(...states.map((state) => el('li', {}, `${state}: `, ...stateDownloads(state))));
+}
+
+function saveFile(name, text, type) {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  const anchor = el('a', { href: url, download: name });
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
+}
+
+// The records of the rows shown, and with a county filter only those in the matching counties
+function shownRecords(doc, rows, countyFilter) {
+  const matches = (place) => place.county.toLowerCase().startsWith(countyFilter);
+  const filtered = countyFilter ? rows.map((row) => ({ ...row, scopes: row.scopes.map((scope) => (
+    { ...scope, locations: scope.locations.filter(matches) })) })) : rows;
+  return expandRecords({ ...doc, rows: filtered });
+}
+
+function downloadButtons(doc, rows, countyFilter, filtered) {
+  const suffix = filtered ? '-filtered' : '';
+  const label = filtered ? 'shown rows' : 'all records';
+  return [
+    el('button', { type: 'button', text: `Download ${label} (CSV)`, on: { click: () => {
+      saveFile(`${doc.key}${suffix}.csv`, toCsv(shownRecords(doc, rows, countyFilter)), 'text/csv');
+    } } }),
+    el('button', { type: 'button', text: `Download ${label} (JSON Lines)`, on: { click: () => {
+      saveFile(`${doc.key}${suffix}.jsonl`, toJsonLines(shownRecords(doc, rows, countyFilter)), 'application/x-ndjson');
+    } } }),
+  ];
+}
+
 function rowMatches(row, countyFilter, terms) {
   if (terms.length) {
     const text = `${row.job.classification} ${row.job.subclassification || ''}`.toLowerCase();
@@ -371,6 +429,8 @@ function renderDocument(doc, summary) {
     toolbar.append(toggle);
   }
   toolbar.append(el('span', { class: 'muted', text: `${rows.length.toLocaleString()} of ${doc.rows.length.toLocaleString()} rows shown` }));
+  const rowFilter = filtering && !showAllRows;
+  toolbar.append(...downloadButtons(doc, rows, rowFilter ? countyFilter : '', rowFilter));
 
   const body = el('tbody');
   const table = el('table', {}, el('thead', {}, el('tr', {}, ...['Classification', 'Identifier', 'Rate', 'Fringe', 'Applies to', 'More'].map((name) => el('th', { text: name })))), body);
@@ -446,7 +506,8 @@ function renderFooter(raw) {
   const footer = $('footer');
   footer.replaceChildren();
   if (raw) footer.append(`Index generated ${raw.generated}. Model version ${raw.model_version}. `);
-  footer.append(link('GitHub repository', REPO), ' · ', link('Latest release (bulk downloads)', `${REPO}/releases/latest`),
+  footer.append(link('GitHub repository', REPO), ' · ', link('Data dictionary', `${REPO}/blob/main/docs/data-dictionary.md`),
+    ' · ', link('Releases', `${REPO}/releases/latest`),
     '. Data is CC0 1.0; code is MIT.');
 }
 
