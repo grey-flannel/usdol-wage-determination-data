@@ -1,0 +1,17 @@
+{
+  "source_sha256": "dceb7f476087d6efba0a7a08b7669b620b5d7f5871058f0999d4e451715a474e",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0004-002",
+        "location.county": "Louisa"
+      },
+      "set": {
+        "location.area": "Remainder of county"
+      },
+      "source_lines": "20-31",
+      "reason": "CARP0004-014 prices the same job for Louisa County north of the Iowa River; the unlocated block covers the rest of Louisa"
+    }
+  ]
+}

@@ -302,6 +302,16 @@ records to 5,884: the painter block covering the City of Booneville gets Cooper 
 with Booneville as their area, and the ironworker row naming `RANDLOPH` takes Randolph County
 whole.
 
+Of Iowa's 81, four need corrections. IA20260003.0, the sewer and water treatment plant
+decision, goes from 6,016 records to 995: its city rows (`Carpenters (COUNCIL BLUFFS)`) leave
+the counties they don't name, and each `ALL OF THE STATE ... except` row drops the counties
+another row of its job prices whole, keeping the rest as `Remainder of county`. IA20260028.0,
+the state-adopted heavy and highway zone schedule, goes from 4,722 to 3,080, as each county
+keeps only the zones its definitions give it. IA20260038.0 gives two sheet metal rows their
+Route 30 areas in Clinton County, and IA20260061.0 makes `Remainder of county` the area of a
+Louisa County carpenter row whose northern part another block prices. The flat layout still
+spreads city rows across the state (#23).
+
 ### Reviewing a state
 
 `tools/review-status.py ST` reads the manifest, `data/legacy-review/ST/` and
