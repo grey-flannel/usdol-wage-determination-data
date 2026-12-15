@@ -1,0 +1,77 @@
+{
+  "source_sha256": "21663a090e2dddc5db4a8a9df53b6da26eda5aec9b6fe4694b8cbc924d79980a",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUMT1992-020",
+        "job.classification": "Laborers: ((1) Unskilled)"
+      },
+      "set": {
+        "job.classification": "Laborers: (1) Unskilled"
+      },
+      "source_lines": "33",
+      "reason": "Parser wrapped text that already opens with a parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUMT1992-020",
+        "job.classification": "Laborers: ((2) Pipelayer)"
+      },
+      "set": {
+        "job.classification": "Laborers: (2) Pipelayer"
+      },
+      "source_lines": "34",
+      "reason": "Parser wrapped text that already opens with a parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUMT1992-020",
+        "job.classification": "Laborers: ((3) Hod Carrier)"
+      },
+      "set": {
+        "job.classification": "Laborers: (3) Hod Carrier"
+      },
+      "source_lines": "35",
+      "reason": "Parser wrapped text that already opens with a parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUMT1992-020",
+        "job.classification": "Truck drivers: ((1) Pickup)"
+      },
+      "set": {
+        "job.classification": "Truck drivers: (1) Pickup"
+      },
+      "source_lines": "46",
+      "reason": "Parser wrapped text that already opens with a parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUMT1992-020",
+        "job.classification": "Truck drivers: ((2) Flatbed)"
+      },
+      "set": {
+        "job.classification": "Truck drivers: (2) Flatbed"
+      },
+      "source_lines": "47",
+      "reason": "Parser wrapped text that already opens with a parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUMT1992-020",
+        "job.classification": "Truck drivers: ((3) Combination Truck, Concrete Mixer, Transit Mixer)"
+      },
+      "set": {
+        "job.classification": "Truck drivers: (3) Combination Truck, Concrete Mixer, Transit Mixer"
+      },
+      "source_lines": "48-50",
+      "reason": "Parser wrapped text that already opens with a parenthesis"
+    }
+  ]
+}

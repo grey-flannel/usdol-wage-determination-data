@@ -1,0 +1,16 @@
+{
+  "source_sha256": "88406d48ba8838e0ed1a272929dfdcbbf61e1761d5956902ef79df87288d0ed1",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUMT1992-003"
+      },
+      "set": {
+        "location.area": "Fort Peck Indian Reservation only"
+      },
+      "source_lines": "11-13",
+      "reason": "Header limits Roosevelt County to part of it"
+    }
+  ]
+}

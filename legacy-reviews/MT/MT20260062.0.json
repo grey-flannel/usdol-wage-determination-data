@@ -1,0 +1,29 @@
+{
+  "source_sha256": "c47cb5d21ba79b913661c672e6f6328712750c0a97f6211e5437ffed0ceef3ff",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-004",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) ((1) Crane, Forklift, Front End Loader)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) (1) Crane, Forklift, Front End Loader"
+      },
+      "source_lines": "80-90",
+      "reason": "Parser doubled the opening parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-004",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) ((2) Excavator)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) (2) Excavator"
+      },
+      "source_lines": "80-90",
+      "reason": "Parser doubled the opening parenthesis"
+    }
+  ]
+}

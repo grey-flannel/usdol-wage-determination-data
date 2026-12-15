@@ -1,0 +1,65 @@
+{
+  "source_sha256": "a7c8d4e7ee0776655ae4b5b10c52152c2ad4de696895858dfc4c6da8c8d842f2",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-003",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((1) A-frame truck Crane)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (1) A-frame truck Crane"
+      },
+      "source_lines": "48-58",
+      "reason": "Parser wrapped text that already opens with a parenthesis, making ((; source prints one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-003",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((4) Cranes 25-44 tons)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (4) Cranes 25-44 tons"
+      },
+      "source_lines": "48-58",
+      "reason": "Parser wrapped text that already opens with a parenthesis, making ((; source prints one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-003",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((5) Cranes 45-74 tons)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (5) Cranes 45-74 tons"
+      },
+      "source_lines": "48-58",
+      "reason": "Parser wrapped text that already opens with a parenthesis, making ((; source prints one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-003",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((6) Cranes 75 to 144 tons, whirley cranes)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (6) Cranes 75 to 144 tons, whirley cranes"
+      },
+      "source_lines": "48-58",
+      "reason": "Parser wrapped text that already opens with a parenthesis, making ((; source prints one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-003",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((7) Cranes, 150 tons to including 250 tons (add $1.00 for every 100 tons over 250 tons); Crane, Tower (all))"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (7) Cranes, 150 tons to including 250 tons (add $1.00 for every 100 tons over 250 tons); Crane, Tower (all)"
+      },
+      "source_lines": "48-58",
+      "reason": "Parser wrapped text that already opens with a parenthesis, making ((; source prints one"
+    }
+  ]
+}

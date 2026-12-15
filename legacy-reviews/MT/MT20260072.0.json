@@ -1,0 +1,201 @@
+{
+  "source_sha256": "9ab25a8888ad592262bcabe2f0c332546bab75fc131560ec17bcfebf36e707d1",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0044-002",
+        "job.classification": "LINE CONSTRUCTION ((1) Lineman)"
+      },
+      "set": {
+        "job.classification": "LINE CONSTRUCTION (1) Lineman"
+      },
+      "source_lines": "21",
+      "reason": "Parser wrapped text that already opens with a parenthesis, making (("
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0044-002",
+        "job.classification": "LINE CONSTRUCTION ((3) Groundman)"
+      },
+      "set": {
+        "job.classification": "LINE CONSTRUCTION (3) Groundman"
+      },
+      "source_lines": "22",
+      "reason": "Parser wrapped text that already opens with a parenthesis, making (("
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-015",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) ((1) A-frame truck Crane, oiler (except crane), Front End Loader)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) (1) A-frame truck Crane, oiler (except crane), Front End Loader"
+      },
+      "source_lines": "36",
+      "reason": "Parser wrapped text that already opens with a parenthesis, making (("
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-015",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) ((2) Crane Oiler,Bulldozer, Roller (Dirt and Grade Compaction))"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) (2) Crane Oiler,Bulldozer, Roller (Dirt and Grade Compaction)"
+      },
+      "source_lines": "39",
+      "reason": "Parser wrapped text that already opens with a parenthesis, making (("
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-015",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) ((3) Mechanic, Scraper)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) (3) Mechanic, Scraper"
+      },
+      "source_lines": "42",
+      "reason": "Parser wrapped text that already opens with a parenthesis, making (("
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-015",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) ((4) Cranes, 25 tons - 44 tons)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) (4) Cranes, 25 tons - 44 tons"
+      },
+      "source_lines": "43",
+      "reason": "Parser wrapped text that already opens with a parenthesis, making (("
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-015",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) ((4) Cranes, 25 tons - 4437.00tons)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) (4) Cranes, 25 tons - 4437.00tons"
+      },
+      "source_lines": "43",
+      "reason": "Parser wrapped text that already opens with a parenthesis, making (("
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-015",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) ((5) Cranes, 45 tons to and incl. 74 tons)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) (5) Cranes, 45 tons to and incl. 74 tons"
+      },
+      "source_lines": "47",
+      "reason": "Parser wrapped text that already opens with a parenthesis, making (("
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-015",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) ((6) Cranes, 75 tons to and incl. 149 tons; Cranes, Whirley (All))"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) (6) Cranes, 75 tons to and incl. 149 tons; Cranes, Whirley (All)"
+      },
+      "source_lines": "49",
+      "reason": "Parser wrapped text that already opens with a parenthesis, making (("
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-015",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) ((7) Cranes, 150 tons to including 250 tons (add $1.00 for every 100 tons over 250 tons); Crane, Stiff- Leg or Derrick; Helicopter Hoist; Crane, Tower (all))"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) (7) Cranes, 150 tons to including 250 tons (add $1.00 for every 100 tons over 250 tons); Crane, Stiff- Leg or Derrick; Helicopter Hoist; Crane, Tower (all)"
+      },
+      "source_lines": "52",
+      "reason": "Parser wrapped text that already opens with a parenthesis, making (("
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "TEAM0190-002",
+        "job.classification": "TRUCK DRIVER ((2) Dump Truck ZONE A)",
+        "location.county": "Stillwater"
+      },
+      "each": [
+        {
+          "job.classification": "TRUCK DRIVER (2) Dump Truck ZONE B",
+          "location.area": "ZONE B (30-60 miles from County Courthouse of listed cities*): Add $3.05 per hour",
+          "wage.rate": "48.33"
+        },
+        {
+          "job.classification": "TRUCK DRIVER (2) Dump Truck ZONE C",
+          "location.area": "ZONE C (over 60 miles from County COurthouse of listed cities*): Add $4.85 per hour",
+          "wage.rate": "50.13"
+        }
+      ],
+      "source_lines": "95-109",
+      "reason": "Stillwater County is 16.8 to 72.4 miles from the nearest listed city",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "TEAM0190-002",
+        "job.classification": "TRUCK DRIVER ((2) Dump Truck ZONE A)",
+        "location.county": "Stillwater"
+      },
+      "set": {
+        "job.classification": "TRUCK DRIVER (2) Dump Truck ZONE A",
+        "location.area": "ZONE A: within 30 miles"
+      },
+      "source_lines": "95-109",
+      "reason": "Stillwater County is 16.8 to 72.4 miles from the nearest listed city",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "TEAM0190-002",
+        "job.classification": "TRUCK DRIVER ((3) Dump Truck ZONE A)",
+        "location.county": "Stillwater"
+      },
+      "each": [
+        {
+          "job.classification": "TRUCK DRIVER (3) Dump Truck ZONE B",
+          "location.area": "ZONE B (30-60 miles from County Courthouse of listed cities*): Add $3.05 per hour",
+          "wage.rate": "48.33"
+        },
+        {
+          "job.classification": "TRUCK DRIVER (3) Dump Truck ZONE C",
+          "location.area": "ZONE C (over 60 miles from County COurthouse of listed cities*): Add $4.85 per hour",
+          "wage.rate": "50.13"
+        }
+      ],
+      "source_lines": "95-109",
+      "reason": "Stillwater County is 16.8 to 72.4 miles from the nearest listed city",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "TEAM0190-002",
+        "job.classification": "TRUCK DRIVER ((3) Dump Truck ZONE A)",
+        "location.county": "Stillwater"
+      },
+      "set": {
+        "job.classification": "TRUCK DRIVER (3) Dump Truck ZONE A",
+        "location.area": "ZONE A: within 30 miles"
+      },
+      "source_lines": "95-109",
+      "reason": "Stillwater County is 16.8 to 72.4 miles from the nearest listed city",
+      "basis": "geography"
+    }
+  ]
+}

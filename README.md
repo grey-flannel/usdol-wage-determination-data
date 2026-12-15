@@ -333,6 +333,14 @@ and cement mason zones stay in the notes). In OR20260081.0 the dredging zones ar
 miles from Portland; a road is never shorter than a straight line, so a county leaves the
 zones it is too far away for. The others give part-county electrician rows their area.
 
+Of Montana's 91, 62 have corrections, taking them from 7,127 records to 7,182. Most are the
+parser's doubled parentheses in operator, laborer, electrician and truck driver rows. The
+truck driver rows paid by distance from the center of seven cities get a record for each zone
+their county reaches, as the flat modifications do; zones measured in road miles stay in the
+notes. MT20260007.0 and MT20260008.0 split Roosevelt County by the Fort Peck Indian
+Reservation, and an MT20260075.0 electrician block headed `Lewis, Clark` covers Lewis and
+Clark County.
+
 ### Reviewing a state
 
 `tools/review-status.py ST` reads the manifest, `data/legacy-review/ST/` and
@@ -929,7 +937,8 @@ Four more scripts support bulk work and exploration:
   | MI20260078.0, .1, MI20260080.0, .1 | ASBE0075-002 | Insulator | `30..93` | 30.93 | Unconfirmed: a doubled decimal point; the flat modifications print 0.00 |
   | MO20260031.5 | ROOF0002-014 | Roofer, Pike County | `2,285.00` | 22.85 | Every other ROOF0002 block dated 03/01/2026 (MO20260030, MO20260033, IL20260007 and seven more) pays 22.85 at the same \$41.60 rate |
   | MT20260068.1 | ENGI0400-008 | Power equipment operator group 1 | rate `2,347.00` | 23.47 | Modifications 0, 2 and 3 give 23.47 |
-  | MT20260025.0 and ten other MT documents | ELEC0233-011, -014, -016 | Alarms and computers | `11.36+625%` | 11.36+6.25% | ELEC0233-010 gives `6.25%+11.36` at the same \$23.90 rate |
+  | MT20260025.0 and ten other MT documents | ELEC0233-011, -014 to -016 | Alarms and computers | `11.36+625%` | 11.36+6.25% | ELEC0233-010 gives `6.25%+11.36` at the same \$23.90 rate |
+  | MT20260059.1, MT20260062.1 | ELEC0233-011, -015 | Alarms and computers | `160.74` | 12.85 | SAM.gov's conversion added up the same 625%; ELEC0233-010, -014 and -016 give 12.85 at the same \$23.90 rate |
   | NJ20260020.0, NJ20260024.0, .1 | ELEC0102-017, -018 | Electrician, homes and small apartments | `40.5` | 40.5% | ELEC0102-016 gives 40.5% at the same rate, and the flat modifications 5.52, 40.5% of \$13.63 |
   | TX20260216.0 | PLUM0142-004 | Plumber | `1148` | 11.48 | Modification 1 and PLUM0142-002, -003 and -005 to -007 give 11.48 |
 

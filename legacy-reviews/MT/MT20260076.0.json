@@ -1,0 +1,89 @@
+{
+  "source_sha256": "f3778d3746b32cf3e3edbf49283255728a48848c0f0c44b75e7dda002030b166",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-010",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) ((1) A-frame truck Crane, oiler (except crane))"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) (1) A-frame truck Crane, oiler (except crane)"
+      },
+      "source_lines": "45",
+      "reason": "Parser wrapped text that already opens with a parenthesis, making (("
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-010",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) ((2) Crane Oiler,Bulldozer, Roller (Dirt and Grade Compaction), Backhoe)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) (2) Crane Oiler,Bulldozer, Roller (Dirt and Grade Compaction), Backhoe"
+      },
+      "source_lines": "48",
+      "reason": "Parser wrapped text that already opens with a parenthesis, making (("
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-010",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) ((3) Mechanic)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) (3) Mechanic"
+      },
+      "source_lines": "52",
+      "reason": "Parser wrapped text that already opens with a parenthesis, making (("
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-010",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) ((4) Cranes, 25 tons - 44 tons)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) (4) Cranes, 25 tons - 44 tons"
+      },
+      "source_lines": "53",
+      "reason": "Parser wrapped text that already opens with a parenthesis, making (("
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-010",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) ((5) Cranes, 45 tons to and incl. 74 tons)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) (5) Cranes, 45 tons to and incl. 74 tons"
+      },
+      "source_lines": "55",
+      "reason": "Parser wrapped text that already opens with a parenthesis, making (("
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-010",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) ((6) Cranes, 75 tons to and incl. 149 tons; Cranes, Whirley (All))"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) (6) Cranes, 75 tons to and incl. 149 tons; Cranes, Whirley (All)"
+      },
+      "source_lines": "57",
+      "reason": "Parser wrapped text that already opens with a parenthesis, making (("
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-010",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) ((7) Cranes, 150 tons to including 250 tons (add $1.00 for every 100 tons over 250 tons); Crane, Stiff- Leg or Derrick; Helicopter Hoist; Crane, Tower (all))"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) (7) Cranes, 150 tons to including 250 tons (add $1.00 for every 100 tons over 250 tons); Crane, Stiff- Leg or Derrick; Helicopter Hoist; Crane, Tower (all)"
+      },
+      "source_lines": "60",
+      "reason": "Parser wrapped text that already opens with a parenthesis, making (("
+    }
+  ]
+}

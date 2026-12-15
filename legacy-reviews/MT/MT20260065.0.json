@@ -1,0 +1,165 @@
+{
+  "source_sha256": "c482b369b658b3bce93a661ac77802ebc2ebaa7c0e31e3c727f337789c941fca",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-007",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) ((1) A-frame truck Crane, Forklift, oiler (except crane))"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) (1) A-frame truck Crane, Forklift, oiler (except crane)"
+      },
+      "source_lines": "47-93",
+      "reason": "Parser doubled the opening parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-007",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) ((2) Excavator, Crane Oiler)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) (2) Excavator, Crane Oiler"
+      },
+      "source_lines": "47-93",
+      "reason": "Parser doubled the opening parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-007",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) ((3) Mechanic, Scraper)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) (3) Mechanic, Scraper"
+      },
+      "source_lines": "47-93",
+      "reason": "Parser doubled the opening parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-007",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) ((4)Cranes, 25 tons - 44 tons)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) (4)Cranes, 25 tons - 44 tons"
+      },
+      "source_lines": "47-93",
+      "reason": "Parser doubled the opening parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-007",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) ((5) Cranes, 45 tons to and incl. 74 tons)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) (5) Cranes, 45 tons to and incl. 74 tons"
+      },
+      "source_lines": "47-93",
+      "reason": "Parser doubled the opening parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-007",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) ((6) Cranes, 75 tons to and incl. 149 tons; Cranes, Whirley (All))"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) (6) Cranes, 75 tons to and incl. 149 tons; Cranes, Whirley (All)"
+      },
+      "source_lines": "47-93",
+      "reason": "Parser doubled the opening parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-007",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) ((7) Cranes, 150 tons to including 250 tons (add $1.00 for every 100 tons over 250 tons); Crane, Stiff- Leg or Derrick; Helicopter Hoist; Crane, Tower (all))"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Zone 1) (7) Cranes, 150 tons to including 250 tons (add $1.00 for every 100 tons over 250 tons); Crane, Stiff- Leg or Derrick; Helicopter Hoist; Crane, Tower (all)"
+      },
+      "source_lines": "47-93",
+      "reason": "Parser doubled the opening parenthesis"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "TEAM0190-001",
+        "job.classification": "TRUCK DRIVER ((2) Water Truck ZONE A)",
+        "location.county": "Carbon"
+      },
+      "each": [
+        {
+          "job.classification": "TRUCK DRIVER (2) Water Truck ZONE B",
+          "location.area": "ZONE B (30-60 miles from County Courthouse of listed cities*): Add $3.05 per hour",
+          "wage.rate": "35.93"
+        },
+        {
+          "job.classification": "TRUCK DRIVER (2) Water Truck ZONE C",
+          "location.area": "ZONE C (over 60 miles from County COurthouse of listed cities*): Add $4.85 per hour",
+          "wage.rate": "37.73"
+        }
+      ],
+      "source_lines": "141-155",
+      "reason": "Carbon County is 15.2 to 79.3 miles from the nearest listed city",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "TEAM0190-001",
+        "job.classification": "TRUCK DRIVER ((2) Water Truck ZONE A)",
+        "location.county": "Carbon"
+      },
+      "set": {
+        "job.classification": "TRUCK DRIVER (2) Water Truck ZONE A",
+        "location.area": "ZONE A: within 30 miles"
+      },
+      "source_lines": "141-155",
+      "reason": "Carbon County is 15.2 to 79.3 miles from the nearest listed city",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "TEAM0190-001",
+        "job.classification": "TRUCK DRIVER ((3) Water Truck ZONE A)",
+        "location.county": "Carbon"
+      },
+      "each": [
+        {
+          "job.classification": "TRUCK DRIVER (3) Water Truck ZONE B",
+          "location.area": "ZONE B (30-60 miles from County Courthouse of listed cities*): Add $3.05 per hour",
+          "wage.rate": "35.93"
+        },
+        {
+          "job.classification": "TRUCK DRIVER (3) Water Truck ZONE C",
+          "location.area": "ZONE C (over 60 miles from County COurthouse of listed cities*): Add $4.85 per hour",
+          "wage.rate": "37.73"
+        }
+      ],
+      "source_lines": "141-155",
+      "reason": "Carbon County is 15.2 to 79.3 miles from the nearest listed city",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "TEAM0190-001",
+        "job.classification": "TRUCK DRIVER ((3) Water Truck ZONE A)",
+        "location.county": "Carbon"
+      },
+      "set": {
+        "job.classification": "TRUCK DRIVER (3) Water Truck ZONE A",
+        "location.area": "ZONE A: within 30 miles"
+      },
+      "source_lines": "141-155",
+      "reason": "Carbon County is 15.2 to 79.3 miles from the nearest listed city",
+      "basis": "geography"
+    }
+  ]
+}

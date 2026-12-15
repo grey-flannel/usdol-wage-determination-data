@@ -2808,7 +2808,11 @@ SOURCE_CORRECTIONS = {
     # Alarms and Computers: 6.25%+11.36 in ELEC0233-010 at the same rate
     ('MT', 'ELEC0233-011', 'fringe', '11.36+625%'): '11.36+6.25%',
     ('MT', 'ELEC0233-014', 'fringe', '11.36+625%'): '11.36+6.25%',
+    ('MT', 'ELEC0233-015', 'fringe', '11.36+625%'): '11.36+6.25%',
     ('MT', 'ELEC0233-016', 'fringe', '11.36+625%'): '11.36+6.25%',
+    # The same 625% added up by the flat-layout conversion: 12.85 in ELEC0233-014 and -016 at the same rate
+    ('MT', 'ELEC0233-011', 'fringe', '160.74'): '12.85',
+    ('MT', 'ELEC0233-015', 'fringe', '160.74'): '12.85',
     # Electricians on homes and small apartments: 40.5% in ELEC0102-016 at the same rate, and 5.52 (40.5% of 13.63)
     # in the flat-layout modifications
     ('NJ', 'ELEC0102-017', 'fringe', '40.5'): '40.5%',

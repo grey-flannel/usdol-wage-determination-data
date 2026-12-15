@@ -1,0 +1,65 @@
+{
+  "source_sha256": "06daead737cf15b3d6ab793d5e5cee1ccb4225d0050b1f982645195aeb27701b",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-003",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((1) A-frame truck Crane)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (1) A-frame truck Crane"
+      },
+      "source_lines": "47-57",
+      "reason": "Parser wrapped text that already opens with a parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-003",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((4) Cranes 25-44 tons)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (4) Cranes 25-44 tons"
+      },
+      "source_lines": "47-57",
+      "reason": "Parser wrapped text that already opens with a parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-003",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((5) Cranes 45-74 tons)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (5) Cranes 45-74 tons"
+      },
+      "source_lines": "47-57",
+      "reason": "Parser wrapped text that already opens with a parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-003",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((6) Cranes 75 to 144 tons, whirley cranes)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (6) Cranes 75 to 144 tons, whirley cranes"
+      },
+      "source_lines": "47-57",
+      "reason": "Parser wrapped text that already opens with a parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0400-003",
+        "job.classification": "POWER EQUIPMENT OPERATOR: ((7) Cranes, 150 tons to including 250 tons (add $1.00 for every 100 tons over 250 tons); Crane, Tower (all))"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR: (7) Cranes, 150 tons to including 250 tons (add $1.00 for every 100 tons over 250 tons); Crane, Tower (all)"
+      },
+      "source_lines": "47-57",
+      "reason": "Parser wrapped text that already opens with a parenthesis"
+    }
+  ]
+}

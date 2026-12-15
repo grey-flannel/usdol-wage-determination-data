@@ -1,0 +1,41 @@
+{
+  "source_sha256": "88f8b1dd0f2bac73cadbf290587bb4614745ab9e9f480802901163fd39fc99b2",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUMT1992-021",
+        "job.classification": "Laborers: ((1) Unskilled)"
+      },
+      "set": {
+        "job.classification": "Laborers: (1) Unskilled"
+      },
+      "source_lines": "33",
+      "reason": "Parser wrapped text that already opens with a parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUMT1992-021",
+        "job.classification": "Laborers: ((2) Pipelayer)"
+      },
+      "set": {
+        "job.classification": "Laborers: (2) Pipelayer"
+      },
+      "source_lines": "34",
+      "reason": "Parser wrapped text that already opens with a parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUMT1992-021",
+        "job.classification": "Laborers: ((3) Hod Carrier)"
+      },
+      "set": {
+        "job.classification": "Laborers: (3) Hod Carrier"
+      },
+      "source_lines": "35",
+      "reason": "Parser wrapped text that already opens with a parenthesis"
+    }
+  ]
+}
