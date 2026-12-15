@@ -1,0 +1,700 @@
+{
+  "source_sha256": "e9bdd70febe890575f0195938921f1a273a6b7e457c8de17c73f34646c611ef9",
+  "edits": [
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 1)",
+        "location.county": "Buffalo"
+      },
+      "source_lines": "31",
+      "reason": "Buffalo County lies 105.1 to 142.7 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 2)",
+        "location.county": "Buffalo"
+      },
+      "source_lines": "32",
+      "reason": "Buffalo County lies 105.1 to 142.7 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 3)",
+        "location.county": "Buffalo"
+      },
+      "source_lines": "33",
+      "reason": "Buffalo County lies 105.1 to 142.7 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 1)",
+        "location.county": "Clay"
+      },
+      "source_lines": "31",
+      "reason": "Clay County lies 58.8 to 88.4 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 2)",
+        "location.county": "Clay"
+      },
+      "source_lines": "32",
+      "reason": "Clay County lies 58.8 to 88.4 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 3)",
+        "location.county": "Clay"
+      },
+      "set": {
+        "location.area": "Zone 3: 51 to 75 miles"
+      },
+      "source_lines": "33",
+      "reason": "Clay County lies 58.8 to 88.4 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 4)",
+        "location.county": "Clay"
+      },
+      "set": {
+        "location.area": "Zone 4: 76 miles and over"
+      },
+      "source_lines": "34",
+      "reason": "Clay County lies 58.8 to 88.4 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 1)",
+        "location.county": "Custer"
+      },
+      "source_lines": "31",
+      "reason": "Custer County lies 131.2 to 194.6 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 2)",
+        "location.county": "Custer"
+      },
+      "source_lines": "32",
+      "reason": "Custer County lies 131.2 to 194.6 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 3)",
+        "location.county": "Custer"
+      },
+      "source_lines": "33",
+      "reason": "Custer County lies 131.2 to 194.6 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 1)",
+        "location.county": "Franklin"
+      },
+      "source_lines": "31",
+      "reason": "Franklin County lies 110.5 to 141.6 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 2)",
+        "location.county": "Franklin"
+      },
+      "source_lines": "32",
+      "reason": "Franklin County lies 110.5 to 141.6 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 3)",
+        "location.county": "Franklin"
+      },
+      "source_lines": "33",
+      "reason": "Franklin County lies 110.5 to 141.6 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 1)",
+        "location.county": "Garfield"
+      },
+      "source_lines": "31",
+      "reason": "Garfield County lies 124 to 157 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 2)",
+        "location.county": "Garfield"
+      },
+      "source_lines": "32",
+      "reason": "Garfield County lies 124 to 157 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 3)",
+        "location.county": "Garfield"
+      },
+      "source_lines": "33",
+      "reason": "Garfield County lies 124 to 157 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 1)",
+        "location.county": "Greeley"
+      },
+      "source_lines": "31",
+      "reason": "Greeley County lies 91.4 to 123.8 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 2)",
+        "location.county": "Greeley"
+      },
+      "source_lines": "32",
+      "reason": "Greeley County lies 91.4 to 123.8 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 3)",
+        "location.county": "Greeley"
+      },
+      "source_lines": "33",
+      "reason": "Greeley County lies 91.4 to 123.8 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 1)",
+        "location.county": "Hall"
+      },
+      "source_lines": "31",
+      "reason": "Hall County lies 82.1 to 106.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 2)",
+        "location.county": "Hall"
+      },
+      "source_lines": "32",
+      "reason": "Hall County lies 82.1 to 106.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 3)",
+        "location.county": "Hall"
+      },
+      "source_lines": "33",
+      "reason": "Hall County lies 82.1 to 106.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 1)",
+        "location.county": "Hamilton"
+      },
+      "source_lines": "31",
+      "reason": "Hamilton County lies 58.2 to 82.7 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 2)",
+        "location.county": "Hamilton"
+      },
+      "source_lines": "32",
+      "reason": "Hamilton County lies 58.2 to 82.7 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 3)",
+        "location.county": "Hamilton"
+      },
+      "set": {
+        "location.area": "Zone 3: 51 to 75 miles"
+      },
+      "source_lines": "33",
+      "reason": "Hamilton County lies 58.2 to 82.7 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 4)",
+        "location.county": "Hamilton"
+      },
+      "set": {
+        "location.area": "Zone 4: 76 miles and over"
+      },
+      "source_lines": "34",
+      "reason": "Hamilton County lies 58.2 to 82.7 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 1)",
+        "location.county": "Harlan"
+      },
+      "source_lines": "31",
+      "reason": "Harlan County lies 133.4 to 163.5 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 2)",
+        "location.county": "Harlan"
+      },
+      "source_lines": "32",
+      "reason": "Harlan County lies 133.4 to 163.5 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 3)",
+        "location.county": "Harlan"
+      },
+      "source_lines": "33",
+      "reason": "Harlan County lies 133.4 to 163.5 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 1)",
+        "location.county": "Howard"
+      },
+      "source_lines": "31",
+      "reason": "Howard County lies 83.7 to 113.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 2)",
+        "location.county": "Howard"
+      },
+      "source_lines": "32",
+      "reason": "Howard County lies 83.7 to 113.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 3)",
+        "location.county": "Howard"
+      },
+      "source_lines": "33",
+      "reason": "Howard County lies 83.7 to 113.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 1)",
+        "location.county": "Kearney"
+      },
+      "source_lines": "31",
+      "reason": "Kearney County lies 105.7 to 133.5 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 2)",
+        "location.county": "Kearney"
+      },
+      "source_lines": "32",
+      "reason": "Kearney County lies 105.7 to 133.5 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 3)",
+        "location.county": "Kearney"
+      },
+      "source_lines": "33",
+      "reason": "Kearney County lies 105.7 to 133.5 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 1)",
+        "location.county": "Loup"
+      },
+      "source_lines": "31",
+      "reason": "Loup County lies 145.1 to 177.4 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 2)",
+        "location.county": "Loup"
+      },
+      "source_lines": "32",
+      "reason": "Loup County lies 145.1 to 177.4 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 3)",
+        "location.county": "Loup"
+      },
+      "source_lines": "33",
+      "reason": "Loup County lies 145.1 to 177.4 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 1)",
+        "location.county": "Merrick"
+      },
+      "source_lines": "31",
+      "reason": "Merrick County lies 57.7 to 91.3 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 2)",
+        "location.county": "Merrick"
+      },
+      "source_lines": "32",
+      "reason": "Merrick County lies 57.7 to 91.3 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 3)",
+        "location.county": "Merrick"
+      },
+      "set": {
+        "location.area": "Zone 3: 51 to 75 miles"
+      },
+      "source_lines": "33",
+      "reason": "Merrick County lies 57.7 to 91.3 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 4)",
+        "location.county": "Merrick"
+      },
+      "set": {
+        "location.area": "Zone 4: 76 miles and over"
+      },
+      "source_lines": "34",
+      "reason": "Merrick County lies 57.7 to 91.3 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 1)",
+        "location.county": "Nuckolls"
+      },
+      "source_lines": "31",
+      "reason": "Nuckolls County lies 66.5 to 99.7 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 2)",
+        "location.county": "Nuckolls"
+      },
+      "source_lines": "32",
+      "reason": "Nuckolls County lies 66.5 to 99.7 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 3)",
+        "location.county": "Nuckolls"
+      },
+      "set": {
+        "location.area": "Zone 3: 51 to 75 miles"
+      },
+      "source_lines": "33",
+      "reason": "Nuckolls County lies 66.5 to 99.7 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 4)",
+        "location.county": "Nuckolls"
+      },
+      "set": {
+        "location.area": "Zone 4: 76 miles and over"
+      },
+      "source_lines": "34",
+      "reason": "Nuckolls County lies 66.5 to 99.7 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 1)",
+        "location.county": "Phelps"
+      },
+      "source_lines": "31",
+      "reason": "Phelps County lies 129.6 to 157.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 2)",
+        "location.county": "Phelps"
+      },
+      "source_lines": "32",
+      "reason": "Phelps County lies 129.6 to 157.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 3)",
+        "location.county": "Phelps"
+      },
+      "source_lines": "33",
+      "reason": "Phelps County lies 129.6 to 157.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 1)",
+        "location.county": "Sherman"
+      },
+      "source_lines": "31",
+      "reason": "Sherman County lies 107.5 to 135.8 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 2)",
+        "location.county": "Sherman"
+      },
+      "source_lines": "32",
+      "reason": "Sherman County lies 107.5 to 135.8 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 3)",
+        "location.county": "Sherman"
+      },
+      "source_lines": "33",
+      "reason": "Sherman County lies 107.5 to 135.8 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 1)",
+        "location.county": "Valley"
+      },
+      "source_lines": "31",
+      "reason": "Valley County lies 113.4 to 144.7 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 2)",
+        "location.county": "Valley"
+      },
+      "source_lines": "32",
+      "reason": "Valley County lies 113.4 to 144.7 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 3)",
+        "location.county": "Valley"
+      },
+      "source_lines": "33",
+      "reason": "Valley County lies 113.4 to 144.7 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 1)",
+        "location.county": "Webster"
+      },
+      "source_lines": "31",
+      "reason": "Webster County lies 88.1 to 120.1 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 2)",
+        "location.county": "Webster"
+      },
+      "source_lines": "32",
+      "reason": "Webster County lies 88.1 to 120.1 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 3)",
+        "location.county": "Webster"
+      },
+      "source_lines": "33",
+      "reason": "Webster County lies 88.1 to 120.1 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 1)",
+        "location.county": "Wheeler"
+      },
+      "source_lines": "31",
+      "reason": "Wheeler County lies 104.1 to 137.9 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 2)",
+        "location.county": "Wheeler"
+      },
+      "source_lines": "32",
+      "reason": "Wheeler County lies 104.1 to 137.9 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 3)",
+        "location.county": "Wheeler"
+      },
+      "source_lines": "33",
+      "reason": "Wheeler County lies 104.1 to 137.9 miles from the Lincoln main post office",
+      "basis": "geography"
+    }
+  ]
+}

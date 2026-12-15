@@ -1,0 +1,523 @@
+{
+  "source_sha256": "6d8d2f5de59298d490d466273b114f4f0e4ca237771eae7290ffe04bd12f3cdb",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 1)",
+        "location.county": "Butler"
+      },
+      "set": {
+        "location.area": "Zone 1: 0 to 35 miles from the main Post Office in Lincoln"
+      },
+      "source_lines": "49",
+      "reason": "Butler County lies 18.8 to 52.8 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 2)",
+        "location.county": "Butler"
+      },
+      "set": {
+        "location.area": "Zone 2: 36 to 50 miles from the main Post Office in Lincoln"
+      },
+      "source_lines": "50",
+      "reason": "Butler County lies 18.8 to 52.8 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 3)",
+        "location.county": "Butler"
+      },
+      "set": {
+        "location.area": "Zone 3: 51 to 75 miles from the main Post Office in Lincoln"
+      },
+      "source_lines": "51",
+      "reason": "Butler County lies 18.8 to 52.8 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 4)",
+        "location.county": "Butler"
+      },
+      "source_lines": "52",
+      "reason": "Butler County lies 18.8 to 52.8 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 1)",
+        "location.county": "Fillmore"
+      },
+      "set": {
+        "location.area": "Zone 1: 0 to 35 miles from the main Post Office in Lincoln"
+      },
+      "source_lines": "49",
+      "reason": "Fillmore County lies 35.3 to 66.8 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 2)",
+        "location.county": "Fillmore"
+      },
+      "set": {
+        "location.area": "Zone 2: 36 to 50 miles from the main Post Office in Lincoln"
+      },
+      "source_lines": "50",
+      "reason": "Fillmore County lies 35.3 to 66.8 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 3)",
+        "location.county": "Fillmore"
+      },
+      "set": {
+        "location.area": "Zone 3: 51 to 75 miles from the main Post Office in Lincoln"
+      },
+      "source_lines": "51",
+      "reason": "Fillmore County lies 35.3 to 66.8 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 4)",
+        "location.county": "Fillmore"
+      },
+      "source_lines": "52",
+      "reason": "Fillmore County lies 35.3 to 66.8 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 1)",
+        "location.county": "Gage"
+      },
+      "set": {
+        "location.area": "Zone 1: 0 to 35 miles from the main Post Office in Lincoln"
+      },
+      "source_lines": "49",
+      "reason": "Gage County lies 20.3 to 57.9 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 2)",
+        "location.county": "Gage"
+      },
+      "set": {
+        "location.area": "Zone 2: 36 to 50 miles from the main Post Office in Lincoln"
+      },
+      "source_lines": "50",
+      "reason": "Gage County lies 20.3 to 57.9 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 3)",
+        "location.county": "Gage"
+      },
+      "set": {
+        "location.area": "Zone 3: 51 to 75 miles from the main Post Office in Lincoln"
+      },
+      "source_lines": "51",
+      "reason": "Gage County lies 20.3 to 57.9 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 4)",
+        "location.county": "Gage"
+      },
+      "source_lines": "52",
+      "reason": "Gage County lies 20.3 to 57.9 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 1)",
+        "location.county": "Jefferson"
+      },
+      "set": {
+        "location.area": "Zone 1: 0 to 35 miles from the main Post Office in Lincoln"
+      },
+      "source_lines": "49",
+      "reason": "Jefferson County lies 34 to 66.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 2)",
+        "location.county": "Jefferson"
+      },
+      "set": {
+        "location.area": "Zone 2: 36 to 50 miles from the main Post Office in Lincoln"
+      },
+      "source_lines": "50",
+      "reason": "Jefferson County lies 34 to 66.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 3)",
+        "location.county": "Jefferson"
+      },
+      "set": {
+        "location.area": "Zone 3: 51 to 75 miles from the main Post Office in Lincoln"
+      },
+      "source_lines": "51",
+      "reason": "Jefferson County lies 34 to 66.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 4)",
+        "location.county": "Jefferson"
+      },
+      "source_lines": "52",
+      "reason": "Jefferson County lies 34 to 66.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 1)",
+        "location.county": "Johnson"
+      },
+      "set": {
+        "location.area": "Zone 1: 0 to 35 miles from the main Post Office in Lincoln"
+      },
+      "source_lines": "49",
+      "reason": "Johnson County lies 24 to 51.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 2)",
+        "location.county": "Johnson"
+      },
+      "set": {
+        "location.area": "Zone 2: 36 to 50 miles from the main Post Office in Lincoln"
+      },
+      "source_lines": "50",
+      "reason": "Johnson County lies 24 to 51.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 3)",
+        "location.county": "Johnson"
+      },
+      "set": {
+        "location.area": "Zone 3: 51 to 75 miles from the main Post Office in Lincoln"
+      },
+      "source_lines": "51",
+      "reason": "Johnson County lies 24 to 51.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 4)",
+        "location.county": "Johnson"
+      },
+      "source_lines": "52",
+      "reason": "Johnson County lies 24 to 51.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 1)",
+        "location.county": "Nemaha"
+      },
+      "source_lines": "49",
+      "reason": "Nemaha County lies 39.3 to 72 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 2)",
+        "location.county": "Nemaha"
+      },
+      "set": {
+        "location.area": "Zone 2: 36 to 50 miles from the main Post Office in Lincoln"
+      },
+      "source_lines": "50",
+      "reason": "Nemaha County lies 39.3 to 72 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 3)",
+        "location.county": "Nemaha"
+      },
+      "set": {
+        "location.area": "Zone 3: 51 to 75 miles from the main Post Office in Lincoln"
+      },
+      "source_lines": "51",
+      "reason": "Nemaha County lies 39.3 to 72 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 4)",
+        "location.county": "Nemaha"
+      },
+      "source_lines": "52",
+      "reason": "Nemaha County lies 39.3 to 72 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 1)",
+        "location.county": "Polk"
+      },
+      "source_lines": "49",
+      "reason": "Polk County lies 37.8 to 63.4 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 2)",
+        "location.county": "Polk"
+      },
+      "set": {
+        "location.area": "Zone 2: 36 to 50 miles from the main Post Office in Lincoln"
+      },
+      "source_lines": "50",
+      "reason": "Polk County lies 37.8 to 63.4 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 3)",
+        "location.county": "Polk"
+      },
+      "set": {
+        "location.area": "Zone 3: 51 to 75 miles from the main Post Office in Lincoln"
+      },
+      "source_lines": "51",
+      "reason": "Polk County lies 37.8 to 63.4 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 4)",
+        "location.county": "Polk"
+      },
+      "source_lines": "52",
+      "reason": "Polk County lies 37.8 to 63.4 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 1)",
+        "location.county": "Richardson"
+      },
+      "source_lines": "49",
+      "reason": "Richardson County lies 53.1 to 93 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 2)",
+        "location.county": "Richardson"
+      },
+      "source_lines": "50",
+      "reason": "Richardson County lies 53.1 to 93 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 3)",
+        "location.county": "Richardson"
+      },
+      "set": {
+        "location.area": "Zone 3: 51 to 75 miles from the main Post Office in Lincoln"
+      },
+      "source_lines": "51",
+      "reason": "Richardson County lies 53.1 to 93 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 4)",
+        "location.county": "Richardson"
+      },
+      "set": {
+        "location.area": "Zone 4: 76 miles and over from the main Post Office in Lincoln"
+      },
+      "source_lines": "52",
+      "reason": "Richardson County lies 53.1 to 93 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 1)",
+        "location.county": "Saline"
+      },
+      "set": {
+        "location.area": "Zone 1: 0 to 35 miles from the main Post Office in Lincoln"
+      },
+      "source_lines": "49",
+      "reason": "Saline County lies 13.4 to 47.3 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 2)",
+        "location.county": "Saline"
+      },
+      "set": {
+        "location.area": "Zone 2: 36 to 50 miles from the main Post Office in Lincoln"
+      },
+      "source_lines": "50",
+      "reason": "Saline County lies 13.4 to 47.3 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 3)",
+        "location.county": "Saline"
+      },
+      "source_lines": "51",
+      "reason": "Saline County lies 13.4 to 47.3 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 4)",
+        "location.county": "Saline"
+      },
+      "source_lines": "52",
+      "reason": "Saline County lies 13.4 to 47.3 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 1)",
+        "location.county": "Thayer"
+      },
+      "source_lines": "49",
+      "reason": "Thayer County lies 47.2 to 81.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 2)",
+        "location.county": "Thayer"
+      },
+      "set": {
+        "location.area": "Zone 2: 36 to 50 miles from the main Post Office in Lincoln"
+      },
+      "source_lines": "50",
+      "reason": "Thayer County lies 47.2 to 81.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 3)",
+        "location.county": "Thayer"
+      },
+      "set": {
+        "location.area": "Zone 3: 51 to 75 miles from the main Post Office in Lincoln"
+      },
+      "source_lines": "51",
+      "reason": "Thayer County lies 47.2 to 81.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 4)",
+        "location.county": "Thayer"
+      },
+      "set": {
+        "location.area": "Zone 4: 76 miles and over from the main Post Office in Lincoln"
+      },
+      "source_lines": "52",
+      "reason": "Thayer County lies 47.2 to 81.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "source_sha256": "10bbfa22046078fa23f1617d35bc1586ac91cad31b57cb042bd22fc78d4ee29c",
+  "edits": [
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 1)",
+        "location.county": "Hayes"
+      },
+      "source_lines": "27",
+      "reason": "Hayes County lies 212.9 to 245.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 2)",
+        "location.county": "Hayes"
+      },
+      "source_lines": "28",
+      "reason": "Hayes County lies 212.9 to 245.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 3)",
+        "location.county": "Hayes"
+      },
+      "source_lines": "29",
+      "reason": "Hayes County lies 212.9 to 245.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    }
+  ]
+}

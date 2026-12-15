@@ -1,0 +1,55 @@
+{
+  "source_sha256": "513d54b0a5b01878388c61270f6d3f52a598e206c23aa1f0ab643f44b264bd47",
+  "edits": [
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-008",
+        "job.classification": "Electricians: (Zone 1)",
+        "location.county": "Washington"
+      },
+      "source_lines": "38",
+      "reason": "Washington County lies 44.4 to 67.3 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-008",
+        "job.classification": "Electricians: (Zone 2)",
+        "location.county": "Washington"
+      },
+      "set": {
+        "location.area": "Zone 2: 36 to 50 miles"
+      },
+      "source_lines": "39",
+      "reason": "Washington County lies 44.4 to 67.3 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-008",
+        "job.classification": "Electricians: (Zone 3)",
+        "location.county": "Washington"
+      },
+      "set": {
+        "location.area": "Zone 3: 51 to 75 miles"
+      },
+      "source_lines": "40",
+      "reason": "Washington County lies 44.4 to 67.3 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-008",
+        "job.classification": "Electricians: (Zone 4)",
+        "location.county": "Washington"
+      },
+      "source_lines": "41",
+      "reason": "Washington County lies 44.4 to 67.3 miles from the Lincoln main post office",
+      "basis": "geography"
+    }
+  ]
+}

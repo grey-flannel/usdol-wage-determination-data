@@ -1,0 +1,38 @@
+{
+  "source_sha256": "d101dc4b322434cdcb33e93d37e35f3f59e0a8537211a6d66978a7e1e19cd22a",
+  "edits": [
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 1)",
+        "location.county": "Howard"
+      },
+      "source_lines": "35",
+      "reason": "Howard County lies 83.7 to 113.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 2)",
+        "location.county": "Howard"
+      },
+      "source_lines": "36",
+      "reason": "Howard County lies 83.7 to 113.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 3)",
+        "location.county": "Howard"
+      },
+      "source_lines": "37",
+      "reason": "Howard County lies 83.7 to 113.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    }
+  ]
+}

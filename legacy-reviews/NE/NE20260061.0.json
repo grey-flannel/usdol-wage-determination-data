@@ -1,0 +1,55 @@
+{
+  "source_sha256": "39ee01e9d40c91ecb3a404c3574b1a19902aa07b6fbb0f850d0b626674fe57b5",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 1)",
+        "location.county": "Seward"
+      },
+      "set": {
+        "location.area": "Zone 1: 0 to 35 miles from the main Post Office in Lincoln"
+      },
+      "source_lines": "38",
+      "reason": "Seward County lies 10.4 to 37.9 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 2)",
+        "location.county": "Seward"
+      },
+      "set": {
+        "location.area": "Zone 2: 36 to 50 miles from the main Post Office in Lincoln"
+      },
+      "source_lines": "39",
+      "reason": "Seward County lies 10.4 to 37.9 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 3)",
+        "location.county": "Seward"
+      },
+      "source_lines": "40",
+      "reason": "Seward County lies 10.4 to 37.9 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 4)",
+        "location.county": "Seward"
+      },
+      "source_lines": "41",
+      "reason": "Seward County lies 10.4 to 37.9 miles from the Lincoln main post office",
+      "basis": "geography"
+    }
+  ]
+}

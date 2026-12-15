@@ -1,0 +1,71 @@
+{
+  "source_sha256": "3f965ff4f7b9620130b0cae5926040757159305b75a96fb991d5a6c5f1c7848f",
+  "edits": [
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 1)",
+        "location.county": "Arthur"
+      },
+      "source_lines": "27",
+      "reason": "Arthur County lies 247.7 to 281.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 2)",
+        "location.county": "Arthur"
+      },
+      "source_lines": "28",
+      "reason": "Arthur County lies 247.7 to 281.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 3)",
+        "location.county": "Arthur"
+      },
+      "source_lines": "29",
+      "reason": "Arthur County lies 247.7 to 281.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 1)",
+        "location.county": "Banner"
+      },
+      "source_lines": "27",
+      "reason": "Banner County lies 348.9 to 386.1 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 2)",
+        "location.county": "Banner"
+      },
+      "source_lines": "28",
+      "reason": "Banner County lies 348.9 to 386.1 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 3)",
+        "location.county": "Banner"
+      },
+      "source_lines": "29",
+      "reason": "Banner County lies 348.9 to 386.1 miles from the Lincoln main post office",
+      "basis": "geography"
+    }
+  ]
+}

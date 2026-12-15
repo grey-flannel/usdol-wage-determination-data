@@ -1,0 +1,38 @@
+{
+  "source_sha256": "b6b7da70e441a0c29331d2b57f7bf3f2e06ff36a4a805020e04fc90e74436fbf",
+  "edits": [
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 1)",
+        "location.county": "Thomas"
+      },
+      "source_lines": "41",
+      "reason": "Thomas County lies 195.2 to 231.5 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 2)",
+        "location.county": "Thomas"
+      },
+      "source_lines": "42",
+      "reason": "Thomas County lies 195.2 to 231.5 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 3)",
+        "location.county": "Thomas"
+      },
+      "source_lines": "43",
+      "reason": "Thomas County lies 195.2 to 231.5 miles from the Lincoln main post office",
+      "basis": "geography"
+    }
+  ]
+}

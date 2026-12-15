@@ -1,0 +1,38 @@
+{
+  "source_sha256": "a839d40c574c9cde03fe6625dd9e352c8c424860a75932eade727a2ed921c895",
+  "edits": [
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 1)",
+        "location.county": "Adams"
+      },
+      "source_lines": "27",
+      "reason": "Adams County lies 82.4 to 110.5 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 2)",
+        "location.county": "Adams"
+      },
+      "source_lines": "28",
+      "reason": "Adams County lies 82.4 to 110.5 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 3)",
+        "location.county": "Adams"
+      },
+      "source_lines": "29",
+      "reason": "Adams County lies 82.4 to 110.5 miles from the Lincoln main post office",
+      "basis": "geography"
+    }
+  ]
+}

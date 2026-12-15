@@ -1,0 +1,58 @@
+{
+  "source_sha256": "04434ef7267239a782108e453245a875b21d2260d4b15a8ba0c6675766980485",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 1)",
+        "location.county": "Jefferson"
+      },
+      "set": {
+        "location.area": "Zone 1: 0 to 35 miles"
+      },
+      "source_lines": "27",
+      "reason": "Jefferson County lies 34 to 66.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 2)",
+        "location.county": "Jefferson"
+      },
+      "set": {
+        "location.area": "Zone 2: 36 to 50 miles"
+      },
+      "source_lines": "28",
+      "reason": "Jefferson County lies 34 to 66.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 3)",
+        "location.county": "Jefferson"
+      },
+      "set": {
+        "location.area": "Zone 3: 51 to 75 miles"
+      },
+      "source_lines": "29",
+      "reason": "Jefferson County lies 34 to 66.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 4)",
+        "location.county": "Jefferson"
+      },
+      "source_lines": "30",
+      "reason": "Jefferson County lies 34 to 66.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    }
+  ]
+}

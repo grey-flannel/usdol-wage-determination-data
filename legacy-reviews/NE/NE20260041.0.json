@@ -1,0 +1,55 @@
+{
+  "source_sha256": "ef9d8392a17f44cfe7ca62e49b0ae1661b4a9d21863ab0a021e8ba507ec055ae",
+  "edits": [
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 1)",
+        "location.county": "Nance"
+      },
+      "source_lines": "27",
+      "reason": "Nance County lies 61.9 to 94.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 2)",
+        "location.county": "Nance"
+      },
+      "source_lines": "28",
+      "reason": "Nance County lies 61.9 to 94.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 3)",
+        "location.county": "Nance"
+      },
+      "set": {
+        "location.area": "Zone 3: 51 to 75 miles"
+      },
+      "source_lines": "29",
+      "reason": "Nance County lies 61.9 to 94.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 4)",
+        "location.county": "Nance"
+      },
+      "set": {
+        "location.area": "Zone 4: 76 miles and over"
+      },
+      "source_lines": "30",
+      "reason": "Nance County lies 61.9 to 94.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "source_sha256": "c12e862ad97ea23f1663148a8cca0115058efa2a777bc2b671332cd54a13a746",
+  "edits": [
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 1)",
+        "location.county": "Hall"
+      },
+      "source_lines": "35",
+      "reason": "Hall County lies 82.1 to 106.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 2)",
+        "location.county": "Hall"
+      },
+      "source_lines": "36",
+      "reason": "Hall County lies 82.1 to 106.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-003",
+        "job.classification": "ELECTRICIAN (Zone 3)",
+        "location.county": "Hall"
+      },
+      "source_lines": "37",
+      "reason": "Hall County lies 82.1 to 106.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    }
+  ]
+}

@@ -312,6 +312,12 @@ Route 30 areas in Clinton County, and IA20260061.0 makes `Remainder of county` t
 Louisa County carpenter row whose northern part another block prices. The flat layout reads
 the city rows itself (`set_place_scopes` in the parser).
 
+Of Nebraska's 82, 38 have corrections, taking them from 7,972 records to 7,575. In 36 of them the
+electrician rows priced by miles from the Lincoln post office keep only the zones a county
+reaches, with a zone the county only partly lies in as its area. In the other two the source
+misspells a county: NE20260028.0's mechanic rate (`Cass Couty`) leaves the three counties it
+wasn't written for, and NE20260033.0's grader rate (`Wagne Coutneis`) gets Wayne County.
+
 ### Reviewing a state
 
 `tools/review-status.py ST` reads the manifest, `data/legacy-review/ST/` and

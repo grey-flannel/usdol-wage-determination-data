@@ -1,0 +1,170 @@
+{
+  "source_sha256": "127f63a4029346ae3704c5a28c8c932888996d602b8d4c9cdd8cbd191030b0ec",
+  "edits": [
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-007",
+        "job.classification": "Electricians: (Zone 1)",
+        "location.county": "Boyd"
+      },
+      "source_lines": "48",
+      "reason": "Boyd County lies 157.4 to 199.6 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-007",
+        "job.classification": "Electricians: (Zone 2)",
+        "location.county": "Boyd"
+      },
+      "source_lines": "49",
+      "reason": "Boyd County lies 157.4 to 199.6 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-007",
+        "job.classification": "Electricians: (Zone 3)",
+        "location.county": "Boyd"
+      },
+      "source_lines": "50",
+      "reason": "Boyd County lies 157.4 to 199.6 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-007",
+        "job.classification": "Electricians: (Zone 1)",
+        "location.county": "Brown"
+      },
+      "source_lines": "48",
+      "reason": "Brown County lies 176.1 to 227.8 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-007",
+        "job.classification": "Electricians: (Zone 2)",
+        "location.county": "Brown"
+      },
+      "source_lines": "49",
+      "reason": "Brown County lies 176.1 to 227.8 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-007",
+        "job.classification": "Electricians: (Zone 3)",
+        "location.county": "Brown"
+      },
+      "source_lines": "50",
+      "reason": "Brown County lies 176.1 to 227.8 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-007",
+        "job.classification": "Electricians: (Zone 1)",
+        "location.county": "Holt"
+      },
+      "source_lines": "48",
+      "reason": "Holt County lies 120.4 to 189.9 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-007",
+        "job.classification": "Electricians: (Zone 2)",
+        "location.county": "Holt"
+      },
+      "source_lines": "49",
+      "reason": "Holt County lies 120.4 to 189.9 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-007",
+        "job.classification": "Electricians: (Zone 3)",
+        "location.county": "Holt"
+      },
+      "source_lines": "50",
+      "reason": "Holt County lies 120.4 to 189.9 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-007",
+        "job.classification": "Electricians: (Zone 1)",
+        "location.county": "Keya Paha"
+      },
+      "source_lines": "48",
+      "reason": "Keya Paha County lies 189.8 to 234.3 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-007",
+        "job.classification": "Electricians: (Zone 2)",
+        "location.county": "Keya Paha"
+      },
+      "source_lines": "49",
+      "reason": "Keya Paha County lies 189.8 to 234.3 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-007",
+        "job.classification": "Electricians: (Zone 3)",
+        "location.county": "Keya Paha"
+      },
+      "source_lines": "50",
+      "reason": "Keya Paha County lies 189.8 to 234.3 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-007",
+        "job.classification": "Electricians: (Zone 1)",
+        "location.county": "Rock"
+      },
+      "source_lines": "48",
+      "reason": "Rock County lies 157.4 to 202.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-007",
+        "job.classification": "Electricians: (Zone 2)",
+        "location.county": "Rock"
+      },
+      "source_lines": "49",
+      "reason": "Rock County lies 157.4 to 202.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-007",
+        "job.classification": "Electricians: (Zone 3)",
+        "location.county": "Rock"
+      },
+      "source_lines": "50",
+      "reason": "Rock County lies 157.4 to 202.2 miles from the Lincoln main post office",
+      "basis": "geography"
+    }
+  ]
+}

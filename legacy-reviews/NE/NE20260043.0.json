@@ -1,0 +1,74 @@
+{
+  "source_sha256": "c160c47d2ff099cf257b6a97c729fae77dd367c534f3f15c7a2c0c13cdd88ef3",
+  "edits": [
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 1)",
+        "location.county": "Antelope"
+      },
+      "source_lines": "27",
+      "reason": "Antelope County lies 95.6 to 138.8 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 2)",
+        "location.county": "Antelope"
+      },
+      "source_lines": "28",
+      "reason": "Antelope County lies 95.6 to 138.8 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 3)",
+        "location.county": "Antelope"
+      },
+      "source_lines": "29",
+      "reason": "Antelope County lies 95.6 to 138.8 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 1)",
+        "location.county": "Boone"
+      },
+      "source_lines": "27",
+      "reason": "Boone County lies 76 to 111.9 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 2)",
+        "location.county": "Boone"
+      },
+      "source_lines": "28",
+      "reason": "Boone County lies 76 to 111.9 miles from the Lincoln main post office",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0265-006",
+        "job.classification": "Electricians: (Zone 3)",
+        "location.county": "Boone"
+      },
+      "set": {
+        "location.area": "Zone 3: 51 to 75 miles"
+      },
+      "source_lines": "29",
+      "reason": "Boone County lies 76 to 111.9 miles from the Lincoln main post office",
+      "basis": "geography"
+    }
+  ]
+}
