@@ -234,8 +234,11 @@ def test_county_line_landmark_is_not_scope():
 
 def test_city_names_are_not_counties():
     # 'ZONE 3 (The Cities of Burlington ..., Clinton, Fort Madison, Keokuk, and Middleton (including the Iowa Army
-    # Ammunition Plant) and Muscatine ...)' names no county, so it can't be narrowed
-    assert row('IA20260028.4', 'BRICKLAYER/STONE MASON: ZONE 3').counties is None
+    # Ammunition Plant) and Muscatine ...)' names no county, only cities
+    assert row('IA20260028.4', 'BRICKLAYER/STONE MASON: ZONE 3').areas == {
+        'Clinton': 'Clinton', 'Lee': 'Fort Madison, Keokuk',
+        'Des Moines': 'Burlington (including West Burlington), Middleton (including the Iowa Army Ammunition Plant)',
+        'Muscatine': 'Muscatine (and abutting municipalities of any such cities.)'}
     # '... the City of Council Bluffs, Lee County and Des Moines County.'
     zone_4 = row('IA20260028.4', 'BRICKLAYER/STONE MASON: ZONE 4').counties
     assert {'Lee', 'Des Moines', 'Clinton', 'Muscatine', 'Madison'} <= zone_4 and 'Iowa' not in zone_4
@@ -243,9 +246,44 @@ def test_city_names_are_not_counties():
     assert 'Wayne' not in scoped_counties('IN20260006.4', 'BRICKLAYER')
 
 
+@pytest.mark.parametrize('places, areas', [
+    # Keokuk the city is in Lee County, not Keokuk County
+    ('BURLINGTON AND KEOKUK', {'Des Moines': 'BURLINGTON', 'Lee': 'KEOKUK'}),
+    ('CLINTON COUNTY, CITY OF CLINTON', {'Clinton': 'CITY OF CLINTON'}),
+    ('COUNCIL BLUFFS', {'Pottawattamie': 'COUNCIL BLUFFS'}),
+    ('SIOUX CITY', {'Plymouth': 'SIOUX CITY', 'Woodbury': 'SIOUX CITY'}),
+    ('WATERLOO/CEDAR FALLS', {'Black Hawk': 'WATERLOO/CEDAR FALLS'}),
+])
+def test_city_list_is_the_part_of_its_counties(places, areas):
+    carpenters = row('IA20260003.2', f'CARPENTERS ({places})')
+    assert carpenters.areas == areas and carpenters.counties == set(areas)
+
+
+def test_city_listed_among_counties_is_the_part_of_its_own_county():
+    zone_4 = row('IA20260028.4', 'BRICKLAYER/STONE MASON: ZONE 4')
+    assert zone_4.areas['Pottawattamie'] == 'the City of Council Bluffs'
+    # The rest of the county is in the zone for areas not listed
+    assert 'Pottawattamie' in scoped_counties('IA20260028.4', 'BRICKLAYER/STONE MASON: ZONE 5')
+
+
+def test_state_except_the_named_places_is_the_remaining_counties():
+    counties = scoped_counties('IA20260003.2', 'CARPENTERS (ALL OF THE STATE')
+    # Counties other rows price whole are out; one with only its cities priced keeps its remainder
+    assert not counties & {'Polk', 'Linn', 'Dubuque', 'Lee', 'Des Moines', 'Scott'}
+    assert {'Black Hawk', 'Plymouth', 'Pottawattamie', 'Woodbury', 'Keokuk'} <= counties
+
+
+def test_county_limited_to_one_craft():
+    assert row('IA20260028.4', 'CARPENTER & PILEDRIVERMEN: ZONE 1').counties == {'Dallas', 'Linn', 'Polk', 'Warren'}
+    assert row('IA20260028.4', 'CARPENTER & PILEDRIVERMEN: ZONE 2').counties == {'Dubuque'}
+    assert row('IA20260028.4', 'BRICKLAYER/STONE MASON: ZONE 1').counties == {'Dallas', 'Polk', 'Warren'}
+    assert row('IA20260028.4', 'BRICKLAYER/STONE MASON: ZONE 2').counties == {'Dubuque', 'Linn'}
+
+
 def test_all_areas_not_listed_is_the_remaining_counties():
     zone_5 = scoped_counties('IA20260028.4', 'BRICKLAYER/STONE MASON: ZONE 5')
     named = set().union(*(row('IA20260028.4', f'BRICKLAYER/STONE MASON: ZONE {n}').counties for n in (1, 2, 4)))
+    named -= {'Pottawattamie'}  # Zone 4 takes only Council Bluffs
     assert zone_5 == set(get_counties('IA', read('IA20260028.4'))) - named
 
 
@@ -254,6 +292,7 @@ def test_remaining_counties_of_zones_whose_rows_differ_in_spacing():
     zones = rows('IA20260028.4', 'POWER EQUIPMENT OPERATOR: GROUP A')
     (zone_5,) = [row for row in zones if row.remaining_counties]
     named = set().union(*(row.counties for row in zones if row is not zone_5 and row.counties))
+    named -= {'Pottawattamie'}  # Zone 4 takes only Council Bluffs
     assert zone_5.counties == set(get_counties('IA', read('IA20260028.4'))) - named
 
 
@@ -363,7 +402,7 @@ def test_decision_whose_every_row_names_other_counties_fails():
 
 def test_rows_naming_other_counties_less_certainly_are_kept():
     # '(TOWNS OF ADDISON, ... URBANA AND WAYNE COUNTIES)' lists towns of Steuben County
-    assert row('NY20260018.1', 'PLUMBER, PIPEFITTER').counties is None
+    assert row('NY20260018.1', 'PLUMBER, PIPEFITTER').counties == {'Steuben'}
     # 'DEWITT (NORTHSIDE), WESTERN (NORTHSIDE), MCLEAN (SOUTHSIDE), AND WOODFORD (SOUTHSIDE) COUNTIES' names De Witt
     assert rows('IL20260002.5', 'ELECTRICAL LOW VOLTAGE WIRING INSTALLER')
     # '(THAT PORTION WEST OF A LINE FROM THE SOUTH SOUTHEAST CORNER OF HIGHLANDS COUNTY TO ... COLLIER COUNTY)'

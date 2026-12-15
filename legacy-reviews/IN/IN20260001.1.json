@@ -14,18 +14,14 @@
       "reason": "Block covers only the City of Hammond north of 114th Street in Lake County"
     },
     {
-      "op": "add",
+      "op": "set",
       "match": {
         "rate_identifier": "BOIL0374-003",
-        "location.county": "Porter"
+        "location.county": "Lake"
       },
-      "each": [
-        {
-          "location.county": "Lake",
-          "location.county_fips": "18089",
-          "location.area": "Remainder of county"
-        }
-      ],
+      "set": {
+        "location.area": "Remainder of county"
+      },
       "source_lines": "65-70",
       "reason": "Block names no counties, so it covers the header counties; Lake is left to it outside BOIL0001-005's Hammond area"
     },

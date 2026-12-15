@@ -18,6 +18,7 @@ import math
 import re
 
 from county_distances import BASE_POINT_NAMES, COUNTY_DISTANCES
+from county_places import CITY_COUNTIES, TOWNSHIP_COUNTIES
 from state_counties import STATE_COUNTIES
 
 
@@ -761,6 +762,8 @@ def states_daily_rates(text):
 COUNTY_WORD = r'(?:COUNT(?:Y|IES)|PARISH(?:ES)?)'
 # 'TOWNSHIPS', 'TWPS' and 'TWNSHIPS'
 TOWNSHIP_WORD = r'(?:TOWNSHIPS?|TWNSHI?PS|TWPS?)'
+# The start of a list of places: 'TOWNSHIPS OF CANAJOHARIE AND MINDEN', 'The Cities of Burlington ...'
+PLACE_LIST_LEAD = r'(?:THE\s+)?(?:CIT(?:Y|IES)|TOWNS?|VILLAGES?|BOROUGHS?|' + TOWNSHIP_WORD + r')\s+OF\s+'
 
 
 SAINT = r'(?:ST\.\s*|ST\s+|SAINT\s+)'
@@ -1005,7 +1008,10 @@ def find_cached_county_mentions(text, counties):
                 mentions.append((truncated[0], start, end))
                 continue
         beside_county = any(is_exact[i] for i in (index - 1, index + 1) if 0 <= i < len(items))
-        if name == item and not beside_county and not is_parallel_heading(text, start, end, exact_spans):
+        # 'EMMETT (TOWNSHIP OF WAWATAN)' for Emmet
+        heads_places = re.match(r'\s*\(\s*' + PLACE_LIST_LEAD, text[end:]) is not None
+        if (name == item and not beside_county and not heads_places and
+                not is_parallel_heading(text, start, end, exact_spans)):
             continue
         county = next((county for county in counties if county not in mentioned and is_misspelling(name, county)),
                       None)
@@ -1109,6 +1115,9 @@ def get_exclusion_spans(text):
 
 REMAINING_COUNTIES = (r'(?:REMAINING|ALL OTHER) (?:COUNTIES|PARISHES)|'
                       r'REMAINDER OF (?:THE )?(?:COUNTIES|PARISHES|STATE)|ALL (?:OTHER )?AREAS OF THE STATE NOT LISTED')
+# The same in an Iowa survey whose other rows name cities as well as counties
+ALL_BUT_NAMED_PLACES = (r'ALL OF THE STATE(?: OF [A-Z]+)?,? EXCEPT (?:FOR )?THE NAMED CITIES (?:AND|OR) COUN?TIES '
+                        r'(?:OTHERWISE )?LISTED')
 DIRECTION = r'(?:(?:NORTH|SOUTH)(?:EAST|WEST)?|EAST|WEST)(?:ERN)?(?![A-Z])'
 LISTED_COUNTY_END = (r'\s*(?:[,;)&({-]|AND\b|$|[:.](?:\s|$)|(?:(?:AND|&)\s*)?(?:COUN[TI][A-Z]*|PARISH|CO\.)|' +
                      DIRECTION + r'|REMAINDER\b)')
@@ -1272,10 +1281,10 @@ def get_county_areas(classification, counties, included):
             # A colon ending the detail leads into the rates: 'SOMERSET COUNTY (Township of Montgomery (... line):'
             detail = collapse_whitespace(get_detail_text(classification, span)).rstrip(' :') or None
         elif not span and re.search(r'(?:^|[(:;])\s*$', text[:start]):
-            # A lone county with its part after a comma: 'NEWTON COUNTY, West of Highway #41', but not the next item
-            # of a list: 'LAPORTE COUNTY, EASTERN PORTION OF PORTER COUNTY'
-            part = re.match(r'\s+' + COUNTY_WORD + r'\s*,\s*((?:NORTH|SOUTH|EAST|WEST)(?:ERN|ERLY)?\s+'
-                            r'(?:OF|PART|PORTION|HALF|SIDE)(?![A-Z])[^();]*)', text[end:])
+            # A lone county with its part after a comma: 'NEWTON COUNTY, West of Highway #41' or 'CLINTON COUNTY,
+            # CITY OF CLINTON', but not the next item of a list: 'LAPORTE COUNTY, EASTERN PORTION OF PORTER COUNTY'
+            part = re.match(r'\s+' + COUNTY_WORD + r'\s*,\s*((?:(?:NORTH|SOUTH|EAST|WEST)(?:ERN|ERLY)?\s+'
+                            r'(?:OF|PART|PORTION|HALF|SIDE)(?![A-Z])[^();]*|CITY\s+OF\s[^()]*))', text[end:])
             if part and not find_county_mentions(part[1], counties):
                 detail = classification[end + part.start(1):end + part.end(1)]
                 detail = collapse_whitespace(re.sub(r'[\s.,]+$', '', detail))
@@ -1638,7 +1647,7 @@ def get_unscoped_text(classification, counties):
     """The classification up to where its county scope starts, in capitals."""
     text = classification.upper()
     positions = [start for _, start, _ in find_county_mentions(text, counties)]
-    remaining = re.search(REMAINING_COUNTIES, text)
+    remaining = re.search(REMAINING_COUNTIES + '|' + ALL_BUT_NAMED_PLACES, text)
     if remaining:
         positions.append(remaining.start())
     unscoped = re.sub(r'[\s(,:;-]+$', '', text[:min(positions)]) if positions else text
@@ -1703,11 +1712,14 @@ def get_partial_counties(areas):
 
 def resolve_remaining_counties(job_wages, counties):
     """Give rows marked 'remaining counties' the counties that the other rows of the same classification in its
-    rate block don't name, or failing that, the other rows of the same craft.
+    rate block don't name, or failing that, the other rows of the same craft, or where those between them name every
+    county, the craft's rows under the same job heading.
 
     A survey block has many classifications under one identifier, each split by county in its own way. Union
     blocks of one craft word the same job differently ('PLUMBERS AND PIPEFITTERS', 'PLUMBER/PIPEFITTER'), so
-    across blocks the craft (the identifier's first four letters) is what groups them.
+    across blocks the craft (the identifier's first four letters) is what groups them. The heading tells apart a
+    craft's jobs where the craft leaves no county over: IN20260006's 'LINE CONSTRUCTION: LINEMAN (REMAINING
+    COUNTIES)' is what the other line construction blocks leave, not the electricians'.
     """
     for job_wage in job_wages:
         if not job_wage.remaining_counties:
@@ -1718,14 +1730,17 @@ def resolve_remaining_counties(job_wages, counties):
         classification = get_unscoped_classification(job_wage.job['classification'], counties)
         same_classification = [other for other in siblings if other.rate_identifier == job_wage.rate_identifier and
                                get_unscoped_classification(other.job['classification'], counties) == classification]
-        # A county the other rows cover only some places of, like 'LIVINGSTON (TOWNSHIPS OF BRIGHTON, ...)', has a
-        # remainder; one they cover all but some places of, like 'CLINTON COUNTY (EXCEPT THE CITY OF CLINTON)', doesn't
-        named = set().union(*(other.counties - get_partial_counties(other.areas)
-                              for other in same_classification or siblings))
+        heading = get_heading_job(job_wage)
+        same_heading = [other for other in siblings if heading and get_heading_job(other) == heading]
         # A legacy row may already hold the counties its block header names, which the remainder is taken from
         scope = set(job_wage.counties if job_wage.counties is not None else counties)
-        if named and named != scope and scope - named:
-            job_wage.counties = frozenset(scope - named)
+        # A county the other rows cover only some places of, like 'LIVINGSTON (TOWNSHIPS OF BRIGHTON, ...)', has a
+        # remainder; one they cover all but some places of, like 'CLINTON COUNTY (EXCEPT THE CITY OF CLINTON)', doesn't
+        for others in (same_classification,) if same_classification else (siblings, same_heading):
+            named = set().union(*(other.counties - get_partial_counties(other.areas) for other in others))
+            if named and named != scope and scope - named:
+                job_wage.counties = frozenset(scope - named)
+                break
 
 
 def covers_construction_types(row, other):
@@ -1934,7 +1949,11 @@ def get_flat_row_job_wages(state, counties, construction_types, rate_identifier,
     periodic = get_periodic_fringes(notes) if notes else None
     if periodic:
         wage['fringe']['periodic'] = periodic
-    row_counties, remaining_counties = get_county_scope(classification, counties)
+    scope_text = drop_block_county_list(classification, counties)
+    row_counties, remaining_counties = get_county_scope(scope_text, counties)
+    if row_counties is None and re.search(ALL_BUT_NAMED_PLACES, classification.upper()):
+        remaining_counties = True
+    row_counties = drop_craft_limited_counties(scope_text, counties, row_counties)
     if (row_counties is None and not remaining_counties and
             names_only_other_counties(classification, counties, STATE_COUNTIES.get(state, ()))):
         return []
@@ -1946,12 +1965,179 @@ def get_flat_row_job_wages(state, counties, construction_types, rate_identifier,
                  get_construction_type_scope(classification, construction_types))
     job_wage = JobWage(rate_identifier, survey_date, {'classification': classification}, wage, notes, row_counties,
                        row_types, remaining_counties,
-                       get_county_areas(classification, counties, row_counties),
+                       get_county_areas(scope_text, counties, row_counties),
                        inclusions=get_county_inclusions(classification, counties, row_counties),
                        named_types=frozenset() if by_county else get_named_types(classification))
     if has_vacation_footnote(text):
         return split_vacation_credit(state, job_wage, text)
     return [job_wage]
+
+
+def drop_block_county_list(classification, counties):
+    """The classification without its block's county list, which SAM.gov appends in parentheses to a row that names its
+    own counties: MI20260001's 'IRONWORKER - ... ERECTOR: ALLEGAN, ANTRIM, ... AND WEXFORD COUNTIES: (ALCONA, ALPENA,
+    ... LIVINGSTON, MACOM'. The row's own list is its scope, as it is for a legacy row under a block header."""
+    text = classification.upper()
+    for opening in find_top_parentheses(text):
+        inside = text[opening + 1:find_closing_parenthesis(text, opening) + 1]
+        own = [mention for mention in find_county_mentions(text[:opening], counties)
+               if get_enclosing_parenthetical(text, mention[1]) is None]
+        listed = find_county_mentions(inside, counties)
+        if len({m[0] for m in own}) < 2 or len(listed) < 3:
+            continue
+        rest = re.sub(r'(?<![A-Z])(?:AND|' + COUNTY_WORD + r')(?![A-Z])|[^A-Z]', ' ',
+                      ''.join(inside[end:start] for end, start in zip(
+                          [0] + [m[2] for m in listed], [m[1] for m in listed] + [len(inside)], strict=True)))
+        if not rest.strip():
+            return classification[:opening].rstrip()
+    return classification
+
+
+def find_top_parentheses(text):
+    """Where each parenthetical that isn't inside another one starts."""
+    position = text.find('(')
+    while position >= 0:
+        yield position
+        position = text.find('(', find_closing_parenthesis(text, position) + 1)
+
+
+# A county a scope gives to one craft only, or to every craft but one: 'Linn County Carpenters only' in Zone 1 and 'Linn
+# County for all Crafts except Carpenters' in Zone 2
+CRAFT_LIMIT = (r"\s+COUNTY\s+(?:FOR\s+ALL\s+CRAFTS\s+EXCEPT\s+(?P<excepted>[A-Z]+?)S?(?![A-Z])|"
+               r"(?:FOR\s+)?(?P<only>[A-Z]+?)S?\s+ONLY(?![A-Z]))")
+
+
+def drop_craft_limited_counties(classification, counties, included):
+    """Take a county out of a row's scope when every mention of it is for crafts other than the row's."""
+    text = classification.upper()
+    if not included or not re.search(CRAFT_LIMIT, text):
+        return included
+    mentions = find_county_mentions(text, counties)
+    job = text[:mentions[0][1]]
+    covered = set()
+    for county, _, end in mentions:
+        limit = re.match(CRAFT_LIMIT, text[end:])
+        if not limit or (limit['only'] in job if limit['only'] else limit['excepted'] not in job):
+            covered.add(county)
+    return frozenset(included & covered) or included
+
+
+def split_place_list(text):
+    """The items of a place list, as written, split at the commas, slashes, ampersands and ANDs outside parentheses."""
+    items, depth, start = [], 0, 0
+    for separator in re.finditer(r'[()]|[,;/&]|(?<![A-Z])AND(?![A-Z])', text, re.IGNORECASE):
+        if separator[0] in '()':
+            depth += 1 if separator[0] == '(' else -1
+        elif depth == 0:
+            items.append(text[start:separator.start()])
+            start = separator.end()
+    items.append(text[start:])
+    return [item.strip(' .:') for item in items if item.strip(' .:')]
+
+
+@functools.lru_cache(maxsize=4096)
+def find_place_counties(state, name, is_township, is_labeled):
+    """The Census names of the counties a place lies in, or none when the state has no such place. A name is a city's
+    unless the list says towns or townships, or no city has it. In a list that says what its places are, one letter off
+    a single place's name is a misspelling of it ('MIDDLETON' for Middletown)."""
+    tables = [CITY_COUNTIES.get(state, {}), TOWNSHIP_COUNTIES.get(state, {})]
+    if is_township:
+        tables.reverse()
+    for table in tables:
+        if name in table:
+            return table[name]
+    if is_labeled and len(name) >= 6:
+        close = {place for table in tables for place in table
+                 if abs(len(place) - len(name)) <= 1 and edit_distance(name, place) == 1}
+        if len(close) == 1:
+            return next(table[place] for place in close for table in tables if place in table)
+    return ()
+
+
+def get_place_areas(state, items, counties, is_labeled):
+    """The decision counties a list of places lies in, each with the items in it, or None when a place can't be put in
+    a county. Places outside the decision are left out. A township name that several counties use goes to those the
+    rest of the list is in, or else to each of them."""
+    by_letters = {county_letters(county): county for county in counties}
+    found, is_township = [], False
+    for item in items:
+        if re.search(r'\([^()]*,[^()]*(?:\(|$)', item):
+            return None  # Text dropped inside parentheses: 'BURLINGTON (INCLUDING WEST CLINTON, FORT MADISON, ... ('
+        lead = re.match(PLACE_LIST_LEAD, item, re.IGNORECASE)
+        if lead:
+            is_township = re.match(r'(?:THE\s+)?(?:TOWN|TWP|TWN)', lead[0], re.IGNORECASE) is not None
+            item = item[lead.end():]
+        name = collapse_whitespace(re.sub(r'\(.*', '', item)).upper()
+        places = find_place_counties(state, name, is_township, is_labeled)
+        if not places:
+            return None
+        found.append((item, {by_letters[key] for key in map(county_letters, places) if key in by_letters}))
+    settled = set().union(*(places for _, places in found if len(places) == 1))
+    areas = collections.defaultdict(list)
+    for item, places in found:
+        for county in sorted(places & settled if is_township and places & settled else places):
+            areas[county].append(item)
+    return areas
+
+
+# A city as an item of a county list: 'Muscatine County (except the City of Muscatine), the City of Council Bluffs, Lee
+# County and Des Moines County'
+LISTED_CITY = r"(?<=,)\s*(THE\s+CITY\s+OF\s+([A-Z][A-Z. ']*?))\s*(?=,|\)|\s+AND(?![A-Z]))"
+
+
+def add_listed_cities(state, job_wage, counties):
+    """Add the counties of the cities listed among a row's counties, with the city as the county's area."""
+    for listed, name in re.findall(LISTED_CITY, job_wage.job['classification'], re.IGNORECASE):
+        for county in get_place_areas(state, [name], counties, True) or ():
+            if county not in job_wage.counties:
+                job_wage.counties |= {county}
+                job_wage.areas = {**(job_wage.areas or {}), county: collapse_whitespace(listed)}
+
+
+def set_place_scopes(state, job_wages, counties):
+    """Give a row scoped by a list of places and no county ('(TOWNSHIPS OF CANAJOHARIE AND MINDEN)', '(COUNCIL
+    BLUFFS)') the counties the places are in, with the places as each one's area.
+
+    A list that doesn't say what its places are can be job text ('POWER EQUIPMENT OPERATOR: (CRANE)' in Crane County),
+    so it counts only where it has three places or more, or where another row of the block gives the same job a county
+    scope in the same spot. Such a list can also be taken for a county's name: Keokuk the city is not in Keokuk
+    County."""
+    for job_wage in job_wages:
+        if job_wage.counties is not None:
+            add_listed_cities(state, job_wage, counties)
+
+    def get_lead_key(job_wage, opening):
+        return job_wage.rate_identifier, re.sub(r'[^A-Z]', '', job_wage.job['classification'][:opening].upper())
+
+    openings = [(job_wage, opening) for job_wage in job_wages
+                for opening in find_top_parentheses(job_wage.job['classification'])]
+    scoped_jobs = {get_lead_key(job_wage, opening) for job_wage, opening in openings
+                   if job_wage.counties is not None or job_wage.remaining_counties}
+    for job_wage, opening in openings:
+        text = job_wage.job['classification']
+        if job_wage.areas or job_wage.remaining_counties:
+            continue
+        inside = text[opening + 1:find_closing_parenthesis(text, opening) + 1]
+        inside = inside.removesuffix(')') if inside.count(')') > inside.count('(') else inside
+        items = split_place_list(inside)
+        is_labeled = re.match(r'\s*' + PLACE_LIST_LEAD, inside, re.IGNORECASE) is not None
+        # Only a list of places that a county's name was read from can be put in place of the row's counties
+        names = {re.sub(r'\s*\(.*', '', item).upper() for item in items}
+        if job_wage.counties is not None and (is_labeled or re.search(COUNTY_WORD, text.upper()) or
+                                              not {county.upper() for county in job_wage.counties} < names):
+            continue
+        if not items or not is_labeled and len(items) < 3 and get_lead_key(job_wage, opening) not in scoped_jobs:
+            continue
+        if is_labeled and len(counties) == 1:
+            # Nothing turns on an unknown place when there is one county for the rest to be in
+            areas = {county: items for item in items for county in get_place_areas(state, [item], counties, True) or ()}
+        else:
+            areas = get_place_areas(state, items, counties, is_labeled)
+        if areas:
+            job_wage.counties = frozenset(areas)
+            whole = collapse_whitespace(inside).rstrip(' .:')
+            job_wage.areas = {county: whole if len(areas) == 1 else collapse_whitespace(', '.join(places))
+                              for county, places in areas.items()}
 
 
 def normalize_rate_identifier(rate_identifier):
@@ -2011,6 +2197,7 @@ def get_flat_job_wages(state, document):
     if not job_wages:
         raise ValueError(f'Every one of the {num_rows} rates names only counties outside the decision')
     job_wages = drop_other_type_rows(job_wages, construction_types, counties)
+    set_place_scopes(state, job_wages, counties)
     resolve_remaining_counties(job_wages, counties)
     resolve_unscoped_blocks(job_wages, counties)
     return add_zone_rows(state, add_area_premium_rows(state, job_wages, counties), counties)

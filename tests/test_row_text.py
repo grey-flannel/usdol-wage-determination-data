@@ -1718,3 +1718,70 @@ MILES, ADD $4.85 TO BASE PAY........................$ 23.05                  12.
 ----------------------------------------------------------------
 ''')
     assert [(row.wage['rate'], row.counties, row.areas) for row in rows] == [('23.05', None, None)]
+
+
+# Places, block county lists and remaining counties
+
+
+def scope_rows(state, counties, *rows):
+    """Parsed (counties, areas) of rows given as (rate identifier, text)."""
+    block = '\n'.join(f' {identifier} 06/01/2026\n{text}....$ 31.40                  20.00\n{"-" * 64}'
+                      for identifier, text in rows)
+    return [(row.counties, row.areas) for row in parse_rows(state, counties, block)]
+
+
+def test_township_list_is_the_part_of_its_county():
+    # NY20260002.4
+    assert scope_rows('NY', 'Fulton, Montgomery and Schenectady', (
+        'PLUM0112-019', 'PLUMBER, INCLUDING STEAMFITTING (TOWNSHIPS OF CANAJOHARIE AND MINDEN)')) == [
+            ({'Montgomery'}, {'Montgomery': 'TOWNSHIPS OF CANAJOHARIE AND MINDEN'})]
+    # MI20260039.2, where Lincoln is also a township of eight other counties
+    assert scope_rows('MI', 'Clare, Isabella and Midland', (
+        'ELEC0557-010', 'ELECTRICIAN (TOWNSHIPS OF LINCOLN & COE)')) == [
+            ({'Isabella'}, {'Isabella': 'TOWNSHIPS OF LINCOLN & COE'})]
+    # MI20260104.2: the misspelled township doesn't matter in a decision of one county
+    assert scope_rows('MI', 'Allegan', (
+        'ELEC0275-005', 'ELECTRICIAN (TOWNSHIPS OF DORR, FILLMORE, LAKETON & SALEM)')) == [
+            ({'Allegan'}, {'Allegan': 'TOWNSHIPS OF DORR, FILLMORE, LAKETON & SALEM'})]
+
+
+def test_place_list_that_cannot_be_placed_keeps_every_county():
+    for text in ('PLUMBER (TOWNSHIPS OF CANAJOHARIE AND NOWHERE FALLS)', 'PLUMBER (TOWNSHIP OF AMITYVILLE)',
+                 # IA20260028.3 lost part of its list
+                 'TRUCK DRIVER (THE TOWNS OF MINDEN (INCLUDING ROOT, CANAJOHARIE (AND FORT PLAIN)))'):
+        assert scope_rows('NY', 'Fulton and Montgomery', ('PLUM0112-019', text)) == [(None, None)], text
+
+
+def test_job_words_that_are_also_places_are_not_scope():
+    # Concrete is a town in Skagit County, as it could be in WA20260001.6's lists of operators' equipment
+    assert scope_rows('WA', 'Skagit and Spokane', (
+        'ENGI0302-124', 'POWER EQUIPMENT OPERATOR: (CONCRETE)')) == [(None, None)]
+    assert scope_rows('WA', 'Skagit and Spokane', (
+        'ENGI0302-124', 'OPERATOR: DRILLS (CONCRETE); PUMPS (SPOKANE)'))[0][0] == {'Spokane'}
+
+
+def test_misspelled_county_over_its_townships():
+    # MI20260009.2
+    assert scope_rows('MI', 'Alger, Emmet and Luce', (
+        'ELEC0692-014', 'ELECTRICIAN (EMMETT (TOWNSHIP OF WAWATAN))')) == [
+            ({'Emmet'}, {'Emmet': 'TOWNSHIP OF WAWATAN'})]
+
+
+def test_rows_own_county_list_stands_over_its_blocks():
+    # MI20260001.4, cut short: the second list is the block's, printed on every row and cut off mid-word
+    assert scope_rows('MI', 'Alcona, Alpena, Bay, Genesee, Livingston, Macomb and Wayne', (
+        'IRON0025-002', 'IRONWORKER: BAY, LIVINGSTON (EAST OF BURKHARDT\nROAD) & WAYNE (ALCONA, ALPENA, BAY, GENESEE,\n'
+        'LIVINGSTON, MACOM')) == [({'Bay', 'Livingston', 'Wayne'}, {'Livingston': 'EAST OF BURKHARDT ROAD'})]
+    # OH20260001.7: the first list limits one job, so the last is the row's
+    ((counties, _),) = scope_rows('OH', 'Erie, Geauga, Lake, Portage, Stark and Summit', (
+        'ENGI0018-003', 'OPERATOR: PAVER (PORTAGE AND SUMMIT COUNTIES ONLY);\n'
+        'HOIST (ERIE, GEAUGA, LAKE, PORTAGE AND SUMMIT\nCOUNTIES)'))
+    assert counties == {'Erie', 'Geauga', 'Lake', 'Portage', 'Summit'}
+
+
+def test_remaining_counties_of_a_job_in_a_craft_that_names_every_county():
+    # IN20260006.5: the electricians name every county, so the line construction rows settle the remainder
+    assert scope_rows('IN', 'Dearborn, Lake, Marion and Ohio', (
+        'ELEC0071-006', 'LINE CONSTRUCTION: GROUNDMAN (DEARBORN AND OHIO\nCOUNTIES)'), (
+        'ELEC0481-001', 'ELECTRICIAN (DEARBORN, LAKE, MARION AND OHIO\nCOUNTIES)'), (
+        'ELEC1393-001', 'LINE CONSTRUCTION:: LINEMAN (REMAINING COUNTIES)'))[2][0] == {'Lake', 'Marion'}

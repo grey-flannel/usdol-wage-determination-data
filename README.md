@@ -309,8 +309,8 @@ another row of its job prices whole, keeping the rest as `Remainder of county`. 
 the state-adopted heavy and highway zone schedule, goes from 4,722 to 3,080, as each county
 keeps only the zones its definitions give it. IA20260038.0 gives two sheet metal rows their
 Route 30 areas in Clinton County, and IA20260061.0 makes `Remainder of county` the area of a
-Louisa County carpenter row whose northern part another block prices. The flat layout still
-spreads city rows across the state (#23).
+Louisa County carpenter row whose northern part another block prices. The flat layout reads
+the city rows itself (`set_place_scopes` in the parser).
 
 ### Reviewing a state
 
@@ -936,6 +936,11 @@ Four more scripts support bulk work and exploration:
   Census Geocoder's match for that address, or for the city hall, courthouse or main post
   office. Each point's source is recorded in the table. A new base point goes in
   `BASE_POINTS` in the writer.
+- The counties of cities, towns and townships come from the Census Bureau's 2020 place and
+  county subdivision code files (`tools/county_places.py`, rewritten with
+  `uv run tools/write-county-places.py`). A flat row that names places and no county, such as
+  `(TOWNSHIPS OF CANAJOHARIE AND MINDEN)`, is published for the counties they lie in, with the
+  places as `location.area`. When a place isn't in the table, the row keeps every county.
 - The scope rules are heuristics over free text. Check new decisions against the source
   before publishing them.
 

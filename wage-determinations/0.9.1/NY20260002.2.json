@@ -2262,44 +2262,6 @@
         "county": "Albany",
         "county_fips": "36001"
       },
-      "rate_identifier": "PLUM0112-019",
-      "survey_date": "2023-05-01",
-      "job": {
-        "classification": "PLUMBER, INCLUDING STEAMFITTING (TOWNSHIPS OF CANAJOHARIE AND MINDEN)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "31.40",
-        "fringe": {
-          "fixed": "31.70"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ]
-    },
-    {
-      "decision_number": "NY20260002",
-      "modification_number": 2,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-12-03"
-      },
-      "active": false,
-      "construction_type": "building",
-      "location": {
-        "state": "NY",
-        "county": "Albany",
-        "county_fips": "36001"
-      },
       "rate_identifier": "ROOF0241-001",
       "survey_date": "2025-07-01",
       "job": {
@@ -4752,44 +4714,6 @@
         "rate": "55.26",
         "fringe": {
           "fixed": "29.12"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ]
-    },
-    {
-      "decision_number": "NY20260002",
-      "modification_number": 2,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-12-03"
-      },
-      "active": false,
-      "construction_type": "building",
-      "location": {
-        "state": "NY",
-        "county": "Rensselaer",
-        "county_fips": "36083"
-      },
-      "rate_identifier": "PLUM0112-019",
-      "survey_date": "2023-05-01",
-      "job": {
-        "classification": "PLUMBER, INCLUDING STEAMFITTING (TOWNSHIPS OF CANAJOHARIE AND MINDEN)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "31.40",
-        "fringe": {
-          "fixed": "31.70"
         }
       },
       "minimum_wages": [
@@ -7299,44 +7223,6 @@
       "location": {
         "state": "NY",
         "county": "Saratoga",
-        "county_fips": "36091"
-      },
-      "rate_identifier": "PLUM0112-019",
-      "survey_date": "2023-05-01",
-      "job": {
-        "classification": "PLUMBER, INCLUDING STEAMFITTING (TOWNSHIPS OF CANAJOHARIE AND MINDEN)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "31.40",
-        "fringe": {
-          "fixed": "31.70"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ]
-    },
-    {
-      "decision_number": "NY20260002",
-      "modification_number": 2,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-12-03"
-      },
-      "active": false,
-      "construction_type": "building",
-      "location": {
-        "state": "NY",
-        "county": "Saratoga",
         "county_fips": "36091",
         "area": "REMAINDER OF COUNTY"
       },
@@ -9782,44 +9668,6 @@
         "county": "Schenectady",
         "county_fips": "36093"
       },
-      "rate_identifier": "PLUM0112-019",
-      "survey_date": "2023-05-01",
-      "job": {
-        "classification": "PLUMBER, INCLUDING STEAMFITTING (TOWNSHIPS OF CANAJOHARIE AND MINDEN)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "31.40",
-        "fringe": {
-          "fixed": "31.70"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ]
-    },
-    {
-      "decision_number": "NY20260002",
-      "modification_number": 2,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-12-03"
-      },
-      "active": false,
-      "construction_type": "building",
-      "location": {
-        "state": "NY",
-        "county": "Schenectady",
-        "county_fips": "36093"
-      },
       "rate_identifier": "ROOF0241-001",
       "survey_date": "2025-07-01",
       "job": {
@@ -12158,44 +12006,6 @@
         "rate": "56.25",
         "fringe": {
           "fixed": "55.14"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ]
-    },
-    {
-      "decision_number": "NY20260002",
-      "modification_number": 2,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-12-03"
-      },
-      "active": false,
-      "construction_type": "building",
-      "location": {
-        "state": "NY",
-        "county": "Schoharie",
-        "county_fips": "36095"
-      },
-      "rate_identifier": "PLUM0112-019",
-      "survey_date": "2023-05-01",
-      "job": {
-        "classification": "PLUMBER, INCLUDING STEAMFITTING (TOWNSHIPS OF CANAJOHARIE AND MINDEN)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "31.40",
-        "fringe": {
-          "fixed": "31.70"
         }
       },
       "minimum_wages": [
@@ -14666,44 +14476,6 @@
         "county": "Washington",
         "county_fips": "36115"
       },
-      "rate_identifier": "PLUM0112-019",
-      "survey_date": "2023-05-01",
-      "job": {
-        "classification": "PLUMBER, INCLUDING STEAMFITTING (TOWNSHIPS OF CANAJOHARIE AND MINDEN)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "31.40",
-        "fringe": {
-          "fixed": "31.70"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ]
-    },
-    {
-      "decision_number": "NY20260002",
-      "modification_number": 2,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-12-03"
-      },
-      "active": false,
-      "construction_type": "building",
-      "location": {
-        "state": "NY",
-        "county": "Washington",
-        "county_fips": "36115"
-      },
       "rate_identifier": "PLUM0773-002",
       "survey_date": "2025-05-01",
       "job": {
@@ -17569,44 +17341,6 @@
         "county": "Albany",
         "county_fips": "36001"
       },
-      "rate_identifier": "PLUM0112-019",
-      "survey_date": "2023-05-01",
-      "job": {
-        "classification": "PLUMBER, INCLUDING STEAMFITTING (TOWNSHIPS OF CANAJOHARIE AND MINDEN)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "31.40",
-        "fringe": {
-          "fixed": "31.70"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ]
-    },
-    {
-      "decision_number": "NY20260002",
-      "modification_number": 2,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-12-03"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "NY",
-        "county": "Albany",
-        "county_fips": "36001"
-      },
       "rate_identifier": "ROOF0241-001",
       "survey_date": "2025-07-01",
       "job": {
@@ -21301,44 +21035,6 @@
         "county": "Columbia",
         "county_fips": "36021"
       },
-      "rate_identifier": "PLUM0112-019",
-      "survey_date": "2023-05-01",
-      "job": {
-        "classification": "PLUMBER, INCLUDING STEAMFITTING (TOWNSHIPS OF CANAJOHARIE AND MINDEN)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "31.40",
-        "fringe": {
-          "fixed": "31.70"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ]
-    },
-    {
-      "decision_number": "NY20260002",
-      "modification_number": 2,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-12-03"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "NY",
-        "county": "Columbia",
-        "county_fips": "36021"
-      },
       "rate_identifier": "ROOF0241-001",
       "survey_date": "2025-07-01",
       "job": {
@@ -24489,44 +24185,6 @@
         "rate": "55.26",
         "fringe": {
           "fixed": "29.12"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ]
-    },
-    {
-      "decision_number": "NY20260002",
-      "modification_number": 2,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-12-03"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "NY",
-        "county": "Fulton",
-        "county_fips": "36035"
-      },
-      "rate_identifier": "PLUM0112-019",
-      "survey_date": "2023-05-01",
-      "job": {
-        "classification": "PLUMBER, INCLUDING STEAMFITTING (TOWNSHIPS OF CANAJOHARIE AND MINDEN)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "31.40",
-        "fringe": {
-          "fixed": "31.70"
         }
       },
       "minimum_wages": [
@@ -27985,44 +27643,6 @@
         "county": "Greene",
         "county_fips": "36039"
       },
-      "rate_identifier": "PLUM0112-019",
-      "survey_date": "2023-05-01",
-      "job": {
-        "classification": "PLUMBER, INCLUDING STEAMFITTING (TOWNSHIPS OF CANAJOHARIE AND MINDEN)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "31.40",
-        "fringe": {
-          "fixed": "31.70"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ]
-    },
-    {
-      "decision_number": "NY20260002",
-      "modification_number": 2,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-12-03"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "NY",
-        "county": "Greene",
-        "county_fips": "36039"
-      },
       "rate_identifier": "ROOF0241-001",
       "survey_date": "2025-07-01",
       "job": {
@@ -31104,7 +30724,8 @@
       "location": {
         "state": "NY",
         "county": "Montgomery",
-        "county_fips": "36057"
+        "county_fips": "36057",
+        "area": "TOWNSHIPS OF CANAJOHARIE AND MINDEN"
       },
       "rate_identifier": "PLUM0112-019",
       "survey_date": "2023-05-01",
@@ -34100,44 +33721,6 @@
         "rate": "55.26",
         "fringe": {
           "fixed": "29.12"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ]
-    },
-    {
-      "decision_number": "NY20260002",
-      "modification_number": 2,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-12-03"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "NY",
-        "county": "Rensselaer",
-        "county_fips": "36083"
-      },
-      "rate_identifier": "PLUM0112-019",
-      "survey_date": "2023-05-01",
-      "job": {
-        "classification": "PLUMBER, INCLUDING STEAMFITTING (TOWNSHIPS OF CANAJOHARIE AND MINDEN)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "31.40",
-        "fringe": {
-          "fixed": "31.70"
         }
       },
       "minimum_wages": [
@@ -37311,44 +36894,6 @@
       "location": {
         "state": "NY",
         "county": "Saratoga",
-        "county_fips": "36091"
-      },
-      "rate_identifier": "PLUM0112-019",
-      "survey_date": "2023-05-01",
-      "job": {
-        "classification": "PLUMBER, INCLUDING STEAMFITTING (TOWNSHIPS OF CANAJOHARIE AND MINDEN)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "31.40",
-        "fringe": {
-          "fixed": "31.70"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ]
-    },
-    {
-      "decision_number": "NY20260002",
-      "modification_number": 2,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-12-03"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "NY",
-        "county": "Saratoga",
         "county_fips": "36091",
         "area": "REMAINDER OF COUNTY"
       },
@@ -40329,44 +39874,6 @@
         "county": "Schenectady",
         "county_fips": "36093"
       },
-      "rate_identifier": "PLUM0112-019",
-      "survey_date": "2023-05-01",
-      "job": {
-        "classification": "PLUMBER, INCLUDING STEAMFITTING (TOWNSHIPS OF CANAJOHARIE AND MINDEN)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "31.40",
-        "fringe": {
-          "fixed": "31.70"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ]
-    },
-    {
-      "decision_number": "NY20260002",
-      "modification_number": 2,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-12-03"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "NY",
-        "county": "Schenectady",
-        "county_fips": "36093"
-      },
       "rate_identifier": "ROOF0241-001",
       "survey_date": "2025-07-01",
       "job": {
@@ -43240,44 +42747,6 @@
         "rate": "56.25",
         "fringe": {
           "fixed": "55.14"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ]
-    },
-    {
-      "decision_number": "NY20260002",
-      "modification_number": 2,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-12-03"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "NY",
-        "county": "Schoharie",
-        "county_fips": "36095"
-      },
-      "rate_identifier": "PLUM0112-019",
-      "survey_date": "2023-05-01",
-      "job": {
-        "classification": "PLUMBER, INCLUDING STEAMFITTING (TOWNSHIPS OF CANAJOHARIE AND MINDEN)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "31.40",
-        "fringe": {
-          "fixed": "31.70"
         }
       },
       "minimum_wages": [
@@ -46186,44 +45655,6 @@
         "rate": "56.25",
         "fringe": {
           "fixed": "55.14"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ]
-    },
-    {
-      "decision_number": "NY20260002",
-      "modification_number": 2,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-12-03"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "NY",
-        "county": "Washington",
-        "county_fips": "36115"
-      },
-      "rate_identifier": "PLUM0112-019",
-      "survey_date": "2023-05-01",
-      "job": {
-        "classification": "PLUMBER, INCLUDING STEAMFITTING (TOWNSHIPS OF CANAJOHARIE AND MINDEN)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "31.40",
-        "fringe": {
-          "fixed": "31.70"
         }
       },
       "minimum_wages": [
@@ -49246,44 +48677,6 @@
         "rate": "55.26",
         "fringe": {
           "fixed": "29.12"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ]
-    },
-    {
-      "decision_number": "NY20260002",
-      "modification_number": 2,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-12-03"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "NY",
-        "county": "Albany",
-        "county_fips": "36001"
-      },
-      "rate_identifier": "PLUM0112-019",
-      "survey_date": "2023-05-01",
-      "job": {
-        "classification": "PLUMBER, INCLUDING STEAMFITTING (TOWNSHIPS OF CANAJOHARIE AND MINDEN)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "31.40",
-        "fringe": {
-          "fixed": "31.70"
         }
       },
       "minimum_wages": [
@@ -53006,44 +52399,6 @@
         "county": "Columbia",
         "county_fips": "36021"
       },
-      "rate_identifier": "PLUM0112-019",
-      "survey_date": "2023-05-01",
-      "job": {
-        "classification": "PLUMBER, INCLUDING STEAMFITTING (TOWNSHIPS OF CANAJOHARIE AND MINDEN)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "31.40",
-        "fringe": {
-          "fixed": "31.70"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ]
-    },
-    {
-      "decision_number": "NY20260002",
-      "modification_number": 2,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-12-03"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "NY",
-        "county": "Columbia",
-        "county_fips": "36021"
-      },
       "rate_identifier": "ROOF0241-001",
       "survey_date": "2025-07-01",
       "job": {
@@ -56194,44 +55549,6 @@
         "rate": "55.26",
         "fringe": {
           "fixed": "29.12"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ]
-    },
-    {
-      "decision_number": "NY20260002",
-      "modification_number": 2,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-12-03"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "NY",
-        "county": "Fulton",
-        "county_fips": "36035"
-      },
-      "rate_identifier": "PLUM0112-019",
-      "survey_date": "2023-05-01",
-      "job": {
-        "classification": "PLUMBER, INCLUDING STEAMFITTING (TOWNSHIPS OF CANAJOHARIE AND MINDEN)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "31.40",
-        "fringe": {
-          "fixed": "31.70"
         }
       },
       "minimum_wages": [
@@ -59690,44 +59007,6 @@
         "county": "Greene",
         "county_fips": "36039"
       },
-      "rate_identifier": "PLUM0112-019",
-      "survey_date": "2023-05-01",
-      "job": {
-        "classification": "PLUMBER, INCLUDING STEAMFITTING (TOWNSHIPS OF CANAJOHARIE AND MINDEN)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "31.40",
-        "fringe": {
-          "fixed": "31.70"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ]
-    },
-    {
-      "decision_number": "NY20260002",
-      "modification_number": 2,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-12-03"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "NY",
-        "county": "Greene",
-        "county_fips": "36039"
-      },
       "rate_identifier": "ROOF0241-001",
       "survey_date": "2025-07-01",
       "job": {
@@ -62809,7 +62088,8 @@
       "location": {
         "state": "NY",
         "county": "Montgomery",
-        "county_fips": "36057"
+        "county_fips": "36057",
+        "area": "TOWNSHIPS OF CANAJOHARIE AND MINDEN"
       },
       "rate_identifier": "PLUM0112-019",
       "survey_date": "2023-05-01",
@@ -65805,44 +65085,6 @@
         "rate": "55.26",
         "fringe": {
           "fixed": "29.12"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ]
-    },
-    {
-      "decision_number": "NY20260002",
-      "modification_number": 2,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-12-03"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "NY",
-        "county": "Rensselaer",
-        "county_fips": "36083"
-      },
-      "rate_identifier": "PLUM0112-019",
-      "survey_date": "2023-05-01",
-      "job": {
-        "classification": "PLUMBER, INCLUDING STEAMFITTING (TOWNSHIPS OF CANAJOHARIE AND MINDEN)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "31.40",
-        "fringe": {
-          "fixed": "31.70"
         }
       },
       "minimum_wages": [
@@ -69016,44 +68258,6 @@
       "location": {
         "state": "NY",
         "county": "Saratoga",
-        "county_fips": "36091"
-      },
-      "rate_identifier": "PLUM0112-019",
-      "survey_date": "2023-05-01",
-      "job": {
-        "classification": "PLUMBER, INCLUDING STEAMFITTING (TOWNSHIPS OF CANAJOHARIE AND MINDEN)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "31.40",
-        "fringe": {
-          "fixed": "31.70"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ]
-    },
-    {
-      "decision_number": "NY20260002",
-      "modification_number": 2,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-12-03"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "NY",
-        "county": "Saratoga",
         "county_fips": "36091",
         "area": "REMAINDER OF COUNTY"
       },
@@ -72034,44 +71238,6 @@
         "county": "Schenectady",
         "county_fips": "36093"
       },
-      "rate_identifier": "PLUM0112-019",
-      "survey_date": "2023-05-01",
-      "job": {
-        "classification": "PLUMBER, INCLUDING STEAMFITTING (TOWNSHIPS OF CANAJOHARIE AND MINDEN)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "31.40",
-        "fringe": {
-          "fixed": "31.70"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ]
-    },
-    {
-      "decision_number": "NY20260002",
-      "modification_number": 2,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-12-03"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "NY",
-        "county": "Schenectady",
-        "county_fips": "36093"
-      },
       "rate_identifier": "ROOF0241-001",
       "survey_date": "2025-07-01",
       "job": {
@@ -74945,44 +74111,6 @@
         "rate": "56.25",
         "fringe": {
           "fixed": "55.14"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ]
-    },
-    {
-      "decision_number": "NY20260002",
-      "modification_number": 2,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-12-03"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "NY",
-        "county": "Schoharie",
-        "county_fips": "36095"
-      },
-      "rate_identifier": "PLUM0112-019",
-      "survey_date": "2023-05-01",
-      "job": {
-        "classification": "PLUMBER, INCLUDING STEAMFITTING (TOWNSHIPS OF CANAJOHARIE AND MINDEN)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "31.40",
-        "fringe": {
-          "fixed": "31.70"
         }
       },
       "minimum_wages": [
@@ -77891,44 +77019,6 @@
         "rate": "56.25",
         "fringe": {
           "fixed": "55.14"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ]
-    },
-    {
-      "decision_number": "NY20260002",
-      "modification_number": 2,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-12-03"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "NY",
-        "county": "Washington",
-        "county_fips": "36115"
-      },
-      "rate_identifier": "PLUM0112-019",
-      "survey_date": "2023-05-01",
-      "job": {
-        "classification": "PLUMBER, INCLUDING STEAMFITTING (TOWNSHIPS OF CANAJOHARIE AND MINDEN)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "31.40",
-        "fringe": {
-          "fixed": "31.70"
         }
       },
       "minimum_wages": [
