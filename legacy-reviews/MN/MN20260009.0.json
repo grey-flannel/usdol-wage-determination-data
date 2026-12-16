@@ -1,0 +1,18 @@
+{
+  "source_sha256": "26da2b5969bb87f592aeec401c1c1b0f1e94c1288d81379ea808047a9fa1738a",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUMN1990-013",
+        "location.county": "Clearwater"
+      },
+      "set": {
+        "location.area": "Does not include Red Lake Indian Reservation or White Earth Indian Reservation"
+      },
+      "source_lines": "13-16",
+      "reason": "Header carves the reservation out of the county",
+      "basis": "geography"
+    }
+  ]
+}

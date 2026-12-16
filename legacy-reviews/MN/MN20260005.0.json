@@ -1,0 +1,18 @@
+{
+  "source_sha256": "b3d4f6721319f3fbd6d186f4c5502d739b4e1757a1fe41b1103ae22639a9ffe9",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUMN1990-010",
+        "location.county": "Beltrami"
+      },
+      "set": {
+        "location.area": "Does not include Red Lake Indian Reservation, but does include Leech Lake Indian Reservation"
+      },
+      "source_lines": "13-16",
+      "reason": "Header carves the reservation out of the county",
+      "basis": "geography"
+    }
+  ]
+}

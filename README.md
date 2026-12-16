@@ -359,6 +359,12 @@ remaining counties. IL20260017's ironworker rate for bridges, locks and dams on 
 Mississippi River keeps the five counties on the river. The others give a county's part as its
 area.
 
+Of Minnesota's 124, 11 have corrections, taking them from 13,748 records to 13,751. Four
+residential decisions that cover or exclude an Indian reservation give that limit as the area
+of the counties that hold it. MN20260007.0's sheet metal rate, which excepts only the eastern
+part of Meeker County, gets the decision's other five counties, and MN20260021.0 splits Benton
+County's electricians at Highway 25. The rest are the parser's doubled parentheses.
+
 ### Reviewing a state
 
 `tools/review-status.py ST` reads the manifest, `data/legacy-review/ST/` and

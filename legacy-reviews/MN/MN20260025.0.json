@@ -1,0 +1,77 @@
+{
+  "source_sha256": "e41a0b8560c30a9f15737baa4ec3e75d96f024750d8d526bf12bc61ebc976b3d",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0405-015",
+        "job.classification": "LABORER ((1) Common or General)"
+      },
+      "set": {
+        "job.classification": "LABORER (1) Common or General"
+      },
+      "source_lines": "81-81",
+      "reason": "Parser doubled the parenthesis; source prints one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0405-015",
+        "job.classification": "LABORER ((2) Pipelayer)"
+      },
+      "set": {
+        "job.classification": "LABORER (2) Pipelayer"
+      },
+      "source_lines": "82",
+      "reason": "Parser doubled the parenthesis; source prints one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0405-015",
+        "job.classification": "LABORER ((3) Mason Tender (Brick, Cement/Concrete))"
+      },
+      "set": {
+        "job.classification": "LABORER (3) Mason Tender (Brick, Cement/Concrete)"
+      },
+      "source_lines": "83-84",
+      "reason": "Parser doubled the parenthesis; source prints one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0405-001",
+        "job.classification": "LABORER ((1) Common or General)"
+      },
+      "set": {
+        "job.classification": "LABORER (1) Common or General"
+      },
+      "source_lines": "69-69",
+      "reason": "Parser doubled the parenthesis; source prints one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0405-001",
+        "job.classification": "LABORER ((2) Pipelayer)"
+      },
+      "set": {
+        "job.classification": "LABORER (2) Pipelayer"
+      },
+      "source_lines": "70",
+      "reason": "Parser doubled the parenthesis; source prints one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0405-001",
+        "job.classification": "LABORER ((3) Mason Tender (Brick, Cement/Concrete))"
+      },
+      "set": {
+        "job.classification": "LABORER (3) Mason Tender (Brick, Cement/Concrete)"
+      },
+      "source_lines": "71-72",
+      "reason": "Parser doubled the parenthesis; source prints one"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "source_sha256": "4b2f72c9c559c647730bb1fcbbf06ef62ffaa185098e2c2838935483a283a667",
+  "edits": [
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUMN1990-012",
+        "job.classification": "Sheet Metal Worker (Except the eastern part of Meeker County)",
+        "location.county": "Meeker"
+      },
+      "each": [
+        {
+          "location.county": "Chippewa",
+          "location.county_fips": "27023"
+        },
+        {
+          "location.county": "Kandiyohi",
+          "location.county_fips": "27067"
+        },
+        {
+          "location.county": "Lac Qui Parle",
+          "location.county_fips": "27073"
+        },
+        {
+          "location.county": "Renville",
+          "location.county_fips": "27129"
+        },
+        {
+          "location.county": "Yellow Medicine",
+          "location.county_fips": "27173"
+        }
+      ],
+      "source_lines": "51-53",
+      "reason": "Row excepts only the eastern part of Meeker; every other county is covered"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUMN1990-012",
+        "job.classification": "Sheet Metal Worker (Except the eastern part of Meeker County)",
+        "location.county": "Meeker"
+      },
+      "set": {
+        "location.area": "Except the eastern part of Meeker County"
+      },
+      "source_lines": "51-53",
+      "reason": "Meeker is covered except its eastern part"
+    }
+  ]
+}

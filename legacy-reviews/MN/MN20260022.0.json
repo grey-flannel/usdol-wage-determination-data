@@ -1,0 +1,29 @@
+{
+  "source_sha256": "b349770018a54aadc9915fb1bbe6f09c6752b5ee344879e9dc74ba36b833140f",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0294-003",
+        "job.classification": "Electricians: ((1) Up to & including 6- plex under one roof)"
+      },
+      "set": {
+        "job.classification": "Electricians: (1) Up to & including 6- plex under one roof"
+      },
+      "source_lines": "53-55",
+      "reason": "Parser doubled the parenthesis; source prints one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0294-003",
+        "job.classification": "Electricians: ((2) All other work)"
+      },
+      "set": {
+        "job.classification": "Electricians: (2) All other work"
+      },
+      "source_lines": "53-56",
+      "reason": "Parser doubled the parenthesis; source prints one"
+    }
+  ]
+}

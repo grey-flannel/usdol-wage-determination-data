@@ -1,0 +1,41 @@
+{
+  "source_sha256": "aa80ec5ea2b62bcaeae7e033e899daf5e56eb48f7137ee1ea8aa8d20c743ac7c",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0405-016",
+        "job.classification": "LABORERS ((1) Common or General)"
+      },
+      "set": {
+        "job.classification": "LABORERS (1) Common or General"
+      },
+      "source_lines": "128-129",
+      "reason": "Parser doubled the parenthesis; source prints one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0405-016",
+        "job.classification": "LABORERS ((2) Pipelayer)"
+      },
+      "set": {
+        "job.classification": "LABORERS (2) Pipelayer"
+      },
+      "source_lines": "128-130",
+      "reason": "Parser doubled the parenthesis; source prints one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0405-016",
+        "job.classification": "LABORERS ((3) Mason Tender (Brick, Cement/Concrete))"
+      },
+      "set": {
+        "job.classification": "LABORERS (3) Mason Tender (Brick, Cement/Concrete)"
+      },
+      "source_lines": "128-132",
+      "reason": "Parser doubled the parenthesis; source prints one"
+    }
+  ]
+}
