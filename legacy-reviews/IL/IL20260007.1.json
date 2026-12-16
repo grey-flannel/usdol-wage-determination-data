@@ -1,0 +1,29 @@
+{
+  "source_sha256": "af373de292268f3584d5dc3a70a8099947fb849fcb348c382a81fa2694e394d7",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SFIL0268-001"
+      },
+      "set": {
+        "location.area": "WITHIN A 30 MILE RADIUS OF ST. LOUIS, MO"
+      },
+      "source_lines": "537-544",
+      "reason": "Block prices only the part of each county within 30 miles of St. Louis; counties not certain to lie wholly inside",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SFIL0669-001"
+      },
+      "set": {
+        "location.area": "Remainder of county"
+      },
+      "source_lines": "545-552",
+      "reason": "REMAINDER OF COUNTIES beside SFIL0268-001's 30 mile radius block covers the part beyond the radius",
+      "basis": "geography"
+    }
+  ]
+}

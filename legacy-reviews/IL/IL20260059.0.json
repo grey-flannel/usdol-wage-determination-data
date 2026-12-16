@@ -1,0 +1,31 @@
+{
+  "source_sha256": "b246dc5b64610dd5956373429b0d772a3abf8ed63df2966d9853a08c72ff69fc",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLUM0137-007",
+        "job.classification": "PLUMBER (Excluding HVAC) (East of a North-South line running from the Western edge of Macon County)"
+      },
+      "set": {
+        "location.area": "East of a North-South line running from the Western edge of Macon County"
+      },
+      "source_lines": "83-92",
+      "reason": "Row priced only east of the line; county is crossed",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLUM0137-007",
+        "job.classification": "PLUMBER (Excluding HVAC) (West of a North-South line running from the Western edge of Macon County)"
+      },
+      "set": {
+        "location.area": "West of a North-South line running from the Western edge of Macon County"
+      },
+      "source_lines": "83-92",
+      "reason": "Row priced only west of the line; county is crossed",
+      "basis": "geography"
+    }
+  ]
+}

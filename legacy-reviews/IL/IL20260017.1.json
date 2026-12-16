@@ -1,0 +1,122 @@
+{
+  "source_sha256": "cc0012ef742cc4a995f20faa5a37e5e10fad4bdae3ea408ef00d14f6b8a0f5c8",
+  "edits": [
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "CARP0270-015",
+        "location.county": "Clinton"
+      },
+      "source_lines": "30-35",
+      "reason": "The block names no counties, beside CARP0500-001, which prices carpenters and piledrivermen in Clinton County, so it covers only the remaining counties"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "CARP0270-015",
+        "location.county": "Monroe"
+      },
+      "source_lines": "30-35",
+      "reason": "The block names no counties, beside CARP0500-001, which prices carpenters and piledrivermen in Monroe County, so it covers only the remaining counties"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "CARP0270-015",
+        "location.county": "Washington"
+      },
+      "source_lines": "30-35",
+      "reason": "The block names no counties, beside CARP0500-001, which prices carpenters and piledrivermen in Washington County, so it covers only the remaining counties"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "CARP0270-015",
+        "location.county": "St Clair"
+      },
+      "source_lines": "30-35",
+      "reason": "The block names no counties, beside CARP0500-003, which prices carpenters and piledrivermen in St Clair County, so it covers only the remaining counties"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "CARP0270-015",
+        "location.county": "Madison"
+      },
+      "source_lines": "30-35",
+      "reason": "The block names no counties, beside CARP0664-003, which prices carpenters and piledrivermen in Madison County, so it covers only the remaining counties"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "IRON0396-006",
+        "location.county": "Bond"
+      },
+      "source_lines": "476-482",
+      "reason": "Work on the Mississippi River; Bond County does not touch the river",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "IRON0396-006",
+        "location.county": "Clinton"
+      },
+      "source_lines": "476-482",
+      "reason": "Clinton County does not touch the Mississippi River",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "IRON0396-006",
+        "location.county": "Greene"
+      },
+      "source_lines": "476-482",
+      "reason": "Greene County lies on the Illinois River, not the Mississippi",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "IRON0396-006",
+        "location.county": "Macoupin"
+      },
+      "source_lines": "476-482",
+      "reason": "Macoupin County is inland",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "IRON0396-006",
+        "location.county": "Montgomery"
+      },
+      "source_lines": "476-482",
+      "reason": "Montgomery County is inland",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "IRON0396-006",
+        "location.county": "Washington"
+      },
+      "source_lines": "476-482",
+      "reason": "Washington County is inland",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "IRON0396-006"
+      },
+      "set": {
+        "location.area": "BRIDGES, LOCKS, and DAMS ON THE MISSISSIPPI RIVER"
+      },
+      "source_lines": "476-482",
+      "reason": "Calhoun, Jersey, Madison, Monroe and St Clair counties border the river; the block covers only that work",
+      "basis": "geography"
+    }
+  ]
+}

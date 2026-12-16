@@ -1,0 +1,77 @@
+{
+  "source_sha256": "1a4cf6f221b39cd0c2f8ed29a67091c6f7f62653e548a3b0365d158b2af0b2d3",
+  "edits": [
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "IRON0396-006",
+        "location.county": "Bond"
+      },
+      "source_lines": "480-486",
+      "reason": "Work on the Mississippi River; Bond County does not touch the river",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "IRON0396-006",
+        "location.county": "Clinton"
+      },
+      "source_lines": "480-486",
+      "reason": "Clinton County does not touch the Mississippi River",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "IRON0396-006",
+        "location.county": "Greene"
+      },
+      "source_lines": "480-486",
+      "reason": "Greene County lies on the Illinois River, not the Mississippi",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "IRON0396-006",
+        "location.county": "Macoupin"
+      },
+      "source_lines": "480-486",
+      "reason": "Macoupin County is inland",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "IRON0396-006",
+        "location.county": "Montgomery"
+      },
+      "source_lines": "480-486",
+      "reason": "Montgomery County is inland",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "IRON0396-006",
+        "location.county": "Washington"
+      },
+      "source_lines": "480-486",
+      "reason": "Washington County is inland",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "IRON0396-006"
+      },
+      "set": {
+        "location.area": "BRIDGES, LOCKS, and DAMS ON THE MISSISSIPPI RIVER"
+      },
+      "source_lines": "480-486",
+      "reason": "Calhoun, Jersey, Madison, Monroe and St Clair counties border the river; the block covers only that work",
+      "basis": "geography"
+    }
+  ]
+}

@@ -1,0 +1,446 @@
+{
+  "source_sha256": "d476bde57079ac0b83bc3d1694d20204a0c2872303d69c19c73cc33e5b5cb2a2",
+  "edits": [
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Alexander"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Alexander"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Christian"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Christian"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "De Witt"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in De Witt"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Fayette"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Fayette"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Jackson"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Jackson"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Jefferson"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Jefferson"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Marion"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Marion"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Moultrie"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Moultrie"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Perry"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Perry"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Piatt"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Piatt"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Shelby"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Shelby"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Union"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Union"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Ford"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Ford"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Iroquois"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Iroquois"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Clay"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Clay"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Coles"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Coles"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Crawford"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Crawford"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Cumberland"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Cumberland"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Edwards"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Edwards"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Effingham"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Effingham"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Franklin"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Franklin"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Gallatin"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Gallatin"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Hamilton"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Hamilton"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Hardin"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Hardin"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Jasper"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Jasper"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Johnson"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Johnson"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Lawrence"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Lawrence"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Massac"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Massac"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Pope"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Pope"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Pulaski"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Pulaski"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Richland"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Richland"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Saline"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Saline"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Wabash"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Wabash"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Wayne"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Wayne"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "White"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in White"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Williamson"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0001-004, ASBE0017-006 or ASBE0037-003 price this job in Williamson"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ELEC0601-010",
+        "location.county": "Champaign"
+      },
+      "each": [
+        {
+          "location.county": "Iroquois",
+          "location.county_fips": "17075",
+          "location.area": "Southwest side"
+        }
+      ],
+      "source_lines": "549-573",
+      "reason": "Header names IROQUIOS (Southwest side), a misspelling the parser dropped"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "PLUM0160-001",
+        "location.county": "Union"
+      },
+      "each": [
+        {
+          "location.county": "Pulaski",
+          "location.county_fips": "17153"
+        }
+      ],
+      "source_lines": "1716-1724",
+      "reason": "County list prints PULLASKI (misspelled Pulaski), which the parser dropped"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Champaign"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0018-002 (lines 71-83) prices the same insulator job (same description of insulating work) for Champaign, Clark, Douglas, Edgar, Vermilion"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Clark"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0018-002 (lines 71-83) prices the same insulator job (same description of insulating work) for Champaign, Clark, Douglas, Edgar, Vermilion"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Douglas"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0018-002 (lines 71-83) prices the same insulator job (same description of insulating work) for Champaign, Clark, Douglas, Edgar, Vermilion"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Edgar"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0018-002 (lines 71-83) prices the same insulator job (same description of insulating work) for Champaign, Clark, Douglas, Edgar, Vermilion"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0017-001",
+        "job.classification": "ASBESTOS WORKER/INSULATOR (Includes the application of all insulating materials, protective coverings, coatings, and finishes to all types of mechanical systems)",
+        "location.county": "Vermilion"
+      },
+      "source_lines": "46-56",
+      "reason": "Block names no counties; ASBE0018-002 (lines 71-83) prices the same insulator job (same description of insulating work) for Champaign, Clark, Douglas, Edgar, Vermilion"
+    }
+  ]
+}

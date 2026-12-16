@@ -352,6 +352,13 @@ electrician rate for buildings over four units in OH20260024.0 and OH20260025.0 
 townships it is limited to as its area, and an internal USDOL remark comes out of
 OH20260064.0's pipefitter classification.
 
+Of Illinois's 110, 18 have corrections, taking them from 28,970 records to 28,626. Most drops are
+blocks that name no counties beside blocks of the same job that do: CARP0237-020 in
+IL20260001, ASBE0017-001 in IL20260002 and CARP0270-015 in IL20260017.0 and .1 keep only the
+remaining counties. IL20260017's ironworker rate for bridges, locks and dams on the
+Mississippi River keeps the five counties on the river. The others give a county's part as its
+area.
+
 ### Reviewing a state
 
 `tools/review-status.py ST` reads the manifest, `data/legacy-review/ST/` and
