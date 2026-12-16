@@ -365,6 +365,8 @@ of the counties that hold it. MN20260007.0's sheet metal rate, which excepts onl
 part of Meeker County, gets the decision's other five counties, and MN20260021.0 splits Benton
 County's electricians at Highway 25. The rest are the parser's doubled parentheses.
 
+None of West Virginia's 112 needs a correction; they hold 5,644 records.
+
 ### Reviewing a state
 
 `tools/review-status.py ST` reads the manifest, `data/legacy-review/ST/` and
