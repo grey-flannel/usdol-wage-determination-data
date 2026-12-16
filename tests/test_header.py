@@ -417,6 +417,32 @@ Modification Number     Publication Date
         'including 4 stories)')
 
 
+def test_header_paragraph_under_parts_of_counties_is_kept():
+    # IL20260017.3
+    assert restrictions('''"General Decision Number: IL20260017 01/30/2026
+
+Superseded General Decision Number: IL20250017
+
+State: Illinois
+
+Construction Types: Heavy and Highway
+
+Counties: Macoupin and Montgomery Counties in Illinois.
+
+MACOUPIN (upper 1/2) & MONTGOMERY (upper 1/2, INCLUDING
+WAGGONER, STANDARD CITY, & NORTH THEREOF) COUNTIES:
+
+
+HEAVY CONSTRUCTION PROJECTS (including Sewer & Water Line
+Construction & Drainage Projects)
+
+
+Modification Number     Publication Date
+''') == (
+        'MACOUPIN (upper 1/2) & MONTGOMERY (upper 1/2, INCLUDING WAGGONER, STANDARD CITY, & NORTH THEREOF) COUNTIES: '
+        'HEAVY CONSTRUCTION PROJECTS (including Sewer & Water Line Construction & Drainage Projects)')
+
+
 def test_older_documents_end_the_header_at_the_minimum_wage_note():
     # AZ20240039.7 puts the Executive Order notes above the modification table
     assert restrictions((documents_path / 'AZ20240039.7.txt').read_text()) is None

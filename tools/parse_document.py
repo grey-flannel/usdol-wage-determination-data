@@ -320,8 +320,8 @@ def read_header_notes(document):
 
 def is_county_heading(paragraph, counties):
     """Whether a header paragraph is a list of the decision's counties heading the paragraph under it: 'CRAWFORD,
-    EFFINGHAM & JASPER COUNTIES:', 'BOONE COUNTY:'."""
-    upper = paragraph.upper()
+    EFFINGHAM & JASPER COUNTIES:', 'BOONE COUNTY:', 'MACOUPIN (upper 1/2) & MONTGOMERY (upper 1/2) COUNTIES:'."""
+    upper = re.sub(r'\([^()]*\)', ' ', paragraph.upper())
     if not upper.endswith(':'):
         return False
     mentions = find_county_mentions(upper, counties)
@@ -495,7 +495,7 @@ HOLIDAY_PATTERNS = {
                                r'THANKSGIVING(?: DAY)?\s*(?:,|AND|&)\s*(?:THE )?FRIDAY AFTER'),
     # 'THE LAST SCHEDULED WORKDAY PRIOR TO CHRISTMAS' is recorded as Christmas Eve, though it falls earlier when
     # December 24 is a weekend, since the model has no closer value and leaving it out would understate what is paid
-    'Christmas Eve': r'(?<!BEFORE )CHRISTMAS EVE|DAY (?:BEFORE|PRIOR TO) (?:THE )?CHRISTMAS(?! EVE)',
+    'Christmas Eve': r'(?<!BEFORE )CHRISTMAS EVE|DAY (?:BEFORE|PRIOR TO|PRECEDING) (?:THE )?CHRISTMAS(?! EVE)',
     'Christmas Day': r'(?<!AFTER )(?<!BEFORE )(?<!PRIOR TO )(?<!BEFORE THE )(?<!PRIOR TO THE )CHRISTMAS(?! EVE)',
     'New Year\'s Eve': r'NEW YEAR\'?S\'? EVE',
     'Floating Holiday': r'FLOATING (?:HOLI)?DAY',

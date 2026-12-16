@@ -771,6 +771,12 @@ AT THE RATE OF FOUR HOURS PAY.......................$ 38.95                  21.
     assert 'TO BE PAID AT THE RATE OF FOUR HOURS PAY' in rows[2].notes
 
 
+def test_work_day_preceding_christmas_is_christmas_eve():
+    # MN20260026.0 ELEC0110-006
+    text = '8 Paid Holidays: Labor Day; the normal work day preceding Christmas Day; & Christmas Day'
+    assert get_holidays(text) == ['Labor Day', 'Christmas Eve', 'Christmas Day']
+
+
 def test_hours_paid_for_a_holiday_with_no_heading_are_recorded():
     # IL20260001 and IL20260007 PLUM0553, and IL20260030's, where the source runs two words together
     for text in ('FOOTNOTE: A. 4 HOURS PAID HOLIDAY FOR CHRISTMAS EVE IF HOLIDAY FALLS ON MONDAY THROUGH FRIDAY',
