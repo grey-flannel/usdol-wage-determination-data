@@ -771,6 +771,14 @@ AT THE RATE OF FOUR HOURS PAY.......................$ 38.95                  21.
     assert 'TO BE PAID AT THE RATE OF FOUR HOURS PAY' in rows[2].notes
 
 
+def test_hours_paid_for_a_holiday_with_no_heading_are_recorded():
+    # IL20260001 and IL20260007 PLUM0553, and IL20260030's, where the source runs two words together
+    for text in ('FOOTNOTE: A. 4 HOURS PAID HOLIDAY FOR CHRISTMAS EVE IF HOLIDAY FALLS ON MONDAY THROUGH FRIDAY',
+                 'FOOTNOTES: A. 4 HOURS PAID FOR CHRISTMAS EVE IF HOLIDAY FALLS ON MONDAY THRU FRIDAY',
+                 'FOOTNOTE: A. 4 HOURS PAID HOLIDAYFOR CHRISTMAS EVE IF HOLIDAY FALLS ON MONDAY THROUGH FRIDAY'):
+        assert get_holidays(text) == ['Christmas Eve']
+
+
 def test_four_hours_pay_on_the_days_before_two_holidays_is_their_eves():
     # NJ20260048.3: half a day before Christmas and New Year's Day, written '4 HRS. PAY', which are the two eves and
     # not the holidays themselves
@@ -1209,6 +1217,13 @@ KALAMAZOO, ST. JOSEPH, VAN BUREN)...................$ 23.74                  13.
 ----------------------------------------------------------------
 ''')
     assert rows[0].areas is None
+
+def test_detail_saying_all_of_a_county_is_not_an_area():
+    # IL20260011.0 ELEC0364-003
+    text = 'ELECTRICIAN (BOONE (All) & DEKALB (Remainder) COUNTIES)'
+    counties = ['Boone', 'DeKalb']
+    assert get_county_areas(text, counties, frozenset(counties)) == {'DeKalb': 'Remainder'}
+
 
 def test_detail_naming_only_construction_types_is_not_an_area():
     # NY20260007.0, LABO0017 as the legacy parser builds its row text

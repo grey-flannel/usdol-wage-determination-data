@@ -641,10 +641,16 @@ BARE_HOLIDAY_LIST = (r'(?:^|(?<=[.;:])\s)\s*(' + BARE_HOLIDAY + r'(?:\s*(?:,\s*(
                      BARE_HOLIDAY + r'){3,})\s*(?:\.|$)')
 
 
+# Hours paid for a holiday, with no heading: '4 HOURS PAID HOLIDAYFOR CHRISTMAS EVE IF HOLIDAY FALLS ON MONDAY THROUGH
+# FRIDAY', '4 HOURS PAID FOR CHRISTMAS EVE'
+HOURS_PAID_FOR_HOLIDAY = r'(?<![A-Z])HOURS PAID\s+(?:HOLIDAY\s*)?FOR\s+(' + ANY_HOLIDAY + ')'
+
+
 def get_bare_holiday_list(notes):
-    """The holidays of a sentence of the notes that only lists them, read as paid, the reading that favors the worker,
-    or None."""
-    match = re.search(BARE_HOLIDAY_LIST, correct_holiday_spelling(notes))
+    """The holidays of a sentence of the notes that only lists them, or that pays hours for one, read as paid, the
+    reading that favors the worker, or None."""
+    notes = correct_holiday_spelling(notes)
+    match = re.search(BARE_HOLIDAY_LIST, notes) or re.search(HOURS_PAID_FOR_HOLIDAY, notes)
     holidays = get_item_holidays(match[1]) if match else set()
     return [h for h in HOLIDAY_PATTERNS if h in holidays] or None
 
@@ -1194,10 +1200,10 @@ def get_county_scope(classification, counties):
     return None, False
 
 
-# Details after a county that don't limit the row to part of it, as 'ALL TOWNSHIPS IN THE COUNTY', but not 'ENTIRE
-# COUNTY, EXCLUDING AREA NORTH OF WHITEHAVEN ROAD'
+# Details after a county that don't limit the row to part of it, as 'ALL TOWNSHIPS IN THE COUNTY' and
+# 'BOONE (ALL)', but not 'ENTIRE COUNTY, EXCLUDING AREA NORTH OF WHITEHAVEN ROAD'
 NOT_AN_AREA = (r'(?:(?!.*' + EXCLUSION + r')(?:CITY\s*(?:AND|&)\s*COUNTY|ALL OF (?:THE )?COUNTY|ENTIRE COUNTY|'
-               r'ALL\s+[A-Z]+\s+(?:IN|OF)\s+(?:THE\s+)?COUNTY|(?:IN ITS )?ENTIRETY\s*$)|INCLUD)')
+               r'ALL\s+[A-Z]+\s+(?:IN|OF)\s+(?:THE\s+)?COUNTY|ALL\s*$|(?:IN ITS )?ENTIRETY\s*$)|INCLUD)')
 
 # A county heading its part, set off by a dash or a colon, at the start of the text, after a sentence or list item or
 # after a zone's name: 'BUCKS COUNTY - That portion east of a line ...', 'DELAWARE COUNTY:  That portion ...',
@@ -1549,12 +1555,13 @@ CONSTRUCTION_TYPE_SERIES_CONSTRUCTION = r'(?<![A-Z])' + CONSTRUCTION_TYPE_SERIES
 # Where such a segment scopes the row: between the job's colon and its parenthetical or the end of the row
 # ('CARPENTER: RESIDENTIAL (DU PAGE AND LAKE COUNTIES)'), between the job's comma and its colon, parenthetical or the
 # end of the row ('CARPENTER, BUILDING & RESIDENTIAL (RICHMOND COUNTY)', 'LABORER, BUILDING & RESIDENTIAL: GROUP 1'),
-# after the county list inside its parenthetical ('CARPENTER (WILL COUNTY RESIDENTIAL)'), and as a parenthetical of its
-# own, where any type alone counts ('(BUILDING & RESIDENTIAL)', '(BUILDING CONSTRUCTION:)', '(HEAVY ONLY)')
+# after the county list inside its parenthetical ('CARPENTER (WILL COUNTY RESIDENTIAL)', 'TRUCK DRIVER: 6 AXLES (COOK
+# COUNTY - HEAVY AND HIGHWAY)'), and as a parenthetical of its own, where any type alone counts ('(BUILDING &
+# RESIDENTIAL)', '(BUILDING CONSTRUCTION:)', '(HEAVY ONLY)')
 CONSTRUCTION_TYPE_SEGMENTS = (
     r'^[^:;()]*:\s*(' + CONSTRUCTION_TYPE_LIST + r')\s*(?=\(|$)',
     r'^[^:;(),]*,\s*(' + CONSTRUCTION_TYPE_LIST + r')\s*(?=[(:]|$)',
-    r'(?<![A-Z])(?:COUNTY|COUNTIES)\s+(' + CONSTRUCTION_TYPE_LIST + r')\s*(?=\)|$)',
+    r'(?<![A-Z])(?:COUNTY|COUNTIES)\s+(?:-\s*)?(' + CONSTRUCTION_TYPE_LIST + r')\s*(?=\)|$)',
     r'\(((?=[^()]*' + CONSTRUCTION_TYPE_WORD + r')(?:\b(?:' + CONSTRUCTION_TYPE_WORD[3:-1] +
     r'|CONSTRUCTION|AND|ONLY)\b|[,&/\s:;.])+)\)',
 )
@@ -2196,6 +2203,7 @@ def get_flat_job_wages(state, document):
         raise ValueError('No rates found')
     if not job_wages:
         raise ValueError(f'Every one of the {num_rows} rates names only counties outside the decision')
+    job_wages = drop_other_state_rows(job_wages, document)
     job_wages = drop_other_type_rows(job_wages, construction_types, counties)
     set_place_scopes(state, job_wages, counties)
     resolve_remaining_counties(job_wages, counties)
@@ -3211,6 +3219,23 @@ def get_legacy_area_names(text, counties, listed=None):
     return names
 
 
+# The state a dredging rate is for, where a Great Lakes decision prints every lake state's rates (IL20260018): 'Class I
+# (FLOATING EQUIPMENT: INDIANA)', 'FLOATING EQUIPMENT: New York:(Albany, ... Counties) Class I'
+FLOATING_EQUIPMENT_STATE = re.compile(r'\(FLOATING\s+EQUIPMENT:\s*((?:NEW\s+)?[A-Z]+)(?=\s*[:)]|\s+CLASS\b)',
+                                      re.IGNORECASE)
+
+
+def drop_other_state_rows(job_wages, document):
+    """The rows without those priced for another state's waters. A row naming the decision's own state, or no state,
+    stays."""
+    state_name = re.search(r'^State: (.+?)\s*$', document, re.MULTILINE)
+    if not state_name:
+        return job_wages
+    return [job_wage for job_wage in job_wages
+            if not (match := FLOATING_EQUIPMENT_STATE.search(job_wage.job['classification'])) or
+            collapse_whitespace(match[1]).upper() == state_name[1].upper()]
+
+
 def drop_other_state_counties(header, state_name):
     """A block header without the counties it names in another state: 'Carroll, Columbiana, Harrison and Jefferson
     Counties in Ohio; Brooke and Hancock Counties in West Virginia.' in an Ohio decision keeps only the Ohio list,
@@ -3623,6 +3648,7 @@ def get_legacy_job_wages(state, document, counties=None):
         raise ValueError(f'Parsed {num_rows} rate rows but expected {num_rate_rows(document)}')
     if num_rows and not job_wages:
         raise ValueError(f'Every one of the {num_rows} rates names only counties outside the decision')
+    job_wages = drop_other_state_rows(job_wages, document)
     job_wages = drop_other_type_rows(job_wages, construction_types, counties)
     resolve_remaining_counties(job_wages, counties)
     resolve_unplaced_counties(job_wages, counties)

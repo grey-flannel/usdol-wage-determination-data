@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from build_records import create_wage_determinations
-from parse_document import get_counties, get_job_wages, unquote_document
+from parse_document import get_construction_type_scope, get_counties, get_job_wages, unquote_document
 
 
 scope_path = Path(__file__).parent / 'scope'
@@ -152,6 +152,17 @@ def test_construction_type_naming_the_row_is_a_scope():
 def test_construction_type_after_the_job_or_the_county_list_is_a_scope(prefix, expected):
     assert {str(r.construction_type) for r in build('IL20260008.2')
             if r.job.classification.upper().startswith(prefix)} == expected
+
+
+@pytest.mark.parametrize(('types', 'expected'), [
+    ('BUILDING AND RESIDENTIAL', {'building', 'residential'}),
+    ('HEAVY AND HIGHWAY', {'heavy', 'highway'}),
+])
+def test_construction_types_after_a_dash_and_the_county_are_a_scope(types, expected):
+    # IL20260009.3 TEAM0786-001 and TEAM0731-001
+    decision_types = ['building', 'heavy', 'highway', 'residential']
+    text = f'TRUCK DRIVER: 6 AXLES (COOK COUNTY - {types})'
+    assert get_construction_type_scope(text, decision_types) == expected
 
 
 def test_type_list_ending_in_construction_names_every_type_in_it():
@@ -392,6 +403,15 @@ def test_row_naming_only_counties_outside_the_decision_is_dropped():
     # 'CEMENT MASON/CONCRETE FINISHER (DAVIESS & MARTIN COUNTIES)' in a decision for Spencer County
     classifications = {r.job.classification for r in build('IN20260012.2')}
     assert classifications == {'LABORER (UNSKILLED)'}
+
+
+def test_dredging_rates_for_other_states_are_dropped():
+    # 'MECHANIC (UNDEFINED): CLASS I (FLOATING EQUIPMENT: INDIANA)', one of eight states' rates in an Illinois decision
+    classes = {w.job['classification'].split(':')[1][:12].split('(')[0].strip(): w.wage['rate']
+               for w in rows('IL20260018.2', 'MECHANIC (UNDEFINED): CLASS')}
+    assert classes == {'CLASS I': '73.95', 'CLASS II-A': '72.45', 'CLASS II-B': '75.45', 'CLASS III': '67.95',
+                       'CLASS IV': '63.45'}
+    assert len(rows('IL20260018.2', 'DREDGING')) == 2
 
 
 def test_decision_whose_every_row_names_other_counties_fails():
