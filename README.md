@@ -367,6 +367,8 @@ County's electricians at Highway 25. The rest are the parser's doubled parenthes
 
 None of West Virginia's 112 needs a correction; they hold 5,644 records.
 
+None of Tennessee's 135 needs a correction either.
+
 ### Reviewing a state
 
 `tools/review-status.py ST` reads the manifest, `data/legacy-review/ST/` and
