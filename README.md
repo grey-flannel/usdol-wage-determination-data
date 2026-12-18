@@ -411,6 +411,9 @@ every county wholly east. Jefferson, which the river bounds, stays in both with 
 wording as its area. FL20260015.0 gives Hendry County its part of an electrician rate, west of a
 line from Highlands County to Collier County.
 
+Georgia's 189 needed no corrections; most are single-county highway or building surveys, and its
+12,630 records stand as parsed.
+
 ### Reviewing a state
 
 `tools/review-status.py ST` reads the manifest, `data/legacy-review/ST/` and
