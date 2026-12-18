@@ -1,0 +1,16 @@
+{
+  "source_sha256": "3d782fcb59e2a5cce2565e23324b7ea8771f23204a7d0830032e406b31b5b365",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLUM0357-006"
+      },
+      "set": {
+        "location.area": "Not including the Donald C. Cook Nuclear Generating Plant & City of Niles and Vicinity"
+      },
+      "source_lines": "152-163",
+      "reason": "Block covers Berrien County except the Cook plant and Niles vicinity, which PLUM0172-003 prices"
+    }
+  ]
+}

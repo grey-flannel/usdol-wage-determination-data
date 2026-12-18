@@ -1,0 +1,17 @@
+{
+  "source_sha256": "a076505ac82deda05e37a4ca9e3900ea38b70a39d9ea6debba446352ac3dcfff",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0498-021",
+        "location.county": "Roscommon"
+      },
+      "set": {
+        "location.area": "All Townships except Backus, Nester, & Roscommon"
+      },
+      "source_lines": "44-51",
+      "reason": "Block covers the county's townships except Backus, Nester and Roscommon (priced by ELEC0692-024)"
+    }
+  ]
+}

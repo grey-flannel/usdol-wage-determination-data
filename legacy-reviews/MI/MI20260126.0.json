@@ -1,0 +1,41 @@
+{
+  "source_sha256": "4fb69d5e2a30eda0c19825027745284dd655e101ce7b79cec99bcc6edd9b9bad",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0692-007",
+        "wage.rate": "33.72"
+      },
+      "set": {
+        "location.area": "AuSable, Oscoda, Plainfield & Wilber Townships"
+      },
+      "source_lines": "48-53",
+      "reason": "Row names only these Iosco County townships"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0692-007",
+        "wage.rate": "37.25"
+      },
+      "set": {
+        "location.area": "Reno, Grant, Tawas, Baldwin, Burleigh, Sherman & Alabaster Townships"
+      },
+      "source_lines": "54-59",
+      "reason": "Row names only these Iosco County townships"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0692-007",
+        "wage.rate": "37.25"
+      },
+      "set": {
+        "job.classification": "ELECTRICIAN (Reno, Grant, Tawas, Baldwin, Burleigh, Sherman & Alabaster Townships in IOSCO COUNTY) & All Townships except Foster, Rose and Goodar in Ogernaw)"
+      },
+      "source_lines": "54-59",
+      "reason": "Source prints one closing parenthesis after Ogernaw (line 59); the parser wrapped the text in a second"
+    }
+  ]
+}

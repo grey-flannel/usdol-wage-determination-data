@@ -1,0 +1,77 @@
+{
+  "source_sha256": "dfc07d4d1617c5948c57f07474b1b62a79aa24fcc7e4f1fbb7ad16a3115a25ee",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0334-011",
+        "job.classification": "LABORER ((1) Common or General) (SCOPE OF WORK: OPEN CUT CONSTRUCTION: Excavation of earth and sewer, utilities, and improvements, including underground piping/conduit (including inspection, cleaning, restoration, and relining))"
+      },
+      "set": {
+        "job.classification": "LABORER (1) Common or General (SCOPE OF WORK: OPEN CUT CONSTRUCTION: Excavation of earth and sewer, utilities, and improvements, including underground piping/conduit (including inspection, cleaning, restoration, and relining))"
+      },
+      "source_lines": "123-128",
+      "reason": "Source prints (n) once; parser doubled the opening parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0334-011",
+        "job.classification": "LABORER ((2) Mason Tender- Cement/Concrete) (SCOPE OF WORK: OPEN CUT CONSTRUCTION: Excavation of earth and sewer, utilities, and improvements, including underground piping/conduit (including inspection, cleaning, restoration, and relining))"
+      },
+      "set": {
+        "job.classification": "LABORER (2) Mason Tender- Cement/Concrete (SCOPE OF WORK: OPEN CUT CONSTRUCTION: Excavation of earth and sewer, utilities, and improvements, including underground piping/conduit (including inspection, cleaning, restoration, and relining))"
+      },
+      "source_lines": "123-128",
+      "reason": "Source prints (n) once; parser doubled the opening parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0334-011",
+        "job.classification": "LABORER ((4) Grade Checker) (SCOPE OF WORK: OPEN CUT CONSTRUCTION: Excavation of earth and sewer, utilities, and improvements, including underground piping/conduit (including inspection, cleaning, restoration, and relining))"
+      },
+      "set": {
+        "job.classification": "LABORER (4) Grade Checker (SCOPE OF WORK: OPEN CUT CONSTRUCTION: Excavation of earth and sewer, utilities, and improvements, including underground piping/conduit (including inspection, cleaning, restoration, and relining))"
+      },
+      "source_lines": "123-128",
+      "reason": "Source prints (n) once; parser doubled the opening parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0334-011",
+        "job.classification": "LABORER ((5) Pipelayer) (SCOPE OF WORK: OPEN CUT CONSTRUCTION: Excavation of earth and sewer, utilities, and improvements, including underground piping/conduit (including inspection, cleaning, restoration, and relining))"
+      },
+      "set": {
+        "job.classification": "LABORER (5) Pipelayer (SCOPE OF WORK: OPEN CUT CONSTRUCTION: Excavation of earth and sewer, utilities, and improvements, including underground piping/conduit (including inspection, cleaning, restoration, and relining))"
+      },
+      "source_lines": "123-128",
+      "reason": "Source prints (n) once; parser doubled the opening parenthesis"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLAS0016-025",
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER (Twps of Bloomingdale, Waverly, Paw Paw, Decatur, Porter, Antwerp, Almena & Pinegrove)"
+      },
+      "set": {
+        "location.area": "Twps of Bloomingdale, Waverly, Paw Paw, Decatur, Porter, Antwerp, Almena & Pinegrove"
+      },
+      "source_lines": "155-158",
+      "reason": "Row covers only these townships of Van Buren County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLAS0016-025",
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER (Twps of South Haven, Covert, Geneva, Bangor, Hartford, Keeler, Hamilton, Lawrence, Arlington & Columbia)"
+      },
+      "set": {
+        "location.area": "Twps of South Haven, Covert, Geneva, Bangor, Hartford, Keeler, Hamilton, Lawrence, Arlington & Columbia"
+      },
+      "source_lines": "159-163",
+      "reason": "Row covers only these townships of Van Buren County"
+    }
+  ]
+}

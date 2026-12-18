@@ -1,0 +1,119 @@
+{
+  "source_sha256": "7d204933a883baf9ed289675b980d1e1ce2d14f30f99650799b22039bee1fa74",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLAS0016-010",
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER (Townships of Cohoctah, Conway, Handy, Howell and the entire city of Howell)"
+      },
+      "set": {
+        "location.area": "Townships of Cohoctah, Conway, Handy, Howell and the entire city of Howell"
+      },
+      "source_lines": "372-383",
+      "reason": "Row names only these townships and the city"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLAS0016-010",
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER (Townships of Deerfield, Hartland, Osceola and Tyrone)"
+      },
+      "set": {
+        "location.area": "Townships of Deerfield, Hartland, Osceola and Tyrone"
+      },
+      "source_lines": "372-383",
+      "reason": "Row names only these townships"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "IRON0025-023",
+        "job.classification": "IRONWORKER STRUCTURAL (Metal Building Erection Only) (East of Burkhardt Road)"
+      },
+      "set": {
+        "location.area": "East of Burkhardt Road"
+      },
+      "source_lines": "223-231",
+      "reason": "Row covers one side of the road"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "IRON0025-023",
+        "job.classification": "IRONWORKER STRUCTURAL (Metal Building Erection Only) (West of Burkhardt Road)"
+      },
+      "set": {
+        "location.area": "West of Burkhardt Road"
+      },
+      "source_lines": "223-231",
+      "reason": "Row covers one side of the road"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0499-001"
+      },
+      "set": {
+        "location.area": "East of Oak Grove Road and south of M-59, not including the City of Howell"
+      },
+      "source_lines": "260-276",
+      "reason": "Block covers only this part of the county"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0499-010"
+      },
+      "set": {
+        "location.area": "West of Oak Grove Road to west of Pinkney Road and Dexter Pinkney Road, including the City of Howell"
+      },
+      "source_lines": "277-290",
+      "reason": "Block covers only this part of the county"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO1076-001"
+      },
+      "set": {
+        "location.area": "East of Oak Grove Rd. & North of M-59 (does not include the city of Howell)"
+      },
+      "source_lines": "291-304",
+      "reason": "Block covers only this part of the county"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PAIN0357-001"
+      },
+      "set": {
+        "location.area": "Eastern Half Including the City of Howell"
+      },
+      "source_lines": "318-333",
+      "reason": "Block covers one half of the county"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PAIN0826-003"
+      },
+      "set": {
+        "location.area": "Western Half Including the City of Howell"
+      },
+      "source_lines": "334-341",
+      "reason": "Block covers one half of the county"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PAIN0845-004"
+      },
+      "set": {
+        "location.area": "West of the eastern city limits of Howell, including the city of Howell, north to the Genesee County line and south to the Washtenaw County line"
+      },
+      "source_lines": "342-355",
+      "reason": "Block covers only this part of the county"
+    }
+  ]
+}

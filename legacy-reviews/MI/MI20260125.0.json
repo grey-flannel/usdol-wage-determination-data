@@ -1,0 +1,38 @@
+{
+  "source_sha256": "fd746082cf1f2fd57f54fa0a7e83f94b27c39eebe5d17960684f769b74b21e85",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLUM0085-008"
+      },
+      "set": {
+        "location.area": "Portion of Huron County lying west of M-53"
+      },
+      "source_lines": "148-160",
+      "reason": "Block priced for the portion of Huron County west of M-53 only"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLUM0098-006"
+      },
+      "set": {
+        "location.area": "Portion of Huron County lying east of M-53"
+      },
+      "source_lines": "161-169",
+      "reason": "Block priced for the portion of Huron County east of M-53 only"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLUM0636-005"
+      },
+      "set": {
+        "location.area": "Portion of Huron County lying east of M-53"
+      },
+      "source_lines": "170-179",
+      "reason": "Block priced for the portion of Huron County east of M-53 only"
+    }
+  ]
+}

@@ -1,0 +1,845 @@
+{
+  "source_sha256": "d9e77b178320cf54956ff0ceb88770159b0a4b52f5f85613ca9c5c639e72f3c3",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0004-004",
+        "location.county": "Livingston"
+      },
+      "set": {
+        "location.area": "Remainder of county"
+      },
+      "source_lines": "17-23",
+      "reason": "REMAINDER OF STATE block; CARP0004-005 prices only the Townships of Brighton, Deerfield, Genoa, Hartland, Oceola & Tyrone in Livingston"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0324-004",
+        "location.county": "Alger"
+      },
+      "source_lines": "155-183",
+      "reason": "Block lists only Area 1 and Area 2 counties, none in the Upper Peninsula; ENGI0324-007 prices steel erection operators there"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0324-004",
+        "location.county": "Baraga"
+      },
+      "source_lines": "155-183",
+      "reason": "Block lists only Area 1 and Area 2 counties, none in the Upper Peninsula; ENGI0324-007 prices steel erection operators there"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0324-004",
+        "location.county": "Chippewa"
+      },
+      "source_lines": "155-183",
+      "reason": "Block lists only Area 1 and Area 2 counties, none in the Upper Peninsula; ENGI0324-007 prices steel erection operators there"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0324-004",
+        "location.county": "Delta"
+      },
+      "source_lines": "155-183",
+      "reason": "Block lists only Area 1 and Area 2 counties, none in the Upper Peninsula; ENGI0324-007 prices steel erection operators there"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0324-004",
+        "location.county": "Dickinson"
+      },
+      "source_lines": "155-183",
+      "reason": "Block lists only Area 1 and Area 2 counties, none in the Upper Peninsula; ENGI0324-007 prices steel erection operators there"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0324-004",
+        "location.county": "Gogebic"
+      },
+      "source_lines": "155-183",
+      "reason": "Block lists only Area 1 and Area 2 counties, none in the Upper Peninsula; ENGI0324-007 prices steel erection operators there"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0324-004",
+        "location.county": "Houghton"
+      },
+      "source_lines": "155-183",
+      "reason": "Block lists only Area 1 and Area 2 counties, none in the Upper Peninsula; ENGI0324-007 prices steel erection operators there"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0324-004",
+        "location.county": "Iron"
+      },
+      "source_lines": "155-183",
+      "reason": "Block lists only Area 1 and Area 2 counties, none in the Upper Peninsula; ENGI0324-007 prices steel erection operators there"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0324-004",
+        "location.county": "Keweenaw"
+      },
+      "source_lines": "155-183",
+      "reason": "Block lists only Area 1 and Area 2 counties, none in the Upper Peninsula; ENGI0324-007 prices steel erection operators there"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0324-004",
+        "location.county": "Luce"
+      },
+      "source_lines": "155-183",
+      "reason": "Block lists only Area 1 and Area 2 counties, none in the Upper Peninsula; ENGI0324-007 prices steel erection operators there"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0324-004",
+        "location.county": "Mackinac"
+      },
+      "source_lines": "155-183",
+      "reason": "Block lists only Area 1 and Area 2 counties, none in the Upper Peninsula; ENGI0324-007 prices steel erection operators there"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0324-004",
+        "location.county": "Marquette"
+      },
+      "source_lines": "155-183",
+      "reason": "Block lists only Area 1 and Area 2 counties, none in the Upper Peninsula; ENGI0324-007 prices steel erection operators there"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0324-004",
+        "location.county": "Menominee"
+      },
+      "source_lines": "155-183",
+      "reason": "Block lists only Area 1 and Area 2 counties, none in the Upper Peninsula; ENGI0324-007 prices steel erection operators there"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0324-004",
+        "location.county": "Ontonagon"
+      },
+      "source_lines": "155-183",
+      "reason": "Block lists only Area 1 and Area 2 counties, none in the Upper Peninsula; ENGI0324-007 prices steel erection operators there"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ENGI0324-004",
+        "location.county": "Schoolcraft"
+      },
+      "source_lines": "155-183",
+      "reason": "Block lists only Area 1 and Area 2 counties, none in the Upper Peninsula; ENGI0324-007 prices steel erection operators there"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Alcona"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Alger"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Allegan"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Alpena"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Antrim"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Arenac"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Baraga"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Barry"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Bay"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Benzie"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Berrien"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Branch"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Calhoun"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Cass"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Charlevoix"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Cheboygan"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Chippewa"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Clare"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Clinton"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Crawford"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Delta"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Dickinson"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Eaton"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Emmet"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Gladwin"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Gogebic"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Grand Traverse"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Gratiot"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Hillsdale"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Houghton"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Huron"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Ingham"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Ionia"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Iosco"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Iron"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Isabella"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Jackson"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Kalamazoo"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Kalkaska"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Kent"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Keweenaw"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Lake"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Leelanau"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Lenawee"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Livingston"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Luce"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Mackinac"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Manistee"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Marquette"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Mason"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Mecosta"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Menominee"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Midland"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Missaukee"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Montcalm"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Montmorency"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Muskegon"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Newaygo"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Oceana"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Ogemaw"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Ontonagon"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Osceola"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Oscoda"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Otsego"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Ottawa"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Presque Isle"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Roscommon"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Saginaw"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Sanilac"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Schoolcraft"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "St Joseph"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Tuscola"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Van Buren"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "TEAM0247-010",
+        "location.county": "Wexford"
+      },
+      "source_lines": "1403-1448",
+      "reason": "Block prices only Area 1 (Lapeer, Shiawassee) and Area 2 (Genesee, Macomb, Monroe, Oakland, St. Clair, Washtenaw, Wayne); it is not a remainder block"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PAIN0312-001",
+        "location.county": "Allegan"
+      },
+      "set": {
+        "location.area": "Excluding the Townships of Dorr, Fillmore, Heath, Hopkins, Laketown, Leighton, Manlius, Monterey, Overisel, Salem, Saugatuck and Wayland"
+      },
+      "source_lines": "1123-1137",
+      "reason": "Block excludes these Allegan townships (priced by PAIN0845-018)"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "IRON0025-002",
+        "location.county": "Washtenaw",
+        "job.classification": "Ironworker - pre-engineered metal building erector (Bay, Genesee, Lapeer, Livingston (east of Burkhardt Road), Macomb, Midland, Oakland, Saginaw, St. Clair, The University of Michigan, Washtenaw (east of U.S. 23) & Wayne)"
+      },
+      "each": [
+        {
+          "location.area": "The University of Michigan"
+        }
+      ],
+      "source_lines": "507-527",
+      "reason": "The pre-engineered erector rate of $30.02 names The University of Michigan beside Washtenaw (east of U.S. 23); its Ann Arbor campus can lie west of U.S. 23, so Washtenaw also gets a record for the University (Dearborn and Flint campuses are in Wayne and Genesee, already priced at this rate)"
+    }
+  ]
+}

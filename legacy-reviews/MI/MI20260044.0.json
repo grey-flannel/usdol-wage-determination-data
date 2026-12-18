@@ -1,0 +1,49 @@
+{
+  "source_sha256": "e39f8f62b828631bdac706b1f1ddded2264bdb02008648ea4bb92fb98913c77b",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0334-008",
+        "job.classification": "LABORER ((1) Common or General) (SCOPE OF WORK: OPEN CUT CONSTRUCTION: Excavation of earth and sewer, utilities, and improvements, including underground piping/conduit (including inspection, cleaning, restoration, and relining))"
+      },
+      "set": {
+        "job.classification": "LABORER (1) Common or General (SCOPE OF WORK: OPEN CUT CONSTRUCTION: Excavation of earth and sewer, utilities, and improvements, including underground piping/conduit (including inspection, cleaning, restoration, and relining))"
+      },
+      "reason": "Parser doubled the parenthesis around the group number; the source prints it once (mechanical sweep)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0334-008",
+        "job.classification": "LABORER ((4) Grade Checker) (SCOPE OF WORK: OPEN CUT CONSTRUCTION: Excavation of earth and sewer, utilities, and improvements, including underground piping/conduit (including inspection, cleaning, restoration, and relining))"
+      },
+      "set": {
+        "job.classification": "LABORER (4) Grade Checker (SCOPE OF WORK: OPEN CUT CONSTRUCTION: Excavation of earth and sewer, utilities, and improvements, including underground piping/conduit (including inspection, cleaning, restoration, and relining))"
+      },
+      "reason": "Parser doubled the parenthesis around the group number; the source prints it once (mechanical sweep)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0334-019",
+        "job.classification": "LABORER ((1) Common or General) (SCOPE OF WORK: OPEN CUT CONSTRUCTION: Excavation of earth and sewer, utilities, and improvements, including underground piping/conduit (including inspection, cleaning, restoration, and relining))"
+      },
+      "set": {
+        "job.classification": "LABORER (1) Common or General (SCOPE OF WORK: OPEN CUT CONSTRUCTION: Excavation of earth and sewer, utilities, and improvements, including underground piping/conduit (including inspection, cleaning, restoration, and relining))"
+      },
+      "reason": "Parser doubled the parenthesis around the group number; the source prints it once (mechanical sweep)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0334-019",
+        "job.classification": "LABORER ((4) Grade Checker) (SCOPE OF WORK: OPEN CUT CONSTRUCTION: Excavation of earth and sewer, utilities, and improvements, including underground piping/conduit (including inspection, cleaning, restoration, and relining))"
+      },
+      "set": {
+        "job.classification": "LABORER (4) Grade Checker (SCOPE OF WORK: OPEN CUT CONSTRUCTION: Excavation of earth and sewer, utilities, and improvements, including underground piping/conduit (including inspection, cleaning, restoration, and relining))"
+      },
+      "reason": "Parser doubled the parenthesis around the group number; the source prints it once (mechanical sweep)"
+    }
+  ]
+}

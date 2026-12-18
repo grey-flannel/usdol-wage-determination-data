@@ -396,6 +396,14 @@ Of Mississippi's 178, only MS20260002.0 has corrections, and they leave its 1,06
 many: its survey rate for Washington, Adams and Warren counties excludes the metropolitan areas of
 Greenville, Natchez and Vicksburg, which now give each county its area.
 
+Of Michigan's 174, 67 have corrections, taking them from 23,830 records to 22,586. Nearly all the
+drop is in the statewide MI20260001, whose truck driver block `TEAM0247-010` prices only its two
+areas' nine counties and whose operator block `ENGI0324-004` prices none in the Upper Peninsula,
+where `ENGI0324-007` does. Many decisions give a county its part as the area (Fort Custer, the
+townships an electrician rate covers in Iosco, Ogemaw and Roscommon, Menominee south of County Road
+K, the University of Michigan in Washtenaw), and the rest are the parser's doubled parentheses
+around laborer group numbers.
+
 ### Reviewing a state
 
 `tools/review-status.py ST` reads the manifest, `data/legacy-review/ST/` and

@@ -1,0 +1,29 @@
+{
+  "source_sha256": "ffdda6239a899c5be9a26c8170274e706563d6cfa2d54c345d4f3420f670b9b1",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLAS0016-006",
+        "wage.rate": "22.31"
+      },
+      "set": {
+        "location.area": "Twps of Bloomingdale, Waverly, Paw Paw, Decatur, Porter, Antwerp, Almena & Pinegrove"
+      },
+      "source_lines": "139-143",
+      "reason": "Row prices only these townships of Van Buren County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLAS0016-006",
+        "wage.rate": "24.63"
+      },
+      "set": {
+        "location.area": "Twps of South Haven, Covert, Geneva, Bangor, Hartford, Keeler, Hamilton, Lawrence, Arlington & Columbia"
+      },
+      "source_lines": "139-148",
+      "reason": "Row prices only these townships of Van Buren County"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "source_sha256": "c6a7ad212578ff4b696e9711ce911ead84d56d60469b1c76cb2fcfb3f2f6cd47",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0334-004",
+        "job.classification": "LABORER ((2) Mason Tender- Cement/Concrete) (SCOPE OF WORK: OPEN CUT CONSTRUCTION: Excavation of earth and sewer, utilities, and improvements, including underground piping/conduit (including inspection, cleaning, restoration, and relining))"
+      },
+      "set": {
+        "job.classification": "LABORER (2) Mason Tender- Cement/Concrete (SCOPE OF WORK: OPEN CUT CONSTRUCTION: Excavation of earth and sewer, utilities, and improvements, including underground piping/conduit (including inspection, cleaning, restoration, and relining))"
+      },
+      "source_lines": "108-123",
+      "reason": "Parser doubled the parenthesis around the group number"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0334-004",
+        "job.classification": "LABORER ((4) Grade Checker) (SCOPE OF WORK: OPEN CUT CONSTRUCTION: Excavation of earth and sewer, utilities, and improvements, including underground piping/conduit (including inspection, cleaning, restoration, and relining))"
+      },
+      "set": {
+        "job.classification": "LABORER (4) Grade Checker (SCOPE OF WORK: OPEN CUT CONSTRUCTION: Excavation of earth and sewer, utilities, and improvements, including underground piping/conduit (including inspection, cleaning, restoration, and relining))"
+      },
+      "source_lines": "108-123",
+      "reason": "Parser doubled the parenthesis around the group number"
+    }
+  ]
+}

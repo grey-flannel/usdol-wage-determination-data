@@ -1,0 +1,29 @@
+{
+  "source_sha256": "4f393c63f7ad5b69c1321706bf8bb58868f91575a9f1e5566ba5bc77da1e53f1",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0692-007",
+        "job.classification": "ELECTRICIAN (AuSable, Oscoda, Plainfield & Wilber Townships in IOSCO COUNTY & Foster, Goodar, & Rose Townships in OGEMAW COUNTY)"
+      },
+      "set": {
+        "location.area": "Foster, Goodar, & Rose Townships"
+      },
+      "source_lines": "48-53",
+      "reason": "Row covers only these Ogemaw townships (Iosco townships named are outside the decision)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0692-007",
+        "job.classification": "ELECTRICIAN (Reno, Grant, Tawas, Baldwin, Burleigh, Sherman & Alabaster Townships in IOSCO COUNTY) & All Townships except Foster, Rose and Goodar in Ogernaw))"
+      },
+      "set": {
+        "location.area": "All Townships except Foster, Rose and Goodar"
+      },
+      "source_lines": "54-59",
+      "reason": "Row covers Ogemaw except the three townships of the other row"
+    }
+  ]
+}

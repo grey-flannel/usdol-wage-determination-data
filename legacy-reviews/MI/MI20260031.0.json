@@ -1,0 +1,51 @@
+{
+  "source_sha256": "eb23450a0253f93e4cf9d0127d9cd98f9db9017b910933abd98e2fddfcb87e16",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLAS0016-018",
+        "wage.rate": "24.63"
+      },
+      "set": {
+        "location.area": "Twps of Lee, Clyde, Manlius, Fillmore, Casco, Ganges, Saugatuck & Laketown"
+      },
+      "source_lines": "143-147",
+      "reason": "Row prices only these townships of Allegan County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLAS0016-018",
+        "wage.rate": "22.31"
+      },
+      "set": {
+        "location.area": "Twps of Overisel, Heath, Valley, Cheshire, Salem, Monterey, Allegan, Trowbridge, Dorr, Hopkins, Watson, Otsego, Leighton, Wayland, Martin & Gun Plain"
+      },
+      "source_lines": "148-153",
+      "reason": "Row prices only these townships of Allegan County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0334-025",
+        "job.classification": "LABORER ((1) Common or General) (SCOPE OF WORK: OPEN CUT CONSTRUCTION: Excavation of earth and sewer, utilities, and improvements, including underground piping/conduit (including inspection, cleaning, restoration, and relining))"
+      },
+      "set": {
+        "job.classification": "LABORER (1) Common or General (SCOPE OF WORK: OPEN CUT CONSTRUCTION: Excavation of earth and sewer, utilities, and improvements, including underground piping/conduit (including inspection, cleaning, restoration, and relining))"
+      },
+      "reason": "Parser doubled the parenthesis around the group number; the source prints it once (mechanical sweep)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0334-025",
+        "job.classification": "LABORER ((4) Grade Checker) (SCOPE OF WORK: OPEN CUT CONSTRUCTION: Excavation of earth and sewer, utilities, and improvements, including underground piping/conduit (including inspection, cleaning, restoration, and relining))"
+      },
+      "set": {
+        "job.classification": "LABORER (4) Grade Checker (SCOPE OF WORK: OPEN CUT CONSTRUCTION: Excavation of earth and sewer, utilities, and improvements, including underground piping/conduit (including inspection, cleaning, restoration, and relining))"
+      },
+      "reason": "Parser doubled the parenthesis around the group number; the source prints it once (mechanical sweep)"
+    }
+  ]
+}
