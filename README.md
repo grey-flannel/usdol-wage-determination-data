@@ -369,6 +369,10 @@ None of West Virginia's 112 needs a correction; they hold 5,644 records.
 
 None of Tennessee's 135 needs a correction either.
 
+Of Kansas's 150, only KS20260001.0 has corrections, and they leave its 9,708 records as many:
+its two carpenter rates split Morris County at Highways 56 and 177, so each gives the county its
+part as the area.
+
 Of Washington's 125, 30 have corrections, taking them from 8,372 records to 9,491. Most are zone
 pay measured in radius miles from city halls, priced as Idaho's is; the laborers' blocks of
 WA20260001, which print their western base points above the zones and an eastern schedule after
