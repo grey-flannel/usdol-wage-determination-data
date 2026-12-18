@@ -2326,6 +2326,9 @@ ZONE_MARKER = re.compile(r'(?<![A-Z])(?<!TO )(?<!OVER )(?<!ABOVE )(?<!RECEIVE )Z
                          re.IGNORECASE)
 ZONE_WORD = re.compile(r'(?<![A-Z])ZONE(?![A-Z])', re.IGNORECASE)
 ZONE_HEADING = re.compile(r'ZONE\s+(?:PAY|DIFFERENTIALS?|DEFINITIONS?|CENTERS?)|BASE\s*POINTS?', re.IGNORECASE)
+# A heading that ends a zone's definition; a base point named without a colon is the place it is measured from
+ZONE_TAIL_STOP = re.compile(r'ZONE\s+(?:PAY|DIFFERENTIALS?|DEFINITIONS?|CENTERS?)|BASE\s*POINTS?\s*:|'
+                            r'\b[A-Z]+\s+CLASSIFICATIONS?\b|\bGROUP\s+\d', re.IGNORECASE)
 # Measures that straight-line distance from a base point can't settle: road miles (and a misspelling of them), the
 # distance to the worker's home, zones ending in the pay they receive, and pay by the day
 UNMEASURED_ZONES = re.compile(r'R(?:OA|AO)D\s+MILES|RESIDENCE|SHORTEST\s+PRACTICAL|(?<!NOT )MILES\s+DRIVEN|'
@@ -2387,7 +2390,11 @@ def get_zone_band_text(marker, segment, ends):
     end = max(ends)
     tail = re.match(r'\s*(?:/\s*|PER\s+)HOUR(?:\s+(?:OVER|ABOVE)\s+ZONE\s+\w+)?|'
                     r'\s*(?:RADIUS\s+)?(?:FROM|OF|IN)\s[^$:;*\[\]]*', segment[end:], flags=re.IGNORECASE)
-    text = collapse_whitespace(marker + segment[:end + (tail.end() if tail else 0)])
+    tail_end = end + (tail.end() if tail else 0)
+    # A heading after the place ('... FROM THE RESPECTIVE CITY HALL ZONE DIFFERENTIAL (ADD TO ZONE 1 RATES)', '...
+    # CITY HALL LABORERS CLASSIFICATIONS GROUP 3') starts the notes
+    stop = ZONE_TAIL_STOP.search(segment, end, tail_end)
+    text = collapse_whitespace(marker + segment[:stop.start() if stop else tail_end])
     return re.sub(r'[\s(:;,.*\-]+$', '', text)
 
 

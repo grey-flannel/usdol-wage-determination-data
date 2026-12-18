@@ -9,7 +9,7 @@ import pytest
 from build_records import create_wage_determinations, serialize_wage_determinations
 from dataset import check_document
 from parse_document import (find_base_points, get_county_areas, get_holidays, get_job_wages, get_zone_distances,
-                            unquote_document)
+                            read_zones, unquote_document)
 
 
 def flat_document(state, counties, block):
@@ -1701,6 +1701,20 @@ RESPECTIVE CITY HALL................................$ 52.92                  16.
         ('53.92', 'LABORER: ZONE 2: GROUP 3 GENERAL OR COMMON LABORER'): (
             {'King', 'San Juan'}, {'King': zone_2, 'San Juan': zone_2}),
         ('54.22', 'LABORER: ZONE 3: GROUP 3 GENERAL OR COMMON LABORER'): ({'King'}, {'King': zone_3})}
+
+
+def test_zone_definition_ends_before_the_heading_after_it():
+    # WA20260001.2's LABO0348-003 prints its zone differential after the last zone's definition, and a legacy
+    # laborer row's notes go on to its group list, neither of which is part of the zone
+    assert [band.text for band in read_zones(
+        'ZONE 3 - MORE THAN 45 RADIUS MILES FROM THE RESPECTIVE CITY HALL     ZONE DIFFERENTIAL (ADD TO ZONE 1 '
+        'RATES):  ZONE 2 - $1.00  ZONE 3 - $1.30')[1].values() if band.text] == [
+        'ZONE 3 - MORE THAN 45 RADIUS MILES FROM THE RESPECTIVE CITY HALL']
+    assert [band.text for band in read_zones(
+        'ZONE 1 - Projects within 25 radius miles of the respective city hall ZONE 3 - More than 45 radius miles '
+        'from the respective city hall LABORERS CLASSIFICATIONS GROUP 3: General or Common Laborer')[1].values()] == [
+        'ZONE 1 - Projects within 25 radius miles of the respective city hall',
+        'ZONE 3 - More than 45 radius miles from the respective city hall']
 
 
 def test_a_list_of_base_points_without_exact_distances_is_flagged():
