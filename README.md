@@ -428,6 +428,10 @@ Chambers and Liberty decisions give the plumber rows priced east and west of the
 side as the area, and TX20260194.0 adds the crane operator row for Borden and Dawson counties that the
 parser read as Crane County (#61).
 
+Virginia's 232 have one correction, in the statewide VA20260001.0 and .1: the parser left the rows
+of its `SUVA1994-008` survey block without the seven paid holidays its footnote a lists. The
+14,144 records of the two stand as many, with the holidays added.
+
 ### Reviewing a state
 
 `tools/review-status.py ST` reads the manifest, `data/legacy-review/ST/` and
