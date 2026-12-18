@@ -369,6 +369,8 @@ None of West Virginia's 112 needs a correction; they hold 5,644 records.
 
 None of Tennessee's 135 needs a correction either.
 
+Nor do any of Alabama's 167, which hold 7,471 records.
+
 Of Kansas's 150, only KS20260001.0 has corrections, and they leave its 9,708 records as many:
 its two carpenter rates split Morris County at Highways 56 and 177, so each gives the county its
 part as the area.
