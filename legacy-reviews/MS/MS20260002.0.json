@@ -1,0 +1,41 @@
+{
+  "source_sha256": "2f68ee6d8128028874986da4eefaf0539d3ed54caa9a7250fa6d6930487c08fa",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUMS1991-004",
+        "location.county": "Washington"
+      },
+      "set": {
+        "location.area": "Excluding the metropolitan area of Greenville"
+      },
+      "source_lines": "11-15",
+      "reason": "The header covers Mississippi except the metropolitan areas of Greenville, Natchez and Vicksburg, so Washington County is covered only outside Greenville's (Opus grade)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUMS1991-004",
+        "location.county": "Adams"
+      },
+      "set": {
+        "location.area": "Excluding the metropolitan area of Natchez"
+      },
+      "source_lines": "11-15",
+      "reason": "The header covers Mississippi except the metropolitan areas of Greenville, Natchez and Vicksburg, so Adams County is covered only outside Natchez's (Opus grade)"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUMS1991-004",
+        "location.county": "Warren"
+      },
+      "set": {
+        "location.area": "Excluding the metropolitan area of Vicksburg"
+      },
+      "source_lines": "11-15",
+      "reason": "The header covers Mississippi except the metropolitan areas of Greenville, Natchez and Vicksburg, so Warren County is covered only outside Vicksburg's (Opus grade)"
+    }
+  ]
+}

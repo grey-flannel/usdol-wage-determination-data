@@ -392,6 +392,10 @@ south of the 46th parallel as its area.
 Of Arkansas's 172, only AR20260130.0 has a correction, the parser's doubled parenthesis on a
 grader operator, which leaves the state's 6,211 records as many.
 
+Of Mississippi's 178, only MS20260002.0 has corrections, and they leave its 1,066 records as
+many: its survey rate for Washington, Adams and Warren counties excludes the metropolitan areas of
+Greenville, Natchez and Vicksburg, which now give each county its area.
+
 ### Reviewing a state
 
 `tools/review-status.py ST` reads the manifest, `data/legacy-review/ST/` and
