@@ -34,7 +34,7 @@ def get_documents(state):
     documents = read_json(DEFAULT_DATASET / 'manifest.json', None)['documents']
     decisions = collections.defaultdict(list)
     for name, entry in documents.items():
-        if entry['state'] == state and entry['layout'] == 'legacy':
+        if entry['state'] == state and entry.get('layout') == 'legacy':  # a missing document has no layout
             decisions[entry['decision_number']].append((entry['modification_number'], name))
     return {decision: [name for _, name in sorted(names, reverse=True)]
             for decision, names in sorted(decisions.items())}
