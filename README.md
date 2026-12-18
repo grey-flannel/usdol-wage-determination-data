@@ -369,6 +369,14 @@ None of West Virginia's 112 needs a correction; they hold 5,644 records.
 
 None of Tennessee's 135 needs a correction either.
 
+Of Washington's 125, 30 have corrections, taking them from 8,372 records to 9,491. Most are zone
+pay measured in radius miles from city halls, priced as Idaho's is; the laborers' blocks of
+WA20260001, which print their western base points above the zones and an eastern schedule after
+them, are measured from every base point at the western premiums, as the flat layout reads them
+(#56). WA20260001's hod carriers east of the 120th meridian give Chelan, Douglas and Okanogan
+that line as their area, and the rest are the parser's doubled parentheses and parts of Benton
+and Okanogan counties.
+
 Of Idaho's 146, 74 have corrections, taking them from 5,349 records to 5,466. Nearly all are zone
 pay measured in radius miles from Spokane, Pasco, Lewiston or other base points, which now gives
 each county a record for each zone it reaches, priced with the parser's own zone functions and

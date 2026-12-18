@@ -1,0 +1,296 @@
+{
+  "source_sha256": "fdbcba7bcd697c76e99fb00a5e2230fa0b5c253abfddab0846d33d7efcb7e9b1",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-129"
+      },
+      "set": {
+        "location.area": "OKANOGAN COUNTY WHICH LIES EAST OF THE 120TH MERIDIAN"
+      },
+      "source_lines": "105-151",
+      "reason": "Block covers only the part of Okanogan County east of the 120th meridian"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-007",
+        "job.classification": "Power equipment operators: (Group 1A) (COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN)",
+        "location.county": "Okanogan",
+        "construction_type": "heavy",
+        "wage.rate": "61.56",
+        "location.area": "COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN"
+      },
+      "each": [
+        {
+          "job.classification": "Power equipment operators: (Group 1A) (COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN) (ZONE 3)",
+          "wage.rate": "62.86",
+          "location.area": "COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN, Zone 3 (Over 45 radius miles) - $1.30"
+        }
+      ],
+      "source_lines": "45-102",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Okanogan County lies 38.5 to 128.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-007",
+        "job.classification": "Power equipment operators: (Group 1A) (COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN)",
+        "location.county": "Okanogan",
+        "construction_type": "heavy",
+        "wage.rate": "61.56",
+        "location.area": "COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN"
+      },
+      "set": {
+        "job.classification": "Power equipment operators: (Group 1A) (COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN) (ZONE 2)",
+        "wage.rate": "62.56",
+        "location.area": "COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN, Zone 2 (26-45 radius miles) - $1.00"
+      },
+      "source_lines": "45-102",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Okanogan County lies 38.5 to 128.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-007",
+        "job.classification": "Power equipment operators: (Group 1AA) (COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN)",
+        "location.county": "Okanogan",
+        "construction_type": "heavy",
+        "wage.rate": "62.47",
+        "location.area": "COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN"
+      },
+      "each": [
+        {
+          "job.classification": "Power equipment operators: (Group 1AA) (COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN) (ZONE 3)",
+          "wage.rate": "63.77",
+          "location.area": "COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN, Zone 3 (Over 45 radius miles) - $1.30"
+        }
+      ],
+      "source_lines": "45-102",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Okanogan County lies 38.5 to 128.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-007",
+        "job.classification": "Power equipment operators: (Group 1AA) (COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN)",
+        "location.county": "Okanogan",
+        "construction_type": "heavy",
+        "wage.rate": "62.47",
+        "location.area": "COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN"
+      },
+      "set": {
+        "job.classification": "Power equipment operators: (Group 1AA) (COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN) (ZONE 2)",
+        "wage.rate": "63.47",
+        "location.area": "COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN, Zone 2 (26-45 radius miles) - $1.00"
+      },
+      "source_lines": "45-102",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Okanogan County lies 38.5 to 128.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-007",
+        "job.classification": "Power equipment operators: (Group 1AAA) (COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN)",
+        "location.county": "Okanogan",
+        "construction_type": "heavy",
+        "wage.rate": "63.35",
+        "location.area": "COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN"
+      },
+      "each": [
+        {
+          "job.classification": "Power equipment operators: (Group 1AAA) (COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN) (ZONE 3)",
+          "wage.rate": "64.65",
+          "location.area": "COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN, Zone 3 (Over 45 radius miles) - $1.30"
+        }
+      ],
+      "source_lines": "45-102",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Okanogan County lies 38.5 to 128.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-007",
+        "job.classification": "Power equipment operators: (Group 1AAA) (COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN)",
+        "location.county": "Okanogan",
+        "construction_type": "heavy",
+        "wage.rate": "63.35",
+        "location.area": "COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN"
+      },
+      "set": {
+        "job.classification": "Power equipment operators: (Group 1AAA) (COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN) (ZONE 2)",
+        "wage.rate": "64.35",
+        "location.area": "COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN, Zone 2 (26-45 radius miles) - $1.00"
+      },
+      "source_lines": "45-102",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Okanogan County lies 38.5 to 128.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-007",
+        "job.classification": "Power equipment operators: (Group 1) (COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN)",
+        "location.county": "Okanogan",
+        "construction_type": "heavy",
+        "wage.rate": "60.67",
+        "location.area": "COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN"
+      },
+      "each": [
+        {
+          "job.classification": "Power equipment operators: (Group 1) (COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN) (ZONE 3)",
+          "wage.rate": "61.97",
+          "location.area": "COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN, Zone 3 (Over 45 radius miles) - $1.30"
+        }
+      ],
+      "source_lines": "45-102",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Okanogan County lies 38.5 to 128.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-007",
+        "job.classification": "Power equipment operators: (Group 1) (COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN)",
+        "location.county": "Okanogan",
+        "construction_type": "heavy",
+        "wage.rate": "60.67",
+        "location.area": "COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN"
+      },
+      "set": {
+        "job.classification": "Power equipment operators: (Group 1) (COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN) (ZONE 2)",
+        "wage.rate": "61.67",
+        "location.area": "COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN, Zone 2 (26-45 radius miles) - $1.00"
+      },
+      "source_lines": "45-102",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Okanogan County lies 38.5 to 128.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-007",
+        "job.classification": "Power equipment operators: (Group 2) (COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN)",
+        "location.county": "Okanogan",
+        "construction_type": "heavy",
+        "wage.rate": "59.88",
+        "location.area": "COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN"
+      },
+      "each": [
+        {
+          "job.classification": "Power equipment operators: (Group 2) (COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN) (ZONE 3)",
+          "wage.rate": "61.18",
+          "location.area": "COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN, Zone 3 (Over 45 radius miles) - $1.30"
+        }
+      ],
+      "source_lines": "45-102",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Okanogan County lies 38.5 to 128.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-007",
+        "job.classification": "Power equipment operators: (Group 2) (COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN)",
+        "location.county": "Okanogan",
+        "construction_type": "heavy",
+        "wage.rate": "59.88",
+        "location.area": "COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN"
+      },
+      "set": {
+        "job.classification": "Power equipment operators: (Group 2) (COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN) (ZONE 2)",
+        "wage.rate": "60.88",
+        "location.area": "COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN, Zone 2 (26-45 radius miles) - $1.00"
+      },
+      "source_lines": "45-102",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Okanogan County lies 38.5 to 128.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-007",
+        "job.classification": "Power equipment operators: (Group 3) (COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN)",
+        "location.county": "Okanogan",
+        "construction_type": "heavy",
+        "wage.rate": "59.23",
+        "location.area": "COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN"
+      },
+      "each": [
+        {
+          "job.classification": "Power equipment operators: (Group 3) (COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN) (ZONE 3)",
+          "wage.rate": "60.53",
+          "location.area": "COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN, Zone 3 (Over 45 radius miles) - $1.30"
+        }
+      ],
+      "source_lines": "45-102",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Okanogan County lies 38.5 to 128.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-007",
+        "job.classification": "Power equipment operators: (Group 3) (COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN)",
+        "location.county": "Okanogan",
+        "construction_type": "heavy",
+        "wage.rate": "59.23",
+        "location.area": "COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN"
+      },
+      "set": {
+        "job.classification": "Power equipment operators: (Group 3) (COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN) (ZONE 2)",
+        "wage.rate": "60.23",
+        "location.area": "COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN, Zone 2 (26-45 radius miles) - $1.00"
+      },
+      "source_lines": "45-102",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Okanogan County lies 38.5 to 128.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-007",
+        "job.classification": "Power equipment operators: (Group 4) (COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN)",
+        "location.county": "Okanogan",
+        "construction_type": "heavy",
+        "wage.rate": "55.43",
+        "location.area": "COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN"
+      },
+      "each": [
+        {
+          "job.classification": "Power equipment operators: (Group 4) (COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN) (ZONE 3)",
+          "wage.rate": "56.73",
+          "location.area": "COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN, Zone 3 (Over 45 radius miles) - $1.30"
+        }
+      ],
+      "source_lines": "45-102",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Okanogan County lies 38.5 to 128.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-007",
+        "job.classification": "Power equipment operators: (Group 4) (COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN)",
+        "location.county": "Okanogan",
+        "construction_type": "heavy",
+        "wage.rate": "55.43",
+        "location.area": "COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN"
+      },
+      "set": {
+        "job.classification": "Power equipment operators: (Group 4) (COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN) (ZONE 2)",
+        "wage.rate": "56.43",
+        "location.area": "COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN, Zone 2 (26-45 radius miles) - $1.00"
+      },
+      "source_lines": "45-102",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Okanogan County lies 38.5 to 128.1 miles from the nearest",
+      "basis": "geography"
+    }
+  ]
+}

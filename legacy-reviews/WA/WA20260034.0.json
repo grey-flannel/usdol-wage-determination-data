@@ -1,0 +1,113 @@
+{
+  "source_sha256": "32be6dba54da8962e229441ad924dac756e6699318fa1362fe06aafb27f61ade",
+  "edits": [
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "LABO0252-008",
+        "job.classification": "LABORER (GROUP 3)",
+        "location.county": "Mason",
+        "construction_type": "building",
+        "wage.rate": "50.38"
+      },
+      "each": [
+        {
+          "job.classification": "LABORER (GROUP 3) (ZONE 2)",
+          "wage.rate": "51.38",
+          "location.area": "ZONE 2 - More than 25 but less than 45 radius miles from the respective city hall"
+        }
+      ],
+      "source_lines": "109-142",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, CENTRALIA WA, EVERETT WA, KENT WA, MOUNT VERNON WA, OLYMPIA WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, TACOMA WA: Mason County lies 0 to 32.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0252-008",
+        "job.classification": "LABORER (GROUP 3)",
+        "location.county": "Mason",
+        "construction_type": "building",
+        "wage.rate": "50.38"
+      },
+      "set": {
+        "location.area": "ZONE 1 - Projects within 25 radius miles of the respective city hall"
+      },
+      "source_lines": "109-142",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, CENTRALIA WA, EVERETT WA, KENT WA, MOUNT VERNON WA, OLYMPIA WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, TACOMA WA: Mason County lies 0 to 32.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "LABO0252-008",
+        "job.classification": "LABORER (GROUP 4)",
+        "location.county": "Mason",
+        "construction_type": "building",
+        "wage.rate": "51.52"
+      },
+      "each": [
+        {
+          "job.classification": "LABORER (GROUP 4) (ZONE 2)",
+          "wage.rate": "52.52",
+          "location.area": "ZONE 2 - More than 25 but less than 45 radius miles from the respective city hall"
+        }
+      ],
+      "source_lines": "109-142",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, CENTRALIA WA, EVERETT WA, KENT WA, MOUNT VERNON WA, OLYMPIA WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, TACOMA WA: Mason County lies 0 to 32.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0252-008",
+        "job.classification": "LABORER (GROUP 4)",
+        "location.county": "Mason",
+        "construction_type": "building",
+        "wage.rate": "51.52"
+      },
+      "set": {
+        "location.area": "ZONE 1 - Projects within 25 radius miles of the respective city hall"
+      },
+      "source_lines": "109-142",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, CENTRALIA WA, EVERETT WA, KENT WA, MOUNT VERNON WA, OLYMPIA WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, TACOMA WA: Mason County lies 0 to 32.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "LABO0252-008",
+        "job.classification": "LABORER (GROUP 5)",
+        "location.county": "Mason",
+        "construction_type": "building",
+        "wage.rate": "52.31"
+      },
+      "each": [
+        {
+          "job.classification": "LABORER (GROUP 5) (ZONE 2)",
+          "wage.rate": "53.31",
+          "location.area": "ZONE 2 - More than 25 but less than 45 radius miles from the respective city hall"
+        }
+      ],
+      "source_lines": "109-142",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, CENTRALIA WA, EVERETT WA, KENT WA, MOUNT VERNON WA, OLYMPIA WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, TACOMA WA: Mason County lies 0 to 32.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0252-008",
+        "job.classification": "LABORER (GROUP 5)",
+        "location.county": "Mason",
+        "construction_type": "building",
+        "wage.rate": "52.31"
+      },
+      "set": {
+        "location.area": "ZONE 1 - Projects within 25 radius miles of the respective city hall"
+      },
+      "source_lines": "109-142",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, CENTRALIA WA, EVERETT WA, KENT WA, MOUNT VERNON WA, OLYMPIA WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, TACOMA WA: Mason County lies 0 to 32.5 miles from the nearest",
+      "basis": "geography"
+    }
+  ]
+}

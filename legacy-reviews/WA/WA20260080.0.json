@@ -1,0 +1,4063 @@
+{
+  "source_sha256": "ba2c1c4f8e71990a1305838e23709663ab71d809ea04d4fd2aeb4326f3e025b0",
+  "edits": [
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 1)",
+        "location.county": "Chelan",
+        "construction_type": "heavy",
+        "wage.rate": "35.93",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 1) (ZONE 2)",
+          "wage.rate": "36.93",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 1) (ZONE 3)",
+          "wage.rate": "37.23",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Chelan County lies 0 to 76.6 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 1)",
+        "location.county": "Chelan",
+        "construction_type": "heavy",
+        "wage.rate": "35.93",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "set": {
+        "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Chelan County lies 0 to 76.6 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 2)",
+        "location.county": "Chelan",
+        "construction_type": "heavy",
+        "wage.rate": "36.93",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 2) (ZONE 2)",
+          "wage.rate": "37.93",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 2) (ZONE 3)",
+          "wage.rate": "38.23",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Chelan County lies 0 to 76.6 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 2)",
+        "location.county": "Chelan",
+        "construction_type": "heavy",
+        "wage.rate": "36.93",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "set": {
+        "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Chelan County lies 0 to 76.6 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 3)",
+        "location.county": "Chelan",
+        "construction_type": "heavy",
+        "wage.rate": "37.35",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 3) (ZONE 2)",
+          "wage.rate": "38.35",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 3) (ZONE 3)",
+          "wage.rate": "38.65",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Chelan County lies 0 to 76.6 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 3)",
+        "location.county": "Chelan",
+        "construction_type": "heavy",
+        "wage.rate": "37.35",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "set": {
+        "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Chelan County lies 0 to 76.6 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 4)",
+        "location.county": "Chelan",
+        "construction_type": "heavy",
+        "wage.rate": "38.39",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 4) (ZONE 2)",
+          "wage.rate": "39.39",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 4) (ZONE 3)",
+          "wage.rate": "39.69",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Chelan County lies 0 to 76.6 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 4)",
+        "location.county": "Chelan",
+        "construction_type": "heavy",
+        "wage.rate": "38.39",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "set": {
+        "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Chelan County lies 0 to 76.6 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 5)",
+        "location.county": "Chelan",
+        "construction_type": "heavy",
+        "wage.rate": "36.93",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 5) (ZONE 2)",
+          "wage.rate": "37.93",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 5) (ZONE 3)",
+          "wage.rate": "38.23",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Chelan County lies 0 to 76.6 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 5)",
+        "location.county": "Chelan",
+        "construction_type": "heavy",
+        "wage.rate": "36.93",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "set": {
+        "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Chelan County lies 0 to 76.6 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 6)",
+        "location.county": "Chelan",
+        "construction_type": "heavy",
+        "wage.rate": "37.35",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 6) (ZONE 2)",
+          "wage.rate": "38.35",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 6) (ZONE 3)",
+          "wage.rate": "38.65",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Chelan County lies 0 to 76.6 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 6)",
+        "location.county": "Chelan",
+        "construction_type": "heavy",
+        "wage.rate": "37.35",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "set": {
+        "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Chelan County lies 0 to 76.6 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 1)",
+        "location.county": "Clallam",
+        "construction_type": "heavy",
+        "wage.rate": "35.93"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 1) (ZONE 2)",
+          "wage.rate": "36.93",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 1) (ZONE 3)",
+          "wage.rate": "37.23",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Clallam County lies 0 to 62.7 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 1)",
+        "location.county": "Clallam",
+        "construction_type": "heavy",
+        "wage.rate": "35.93"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Clallam County lies 0 to 62.7 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 2)",
+        "location.county": "Clallam",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 2) (ZONE 2)",
+          "wage.rate": "37.93",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 2) (ZONE 3)",
+          "wage.rate": "38.23",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Clallam County lies 0 to 62.7 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 2)",
+        "location.county": "Clallam",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Clallam County lies 0 to 62.7 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 3)",
+        "location.county": "Clallam",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 3) (ZONE 2)",
+          "wage.rate": "38.35",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 3) (ZONE 3)",
+          "wage.rate": "38.65",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Clallam County lies 0 to 62.7 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 3)",
+        "location.county": "Clallam",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Clallam County lies 0 to 62.7 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 4)",
+        "location.county": "Clallam",
+        "construction_type": "heavy",
+        "wage.rate": "38.39"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 4) (ZONE 2)",
+          "wage.rate": "39.39",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 4) (ZONE 3)",
+          "wage.rate": "39.69",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Clallam County lies 0 to 62.7 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 4)",
+        "location.county": "Clallam",
+        "construction_type": "heavy",
+        "wage.rate": "38.39"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Clallam County lies 0 to 62.7 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 5)",
+        "location.county": "Clallam",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 5) (ZONE 2)",
+          "wage.rate": "37.93",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 5) (ZONE 3)",
+          "wage.rate": "38.23",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Clallam County lies 0 to 62.7 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 5)",
+        "location.county": "Clallam",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Clallam County lies 0 to 62.7 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 6)",
+        "location.county": "Clallam",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 6) (ZONE 2)",
+          "wage.rate": "38.35",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 6) (ZONE 3)",
+          "wage.rate": "38.65",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Clallam County lies 0 to 62.7 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 6)",
+        "location.county": "Clallam",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Clallam County lies 0 to 62.7 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 1)",
+        "location.county": "Douglas",
+        "construction_type": "heavy",
+        "wage.rate": "35.93",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 1) (ZONE 2)",
+          "wage.rate": "36.93",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 1) (ZONE 3)",
+          "wage.rate": "37.23",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Douglas County lies 0.9 to 76.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 1)",
+        "location.county": "Douglas",
+        "construction_type": "heavy",
+        "wage.rate": "35.93",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "set": {
+        "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Douglas County lies 0.9 to 76.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 2)",
+        "location.county": "Douglas",
+        "construction_type": "heavy",
+        "wage.rate": "36.93",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 2) (ZONE 2)",
+          "wage.rate": "37.93",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 2) (ZONE 3)",
+          "wage.rate": "38.23",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Douglas County lies 0.9 to 76.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 2)",
+        "location.county": "Douglas",
+        "construction_type": "heavy",
+        "wage.rate": "36.93",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "set": {
+        "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Douglas County lies 0.9 to 76.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 3)",
+        "location.county": "Douglas",
+        "construction_type": "heavy",
+        "wage.rate": "37.35",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 3) (ZONE 2)",
+          "wage.rate": "38.35",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 3) (ZONE 3)",
+          "wage.rate": "38.65",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Douglas County lies 0.9 to 76.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 3)",
+        "location.county": "Douglas",
+        "construction_type": "heavy",
+        "wage.rate": "37.35",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "set": {
+        "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Douglas County lies 0.9 to 76.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 4)",
+        "location.county": "Douglas",
+        "construction_type": "heavy",
+        "wage.rate": "38.39",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 4) (ZONE 2)",
+          "wage.rate": "39.39",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 4) (ZONE 3)",
+          "wage.rate": "39.69",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Douglas County lies 0.9 to 76.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 4)",
+        "location.county": "Douglas",
+        "construction_type": "heavy",
+        "wage.rate": "38.39",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "set": {
+        "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Douglas County lies 0.9 to 76.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 5)",
+        "location.county": "Douglas",
+        "construction_type": "heavy",
+        "wage.rate": "36.93",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 5) (ZONE 2)",
+          "wage.rate": "37.93",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 5) (ZONE 3)",
+          "wage.rate": "38.23",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Douglas County lies 0.9 to 76.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 5)",
+        "location.county": "Douglas",
+        "construction_type": "heavy",
+        "wage.rate": "36.93",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "set": {
+        "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Douglas County lies 0.9 to 76.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 6)",
+        "location.county": "Douglas",
+        "construction_type": "heavy",
+        "wage.rate": "37.35",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 6) (ZONE 2)",
+          "wage.rate": "38.35",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 6) (ZONE 3)",
+          "wage.rate": "38.65",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Douglas County lies 0.9 to 76.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 6)",
+        "location.county": "Douglas",
+        "construction_type": "heavy",
+        "wage.rate": "37.35",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "set": {
+        "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Douglas County lies 0.9 to 76.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 1)",
+        "location.county": "Grays Harbor",
+        "construction_type": "heavy",
+        "wage.rate": "35.93"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 1) (ZONE 2)",
+          "wage.rate": "36.93",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 1) (ZONE 3)",
+          "wage.rate": "37.23",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Grays Harbor County lies 0 to 46.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 1)",
+        "location.county": "Grays Harbor",
+        "construction_type": "heavy",
+        "wage.rate": "35.93"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Grays Harbor County lies 0 to 46.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 2)",
+        "location.county": "Grays Harbor",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 2) (ZONE 2)",
+          "wage.rate": "37.93",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 2) (ZONE 3)",
+          "wage.rate": "38.23",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Grays Harbor County lies 0 to 46.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 2)",
+        "location.county": "Grays Harbor",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Grays Harbor County lies 0 to 46.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 3)",
+        "location.county": "Grays Harbor",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 3) (ZONE 2)",
+          "wage.rate": "38.35",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 3) (ZONE 3)",
+          "wage.rate": "38.65",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Grays Harbor County lies 0 to 46.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 3)",
+        "location.county": "Grays Harbor",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Grays Harbor County lies 0 to 46.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 4)",
+        "location.county": "Grays Harbor",
+        "construction_type": "heavy",
+        "wage.rate": "38.39"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 4) (ZONE 2)",
+          "wage.rate": "39.39",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 4) (ZONE 3)",
+          "wage.rate": "39.69",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Grays Harbor County lies 0 to 46.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 4)",
+        "location.county": "Grays Harbor",
+        "construction_type": "heavy",
+        "wage.rate": "38.39"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Grays Harbor County lies 0 to 46.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 5)",
+        "location.county": "Grays Harbor",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 5) (ZONE 2)",
+          "wage.rate": "37.93",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 5) (ZONE 3)",
+          "wage.rate": "38.23",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Grays Harbor County lies 0 to 46.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 5)",
+        "location.county": "Grays Harbor",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Grays Harbor County lies 0 to 46.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 6)",
+        "location.county": "Grays Harbor",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 6) (ZONE 2)",
+          "wage.rate": "38.35",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 6) (ZONE 3)",
+          "wage.rate": "38.65",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Grays Harbor County lies 0 to 46.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 6)",
+        "location.county": "Grays Harbor",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Grays Harbor County lies 0 to 46.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 1)",
+        "location.county": "Jefferson",
+        "construction_type": "heavy",
+        "wage.rate": "35.93"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 1) (ZONE 2)",
+          "wage.rate": "36.93",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 1) (ZONE 3)",
+          "wage.rate": "37.23",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Jefferson County lies 0 to 57.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 1)",
+        "location.county": "Jefferson",
+        "construction_type": "heavy",
+        "wage.rate": "35.93"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Jefferson County lies 0 to 57.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 2)",
+        "location.county": "Jefferson",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 2) (ZONE 2)",
+          "wage.rate": "37.93",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 2) (ZONE 3)",
+          "wage.rate": "38.23",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Jefferson County lies 0 to 57.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 2)",
+        "location.county": "Jefferson",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Jefferson County lies 0 to 57.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 3)",
+        "location.county": "Jefferson",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 3) (ZONE 2)",
+          "wage.rate": "38.35",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 3) (ZONE 3)",
+          "wage.rate": "38.65",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Jefferson County lies 0 to 57.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 3)",
+        "location.county": "Jefferson",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Jefferson County lies 0 to 57.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 4)",
+        "location.county": "Jefferson",
+        "construction_type": "heavy",
+        "wage.rate": "38.39"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 4) (ZONE 2)",
+          "wage.rate": "39.39",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 4) (ZONE 3)",
+          "wage.rate": "39.69",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Jefferson County lies 0 to 57.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 4)",
+        "location.county": "Jefferson",
+        "construction_type": "heavy",
+        "wage.rate": "38.39"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Jefferson County lies 0 to 57.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 5)",
+        "location.county": "Jefferson",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 5) (ZONE 2)",
+          "wage.rate": "37.93",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 5) (ZONE 3)",
+          "wage.rate": "38.23",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Jefferson County lies 0 to 57.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 5)",
+        "location.county": "Jefferson",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Jefferson County lies 0 to 57.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 6)",
+        "location.county": "Jefferson",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 6) (ZONE 2)",
+          "wage.rate": "38.35",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 6) (ZONE 3)",
+          "wage.rate": "38.65",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Jefferson County lies 0 to 57.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 6)",
+        "location.county": "Jefferson",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Jefferson County lies 0 to 57.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 1)",
+        "location.county": "King",
+        "construction_type": "heavy",
+        "wage.rate": "35.93"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 1) (ZONE 2)",
+          "wage.rate": "36.93",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 1) (ZONE 3)",
+          "wage.rate": "37.23",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: King County lies 0 to 47.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 1)",
+        "location.county": "King",
+        "construction_type": "heavy",
+        "wage.rate": "35.93"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: King County lies 0 to 47.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 2)",
+        "location.county": "King",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 2) (ZONE 2)",
+          "wage.rate": "37.93",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 2) (ZONE 3)",
+          "wage.rate": "38.23",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: King County lies 0 to 47.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 2)",
+        "location.county": "King",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: King County lies 0 to 47.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 3)",
+        "location.county": "King",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 3) (ZONE 2)",
+          "wage.rate": "38.35",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 3) (ZONE 3)",
+          "wage.rate": "38.65",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: King County lies 0 to 47.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 3)",
+        "location.county": "King",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: King County lies 0 to 47.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 4)",
+        "location.county": "King",
+        "construction_type": "heavy",
+        "wage.rate": "38.39"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 4) (ZONE 2)",
+          "wage.rate": "39.39",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 4) (ZONE 3)",
+          "wage.rate": "39.69",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: King County lies 0 to 47.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 4)",
+        "location.county": "King",
+        "construction_type": "heavy",
+        "wage.rate": "38.39"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: King County lies 0 to 47.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 5)",
+        "location.county": "King",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 5) (ZONE 2)",
+          "wage.rate": "37.93",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 5) (ZONE 3)",
+          "wage.rate": "38.23",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: King County lies 0 to 47.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 5)",
+        "location.county": "King",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: King County lies 0 to 47.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 6)",
+        "location.county": "King",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 6) (ZONE 2)",
+          "wage.rate": "38.35",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 6) (ZONE 3)",
+          "wage.rate": "38.65",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: King County lies 0 to 47.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 6)",
+        "location.county": "King",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: King County lies 0 to 47.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 1)",
+        "location.county": "Kittitas",
+        "construction_type": "heavy",
+        "wage.rate": "35.93"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 1) (ZONE 2)",
+          "wage.rate": "36.93",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 1) (ZONE 3)",
+          "wage.rate": "37.23",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Kittitas County lies 10.3 to 49 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 1)",
+        "location.county": "Kittitas",
+        "construction_type": "heavy",
+        "wage.rate": "35.93"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Kittitas County lies 10.3 to 49 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 2)",
+        "location.county": "Kittitas",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 2) (ZONE 2)",
+          "wage.rate": "37.93",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 2) (ZONE 3)",
+          "wage.rate": "38.23",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Kittitas County lies 10.3 to 49 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 2)",
+        "location.county": "Kittitas",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Kittitas County lies 10.3 to 49 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 3)",
+        "location.county": "Kittitas",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 3) (ZONE 2)",
+          "wage.rate": "38.35",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 3) (ZONE 3)",
+          "wage.rate": "38.65",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Kittitas County lies 10.3 to 49 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 3)",
+        "location.county": "Kittitas",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Kittitas County lies 10.3 to 49 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 4)",
+        "location.county": "Kittitas",
+        "construction_type": "heavy",
+        "wage.rate": "38.39"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 4) (ZONE 2)",
+          "wage.rate": "39.39",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 4) (ZONE 3)",
+          "wage.rate": "39.69",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Kittitas County lies 10.3 to 49 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 4)",
+        "location.county": "Kittitas",
+        "construction_type": "heavy",
+        "wage.rate": "38.39"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Kittitas County lies 10.3 to 49 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 5)",
+        "location.county": "Kittitas",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 5) (ZONE 2)",
+          "wage.rate": "37.93",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 5) (ZONE 3)",
+          "wage.rate": "38.23",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Kittitas County lies 10.3 to 49 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 5)",
+        "location.county": "Kittitas",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Kittitas County lies 10.3 to 49 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 6)",
+        "location.county": "Kittitas",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 6) (ZONE 2)",
+          "wage.rate": "38.35",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 6) (ZONE 3)",
+          "wage.rate": "38.65",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Kittitas County lies 10.3 to 49 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 6)",
+        "location.county": "Kittitas",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Kittitas County lies 10.3 to 49 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0612-013",
+        "job.classification": "POWER EQUIPMENT OPERATOR (Assistant Engineer (Electric, Diesel, Steam, or Booster Pump); Mates & Boatmen)",
+        "location.county": "Lewis",
+        "construction_type": "heavy",
+        "wage.rate": "60.63"
+      },
+      "each": [
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (Assistant Engineer (Electric, Diesel, Steam, or Booster Pump); Mates & Boatmen) (ZONE 2)",
+          "wage.rate": "61.63",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (Assistant Engineer (Electric, Diesel, Steam, or Booster Pump); Mates & Boatmen) (ZONE 3)",
+          "wage.rate": "61.93",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "117-141",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Lewis County lies 0 to 77.8 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0612-013",
+        "job.classification": "POWER EQUIPMENT OPERATOR (Assistant Engineer (Electric, Diesel, Steam, or Booster Pump); Mates & Boatmen)",
+        "location.county": "Lewis",
+        "construction_type": "heavy",
+        "wage.rate": "60.63"
+      },
+      "set": {
+        "location.area": "ZONE 1 (0-25 radius miles - Base Rate"
+      },
+      "source_lines": "117-141",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Lewis County lies 0 to 77.8 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0612-013",
+        "job.classification": "POWER EQUIPMENT OPERATOR (Enginner Welder)",
+        "location.county": "Lewis",
+        "construction_type": "heavy",
+        "wage.rate": "62.32"
+      },
+      "each": [
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (Enginner Welder) (ZONE 2)",
+          "wage.rate": "63.32",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (Enginner Welder) (ZONE 3)",
+          "wage.rate": "63.62",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "117-141",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Lewis County lies 0 to 77.8 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0612-013",
+        "job.classification": "POWER EQUIPMENT OPERATOR (Enginner Welder)",
+        "location.county": "Lewis",
+        "construction_type": "heavy",
+        "wage.rate": "62.32"
+      },
+      "set": {
+        "location.area": "ZONE 1 (0-25 radius miles - Base Rate"
+      },
+      "source_lines": "117-141",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Lewis County lies 0 to 77.8 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0612-013",
+        "job.classification": "POWER EQUIPMENT OPERATOR (Leverman, Hydraulic)",
+        "location.county": "Lewis",
+        "construction_type": "heavy",
+        "wage.rate": "64.11"
+      },
+      "each": [
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (Leverman, Hydraulic) (ZONE 2)",
+          "wage.rate": "65.11",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (Leverman, Hydraulic) (ZONE 3)",
+          "wage.rate": "65.41",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "117-141",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Lewis County lies 0 to 77.8 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0612-013",
+        "job.classification": "POWER EQUIPMENT OPERATOR (Leverman, Hydraulic)",
+        "location.county": "Lewis",
+        "construction_type": "heavy",
+        "wage.rate": "64.11"
+      },
+      "set": {
+        "location.area": "ZONE 1 (0-25 radius miles - Base Rate"
+      },
+      "source_lines": "117-141",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Lewis County lies 0 to 77.8 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0612-013",
+        "job.classification": "POWER EQUIPMENT OPERATOR (Oiler; Assistant Mate (Deckhand))",
+        "location.county": "Lewis",
+        "construction_type": "heavy",
+        "wage.rate": "59.96"
+      },
+      "each": [
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (Oiler; Assistant Mate (Deckhand)) (ZONE 2)",
+          "wage.rate": "60.96",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (Oiler; Assistant Mate (Deckhand)) (ZONE 3)",
+          "wage.rate": "61.26",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "117-141",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Lewis County lies 0 to 77.8 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0612-013",
+        "job.classification": "POWER EQUIPMENT OPERATOR (Oiler; Assistant Mate (Deckhand))",
+        "location.county": "Lewis",
+        "construction_type": "heavy",
+        "wage.rate": "59.96"
+      },
+      "set": {
+        "location.area": "ZONE 1 (0-25 radius miles - Base Rate"
+      },
+      "source_lines": "117-141",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Lewis County lies 0 to 77.8 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 1)",
+        "location.county": "Mason",
+        "construction_type": "heavy",
+        "wage.rate": "35.93"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 1) (ZONE 2)",
+          "wage.rate": "36.93",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Mason County lies 0 to 32.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 1)",
+        "location.county": "Mason",
+        "construction_type": "heavy",
+        "wage.rate": "35.93"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Mason County lies 0 to 32.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 2)",
+        "location.county": "Mason",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 2) (ZONE 2)",
+          "wage.rate": "37.93",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Mason County lies 0 to 32.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 2)",
+        "location.county": "Mason",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Mason County lies 0 to 32.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 3)",
+        "location.county": "Mason",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 3) (ZONE 2)",
+          "wage.rate": "38.35",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Mason County lies 0 to 32.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 3)",
+        "location.county": "Mason",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Mason County lies 0 to 32.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 4)",
+        "location.county": "Mason",
+        "construction_type": "heavy",
+        "wage.rate": "38.39"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 4) (ZONE 2)",
+          "wage.rate": "39.39",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Mason County lies 0 to 32.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 4)",
+        "location.county": "Mason",
+        "construction_type": "heavy",
+        "wage.rate": "38.39"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Mason County lies 0 to 32.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 5)",
+        "location.county": "Mason",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 5) (ZONE 2)",
+          "wage.rate": "37.93",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Mason County lies 0 to 32.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 5)",
+        "location.county": "Mason",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Mason County lies 0 to 32.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 6)",
+        "location.county": "Mason",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 6) (ZONE 2)",
+          "wage.rate": "38.35",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Mason County lies 0 to 32.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 6)",
+        "location.county": "Mason",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Mason County lies 0 to 32.5 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 1)",
+        "location.county": "Okanogan",
+        "construction_type": "heavy",
+        "wage.rate": "35.93",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 1) (ZONE 3)",
+          "wage.rate": "37.23",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Okanogan County lies 38.5 to 128.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 1)",
+        "location.county": "Okanogan",
+        "construction_type": "heavy",
+        "wage.rate": "35.93",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "set": {
+        "job.classification": "DREDGING (GROUP 1) (ZONE 2)",
+        "wage.rate": "36.93",
+        "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 2 (26-45 radius miles) - Add $1.00"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Okanogan County lies 38.5 to 128.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 2)",
+        "location.county": "Okanogan",
+        "construction_type": "heavy",
+        "wage.rate": "36.93",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 2) (ZONE 3)",
+          "wage.rate": "38.23",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Okanogan County lies 38.5 to 128.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 2)",
+        "location.county": "Okanogan",
+        "construction_type": "heavy",
+        "wage.rate": "36.93",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "set": {
+        "job.classification": "DREDGING (GROUP 2) (ZONE 2)",
+        "wage.rate": "37.93",
+        "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 2 (26-45 radius miles) - Add $1.00"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Okanogan County lies 38.5 to 128.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 3)",
+        "location.county": "Okanogan",
+        "construction_type": "heavy",
+        "wage.rate": "37.35",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 3) (ZONE 3)",
+          "wage.rate": "38.65",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Okanogan County lies 38.5 to 128.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 3)",
+        "location.county": "Okanogan",
+        "construction_type": "heavy",
+        "wage.rate": "37.35",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "set": {
+        "job.classification": "DREDGING (GROUP 3) (ZONE 2)",
+        "wage.rate": "38.35",
+        "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 2 (26-45 radius miles) - Add $1.00"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Okanogan County lies 38.5 to 128.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 4)",
+        "location.county": "Okanogan",
+        "construction_type": "heavy",
+        "wage.rate": "38.39",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 4) (ZONE 3)",
+          "wage.rate": "39.69",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Okanogan County lies 38.5 to 128.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 4)",
+        "location.county": "Okanogan",
+        "construction_type": "heavy",
+        "wage.rate": "38.39",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "set": {
+        "job.classification": "DREDGING (GROUP 4) (ZONE 2)",
+        "wage.rate": "39.39",
+        "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 2 (26-45 radius miles) - Add $1.00"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Okanogan County lies 38.5 to 128.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 5)",
+        "location.county": "Okanogan",
+        "construction_type": "heavy",
+        "wage.rate": "36.93",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 5) (ZONE 3)",
+          "wage.rate": "38.23",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Okanogan County lies 38.5 to 128.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 5)",
+        "location.county": "Okanogan",
+        "construction_type": "heavy",
+        "wage.rate": "36.93",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "set": {
+        "job.classification": "DREDGING (GROUP 5) (ZONE 2)",
+        "wage.rate": "37.93",
+        "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 2 (26-45 radius miles) - Add $1.00"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Okanogan County lies 38.5 to 128.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 6)",
+        "location.county": "Okanogan",
+        "construction_type": "heavy",
+        "wage.rate": "37.35",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 6) (ZONE 3)",
+          "wage.rate": "38.65",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Okanogan County lies 38.5 to 128.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 6)",
+        "location.county": "Okanogan",
+        "construction_type": "heavy",
+        "wage.rate": "37.35",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "set": {
+        "job.classification": "DREDGING (GROUP 6) (ZONE 2)",
+        "wage.rate": "38.35",
+        "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 2 (26-45 radius miles) - Add $1.00"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Okanogan County lies 38.5 to 128.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0612-013",
+        "job.classification": "POWER EQUIPMENT OPERATOR (Assistant Engineer (Electric, Diesel, Steam, or Booster Pump); Mates & Boatmen)",
+        "location.county": "Pacific",
+        "construction_type": "heavy",
+        "wage.rate": "60.63",
+        "location.area": "NORTH OF A LINE EXTENDING FROM THE NORTHWEST CORNER OF WAHKIAKUM COUNTY TO THE PACIFIC OCEAN"
+      },
+      "each": [
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (Assistant Engineer (Electric, Diesel, Steam, or Booster Pump); Mates & Boatmen) (ZONE 2)",
+          "wage.rate": "61.63",
+          "location.area": "NORTH OF A LINE EXTENDING FROM THE NORTHWEST CORNER OF WAHKIAKUM COUNTY TO THE PACIFIC OCEAN, ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (Assistant Engineer (Electric, Diesel, Steam, or Booster Pump); Mates & Boatmen) (ZONE 3)",
+          "wage.rate": "61.93",
+          "location.area": "NORTH OF A LINE EXTENDING FROM THE NORTHWEST CORNER OF WAHKIAKUM COUNTY TO THE PACIFIC OCEAN, ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "117-141",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Pacific County lies 18.8 to 61.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0612-013",
+        "job.classification": "POWER EQUIPMENT OPERATOR (Assistant Engineer (Electric, Diesel, Steam, or Booster Pump); Mates & Boatmen)",
+        "location.county": "Pacific",
+        "construction_type": "heavy",
+        "wage.rate": "60.63",
+        "location.area": "NORTH OF A LINE EXTENDING FROM THE NORTHWEST CORNER OF WAHKIAKUM COUNTY TO THE PACIFIC OCEAN"
+      },
+      "set": {
+        "location.area": "NORTH OF A LINE EXTENDING FROM THE NORTHWEST CORNER OF WAHKIAKUM COUNTY TO THE PACIFIC OCEAN, ZONE 1 (0-25 radius miles - Base Rate"
+      },
+      "source_lines": "117-141",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Pacific County lies 18.8 to 61.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0612-013",
+        "job.classification": "POWER EQUIPMENT OPERATOR (Enginner Welder)",
+        "location.county": "Pacific",
+        "construction_type": "heavy",
+        "wage.rate": "62.32",
+        "location.area": "NORTH OF A LINE EXTENDING FROM THE NORTHWEST CORNER OF WAHKIAKUM COUNTY TO THE PACIFIC OCEAN"
+      },
+      "each": [
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (Enginner Welder) (ZONE 2)",
+          "wage.rate": "63.32",
+          "location.area": "NORTH OF A LINE EXTENDING FROM THE NORTHWEST CORNER OF WAHKIAKUM COUNTY TO THE PACIFIC OCEAN, ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (Enginner Welder) (ZONE 3)",
+          "wage.rate": "63.62",
+          "location.area": "NORTH OF A LINE EXTENDING FROM THE NORTHWEST CORNER OF WAHKIAKUM COUNTY TO THE PACIFIC OCEAN, ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "117-141",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Pacific County lies 18.8 to 61.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0612-013",
+        "job.classification": "POWER EQUIPMENT OPERATOR (Enginner Welder)",
+        "location.county": "Pacific",
+        "construction_type": "heavy",
+        "wage.rate": "62.32",
+        "location.area": "NORTH OF A LINE EXTENDING FROM THE NORTHWEST CORNER OF WAHKIAKUM COUNTY TO THE PACIFIC OCEAN"
+      },
+      "set": {
+        "location.area": "NORTH OF A LINE EXTENDING FROM THE NORTHWEST CORNER OF WAHKIAKUM COUNTY TO THE PACIFIC OCEAN, ZONE 1 (0-25 radius miles - Base Rate"
+      },
+      "source_lines": "117-141",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Pacific County lies 18.8 to 61.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0612-013",
+        "job.classification": "POWER EQUIPMENT OPERATOR (Leverman, Hydraulic)",
+        "location.county": "Pacific",
+        "construction_type": "heavy",
+        "wage.rate": "64.11",
+        "location.area": "NORTH OF A LINE EXTENDING FROM THE NORTHWEST CORNER OF WAHKIAKUM COUNTY TO THE PACIFIC OCEAN"
+      },
+      "each": [
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (Leverman, Hydraulic) (ZONE 2)",
+          "wage.rate": "65.11",
+          "location.area": "NORTH OF A LINE EXTENDING FROM THE NORTHWEST CORNER OF WAHKIAKUM COUNTY TO THE PACIFIC OCEAN, ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (Leverman, Hydraulic) (ZONE 3)",
+          "wage.rate": "65.41",
+          "location.area": "NORTH OF A LINE EXTENDING FROM THE NORTHWEST CORNER OF WAHKIAKUM COUNTY TO THE PACIFIC OCEAN, ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "117-141",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Pacific County lies 18.8 to 61.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0612-013",
+        "job.classification": "POWER EQUIPMENT OPERATOR (Leverman, Hydraulic)",
+        "location.county": "Pacific",
+        "construction_type": "heavy",
+        "wage.rate": "64.11",
+        "location.area": "NORTH OF A LINE EXTENDING FROM THE NORTHWEST CORNER OF WAHKIAKUM COUNTY TO THE PACIFIC OCEAN"
+      },
+      "set": {
+        "location.area": "NORTH OF A LINE EXTENDING FROM THE NORTHWEST CORNER OF WAHKIAKUM COUNTY TO THE PACIFIC OCEAN, ZONE 1 (0-25 radius miles - Base Rate"
+      },
+      "source_lines": "117-141",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Pacific County lies 18.8 to 61.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0612-013",
+        "job.classification": "POWER EQUIPMENT OPERATOR (Oiler; Assistant Mate (Deckhand))",
+        "location.county": "Pacific",
+        "construction_type": "heavy",
+        "wage.rate": "59.96",
+        "location.area": "NORTH OF A LINE EXTENDING FROM THE NORTHWEST CORNER OF WAHKIAKUM COUNTY TO THE PACIFIC OCEAN"
+      },
+      "each": [
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (Oiler; Assistant Mate (Deckhand)) (ZONE 2)",
+          "wage.rate": "60.96",
+          "location.area": "NORTH OF A LINE EXTENDING FROM THE NORTHWEST CORNER OF WAHKIAKUM COUNTY TO THE PACIFIC OCEAN, ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (Oiler; Assistant Mate (Deckhand)) (ZONE 3)",
+          "wage.rate": "61.26",
+          "location.area": "NORTH OF A LINE EXTENDING FROM THE NORTHWEST CORNER OF WAHKIAKUM COUNTY TO THE PACIFIC OCEAN, ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "117-141",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Pacific County lies 18.8 to 61.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0612-013",
+        "job.classification": "POWER EQUIPMENT OPERATOR (Oiler; Assistant Mate (Deckhand))",
+        "location.county": "Pacific",
+        "construction_type": "heavy",
+        "wage.rate": "59.96",
+        "location.area": "NORTH OF A LINE EXTENDING FROM THE NORTHWEST CORNER OF WAHKIAKUM COUNTY TO THE PACIFIC OCEAN"
+      },
+      "set": {
+        "location.area": "NORTH OF A LINE EXTENDING FROM THE NORTHWEST CORNER OF WAHKIAKUM COUNTY TO THE PACIFIC OCEAN, ZONE 1 (0-25 radius miles - Base Rate"
+      },
+      "source_lines": "117-141",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Pacific County lies 18.8 to 61.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0612-002",
+        "job.classification": "POWER EQUIPMENT OPERATOR (Assistant Engineer (Electric, Diesel, Steam, or Booster Pump); Mates & Boatmen)",
+        "location.county": "Pierce",
+        "construction_type": "heavy",
+        "wage.rate": "60.63"
+      },
+      "each": [
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (Assistant Engineer (Electric, Diesel, Steam, or Booster Pump); Mates & Boatmen) (ZONE 2)",
+          "wage.rate": "61.63",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (Assistant Engineer (Electric, Diesel, Steam, or Booster Pump); Mates & Boatmen) (ZONE 3)",
+          "wage.rate": "61.93",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "93-114",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Pierce County lies 0 to 57 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0612-002",
+        "job.classification": "POWER EQUIPMENT OPERATOR (Assistant Engineer (Electric, Diesel, Steam, or Booster Pump); Mates & Boatmen)",
+        "location.county": "Pierce",
+        "construction_type": "heavy",
+        "wage.rate": "60.63"
+      },
+      "set": {
+        "location.area": "ZONE 1 (0-25 radius miles - Base Rate"
+      },
+      "source_lines": "93-114",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Pierce County lies 0 to 57 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0612-002",
+        "job.classification": "POWER EQUIPMENT OPERATOR (Enginner Welder)",
+        "location.county": "Pierce",
+        "construction_type": "heavy",
+        "wage.rate": "62.32"
+      },
+      "each": [
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (Enginner Welder) (ZONE 2)",
+          "wage.rate": "63.32",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (Enginner Welder) (ZONE 3)",
+          "wage.rate": "63.62",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "93-114",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Pierce County lies 0 to 57 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0612-002",
+        "job.classification": "POWER EQUIPMENT OPERATOR (Enginner Welder)",
+        "location.county": "Pierce",
+        "construction_type": "heavy",
+        "wage.rate": "62.32"
+      },
+      "set": {
+        "location.area": "ZONE 1 (0-25 radius miles - Base Rate"
+      },
+      "source_lines": "93-114",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Pierce County lies 0 to 57 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0612-002",
+        "job.classification": "POWER EQUIPMENT OPERATOR (Leverman, Hydraulic)",
+        "location.county": "Pierce",
+        "construction_type": "heavy",
+        "wage.rate": "64.11"
+      },
+      "each": [
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (Leverman, Hydraulic) (ZONE 2)",
+          "wage.rate": "65.11",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (Leverman, Hydraulic) (ZONE 3)",
+          "wage.rate": "65.41",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "93-114",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Pierce County lies 0 to 57 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0612-002",
+        "job.classification": "POWER EQUIPMENT OPERATOR (Leverman, Hydraulic)",
+        "location.county": "Pierce",
+        "construction_type": "heavy",
+        "wage.rate": "64.11"
+      },
+      "set": {
+        "location.area": "ZONE 1 (0-25 radius miles - Base Rate"
+      },
+      "source_lines": "93-114",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Pierce County lies 0 to 57 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0612-002",
+        "job.classification": "POWER EQUIPMENT OPERATOR (Oiler; Assistant Mate (Deckhand))",
+        "location.county": "Pierce",
+        "construction_type": "heavy",
+        "wage.rate": "59.96"
+      },
+      "each": [
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (Oiler; Assistant Mate (Deckhand)) (ZONE 2)",
+          "wage.rate": "60.96",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (Oiler; Assistant Mate (Deckhand)) (ZONE 3)",
+          "wage.rate": "61.26",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "93-114",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Pierce County lies 0 to 57 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0612-002",
+        "job.classification": "POWER EQUIPMENT OPERATOR (Oiler; Assistant Mate (Deckhand))",
+        "location.county": "Pierce",
+        "construction_type": "heavy",
+        "wage.rate": "59.96"
+      },
+      "set": {
+        "location.area": "ZONE 1 (0-25 radius miles - Base Rate"
+      },
+      "source_lines": "93-114",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Pierce County lies 0 to 57 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 1)",
+        "location.county": "San Juan",
+        "construction_type": "heavy",
+        "wage.rate": "35.93"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 1) (ZONE 2)",
+          "wage.rate": "36.93",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: San Juan County lies 13.7 to 35.4 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 1)",
+        "location.county": "San Juan",
+        "construction_type": "heavy",
+        "wage.rate": "35.93"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: San Juan County lies 13.7 to 35.4 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 2)",
+        "location.county": "San Juan",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 2) (ZONE 2)",
+          "wage.rate": "37.93",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: San Juan County lies 13.7 to 35.4 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 2)",
+        "location.county": "San Juan",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: San Juan County lies 13.7 to 35.4 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 3)",
+        "location.county": "San Juan",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 3) (ZONE 2)",
+          "wage.rate": "38.35",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: San Juan County lies 13.7 to 35.4 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 3)",
+        "location.county": "San Juan",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: San Juan County lies 13.7 to 35.4 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 4)",
+        "location.county": "San Juan",
+        "construction_type": "heavy",
+        "wage.rate": "38.39"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 4) (ZONE 2)",
+          "wage.rate": "39.39",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: San Juan County lies 13.7 to 35.4 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 4)",
+        "location.county": "San Juan",
+        "construction_type": "heavy",
+        "wage.rate": "38.39"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: San Juan County lies 13.7 to 35.4 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 5)",
+        "location.county": "San Juan",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 5) (ZONE 2)",
+          "wage.rate": "37.93",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: San Juan County lies 13.7 to 35.4 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 5)",
+        "location.county": "San Juan",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: San Juan County lies 13.7 to 35.4 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 6)",
+        "location.county": "San Juan",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 6) (ZONE 2)",
+          "wage.rate": "38.35",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: San Juan County lies 13.7 to 35.4 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 6)",
+        "location.county": "San Juan",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: San Juan County lies 13.7 to 35.4 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 1)",
+        "location.county": "Skagit",
+        "construction_type": "heavy",
+        "wage.rate": "35.93"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 1) (ZONE 2)",
+          "wage.rate": "36.93",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 1) (ZONE 3)",
+          "wage.rate": "37.23",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Skagit County lies 0 to 75.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 1)",
+        "location.county": "Skagit",
+        "construction_type": "heavy",
+        "wage.rate": "35.93"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Skagit County lies 0 to 75.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 2)",
+        "location.county": "Skagit",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 2) (ZONE 2)",
+          "wage.rate": "37.93",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 2) (ZONE 3)",
+          "wage.rate": "38.23",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Skagit County lies 0 to 75.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 2)",
+        "location.county": "Skagit",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Skagit County lies 0 to 75.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 3)",
+        "location.county": "Skagit",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 3) (ZONE 2)",
+          "wage.rate": "38.35",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 3) (ZONE 3)",
+          "wage.rate": "38.65",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Skagit County lies 0 to 75.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 3)",
+        "location.county": "Skagit",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Skagit County lies 0 to 75.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 4)",
+        "location.county": "Skagit",
+        "construction_type": "heavy",
+        "wage.rate": "38.39"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 4) (ZONE 2)",
+          "wage.rate": "39.39",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 4) (ZONE 3)",
+          "wage.rate": "39.69",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Skagit County lies 0 to 75.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 4)",
+        "location.county": "Skagit",
+        "construction_type": "heavy",
+        "wage.rate": "38.39"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Skagit County lies 0 to 75.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 5)",
+        "location.county": "Skagit",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 5) (ZONE 2)",
+          "wage.rate": "37.93",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 5) (ZONE 3)",
+          "wage.rate": "38.23",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Skagit County lies 0 to 75.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 5)",
+        "location.county": "Skagit",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Skagit County lies 0 to 75.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 6)",
+        "location.county": "Skagit",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 6) (ZONE 2)",
+          "wage.rate": "38.35",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 6) (ZONE 3)",
+          "wage.rate": "38.65",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Skagit County lies 0 to 75.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 6)",
+        "location.county": "Skagit",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Skagit County lies 0 to 75.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 1)",
+        "location.county": "Snohomish",
+        "construction_type": "heavy",
+        "wage.rate": "35.93"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 1) (ZONE 2)",
+          "wage.rate": "36.93",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 1) (ZONE 3)",
+          "wage.rate": "37.23",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Snohomish County lies 0 to 60.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 1)",
+        "location.county": "Snohomish",
+        "construction_type": "heavy",
+        "wage.rate": "35.93"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Snohomish County lies 0 to 60.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 2)",
+        "location.county": "Snohomish",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 2) (ZONE 2)",
+          "wage.rate": "37.93",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 2) (ZONE 3)",
+          "wage.rate": "38.23",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Snohomish County lies 0 to 60.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 2)",
+        "location.county": "Snohomish",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Snohomish County lies 0 to 60.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 3)",
+        "location.county": "Snohomish",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 3) (ZONE 2)",
+          "wage.rate": "38.35",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 3) (ZONE 3)",
+          "wage.rate": "38.65",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Snohomish County lies 0 to 60.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 3)",
+        "location.county": "Snohomish",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Snohomish County lies 0 to 60.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 4)",
+        "location.county": "Snohomish",
+        "construction_type": "heavy",
+        "wage.rate": "38.39"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 4) (ZONE 2)",
+          "wage.rate": "39.39",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 4) (ZONE 3)",
+          "wage.rate": "39.69",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Snohomish County lies 0 to 60.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 4)",
+        "location.county": "Snohomish",
+        "construction_type": "heavy",
+        "wage.rate": "38.39"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Snohomish County lies 0 to 60.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 5)",
+        "location.county": "Snohomish",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 5) (ZONE 2)",
+          "wage.rate": "37.93",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 5) (ZONE 3)",
+          "wage.rate": "38.23",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Snohomish County lies 0 to 60.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 5)",
+        "location.county": "Snohomish",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Snohomish County lies 0 to 60.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 6)",
+        "location.county": "Snohomish",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 6) (ZONE 2)",
+          "wage.rate": "38.35",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 6) (ZONE 3)",
+          "wage.rate": "38.65",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Snohomish County lies 0 to 60.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 6)",
+        "location.county": "Snohomish",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Snohomish County lies 0 to 60.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0612-013",
+        "job.classification": "POWER EQUIPMENT OPERATOR (Assistant Engineer (Electric, Diesel, Steam, or Booster Pump); Mates & Boatmen)",
+        "location.county": "Thurston",
+        "construction_type": "heavy",
+        "wage.rate": "60.63"
+      },
+      "each": [
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (Assistant Engineer (Electric, Diesel, Steam, or Booster Pump); Mates & Boatmen) (ZONE 2)",
+          "wage.rate": "61.63",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        }
+      ],
+      "source_lines": "117-141",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Thurston County lies 0 to 36 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0612-013",
+        "job.classification": "POWER EQUIPMENT OPERATOR (Assistant Engineer (Electric, Diesel, Steam, or Booster Pump); Mates & Boatmen)",
+        "location.county": "Thurston",
+        "construction_type": "heavy",
+        "wage.rate": "60.63"
+      },
+      "set": {
+        "location.area": "ZONE 1 (0-25 radius miles - Base Rate"
+      },
+      "source_lines": "117-141",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Thurston County lies 0 to 36 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0612-013",
+        "job.classification": "POWER EQUIPMENT OPERATOR (Enginner Welder)",
+        "location.county": "Thurston",
+        "construction_type": "heavy",
+        "wage.rate": "62.32"
+      },
+      "each": [
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (Enginner Welder) (ZONE 2)",
+          "wage.rate": "63.32",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        }
+      ],
+      "source_lines": "117-141",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Thurston County lies 0 to 36 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0612-013",
+        "job.classification": "POWER EQUIPMENT OPERATOR (Enginner Welder)",
+        "location.county": "Thurston",
+        "construction_type": "heavy",
+        "wage.rate": "62.32"
+      },
+      "set": {
+        "location.area": "ZONE 1 (0-25 radius miles - Base Rate"
+      },
+      "source_lines": "117-141",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Thurston County lies 0 to 36 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0612-013",
+        "job.classification": "POWER EQUIPMENT OPERATOR (Leverman, Hydraulic)",
+        "location.county": "Thurston",
+        "construction_type": "heavy",
+        "wage.rate": "64.11"
+      },
+      "each": [
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (Leverman, Hydraulic) (ZONE 2)",
+          "wage.rate": "65.11",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        }
+      ],
+      "source_lines": "117-141",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Thurston County lies 0 to 36 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0612-013",
+        "job.classification": "POWER EQUIPMENT OPERATOR (Leverman, Hydraulic)",
+        "location.county": "Thurston",
+        "construction_type": "heavy",
+        "wage.rate": "64.11"
+      },
+      "set": {
+        "location.area": "ZONE 1 (0-25 radius miles - Base Rate"
+      },
+      "source_lines": "117-141",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Thurston County lies 0 to 36 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0612-013",
+        "job.classification": "POWER EQUIPMENT OPERATOR (Oiler; Assistant Mate (Deckhand))",
+        "location.county": "Thurston",
+        "construction_type": "heavy",
+        "wage.rate": "59.96"
+      },
+      "each": [
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (Oiler; Assistant Mate (Deckhand)) (ZONE 2)",
+          "wage.rate": "60.96",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        }
+      ],
+      "source_lines": "117-141",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Thurston County lies 0 to 36 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0612-013",
+        "job.classification": "POWER EQUIPMENT OPERATOR (Oiler; Assistant Mate (Deckhand))",
+        "location.county": "Thurston",
+        "construction_type": "heavy",
+        "wage.rate": "59.96"
+      },
+      "set": {
+        "location.area": "ZONE 1 (0-25 radius miles - Base Rate"
+      },
+      "source_lines": "117-141",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Thurston County lies 0 to 36 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 1)",
+        "location.county": "Whatcom",
+        "construction_type": "heavy",
+        "wage.rate": "35.93"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 1) (ZONE 2)",
+          "wage.rate": "36.93",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 1) (ZONE 3)",
+          "wage.rate": "37.23",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Whatcom County lies 0 to 79.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 1)",
+        "location.county": "Whatcom",
+        "construction_type": "heavy",
+        "wage.rate": "35.93"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Whatcom County lies 0 to 79.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 2)",
+        "location.county": "Whatcom",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 2) (ZONE 2)",
+          "wage.rate": "37.93",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 2) (ZONE 3)",
+          "wage.rate": "38.23",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Whatcom County lies 0 to 79.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 2)",
+        "location.county": "Whatcom",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Whatcom County lies 0 to 79.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 3)",
+        "location.county": "Whatcom",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 3) (ZONE 2)",
+          "wage.rate": "38.35",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 3) (ZONE 3)",
+          "wage.rate": "38.65",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Whatcom County lies 0 to 79.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 3)",
+        "location.county": "Whatcom",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Whatcom County lies 0 to 79.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 4)",
+        "location.county": "Whatcom",
+        "construction_type": "heavy",
+        "wage.rate": "38.39"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 4) (ZONE 2)",
+          "wage.rate": "39.39",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 4) (ZONE 3)",
+          "wage.rate": "39.69",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Whatcom County lies 0 to 79.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 4)",
+        "location.county": "Whatcom",
+        "construction_type": "heavy",
+        "wage.rate": "38.39"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Whatcom County lies 0 to 79.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 5)",
+        "location.county": "Whatcom",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 5) (ZONE 2)",
+          "wage.rate": "37.93",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 5) (ZONE 3)",
+          "wage.rate": "38.23",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Whatcom County lies 0 to 79.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 5)",
+        "location.county": "Whatcom",
+        "construction_type": "heavy",
+        "wage.rate": "36.93"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Whatcom County lies 0 to 79.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 6)",
+        "location.county": "Whatcom",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 6) (ZONE 2)",
+          "wage.rate": "38.35",
+          "location.area": "ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 6) (ZONE 3)",
+          "wage.rate": "38.65",
+          "location.area": "ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Whatcom County lies 0 to 79.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 6)",
+        "location.county": "Whatcom",
+        "construction_type": "heavy",
+        "wage.rate": "37.35"
+      },
+      "set": {
+        "location.area": "ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Whatcom County lies 0 to 79.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 1)",
+        "location.county": "Yakima",
+        "construction_type": "heavy",
+        "wage.rate": "35.93",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 1) (ZONE 2)",
+          "wage.rate": "36.93",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 1) (ZONE 3)",
+          "wage.rate": "37.23",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Yakima County lies 0 to 59.9 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 1)",
+        "location.county": "Yakima",
+        "construction_type": "heavy",
+        "wage.rate": "35.93",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "set": {
+        "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Yakima County lies 0 to 59.9 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 2)",
+        "location.county": "Yakima",
+        "construction_type": "heavy",
+        "wage.rate": "36.93",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 2) (ZONE 2)",
+          "wage.rate": "37.93",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 2) (ZONE 3)",
+          "wage.rate": "38.23",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Yakima County lies 0 to 59.9 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 2)",
+        "location.county": "Yakima",
+        "construction_type": "heavy",
+        "wage.rate": "36.93",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "set": {
+        "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Yakima County lies 0 to 59.9 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 3)",
+        "location.county": "Yakima",
+        "construction_type": "heavy",
+        "wage.rate": "37.35",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 3) (ZONE 2)",
+          "wage.rate": "38.35",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 3) (ZONE 3)",
+          "wage.rate": "38.65",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Yakima County lies 0 to 59.9 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 3)",
+        "location.county": "Yakima",
+        "construction_type": "heavy",
+        "wage.rate": "37.35",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "set": {
+        "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Yakima County lies 0 to 59.9 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 4)",
+        "location.county": "Yakima",
+        "construction_type": "heavy",
+        "wage.rate": "38.39",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 4) (ZONE 2)",
+          "wage.rate": "39.39",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 4) (ZONE 3)",
+          "wage.rate": "39.69",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Yakima County lies 0 to 59.9 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 4)",
+        "location.county": "Yakima",
+        "construction_type": "heavy",
+        "wage.rate": "38.39",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "set": {
+        "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Yakima County lies 0 to 59.9 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 5)",
+        "location.county": "Yakima",
+        "construction_type": "heavy",
+        "wage.rate": "36.93",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 5) (ZONE 2)",
+          "wage.rate": "37.93",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 5) (ZONE 3)",
+          "wage.rate": "38.23",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Yakima County lies 0 to 59.9 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 5)",
+        "location.county": "Yakima",
+        "construction_type": "heavy",
+        "wage.rate": "36.93",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "set": {
+        "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Yakima County lies 0 to 59.9 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 6)",
+        "location.county": "Yakima",
+        "construction_type": "heavy",
+        "wage.rate": "37.35",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "each": [
+        {
+          "job.classification": "DREDGING (GROUP 6) (ZONE 2)",
+          "wage.rate": "38.35",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 2 (26-45 radius miles) - Add $1.00"
+        },
+        {
+          "job.classification": "DREDGING (GROUP 6) (ZONE 3)",
+          "wage.rate": "38.65",
+          "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 3 (Over 45 radius miles) - Add $1.30"
+        }
+      ],
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Yakima County lies 0 to 59.9 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-030",
+        "job.classification": "DREDGING (GROUP 6)",
+        "location.county": "Yakima",
+        "construction_type": "heavy",
+        "wage.rate": "37.35",
+        "location.area": "WEST OF THE 120TH MERIDIAN"
+      },
+      "set": {
+        "location.area": "WEST OF THE 120TH MERIDIAN, ZONE 1: within 26 miles"
+      },
+      "source_lines": "18-54",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, EVERETT WA, KENT WA, MOUNT VERNON WA, PORT ANGELES WA, PORT TOWNSEND WA, SHELTON WA, WENATCHEE WA, YAKIMA WA: Yakima County lies 0 to 59.9 miles from the nearest",
+      "basis": "geography"
+    }
+  ]
+}

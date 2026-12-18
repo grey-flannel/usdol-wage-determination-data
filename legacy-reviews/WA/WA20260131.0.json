@@ -1,0 +1,17 @@
+{
+  "source_sha256": "94bab524a5d2a60a9d454f260dabc6c9fb9dceb79fec78ccbe7d268aba8fe7de",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-119",
+        "job.classification": "OPERATOR: Drill (Drilling Machine,Horizontal/Directional (Drill Locator/Operator))"
+      },
+      "set": {
+        "job.classification": "OPERATOR: Drill (Drilling Machine,Horizontal/Directional Drill Locator/Operator)"
+      },
+      "source_lines": "49-51",
+      "reason": "Parser added a second parenthesis around the indented continuation; the source has one"
+    }
+  ]
+}

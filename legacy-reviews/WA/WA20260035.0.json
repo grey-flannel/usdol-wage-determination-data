@@ -1,0 +1,41 @@
+{
+  "source_sha256": "91314fbba39996bbb2c1177587f34aed570f2d0622125a5029f803ed02191e0d",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0302-135",
+        "location.county": "Okanogan"
+      },
+      "set": {
+        "location.area": "OKANOGAN COUNTY WHICH LIES EAST OF THE 120TH MERIDIAN"
+      },
+      "source_lines": "91-135",
+      "reason": "Block covers only the part of the county east of the 120th meridian"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLUM0032-004",
+        "location.county": "Okanogan"
+      },
+      "set": {
+        "location.area": "OKANOGAN COUNTY WHICH LIES WEST OF THE 120TH MERIDIAN"
+      },
+      "source_lines": "188-195",
+      "reason": "Block covers only the part of the county west of the 120th meridian"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLUM0598-020",
+        "location.county": "Okanogan"
+      },
+      "set": {
+        "location.area": "OKANOGAN COUNTY WHICH LIES EAST OF THE 120TH MERIDIAN"
+      },
+      "source_lines": "196-203",
+      "reason": "Block covers only the part of the county east of the 120th meridian"
+    }
+  ]
+}

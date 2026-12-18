@@ -1,0 +1,478 @@
+{
+  "source_sha256": "71268f3cec6e7a405ffeeee88d3a337429940a3fe0e22d9845418b8505732ac7",
+  "edits": [
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0612-019",
+        "job.classification": "POWER EQUIPMENT OPERATOR (GROUP 1A)",
+        "location.county": "Pacific",
+        "construction_type": "heavy",
+        "wage.rate": "61.22",
+        "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA"
+      },
+      "each": [
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (GROUP 1A) (ZONE 2)",
+          "wage.rate": "62.22",
+          "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA, Zone 2 (26-45 radius miles) = $1.00"
+        },
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (GROUP 1A) (ZONE 3)",
+          "wage.rate": "62.52",
+          "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA, Zone 3 (Over 45 radius miles) - $1.30"
+        }
+      ],
+      "source_lines": "74-146",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Pacific County lies 18.8 to 61.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0612-019",
+        "job.classification": "POWER EQUIPMENT OPERATOR (GROUP 1A)",
+        "location.county": "Pacific",
+        "construction_type": "heavy",
+        "wage.rate": "61.22",
+        "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA"
+      },
+      "set": {
+        "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA, ZONE 1: within 26 miles"
+      },
+      "source_lines": "74-146",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Pacific County lies 18.8 to 61.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0612-019",
+        "job.classification": "POWER EQUIPMENT OPERATOR (GROUP 1AA)",
+        "location.county": "Pacific",
+        "construction_type": "heavy",
+        "wage.rate": "62.12",
+        "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA"
+      },
+      "each": [
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (GROUP 1AA) (ZONE 2)",
+          "wage.rate": "63.12",
+          "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA, Zone 2 (26-45 radius miles) = $1.00"
+        },
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (GROUP 1AA) (ZONE 3)",
+          "wage.rate": "63.42",
+          "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA, Zone 3 (Over 45 radius miles) - $1.30"
+        }
+      ],
+      "source_lines": "74-146",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Pacific County lies 18.8 to 61.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0612-019",
+        "job.classification": "POWER EQUIPMENT OPERATOR (GROUP 1AA)",
+        "location.county": "Pacific",
+        "construction_type": "heavy",
+        "wage.rate": "62.12",
+        "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA"
+      },
+      "set": {
+        "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA, ZONE 1: within 26 miles"
+      },
+      "source_lines": "74-146",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Pacific County lies 18.8 to 61.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0612-019",
+        "job.classification": "POWER EQUIPMENT OPERATOR (GROUP 1AAA)",
+        "location.county": "Pacific",
+        "construction_type": "heavy",
+        "wage.rate": "62.99",
+        "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA"
+      },
+      "each": [
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (GROUP 1AAA) (ZONE 2)",
+          "wage.rate": "63.99",
+          "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA, Zone 2 (26-45 radius miles) = $1.00"
+        },
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (GROUP 1AAA) (ZONE 3)",
+          "wage.rate": "64.29",
+          "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA, Zone 3 (Over 45 radius miles) - $1.30"
+        }
+      ],
+      "source_lines": "74-146",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Pacific County lies 18.8 to 61.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0612-019",
+        "job.classification": "POWER EQUIPMENT OPERATOR (GROUP 1AAA)",
+        "location.county": "Pacific",
+        "construction_type": "heavy",
+        "wage.rate": "62.99",
+        "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA"
+      },
+      "set": {
+        "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA, ZONE 1: within 26 miles"
+      },
+      "source_lines": "74-146",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Pacific County lies 18.8 to 61.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0612-019",
+        "job.classification": "POWER EQUIPMENT OPERATOR (GROUP 1)",
+        "location.county": "Pacific",
+        "construction_type": "heavy",
+        "wage.rate": "60.32",
+        "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA"
+      },
+      "each": [
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (GROUP 1) (ZONE 2)",
+          "wage.rate": "61.32",
+          "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA, Zone 2 (26-45 radius miles) = $1.00"
+        },
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (GROUP 1) (ZONE 3)",
+          "wage.rate": "61.62",
+          "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA, Zone 3 (Over 45 radius miles) - $1.30"
+        }
+      ],
+      "source_lines": "74-146",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Pacific County lies 18.8 to 61.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0612-019",
+        "job.classification": "POWER EQUIPMENT OPERATOR (GROUP 1)",
+        "location.county": "Pacific",
+        "construction_type": "heavy",
+        "wage.rate": "60.32",
+        "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA"
+      },
+      "set": {
+        "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA, ZONE 1: within 26 miles"
+      },
+      "source_lines": "74-146",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Pacific County lies 18.8 to 61.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0612-019",
+        "job.classification": "POWER EQUIPMENT OPERATOR (GROUP 2)",
+        "location.county": "Pacific",
+        "construction_type": "heavy",
+        "wage.rate": "59.56",
+        "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA"
+      },
+      "each": [
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (GROUP 2) (ZONE 2)",
+          "wage.rate": "60.56",
+          "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA, Zone 2 (26-45 radius miles) = $1.00"
+        },
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (GROUP 2) (ZONE 3)",
+          "wage.rate": "60.86",
+          "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA, Zone 3 (Over 45 radius miles) - $1.30"
+        }
+      ],
+      "source_lines": "74-146",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Pacific County lies 18.8 to 61.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0612-019",
+        "job.classification": "POWER EQUIPMENT OPERATOR (GROUP 2)",
+        "location.county": "Pacific",
+        "construction_type": "heavy",
+        "wage.rate": "59.56",
+        "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA"
+      },
+      "set": {
+        "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA, ZONE 1: within 26 miles"
+      },
+      "source_lines": "74-146",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Pacific County lies 18.8 to 61.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0612-019",
+        "job.classification": "POWER EQUIPMENT OPERATOR (GROUP 3)",
+        "location.county": "Pacific",
+        "construction_type": "heavy",
+        "wage.rate": "58.89",
+        "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA"
+      },
+      "each": [
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (GROUP 3) (ZONE 2)",
+          "wage.rate": "59.89",
+          "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA, Zone 2 (26-45 radius miles) = $1.00"
+        },
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (GROUP 3) (ZONE 3)",
+          "wage.rate": "60.19",
+          "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA, Zone 3 (Over 45 radius miles) - $1.30"
+        }
+      ],
+      "source_lines": "74-146",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Pacific County lies 18.8 to 61.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0612-019",
+        "job.classification": "POWER EQUIPMENT OPERATOR (GROUP 3)",
+        "location.county": "Pacific",
+        "construction_type": "heavy",
+        "wage.rate": "58.89",
+        "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA"
+      },
+      "set": {
+        "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA, ZONE 1: within 26 miles"
+      },
+      "source_lines": "74-146",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Pacific County lies 18.8 to 61.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0612-019",
+        "job.classification": "POWER EQUIPMENT OPERATOR (GROUP 4)",
+        "location.county": "Pacific",
+        "construction_type": "heavy",
+        "wage.rate": "55.13",
+        "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA"
+      },
+      "each": [
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (GROUP 4) (ZONE 2)",
+          "wage.rate": "56.13",
+          "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA, Zone 2 (26-45 radius miles) = $1.00"
+        },
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR (GROUP 4) (ZONE 3)",
+          "wage.rate": "56.43",
+          "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA, Zone 3 (Over 45 radius miles) - $1.30"
+        }
+      ],
+      "source_lines": "74-146",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Pacific County lies 18.8 to 61.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0612-019",
+        "job.classification": "POWER EQUIPMENT OPERATOR (GROUP 4)",
+        "location.county": "Pacific",
+        "construction_type": "heavy",
+        "wage.rate": "55.13",
+        "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA"
+      },
+      "set": {
+        "location.area": "PORTION LYING NORTH OF A PARALLEL LINE EXTENDING WEST FROM THE NORTHERN BOUNDARY OF WAHKAIKUM COUNTY TO THE SEA, ZONE 1: within 26 miles"
+      },
+      "source_lines": "74-146",
+      "reason": "Zone pay measured from CENTRALIA WA, OLYMPIA WA, TACOMA WA: Pacific County lies 18.8 to 61.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "LABO0252-004",
+        "job.classification": "Laborers: (GROUP 2)",
+        "location.county": "Pacific",
+        "construction_type": "heavy",
+        "wage.rate": "40.88",
+        "location.area": "North of a straight line made by extending the north boundary of Wahkiakum County west to the Pacific Ocean"
+      },
+      "each": [
+        {
+          "job.classification": "Laborers: (GROUP 2) (ZONE 2)",
+          "wage.rate": "41.88",
+          "location.area": "North of a straight line made by extending the north boundary of Wahkiakum County west to the Pacific Ocean, ZONE 2 - More than 25 but less than 45 radius miles from the respective city hall"
+        },
+        {
+          "job.classification": "Laborers: (GROUP 2) (ZONE 3)",
+          "wage.rate": "42.18",
+          "location.area": "North of a straight line made by extending the north boundary of Wahkiakum County west to the Pacific Ocean, ZONE 3 - More than 45 radius miles from the respective city hall"
+        }
+      ],
+      "source_lines": "399-437",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, CENTRALIA WA, EVERETT WA, KENT WA, MOUNT VERNON WA, OLYMPIA WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, TACOMA WA: Pacific County lies 12.6 to 51 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0252-004",
+        "job.classification": "Laborers: (GROUP 2)",
+        "location.county": "Pacific",
+        "construction_type": "heavy",
+        "wage.rate": "40.88",
+        "location.area": "North of a straight line made by extending the north boundary of Wahkiakum County west to the Pacific Ocean"
+      },
+      "set": {
+        "location.area": "North of a straight line made by extending the north boundary of Wahkiakum County west to the Pacific Ocean, ZONE 1 - Projects within 25 radius miles of the respective city hall"
+      },
+      "source_lines": "399-437",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, CENTRALIA WA, EVERETT WA, KENT WA, MOUNT VERNON WA, OLYMPIA WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, TACOMA WA: Pacific County lies 12.6 to 51 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "LABO0252-004",
+        "job.classification": "Laborers: (GROUP 3)",
+        "location.county": "Pacific",
+        "construction_type": "heavy",
+        "wage.rate": "50.38",
+        "location.area": "North of a straight line made by extending the north boundary of Wahkiakum County west to the Pacific Ocean"
+      },
+      "each": [
+        {
+          "job.classification": "Laborers: (GROUP 3) (ZONE 2)",
+          "wage.rate": "51.38",
+          "location.area": "North of a straight line made by extending the north boundary of Wahkiakum County west to the Pacific Ocean, ZONE 2 - More than 25 but less than 45 radius miles from the respective city hall"
+        },
+        {
+          "job.classification": "Laborers: (GROUP 3) (ZONE 3)",
+          "wage.rate": "51.68",
+          "location.area": "North of a straight line made by extending the north boundary of Wahkiakum County west to the Pacific Ocean, ZONE 3 - More than 45 radius miles from the respective city hall"
+        }
+      ],
+      "source_lines": "399-437",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, CENTRALIA WA, EVERETT WA, KENT WA, MOUNT VERNON WA, OLYMPIA WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, TACOMA WA: Pacific County lies 12.6 to 51 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0252-004",
+        "job.classification": "Laborers: (GROUP 3)",
+        "location.county": "Pacific",
+        "construction_type": "heavy",
+        "wage.rate": "50.38",
+        "location.area": "North of a straight line made by extending the north boundary of Wahkiakum County west to the Pacific Ocean"
+      },
+      "set": {
+        "location.area": "North of a straight line made by extending the north boundary of Wahkiakum County west to the Pacific Ocean, ZONE 1 - Projects within 25 radius miles of the respective city hall"
+      },
+      "source_lines": "399-437",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, CENTRALIA WA, EVERETT WA, KENT WA, MOUNT VERNON WA, OLYMPIA WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, TACOMA WA: Pacific County lies 12.6 to 51 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "LABO0252-004",
+        "job.classification": "Laborers: (GROUP 4)",
+        "location.county": "Pacific",
+        "construction_type": "heavy",
+        "wage.rate": "51.52",
+        "location.area": "North of a straight line made by extending the north boundary of Wahkiakum County west to the Pacific Ocean"
+      },
+      "each": [
+        {
+          "job.classification": "Laborers: (GROUP 4) (ZONE 2)",
+          "wage.rate": "52.52",
+          "location.area": "North of a straight line made by extending the north boundary of Wahkiakum County west to the Pacific Ocean, ZONE 2 - More than 25 but less than 45 radius miles from the respective city hall"
+        },
+        {
+          "job.classification": "Laborers: (GROUP 4) (ZONE 3)",
+          "wage.rate": "52.82",
+          "location.area": "North of a straight line made by extending the north boundary of Wahkiakum County west to the Pacific Ocean, ZONE 3 - More than 45 radius miles from the respective city hall"
+        }
+      ],
+      "source_lines": "399-437",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, CENTRALIA WA, EVERETT WA, KENT WA, MOUNT VERNON WA, OLYMPIA WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, TACOMA WA: Pacific County lies 12.6 to 51 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0252-004",
+        "job.classification": "Laborers: (GROUP 4)",
+        "location.county": "Pacific",
+        "construction_type": "heavy",
+        "wage.rate": "51.52",
+        "location.area": "North of a straight line made by extending the north boundary of Wahkiakum County west to the Pacific Ocean"
+      },
+      "set": {
+        "location.area": "North of a straight line made by extending the north boundary of Wahkiakum County west to the Pacific Ocean, ZONE 1 - Projects within 25 radius miles of the respective city hall"
+      },
+      "source_lines": "399-437",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, CENTRALIA WA, EVERETT WA, KENT WA, MOUNT VERNON WA, OLYMPIA WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, TACOMA WA: Pacific County lies 12.6 to 51 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "LABO0252-004",
+        "job.classification": "Laborers: (GROUP 5)",
+        "location.county": "Pacific",
+        "construction_type": "heavy",
+        "wage.rate": "52.31",
+        "location.area": "North of a straight line made by extending the north boundary of Wahkiakum County west to the Pacific Ocean"
+      },
+      "each": [
+        {
+          "job.classification": "Laborers: (GROUP 5) (ZONE 2)",
+          "wage.rate": "53.31",
+          "location.area": "North of a straight line made by extending the north boundary of Wahkiakum County west to the Pacific Ocean, ZONE 2 - More than 25 but less than 45 radius miles from the respective city hall"
+        },
+        {
+          "job.classification": "Laborers: (GROUP 5) (ZONE 3)",
+          "wage.rate": "53.61",
+          "location.area": "North of a straight line made by extending the north boundary of Wahkiakum County west to the Pacific Ocean, ZONE 3 - More than 45 radius miles from the respective city hall"
+        }
+      ],
+      "source_lines": "399-437",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, CENTRALIA WA, EVERETT WA, KENT WA, MOUNT VERNON WA, OLYMPIA WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, TACOMA WA: Pacific County lies 12.6 to 51 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0252-004",
+        "job.classification": "Laborers: (GROUP 5)",
+        "location.county": "Pacific",
+        "construction_type": "heavy",
+        "wage.rate": "52.31",
+        "location.area": "North of a straight line made by extending the north boundary of Wahkiakum County west to the Pacific Ocean"
+      },
+      "set": {
+        "location.area": "North of a straight line made by extending the north boundary of Wahkiakum County west to the Pacific Ocean, ZONE 1 - Projects within 25 radius miles of the respective city hall"
+      },
+      "source_lines": "399-437",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, CENTRALIA WA, EVERETT WA, KENT WA, MOUNT VERNON WA, OLYMPIA WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, TACOMA WA: Pacific County lies 12.6 to 51 miles from the nearest",
+      "basis": "geography"
+    }
+  ]
+}

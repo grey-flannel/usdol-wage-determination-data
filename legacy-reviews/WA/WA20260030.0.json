@@ -1,0 +1,119 @@
+{
+  "source_sha256": "714133975f7cb548d3b8a85269efd106e4f7b56d2a157f11d9fbb18cd9206f65",
+  "edits": [
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "LABO0348-007",
+        "job.classification": "LABORER (GROUP 3)",
+        "location.county": "Kittitas",
+        "construction_type": "building",
+        "wage.rate": "38.40"
+      },
+      "each": [
+        {
+          "job.classification": "LABORER (GROUP 3) (ZONE 3)",
+          "wage.rate": "39.70",
+          "location.area": "ZONE 3 - More than 45 radius miles from the respective city hall"
+        }
+      ],
+      "source_lines": "97-130",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, CENTRALIA WA, EVERETT WA, KENT WA, MOUNT VERNON WA, OLYMPIA WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, TACOMA WA: Kittitas County lies 34.9 to 115 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0348-007",
+        "job.classification": "LABORER (GROUP 3)",
+        "location.county": "Kittitas",
+        "construction_type": "building",
+        "wage.rate": "38.40"
+      },
+      "set": {
+        "job.classification": "LABORER (GROUP 3) (ZONE 2)",
+        "wage.rate": "39.40",
+        "location.area": "ZONE 2 - More than 25 but less than 45 radius miles from the respective city hall"
+      },
+      "source_lines": "97-130",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, CENTRALIA WA, EVERETT WA, KENT WA, MOUNT VERNON WA, OLYMPIA WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, TACOMA WA: Kittitas County lies 34.9 to 115 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "LABO0348-007",
+        "job.classification": "LABORER (GROUP 4)",
+        "location.county": "Kittitas",
+        "construction_type": "building",
+        "wage.rate": "39.26"
+      },
+      "each": [
+        {
+          "job.classification": "LABORER (GROUP 4) (ZONE 3)",
+          "wage.rate": "40.56",
+          "location.area": "ZONE 3 - More than 45 radius miles from the respective city hall"
+        }
+      ],
+      "source_lines": "97-130",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, CENTRALIA WA, EVERETT WA, KENT WA, MOUNT VERNON WA, OLYMPIA WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, TACOMA WA: Kittitas County lies 34.9 to 115 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0348-007",
+        "job.classification": "LABORER (GROUP 4)",
+        "location.county": "Kittitas",
+        "construction_type": "building",
+        "wage.rate": "39.26"
+      },
+      "set": {
+        "job.classification": "LABORER (GROUP 4) (ZONE 2)",
+        "wage.rate": "40.26",
+        "location.area": "ZONE 2 - More than 25 but less than 45 radius miles from the respective city hall"
+      },
+      "source_lines": "97-130",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, CENTRALIA WA, EVERETT WA, KENT WA, MOUNT VERNON WA, OLYMPIA WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, TACOMA WA: Kittitas County lies 34.9 to 115 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "LABO0348-007",
+        "job.classification": "LABORER (GROUP 5)",
+        "location.county": "Kittitas",
+        "construction_type": "building",
+        "wage.rate": "39.89"
+      },
+      "each": [
+        {
+          "job.classification": "LABORER (GROUP 5) (ZONE 3)",
+          "wage.rate": "41.19",
+          "location.area": "ZONE 3 - More than 45 radius miles from the respective city hall"
+        }
+      ],
+      "source_lines": "97-130",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, CENTRALIA WA, EVERETT WA, KENT WA, MOUNT VERNON WA, OLYMPIA WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, TACOMA WA: Kittitas County lies 34.9 to 115 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0348-007",
+        "job.classification": "LABORER (GROUP 5)",
+        "location.county": "Kittitas",
+        "construction_type": "building",
+        "wage.rate": "39.89"
+      },
+      "set": {
+        "job.classification": "LABORER (GROUP 5) (ZONE 2)",
+        "wage.rate": "40.89",
+        "location.area": "ZONE 2 - More than 25 but less than 45 radius miles from the respective city hall"
+      },
+      "source_lines": "97-130",
+      "reason": "Zone pay measured from ABERDEEN WA, BELLINGHAM WA, BREMERTON WA, CENTRALIA WA, EVERETT WA, KENT WA, MOUNT VERNON WA, OLYMPIA WA, PORT ANGELES WA, PORT TOWNSEND WA, SEATTLE WA, SHELTON WA, TACOMA WA: Kittitas County lies 34.9 to 115 miles from the nearest",
+      "basis": "geography"
+    }
+  ]
+}
