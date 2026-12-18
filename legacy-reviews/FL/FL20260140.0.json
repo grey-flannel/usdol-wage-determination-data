@@ -1,0 +1,476 @@
+{
+  "source_sha256": "31c29a1a31c133ca055e2ac02cc74ad9362a3ec570e848ed40c491a8123e2fe0",
+  "edits": [
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Alachua"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Baker"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Bradford"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Brevard"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Broward"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Charlotte"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Citrus"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Clay"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Collier"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Columbia"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "De Soto"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Dixie"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Duval"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Flagler"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Gilchrist"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Glades"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Hamilton"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Hardee"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Hendry"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Hernando"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Highlands"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Hillsborough"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Indian River"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "location.county": "Jefferson"
+      },
+      "set": {
+        "location.area": "West of the Aucilla River and all tributary waterways"
+      },
+      "source_lines": "11-12",
+      "reason": "The Aucilla River runs along this county's boundary; the decision covers only the west side",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Lafayette"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Lake"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Lee"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Levy"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Manatee"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Marion"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Martin"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Monroe"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Nassau"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Okeechobee"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Orange"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Osceola"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Palm Beach"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Pasco"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Pinellas"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Polk"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Putnam"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Sarasota"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Seminole"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "St Johns"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "St Lucie"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Sumter"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Suwannee"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Union"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Volusia"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Miami-Dade"
+      },
+      "source_lines": "11-12",
+      "reason": "County lies wholly east of the Aucilla River; decision covers west of it only",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Madison"
+      },
+      "source_lines": "11-12",
+      "reason": "Madison is wholly east of the Aucilla River; FL20260002.1 keeps it whole as the statewide-excluding-west decision's territory",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Taylor"
+      },
+      "source_lines": "11-12",
+      "reason": "Taylor is wholly east of the Aucilla River; FL20260002.1 keeps it whole as the statewide-excluding-west decision's territory",
+      "basis": "geography"
+    }
+  ]
+}

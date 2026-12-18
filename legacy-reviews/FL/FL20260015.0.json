@@ -1,0 +1,17 @@
+{
+  "source_sha256": "09e56bbf76d4c6aa7cc700af7f9a08c40d8d1f37f03875ebff5f8be3e96185be",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0349-006",
+        "location.county": "Hendry"
+      },
+      "set": {
+        "location.area": "That portion west of a line from the south southeast corner of Highlands County to the north northeast corner of Collier County"
+      },
+      "source_lines": "18-27",
+      "reason": "Block covers only the portion of Hendry west of the stated line"
+    }
+  ]
+}

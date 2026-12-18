@@ -1,0 +1,152 @@
+{
+  "source_sha256": "50f5c7e6a353dcf9fe421391621142e1a3122d9f478698607726cbf113447f03",
+  "edits": [
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Escambia"
+      },
+      "source_lines": "7-12",
+      "reason": "Header excludes the area west of the Aucilla River; Escambia County lies wholly west of it",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Santa Rosa"
+      },
+      "source_lines": "7-12",
+      "reason": "Header excludes the area west of the Aucilla River; Santa Rosa County lies wholly west of it",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Okaloosa"
+      },
+      "source_lines": "7-12",
+      "reason": "Header excludes the area west of the Aucilla River; Okaloosa County lies wholly west of it",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Walton"
+      },
+      "source_lines": "7-12",
+      "reason": "Header excludes the area west of the Aucilla River; Walton County lies wholly west of it",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Holmes"
+      },
+      "source_lines": "7-12",
+      "reason": "Header excludes the area west of the Aucilla River; Holmes County lies wholly west of it",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Washington"
+      },
+      "source_lines": "7-12",
+      "reason": "Header excludes the area west of the Aucilla River; Washington County lies wholly west of it",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Bay"
+      },
+      "source_lines": "7-12",
+      "reason": "Header excludes the area west of the Aucilla River; Bay County lies wholly west of it",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Jackson"
+      },
+      "source_lines": "7-12",
+      "reason": "Header excludes the area west of the Aucilla River; Jackson County lies wholly west of it",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Calhoun"
+      },
+      "source_lines": "7-12",
+      "reason": "Header excludes the area west of the Aucilla River; Calhoun County lies wholly west of it",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Gulf"
+      },
+      "source_lines": "7-12",
+      "reason": "Header excludes the area west of the Aucilla River; Gulf County lies wholly west of it",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Liberty"
+      },
+      "source_lines": "7-12",
+      "reason": "Header excludes the area west of the Aucilla River; Liberty County lies wholly west of it",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Franklin"
+      },
+      "source_lines": "7-12",
+      "reason": "Header excludes the area west of the Aucilla River; Franklin County lies wholly west of it",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Gadsden"
+      },
+      "source_lines": "7-12",
+      "reason": "Header excludes the area west of the Aucilla River; Gadsden County lies wholly west of it",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Leon"
+      },
+      "source_lines": "7-12",
+      "reason": "Header excludes the area west of the Aucilla River; Leon County lies wholly west of it",
+      "basis": "geography"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "location.county": "Wakulla"
+      },
+      "source_lines": "7-12",
+      "reason": "Header excludes the area west of the Aucilla River; Wakulla County lies wholly west of it",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "location.county": "Jefferson"
+      },
+      "set": {
+        "location.area": "Excluding West of the Aucilla River and its tributary waterways"
+      },
+      "source_lines": "7-12",
+      "reason": "The Aucilla River is Jefferson County's eastern boundary and its tributaries run through it, so the header's exclusion crosses the county",
+      "basis": "geography"
+    }
+  ]
+}

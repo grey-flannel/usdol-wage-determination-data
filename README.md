@@ -404,6 +404,13 @@ townships an electrician rate covers in Iosco, Ogemaw and Roscommon, Menominee s
 K, the University of Michigan in Washtenaw), and the rest are the parser's doubled parentheses
 around laborer group numbers.
 
+Of Florida's 236, five have corrections, taking them from 13,422 records to 10,314. Two dredging
+decisions divide the state at the Aucilla River: FL20260002 covers Florida excluding the land west
+of it, so it drops the 15 counties wholly west, and FL20260140 covers only that land, so it drops
+every county wholly east. Jefferson, which the river bounds, stays in both with the source's
+wording as its area. FL20260015.0 gives Hendry County its part of an electrician rate, west of a
+line from Highlands County to Collier County.
+
 ### Reviewing a state
 
 `tools/review-status.py ST` reads the manifest, `data/legacy-review/ST/` and
