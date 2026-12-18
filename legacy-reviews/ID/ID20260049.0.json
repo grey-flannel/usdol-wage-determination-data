@@ -1,0 +1,46 @@
+{
+  "source_sha256": "58f16f8d9c6dee1a667084bcb2172c379577f85dd38bace87f908122ec621deb",
+  "edits": [
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "CARP0808-009",
+        "job.classification": "CARPENTER (Excludes Form Work)",
+        "location.county": "Fremont",
+        "construction_type": "heavy",
+        "wage.rate": "35.68"
+      },
+      "each": [
+        {
+          "job.classification": "CARPENTER (Excludes Form Work) (ZONE 2)",
+          "wage.rate": "37.68",
+          "location.area": "ZONE 2 MORE THAN 30-60 MILES: $2.00"
+        },
+        {
+          "job.classification": "CARPENTER (Excludes Form Work) (ZONE 3)",
+          "wage.rate": "38.68",
+          "location.area": "ZONE 3 MORE THAN 60 MILES: $3.00"
+        }
+      ],
+      "source_lines": "19-46",
+      "reason": "Zone pay measured from BOISE ID, IDAHO FALLS ID, POCATELLO ID, TWIN FALLS ID: Fremont County lies 29.5 to 92.8 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0808-009",
+        "job.classification": "CARPENTER (Excludes Form Work)",
+        "location.county": "Fremont",
+        "construction_type": "heavy",
+        "wage.rate": "35.68"
+      },
+      "set": {
+        "location.area": "ZONE 1 0-30 MILES: FREE"
+      },
+      "source_lines": "19-46",
+      "reason": "Zone pay measured from BOISE ID, IDAHO FALLS ID, POCATELLO ID, TWIN FALLS ID: Fremont County lies 29.5 to 92.8 miles from the nearest",
+      "basis": "geography"
+    }
+  ]
+}

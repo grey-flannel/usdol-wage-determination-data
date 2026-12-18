@@ -1,0 +1,22 @@
+{
+  "source_sha256": "d9d294b0b47a00463c2969bc0cd00723bc8228edb35af21add2ca4d9ed3ad247",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLAS0072-001",
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER",
+        "location.county": "Shoshone",
+        "construction_type": "highway",
+        "wage.rate": "40.89"
+      },
+      "set": {
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER (ZONE 2)",
+        "wage.rate": "43.89"
+      },
+      "source_lines": "23-37",
+      "reason": "Zone pay measured from LEWISTON ID, PASCO WA, SPOKANE WA, WENATCHEE WA: Shoshone County lies 48.9 to 103.5 miles from the nearest",
+      "basis": "geography"
+    }
+  ]
+}

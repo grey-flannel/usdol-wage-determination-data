@@ -369,6 +369,12 @@ None of West Virginia's 112 needs a correction; they hold 5,644 records.
 
 None of Tennessee's 135 needs a correction either.
 
+Of Idaho's 146, 74 have corrections, taking them from 5,349 records to 5,466. Nearly all are zone
+pay measured in radius miles from Spokane, Pasco, Lewiston or other base points, which now gives
+each county a record for each zone it reaches, priced with the parser's own zone functions and
+the Census county distances. ID20260024.0 and ID20260051.0 give Idaho County's part north or
+south of the 46th parallel as its area.
+
 ### Reviewing a state
 
 `tools/review-status.py ST` reads the manifest, `data/legacy-review/ST/` and

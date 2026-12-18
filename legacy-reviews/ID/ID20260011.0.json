@@ -1,0 +1,39 @@
+{
+  "source_sha256": "26a645cb30397f7472f137cbd0e5cd872e1eb504ab08b5d80b43c660b5ff2fdf",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0238-011",
+        "job.classification": "LABORER (Common or General)",
+        "location.county": "Boundary",
+        "construction_type": "building",
+        "wage.rate": "32.15"
+      },
+      "set": {
+        "job.classification": "LABORER (Common or General) (ZONE 2)",
+        "wage.rate": "34.15"
+      },
+      "source_lines": "61-72",
+      "reason": "Zone pay measured from LEWISTON ID, PASCO WA, SPOKANE WA: Boundary County lies 65.2 to 112.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLAS0072-002",
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER",
+        "location.county": "Boundary",
+        "construction_type": "building",
+        "wage.rate": "40.89"
+      },
+      "set": {
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER (ZONE 2)",
+        "wage.rate": "43.89"
+      },
+      "source_lines": "82-96",
+      "reason": "Zone pay measured from LEWISTON ID, PASCO WA, SPOKANE WA, WENATCHEE WA: Boundary County lies 65.2 to 112.3 miles from the nearest",
+      "basis": "geography"
+    }
+  ]
+}

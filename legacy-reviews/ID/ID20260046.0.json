@@ -1,0 +1,43 @@
+{
+  "source_sha256": "ae146af65d3445ae9ad930e00397dd1df9d6d7bac7ef10ac999f5a849818aced",
+  "edits": [
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "CARP0808-009",
+        "job.classification": "CARPENTER (Excludes Form Work)",
+        "location.county": "Clark",
+        "construction_type": "heavy",
+        "wage.rate": "35.68"
+      },
+      "each": [
+        {
+          "job.classification": "CARPENTER (Excludes Form Work) (ZONE 3)",
+          "wage.rate": "38.68",
+          "location.area": "ZONE 3 MORE THAN 60 MILES: $3.00"
+        }
+      ],
+      "source_lines": "19-46",
+      "reason": "Zone pay measured from BOISE ID, IDAHO FALLS ID, POCATELLO ID, TWIN FALLS ID: Clark County lies 38.7 to 77.6 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0808-009",
+        "job.classification": "CARPENTER (Excludes Form Work)",
+        "location.county": "Clark",
+        "construction_type": "heavy",
+        "wage.rate": "35.68"
+      },
+      "set": {
+        "job.classification": "CARPENTER (Excludes Form Work) (ZONE 2)",
+        "wage.rate": "37.68",
+        "location.area": "ZONE 2 MORE THAN 30-60 MILES: $2.00"
+      },
+      "source_lines": "19-46",
+      "reason": "Zone pay measured from BOISE ID, IDAHO FALLS ID, POCATELLO ID, TWIN FALLS ID: Clark County lies 38.7 to 77.6 miles from the nearest",
+      "basis": "geography"
+    }
+  ]
+}

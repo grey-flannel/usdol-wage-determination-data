@@ -1,0 +1,22 @@
+{
+  "source_sha256": "5cac5b6bb689faa8b1fe4560f5c0b3e3ed5f375338392899171fbe674d07dc86",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLAS0072-001",
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER",
+        "location.county": "Blaine",
+        "construction_type": "highway",
+        "wage.rate": "40.89"
+      },
+      "set": {
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER (ZONE 2)",
+        "wage.rate": "43.89"
+      },
+      "source_lines": "49-63",
+      "reason": "Zone pay measured from LEWISTON ID, PASCO WA, SPOKANE WA, WENATCHEE WA: Blaine County lies 150 to 319.6 miles from the nearest",
+      "basis": "geography"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "source_sha256": "d65f8d20452d081132a66a80eca98523f95fd56745f5408eecec5045d752cc54",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0238-033",
+        "job.classification": "LABORER (General or Common)",
+        "location.county": "Power",
+        "construction_type": "heavy",
+        "wage.rate": "32.15"
+      },
+      "set": {
+        "job.classification": "LABORER (General or Common) (ZONE 2)",
+        "wage.rate": "34.15"
+      },
+      "source_lines": "71-83",
+      "reason": "Zone pay measured from SPOKANE WA: Power County lies 373.8 to 435.7 miles from the nearest",
+      "basis": "geography"
+    }
+  ]
+}

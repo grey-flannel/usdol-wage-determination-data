@@ -1,0 +1,77 @@
+{
+  "source_sha256": "59956bb2c0d1d0b1bdc36902bf8077a1b96bf4d62f9d6ef7a47eefcfad7aaf93",
+  "edits": [
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "LABO0238-011",
+        "job.classification": "LABORER (Common or General)",
+        "location.county": "Latah",
+        "construction_type": "building",
+        "wage.rate": "32.15"
+      },
+      "each": [
+        {
+          "job.classification": "LABORER (Common or General) (ZONE 2)",
+          "wage.rate": "34.15",
+          "location.area": "Zone 2: 45 radius miles and over from the main post office"
+        }
+      ],
+      "source_lines": "58-69",
+      "reason": "Zone pay measured from LEWISTON ID, PASCO WA, SPOKANE WA: Latah County lies 10.2 to 53.7 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0238-011",
+        "job.classification": "LABORER (Common or General)",
+        "location.county": "Latah",
+        "construction_type": "building",
+        "wage.rate": "32.15"
+      },
+      "set": {
+        "location.area": "Zone 1: 0-45 radius miles from the main post office"
+      },
+      "source_lines": "58-69",
+      "reason": "Zone pay measured from LEWISTON ID, PASCO WA, SPOKANE WA: Latah County lies 10.2 to 53.7 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "PLAS0072-002",
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER",
+        "location.county": "Latah",
+        "construction_type": "building",
+        "wage.rate": "40.89"
+      },
+      "each": [
+        {
+          "job.classification": "CEMENT MASON/CONCRETE FINISHER (ZONE 2)",
+          "wage.rate": "43.89",
+          "location.area": "Zone 2: Over 45 radius miles from the main post office"
+        }
+      ],
+      "source_lines": "79-93",
+      "reason": "Zone pay measured from LEWISTON ID, PASCO WA, SPOKANE WA, WENATCHEE WA: Latah County lies 10.2 to 53.7 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLAS0072-002",
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER",
+        "location.county": "Latah",
+        "construction_type": "building",
+        "wage.rate": "40.89"
+      },
+      "set": {
+        "location.area": "Zone 1: 0-45 radius miles from the main post office"
+      },
+      "source_lines": "79-93",
+      "reason": "Zone pay measured from LEWISTON ID, PASCO WA, SPOKANE WA, WENATCHEE WA: Latah County lies 10.2 to 53.7 miles from the nearest",
+      "basis": "geography"
+    }
+  ]
+}

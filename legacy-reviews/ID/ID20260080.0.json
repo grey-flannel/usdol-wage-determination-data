@@ -1,0 +1,41 @@
+{
+  "source_sha256": "c557a0742b38c8910e31b2f39c6efcba3790058fd0dc6de614234e24a0e44f11",
+  "edits": [
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "PLAS0072-001",
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER",
+        "location.county": "Idaho",
+        "construction_type": "highway",
+        "wage.rate": "40.89"
+      },
+      "each": [
+        {
+          "job.classification": "CEMENT MASON/CONCRETE FINISHER (ZONE 2)",
+          "wage.rate": "43.89",
+          "location.area": "Zone 2: Over 45 radius miles from the main post office"
+        }
+      ],
+      "source_lines": "23-37",
+      "reason": "Zone pay measured from LEWISTON ID, PASCO WA, SPOKANE WA, WENATCHEE WA: Idaho County lies 29.1 to 138.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLAS0072-001",
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER",
+        "location.county": "Idaho",
+        "construction_type": "highway",
+        "wage.rate": "40.89"
+      },
+      "set": {
+        "location.area": "Zone 1: 0-45 radius miles from the main post office"
+      },
+      "source_lines": "23-37",
+      "reason": "Zone pay measured from LEWISTON ID, PASCO WA, SPOKANE WA, WENATCHEE WA: Idaho County lies 29.1 to 138.3 miles from the nearest",
+      "basis": "geography"
+    }
+  ]
+}

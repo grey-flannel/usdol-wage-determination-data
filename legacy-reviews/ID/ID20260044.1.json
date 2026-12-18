@@ -1,0 +1,46 @@
+{
+  "source_sha256": "969e4a372d61c3e870493e929f45537649d7629389f930d44219520ab08ef9c0",
+  "edits": [
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "CARP0808-009",
+        "job.classification": "CARPENTER (Excludes Form Work)",
+        "location.county": "Caribou",
+        "construction_type": "heavy",
+        "wage.rate": "35.68"
+      },
+      "each": [
+        {
+          "job.classification": "CARPENTER (Excludes Form Work) (ZONE 2)",
+          "wage.rate": "37.68",
+          "location.area": "ZONE 2 MORE THAN 30-60 MILES: $2.00"
+        },
+        {
+          "job.classification": "CARPENTER (Excludes Form Work) (ZONE 3)",
+          "wage.rate": "38.68",
+          "location.area": "ZONE 3 MORE THAN 60 MILES: $3.00"
+        }
+      ],
+      "source_lines": "20-47",
+      "reason": "Zone pay measured from BOISE ID, IDAHO FALLS ID, POCATELLO ID, TWIN FALLS ID: Caribou County lies 16 to 76.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0808-009",
+        "job.classification": "CARPENTER (Excludes Form Work)",
+        "location.county": "Caribou",
+        "construction_type": "heavy",
+        "wage.rate": "35.68"
+      },
+      "set": {
+        "location.area": "ZONE 1 0-30 MILES: FREE"
+      },
+      "source_lines": "20-47",
+      "reason": "Zone pay measured from BOISE ID, IDAHO FALLS ID, POCATELLO ID, TWIN FALLS ID: Caribou County lies 16 to 76.2 miles from the nearest",
+      "basis": "geography"
+    }
+  ]
+}

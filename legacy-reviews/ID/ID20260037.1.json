@@ -1,0 +1,43 @@
+{
+  "source_sha256": "3b2d50f5f1a7f7bb0b1681f3b8ec2438ce662f78bb412f7edb5252b12dbb38c4",
+  "edits": [
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "CARP0808-009",
+        "job.classification": "CARPENTER (Excludes Form Work)",
+        "location.county": "Bear Lake",
+        "construction_type": "heavy",
+        "wage.rate": "35.68"
+      },
+      "each": [
+        {
+          "job.classification": "CARPENTER (Excludes Form Work) (ZONE 3)",
+          "wage.rate": "38.68",
+          "location.area": "ZONE 3 MORE THAN 60 MILES: $3.00"
+        }
+      ],
+      "source_lines": "20-47",
+      "reason": "Zone pay measured from BOISE ID, IDAHO FALLS ID, POCATELLO ID, TWIN FALLS ID: Bear Lake County lies 47 to 94.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0808-009",
+        "job.classification": "CARPENTER (Excludes Form Work)",
+        "location.county": "Bear Lake",
+        "construction_type": "heavy",
+        "wage.rate": "35.68"
+      },
+      "set": {
+        "job.classification": "CARPENTER (Excludes Form Work) (ZONE 2)",
+        "wage.rate": "37.68",
+        "location.area": "ZONE 2 MORE THAN 30-60 MILES: $2.00"
+      },
+      "source_lines": "20-47",
+      "reason": "Zone pay measured from BOISE ID, IDAHO FALLS ID, POCATELLO ID, TWIN FALLS ID: Bear Lake County lies 47 to 94.1 miles from the nearest",
+      "basis": "geography"
+    }
+  ]
+}

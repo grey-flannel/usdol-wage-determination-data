@@ -1,0 +1,141 @@
+{
+  "source_sha256": "1c6fec598450e98b5028d32f4516d5a670536081ab6b7c7347da31fbdf2c4fa7",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLAS0072-001",
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER",
+        "location.county": "Bear Lake",
+        "construction_type": "highway",
+        "wage.rate": "40.89"
+      },
+      "set": {
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER (ZONE 2)",
+        "wage.rate": "43.89"
+      },
+      "source_lines": "18-32",
+      "reason": "Zone pay measured from LEWISTON ID, PASCO WA, SPOKANE WA, WENATCHEE WA: Bear Lake County lies 150 to 422.7 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLAS0072-001",
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER",
+        "location.county": "Caribou",
+        "construction_type": "highway",
+        "wage.rate": "40.89"
+      },
+      "set": {
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER (ZONE 2)",
+        "wage.rate": "43.89"
+      },
+      "source_lines": "18-32",
+      "reason": "Zone pay measured from LEWISTON ID, PASCO WA, SPOKANE WA, WENATCHEE WA: Caribou County lies 150 to 397.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLAS0072-001",
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER",
+        "location.county": "Clark",
+        "construction_type": "highway",
+        "wage.rate": "40.89"
+      },
+      "set": {
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER (ZONE 2)",
+        "wage.rate": "43.89"
+      },
+      "source_lines": "18-32",
+      "reason": "Zone pay measured from LEWISTON ID, PASCO WA, SPOKANE WA, WENATCHEE WA: Clark County lies 150 to 294.9 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLAS0072-001",
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER",
+        "location.county": "Fremont",
+        "construction_type": "highway",
+        "wage.rate": "40.89"
+      },
+      "set": {
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER (ZONE 2)",
+        "wage.rate": "43.89"
+      },
+      "source_lines": "18-32",
+      "reason": "Zone pay measured from LEWISTON ID, PASCO WA, SPOKANE WA, WENATCHEE WA: Fremont County lies 150 to 333.9 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLAS0072-001",
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER",
+        "location.county": "Lemhi",
+        "construction_type": "highway",
+        "wage.rate": "40.89"
+      },
+      "set": {
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER (ZONE 2)",
+        "wage.rate": "43.89"
+      },
+      "source_lines": "18-32",
+      "reason": "Zone pay measured from LEWISTON ID, PASCO WA, SPOKANE WA, WENATCHEE WA: Lemhi County lies 122 to 252.1 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLAS0072-001",
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER",
+        "location.county": "Madison",
+        "construction_type": "highway",
+        "wage.rate": "40.89"
+      },
+      "set": {
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER (ZONE 2)",
+        "wage.rate": "43.89"
+      },
+      "source_lines": "18-32",
+      "reason": "Zone pay measured from LEWISTON ID, PASCO WA, SPOKANE WA, WENATCHEE WA: Madison County lies 150 to 333.6 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLAS0072-001",
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER",
+        "location.county": "Oneida",
+        "construction_type": "highway",
+        "wage.rate": "40.89"
+      },
+      "set": {
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER (ZONE 2)",
+        "wage.rate": "43.89"
+      },
+      "source_lines": "18-32",
+      "reason": "Zone pay measured from LEWISTON ID, PASCO WA, SPOKANE WA, WENATCHEE WA: Oneida County lies 150 to 388.2 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLAS0072-001",
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER",
+        "location.county": "Teton",
+        "construction_type": "highway",
+        "wage.rate": "40.89"
+      },
+      "set": {
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER (ZONE 2)",
+        "wage.rate": "43.89"
+      },
+      "source_lines": "18-32",
+      "reason": "Zone pay measured from LEWISTON ID, PASCO WA, SPOKANE WA, WENATCHEE WA: Teton County lies 150 to 352.8 miles from the nearest",
+      "basis": "geography"
+    }
+  ]
+}

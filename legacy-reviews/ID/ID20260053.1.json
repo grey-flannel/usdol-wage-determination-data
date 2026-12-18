@@ -1,0 +1,22 @@
+{
+  "source_sha256": "1c0d6eeb3f50c8301ccd9128a4efec5f5c46203b7f6c2f61bb6b21443f6618e9",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0808-009",
+        "job.classification": "CARPENTER (Excludes Form Work)",
+        "location.county": "Lemhi",
+        "construction_type": "heavy",
+        "wage.rate": "35.68"
+      },
+      "set": {
+        "job.classification": "CARPENTER (Excludes Form Work) (ZONE 3)",
+        "wage.rate": "38.68"
+      },
+      "source_lines": "20-47",
+      "reason": "Zone pay measured from BOISE ID, IDAHO FALLS ID, POCATELLO ID, TWIN FALLS ID: Lemhi County lies 63.6 to 180.3 miles from the nearest",
+      "basis": "geography"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "source_sha256": "5261047d9e8b91aa441a853a86c84bb27b3dfe7c81b93eff32d4bf3cfd081f9a",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLAS0072-001",
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER",
+        "location.county": "Elmore",
+        "construction_type": "highway",
+        "wage.rate": "40.89"
+      },
+      "set": {
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER (ZONE 2)",
+        "wage.rate": "43.89"
+      },
+      "source_lines": "16-30",
+      "reason": "Zone pay measured from LEWISTON ID, PASCO WA, SPOKANE WA, WENATCHEE WA: Elmore County lies 150 to 268.3 miles from the nearest",
+      "basis": "geography"
+    }
+  ]
+}

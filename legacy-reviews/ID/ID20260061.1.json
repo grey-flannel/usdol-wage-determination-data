@@ -1,0 +1,43 @@
+{
+  "source_sha256": "a800ccdbbc15418312404f47e48cbc0dbfb0f84fdac52f1b86d7b45718439f9c",
+  "edits": [
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "CARP0808-009",
+        "job.classification": "CARPENTER (Excludes Form Work)",
+        "location.county": "Teton",
+        "construction_type": "heavy",
+        "wage.rate": "35.68"
+      },
+      "each": [
+        {
+          "job.classification": "CARPENTER (Excludes Form Work) (ZONE 3)",
+          "wage.rate": "38.68",
+          "location.area": "ZONE 3 MORE THAN 60 MILES: $3.00"
+        }
+      ],
+      "source_lines": "20-47",
+      "reason": "Zone pay measured from BOISE ID, IDAHO FALLS ID, POCATELLO ID, TWIN FALLS ID: Teton County lies 33.1 to 59.9 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0808-009",
+        "job.classification": "CARPENTER (Excludes Form Work)",
+        "location.county": "Teton",
+        "construction_type": "heavy",
+        "wage.rate": "35.68"
+      },
+      "set": {
+        "job.classification": "CARPENTER (Excludes Form Work) (ZONE 2)",
+        "wage.rate": "37.68",
+        "location.area": "ZONE 2 MORE THAN 30-60 MILES: $2.00"
+      },
+      "source_lines": "20-47",
+      "reason": "Zone pay measured from BOISE ID, IDAHO FALLS ID, POCATELLO ID, TWIN FALLS ID: Teton County lies 33.1 to 59.9 miles from the nearest",
+      "basis": "geography"
+    }
+  ]
+}

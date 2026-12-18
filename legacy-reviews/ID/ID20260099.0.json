@@ -1,0 +1,39 @@
+{
+  "source_sha256": "41e27d15666527fe7d31de51254d841ed9b65405f05f3ed07e2f70e81d9e9322",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0238-035",
+        "job.classification": "LABORER: Pipelayer",
+        "location.county": "Gem",
+        "construction_type": "highway",
+        "wage.rate": "28.48"
+      },
+      "set": {
+        "job.classification": "LABORER: Pipelayer (ZONE 2)",
+        "wage.rate": "30.48"
+      },
+      "source_lines": "24-35",
+      "reason": "Zone pay measured from PASCO WA: Gem County lies 185.4 to 218.9 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "LABO0238-035",
+        "job.classification": "LABORER: Pipelayer",
+        "location.county": "Owyhee",
+        "construction_type": "highway",
+        "wage.rate": "28.48"
+      },
+      "set": {
+        "job.classification": "LABORER: Pipelayer (ZONE 2)",
+        "wage.rate": "30.48"
+      },
+      "source_lines": "24-35",
+      "reason": "Zone pay measured from PASCO WA: Owyhee County lies 205.1 to 357.1 miles from the nearest",
+      "basis": "geography"
+    }
+  ]
+}

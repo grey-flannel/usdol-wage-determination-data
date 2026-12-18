@@ -1,0 +1,60 @@
+{
+  "source_sha256": "da584f11e8bdf7d3e281f805879e055ea7e324f4833d94cf986a7bec86861ca9",
+  "edits": [
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "CARP0808-001",
+        "job.classification": "CARPENTER",
+        "location.county": "Clark",
+        "construction_type": "building",
+        "wage.rate": "35.68"
+      },
+      "each": [
+        {
+          "job.classification": "CARPENTER (ZONE 3)",
+          "wage.rate": "38.68",
+          "location.area": "ZONE 3 MORE THAN 60 MILES: $3.00"
+        }
+      ],
+      "source_lines": "20-40",
+      "reason": "Zone pay measured from BOISE ID, IDAHO FALLS ID, POCATELLO ID, TWIN FALLS ID: Clark County lies 38.7 to 77.6 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0808-001",
+        "job.classification": "CARPENTER",
+        "location.county": "Clark",
+        "construction_type": "building",
+        "wage.rate": "35.68"
+      },
+      "set": {
+        "job.classification": "CARPENTER (ZONE 2)",
+        "wage.rate": "37.68",
+        "location.area": "ZONE 2 MORE THAN 30-60 MILES: $2.00"
+      },
+      "source_lines": "20-40",
+      "reason": "Zone pay measured from BOISE ID, IDAHO FALLS ID, POCATELLO ID, TWIN FALLS ID: Clark County lies 38.7 to 77.6 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0808-001",
+        "job.classification": "CARPENTER",
+        "location.county": "Custer",
+        "construction_type": "building",
+        "wage.rate": "35.68"
+      },
+      "set": {
+        "job.classification": "CARPENTER (ZONE 3)",
+        "wage.rate": "38.68"
+      },
+      "source_lines": "20-40",
+      "reason": "Zone pay measured from BOISE ID, IDAHO FALLS ID, POCATELLO ID, TWIN FALLS ID: Custer County lies 64.3 to 131.4 miles from the nearest",
+      "basis": "geography"
+    }
+  ]
+}

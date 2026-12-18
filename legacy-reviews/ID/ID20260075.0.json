@@ -1,0 +1,149 @@
+{
+  "source_sha256": "b2c573ae549f8dc85e21c7e4984a2a8738f91319946055b73792f1489722ddc9",
+  "edits": [
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0370-045",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Backhoe/Excavator/Trackhoe (45,000-110,000 gw) GROUP 6)",
+        "location.county": "Bonner",
+        "construction_type": "highway",
+        "wage.rate": "29.04"
+      },
+      "each": [
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR: (Backhoe/Excavator/Trackhoe (45,000-110,000 gw) GROUP 6) (ZONE 2)",
+          "wage.rate": "31.04",
+          "location.area": "ZONE 2: 45 Miles & Over: $2.00"
+        }
+      ],
+      "source_lines": "16-35",
+      "reason": "Zone pay measured from LEWISTON ID, PASCO WA, SPOKANE WA: Bonner County lies 28.3 to 87.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0370-045",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Backhoe/Excavator/Trackhoe (45,000-110,000 gw) GROUP 6)",
+        "location.county": "Bonner",
+        "construction_type": "highway",
+        "wage.rate": "29.04"
+      },
+      "set": {
+        "location.area": "ZONE 1: 0-45 Miles: Free"
+      },
+      "source_lines": "16-35",
+      "reason": "Zone pay measured from LEWISTON ID, PASCO WA, SPOKANE WA: Bonner County lies 28.3 to 87.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0370-045",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Backhoe/Excavator/Trackhoe (over 110,000 gw) GROUP 7)",
+        "location.county": "Bonner",
+        "construction_type": "highway",
+        "wage.rate": "29.31"
+      },
+      "each": [
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR: (Backhoe/Excavator/Trackhoe (over 110,000 gw) GROUP 7) (ZONE 2)",
+          "wage.rate": "31.31",
+          "location.area": "ZONE 2: 45 Miles & Over: $2.00"
+        }
+      ],
+      "source_lines": "16-35",
+      "reason": "Zone pay measured from LEWISTON ID, PASCO WA, SPOKANE WA: Bonner County lies 28.3 to 87.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0370-045",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Backhoe/Excavator/Trackhoe (over 110,000 gw) GROUP 7)",
+        "location.county": "Bonner",
+        "construction_type": "highway",
+        "wage.rate": "29.31"
+      },
+      "set": {
+        "location.area": "ZONE 1: 0-45 Miles: Free"
+      },
+      "source_lines": "16-35",
+      "reason": "Zone pay measured from LEWISTON ID, PASCO WA, SPOKANE WA: Bonner County lies 28.3 to 87.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ENGI0370-045",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Backhoe/Excavator/Trackhoe (45,000 gw & under) GROUP 5)",
+        "location.county": "Bonner",
+        "construction_type": "highway",
+        "wage.rate": "28.76"
+      },
+      "each": [
+        {
+          "job.classification": "POWER EQUIPMENT OPERATOR: (Backhoe/Excavator/Trackhoe (45,000 gw & under) GROUP 5) (ZONE 2)",
+          "wage.rate": "30.76",
+          "location.area": "ZONE 2: 45 Miles & Over: $2.00"
+        }
+      ],
+      "source_lines": "16-35",
+      "reason": "Zone pay measured from LEWISTON ID, PASCO WA, SPOKANE WA: Bonner County lies 28.3 to 87.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0370-045",
+        "job.classification": "POWER EQUIPMENT OPERATOR: (Backhoe/Excavator/Trackhoe (45,000 gw & under) GROUP 5)",
+        "location.county": "Bonner",
+        "construction_type": "highway",
+        "wage.rate": "28.76"
+      },
+      "set": {
+        "location.area": "ZONE 1: 0-45 Miles: Free"
+      },
+      "source_lines": "16-35",
+      "reason": "Zone pay measured from LEWISTON ID, PASCO WA, SPOKANE WA: Bonner County lies 28.3 to 87.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "PLAS0072-001",
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER",
+        "location.county": "Bonner",
+        "construction_type": "highway",
+        "wage.rate": "40.89"
+      },
+      "each": [
+        {
+          "job.classification": "CEMENT MASON/CONCRETE FINISHER (ZONE 2)",
+          "wage.rate": "43.89",
+          "location.area": "Zone 2: Over 45 radius miles from the main post office"
+        }
+      ],
+      "source_lines": "45-59",
+      "reason": "Zone pay measured from LEWISTON ID, PASCO WA, SPOKANE WA, WENATCHEE WA: Bonner County lies 28.3 to 87.3 miles from the nearest",
+      "basis": "geography"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLAS0072-001",
+        "job.classification": "CEMENT MASON/CONCRETE FINISHER",
+        "location.county": "Bonner",
+        "construction_type": "highway",
+        "wage.rate": "40.89"
+      },
+      "set": {
+        "location.area": "Zone 1: 0-45 radius miles from the main post office"
+      },
+      "source_lines": "45-59",
+      "reason": "Zone pay measured from LEWISTON ID, PASCO WA, SPOKANE WA, WENATCHEE WA: Bonner County lies 28.3 to 87.3 miles from the nearest",
+      "basis": "geography"
+    }
+  ]
+}
