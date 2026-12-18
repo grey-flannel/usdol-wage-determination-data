@@ -1,0 +1,41 @@
+{
+  "source_sha256": "c1aa1c902bbc4a3d530487fae2733a9524a6cde010770aecf4c8fce8f64472f4",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0178-005",
+        "job.classification": "POWER EQUIPMENT OPERATOR ((1) Tower Crane)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR (1) Tower Crane"
+      },
+      "source_lines": "28-29",
+      "reason": "Parser doubled the parenthesis around the group number"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0178-005",
+        "job.classification": "POWER EQUIPMENT OPERATOR ((2) Cranes with Pile Driving or Caisson Attachment and Hydraulic Crane 60 tons and above)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR (2) Cranes with Pile Driving or Caisson Attachment and Hydraulic Crane 60 tons and above"
+      },
+      "source_lines": "30-33",
+      "reason": "Parser doubled the parenthesis around the group number"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0178-005",
+        "job.classification": "POWER EQUIPMENT OPERATOR ((3) Hydraulic cranes 59 Tons and under)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR (3) Hydraulic cranes 59 Tons and under"
+      },
+      "source_lines": "34-35",
+      "reason": "Parser doubled the parenthesis around the group number"
+    }
+  ]
+}

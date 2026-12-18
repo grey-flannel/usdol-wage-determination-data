@@ -421,6 +421,13 @@ Rostraver Township in Westmoreland, Warren's Columbus and Freehold townships, an
 in Sullivan. PA20260018.3 also drops Lehigh County from a carpenter block that doesn't name it and
 adds the counties an electrician block names that the parser missed.
 
+Texas's 290 have 44 with corrections, taking them from 2,851 records to 2,848. Most are the parser's
+doubled parentheses on the numbered crane operator rows of `ENGI0178-005`. TX20260201.0 and
+TX20260213.0 drop an asbestos worker rate from counties its block doesn't name, the single-county
+Chambers and Liberty decisions give the plumber rows priced east and west of the Trinity River that
+side as the area, and TX20260194.0 adds the crane operator row for Borden and Dawson counties that the
+parser read as Crane County (#61).
+
 ### Reviewing a state
 
 `tools/review-status.py ST` reads the manifest, `data/legacy-review/ST/` and

@@ -1,0 +1,41 @@
+{
+  "source_sha256": "a81871dd084b79257c30aba19e68cc1e547e4d9cf9fb7e047a91ce882b668492",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0178-005",
+        "job.classification": "POWER EQUIPMENT OPERATOR ((1) Tower Crane)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR (1) Tower Crane"
+      },
+      "source_lines": "28-35",
+      "reason": "Parser wrapped the row's text, which already opens with a parenthesis, in a second one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0178-005",
+        "job.classification": "POWER EQUIPMENT OPERATOR ((2) Cranes with Pile Driving or Caisson Attachment and Hydraulic Crane 60 tons and above)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR (2) Cranes with Pile Driving or Caisson Attachment and Hydraulic Crane 60 tons and above"
+      },
+      "source_lines": "28-35",
+      "reason": "Parser wrapped the row's text, which already opens with a parenthesis, in a second one"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ENGI0178-005",
+        "job.classification": "POWER EQUIPMENT OPERATOR ((3) Hydraulic cranes 59 Tons and under)"
+      },
+      "set": {
+        "job.classification": "POWER EQUIPMENT OPERATOR (3) Hydraulic cranes 59 Tons and under"
+      },
+      "source_lines": "28-35",
+      "reason": "Parser wrapped the row's text, which already opens with a parenthesis, in a second one"
+    }
+  ]
+}

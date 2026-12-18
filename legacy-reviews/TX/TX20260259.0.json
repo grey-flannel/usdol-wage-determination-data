@@ -1,0 +1,29 @@
+{
+  "source_sha256": "633038c6cdc19dab7d41bb95201b4b3961cdfe76a1122c729e8aca04afc868e6",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLUM0068-003",
+        "job.classification": "PLUMBER (East of Trinity River)"
+      },
+      "set": {
+        "location.area": "East of Trinity River"
+      },
+      "source_lines": "90-91",
+      "reason": "Row prices only the part of the county east of the Trinity River"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLUM0068-003",
+        "job.classification": "PLUMBER (West of Trinity River)"
+      },
+      "set": {
+        "location.area": "West of Trinity River"
+      },
+      "source_lines": "90,92",
+      "reason": "Row prices only the part of the county west of the Trinity River"
+    }
+  ]
+}

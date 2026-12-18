@@ -1,0 +1,17 @@
+{
+  "source_sha256": "21781f61986c134fdb7b13406150328421c8acfefdbe7dea16d0a386cd33c180",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "SUTX1990-020",
+        "job.classification": "CARPENTER (excluding drywall (hanging and form setting))"
+      },
+      "set": {
+        "job.classification": "CARPENTER (excluding drywall hanging and form setting)"
+      },
+      "source_lines": "23-24",
+      "reason": "Source prints one parenthesis wrapping two lines; parser nested the continuation line"
+    }
+  ]
+}

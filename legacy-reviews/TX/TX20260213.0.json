@@ -1,0 +1,32 @@
+{
+  "source_sha256": "5b4425c9f2deb41de3f59ff70994baae03c02cb5813c2b4e9a7f7a178fec2b74",
+  "edits": [
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0022-003",
+        "location.county": "Limestone"
+      },
+      "source_lines": "29-35",
+      "reason": "ASBE0022-003 names no counties; ASBE0021-007 prices the insulator job for Limestone, San Augustine and Shelby, so it covers only the remainder"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0022-003",
+        "location.county": "San Augustine"
+      },
+      "source_lines": "29-35",
+      "reason": "Priced by ASBE0021-007"
+    },
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "ASBE0022-003",
+        "location.county": "Shelby"
+      },
+      "source_lines": "29-35",
+      "reason": "Priced by ASBE0021-007"
+    }
+  ]
+}

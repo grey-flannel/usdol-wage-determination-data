@@ -1,0 +1,25 @@
+{
+  "source_sha256": "fc1207454599db074887baecae481d597a99c7d9eabfc5585a6e897ac18facd2",
+  "edits": [
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "SUTX2009-081",
+        "job.classification": "OPERATOR: Crane",
+        "location.county": "Crane"
+      },
+      "each": [
+        {
+          "location.county": "Borden",
+          "location.county_fips": "48033"
+        },
+        {
+          "location.county": "Dawson",
+          "location.county_fips": "48115"
+        }
+      ],
+      "source_lines": "82-82",
+      "reason": "Survey block names no counties; the parser read Crane in OPERATOR: Crane as the county, leaving Borden and Dawson without the row"
+    }
+  ]
+}
