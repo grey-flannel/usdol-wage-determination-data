@@ -1,0 +1,17 @@
+{
+  "source_sha256": "40a5870ea9bed48cd7b8c28350fd547d515b2bfa093cac892e5062b91455a95e",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLAS0592-004",
+        "location.county": "Monroe"
+      },
+      "set": {
+        "location.area": "EXCEPT TOBYHANNA DEPOT"
+      },
+      "source_lines": "433-439",
+      "reason": "Block covers Monroe except the Tobyhanna depot, which PLAS9592-002 prices"
+    }
+  ]
+}

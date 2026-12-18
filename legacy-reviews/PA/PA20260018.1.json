@@ -1,0 +1,136 @@
+{
+  "source_sha256": "957d470f4db968eedbb5ba8857b02adf6414727180f6e9c32b5dc21c07492d98",
+  "edits": [
+    {
+      "op": "drop",
+      "match": {
+        "rate_identifier": "CARP0076-009",
+        "location.county": "Lehigh"
+      },
+      "source_lines": "153-163",
+      "reason": "Lehigh is a township of Carbon County in this list (Banks, Lausanne, Lehigh, Packer, Kidder Townships), not Lehigh County; CARP0179-007 and CARP0443-001 treat it the same way"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0076-009",
+        "location.county": "Carbon"
+      },
+      "set": {
+        "location.area": "Banks, Lausanne, Lehigh, Packer, Kidder Townships and that part of Penn Forest Township, North of Route 903"
+      },
+      "source_lines": "153-163",
+      "reason": "Block names only these townships of Carbon"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0076-009",
+        "location.county": "Luzerne"
+      },
+      "set": {
+        "location.area": "lower part"
+      },
+      "source_lines": "153-163",
+      "reason": "Block names only the lower part of Luzerne"
+    },
+    {
+      "op": "add",
+      "match": {
+        "rate_identifier": "ELEC0163-004",
+        "location.county": "Lackawanna"
+      },
+      "each": [
+        {
+          "location.county": "Luzerne",
+          "location.county_fips": "42079",
+          "location.area": "Fairmont, Ross, Lake, Dalla, Nescopeck, Denison, Hollenbach, Black Creek, Sugarloaf, Hazel, Butler, Foster, Franklin, Exeter, Kingston, Jackson, Lehman, Plymouth, Hunlock, Union, Huntington, Salem, Conyngham, Newport, Slocum, Dorrance, Hanover, Rice, Wright, Fairview, White Haven, Wilkes Barre and Plains Townships in their entirety; that portion of Pittston, Jenkins and Bear Creek Townships, south and west of a line following U.S. Highway 11 from the city of Pittston to State Highway 315 to the Dupont Thornhurst Road, and south on that road to Lackawanna County; all of Buck Township, except that portion south and east of a line following the Thornhurst Stoddartsville Road from Lackawanna County to State Highway 115 and continuing on 115 to Monroe County. Also included are the cities of Wilkes Barre, Nanticoke, Hazleton and Pittston, but the Borough of Duryea and Avoca are excluded"
+        },
+        {
+          "location.county": "Monroe",
+          "location.county_fips": "42089",
+          "location.area": "That portion of Tobyhanna and Tunkhannock Townships west of State Highway 115"
+        },
+        {
+          "location.county": "Sullivan",
+          "location.county_fips": "42113",
+          "location.area": "That portion east of a line drawn south on U.S. Highway 220 from the Bradford Sullivan County line to the Nordmont Emmens Road, and south of this road to the Columbia County line. Dushore Borough is included, but Laporte Borough is excluded."
+        }
+      ],
+      "source_lines": "346-379",
+      "reason": "The block's text after Lackawanna names Luzerne, Monroe and Sullivan Counties with their parts, which the parser folded into Lackawanna's area"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0163-004",
+        "location.county": "Lackawanna"
+      },
+      "set": {
+        "location.area": "That portion of Lehigh, west of Highway 215 (Dupont Thornhurst Road) and north of the Thornhurst Stoddartsville Road"
+      },
+      "source_lines": "346-379",
+      "reason": "Lackawanna's part ends at the semicolon before Luzerne County"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0163-004",
+        "location.county": "Bradford"
+      },
+      "set": {
+        "location.area": "West of the Susquehanna River"
+      },
+      "source_lines": "348-349",
+      "reason": "BRADFORD AND WYOMING (West of the Susquehanna River): the part applies to both, as ELEC0081-006 does for its two"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ELEC0812-006",
+        "location.county": "Sullivan"
+      },
+      "set": {
+        "location.area": "The portion West of the line drawn South of U.S. Highway #220, from Bradford-Sullivan County line to the Dushore Borough, then West, South and East around the western limits of Dushore and West around the eastern limits of Laports back to highway #220; hence South on highway #220 to Nordmont-Emmans Road, (marked \"55\" on the 1931 Department of highway may of Sullivan County;) then in a southerly direction to the Sullivan-Columbia County Line, Laporte Borough in this jurisdicition."
+      },
+      "source_lines": "450-468",
+      "reason": "Block covers only the portion of Sullivan west of the described line"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ROOF0030-008",
+        "location.county": "Luzerne"
+      },
+      "set": {
+        "location.area": "Remainder of county"
+      },
+      "source_lines": "947-970",
+      "reason": "REMAINING COUNTIES block; ROOF0030-010 prices Luzerne north of Interstate 80 except White Haven Twp."
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "ROOF0030-008",
+        "location.county": "Monroe"
+      },
+      "set": {
+        "location.area": "Remainder of county"
+      },
+      "source_lines": "947-970",
+      "reason": "REMAINING COUNTIES block; ROOF0030-010 prices only the Tobyhanna Army Depot part of Monroe"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "CARP0514-003",
+        "location.county": "Sullivan"
+      },
+      "set": {
+        "location.area": "Red Rock Air Base"
+      },
+      "source_lines": "261-264",
+      "reason": "Block names only Red Rock Air Base in Sullivan; CARP0514-006 prices Sullivan except Red Rock Air Force Base (Opus grade)"
+    }
+  ]
+}

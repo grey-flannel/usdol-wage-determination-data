@@ -414,6 +414,13 @@ line from Highlands County to Collier County.
 Georgia's 189 needed no corrections; most are single-county highway or building surveys, and its
 12,630 records stand as parsed.
 
+Pennsylvania's 241 have seven latest modifications with corrections, taking them from 4,990 records
+to 4,992, and their reviews carry to twelve earlier modifications. Most give a county the part a
+block prices as its area: Bucks County towns on ironworker rates, Tobyhanna Army Depot in Monroe,
+Rostraver Township in Westmoreland, Warren's Columbus and Freehold townships, and Red Rock Air Base
+in Sullivan. PA20260018.3 also drops Lehigh County from a carpenter block that doesn't name it and
+adds the counties an electrician block names that the parser missed.
+
 ### Reviewing a state
 
 `tools/review-status.py ST` reads the manifest, `data/legacy-review/ST/` and

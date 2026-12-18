@@ -1,0 +1,29 @@
+{
+  "source_sha256": "f6979cf5375b23ad1180a74d0d1c8892f188a99831eae0344038409f292af101",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "BRPA0009-043",
+        "job.classification": "BRICKLAYER (Except. Rostraver Twp)"
+      },
+      "set": {
+        "location.area": "Except. Rostraver Twp"
+      },
+      "source_lines": "23-24",
+      "reason": "Row prices Westmoreland County except Rostraver Township"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "BRPA0009-043",
+        "job.classification": "BRICKLAYER (Rostraver Twp)"
+      },
+      "set": {
+        "location.area": "Rostraver Twp"
+      },
+      "source_lines": "23-25",
+      "reason": "Row prices Rostraver Township only"
+    }
+  ]
+}

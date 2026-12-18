@@ -1,0 +1,17 @@
+{
+  "source_sha256": "6fb83a8426829e0c09ab8f0f55baa82085f16d9979077c238bd48175312c7f92",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PAIN0057-016",
+        "location.county": "Warren"
+      },
+      "set": {
+        "location.area": "Including Columbus and Freehold Townships"
+      },
+      "source_lines": "758-769",
+      "reason": "Block names Warren only with Columbus and Freehold Townships; PAIN0057-026 prices Warren excluding them"
+    }
+  ]
+}

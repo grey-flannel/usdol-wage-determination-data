@@ -1,0 +1,38 @@
+{
+  "source_sha256": "cbf3c2cf5837451217ac6b69f94d4ed43593497d01f53669b70fbba85eb019ba",
+  "edits": [
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "BRPA0005-022"
+      },
+      "set": {
+        "location.area": "TOBYHANNA ARMY DEPOT"
+      },
+      "source_lines": "39-46",
+      "reason": "Block names only the Tobyhanna Army Depot"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "PLAS0592-021"
+      },
+      "set": {
+        "location.area": "TOBYHANNA ARMY DEPOT"
+      },
+      "source_lines": "288-296",
+      "reason": "Block names only the Tobyhanna Army Depot"
+    },
+    {
+      "op": "set",
+      "match": {
+        "rate_identifier": "BRPA0005-040"
+      },
+      "set": {
+        "location.area": "EXCEPT TOBYHANNA"
+      },
+      "source_lines": "47-54",
+      "reason": "Block covers the county except Tobyhanna"
+    }
+  ]
+}
