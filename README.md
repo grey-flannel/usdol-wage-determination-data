@@ -389,6 +389,9 @@ each county a record for each zone it reaches, priced with the parser's own zone
 the Census county distances. ID20260024.0 and ID20260051.0 give Idaho County's part north or
 south of the 46th parallel as its area.
 
+Of Arkansas's 172, only AR20260130.0 has a correction, the parser's doubled parenthesis on a
+grader operator, which leaves the state's 6,211 records as many.
+
 ### Reviewing a state
 
 `tools/review-status.py ST` reads the manifest, `data/legacy-review/ST/` and
