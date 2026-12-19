@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from build_records import create_wage_determinations
-from parse_document import get_construction_type_scope, get_counties, get_job_wages, unquote_document
+from parse_document import get_construction_type_scope, get_counties, get_job_wages, is_slip_of, unquote_document
 
 
 scope_path = Path(__file__).parent / 'scope'
@@ -376,6 +376,19 @@ def test_job_kind_after_the_colon_is_not_a_county():
     assert row('TX20260194.3', 'OPERATOR: CRANE').counties is None
     assert {r.location.county for r in build('TX20260194.3') if r.job.classification.upper() == 'OPERATOR: CRANE'} \
         == {'Borden', 'Crane', 'Dawson'}
+
+
+def test_misspelled_county_alone_in_the_last_parenthetical_is_its_scope():
+    assert scoped_counties('CO20260011.2', 'POWER EQUIPMENT OPERATOR: ASPHALT ROLLER (SEDQWICK)') == {'Sedgwick'}
+    # 'ELECTRICIAN (YAHMILL (NORTH) COUNTY)' beside 'ELECTRICIAN (YAMHILL (SOUTH) COUNTY)'
+    assert {(r.location.county, r.location.area) for r in build('OR20260020.3')
+            if r.rate_identifier == 'ELEC0048-017'} == {('Yamhill', 'NORTH')}
+
+
+def test_only_one_slip_makes_a_lone_parenthetical_a_county():
+    # Job words sit in the same place: '(HANDYMAN)' under a Texas dredge is two letters from Hardeman
+    assert is_slip_of('YAHMILL', 'YAMHILL') and is_slip_of('SEDQWICK', 'SEDGWICK')
+    assert not is_slip_of('HANDYMAN', 'HARDEMAN') and not is_slip_of('BERNALLLILO', 'BERNALILLO')
 
 
 def test_zone_pay_schedule_naming_counties_and_cities_is_not_scope():

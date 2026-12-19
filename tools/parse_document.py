@@ -821,6 +821,18 @@ def is_misspelling(text, county):
     return allowed and text[0] == county[0] and 0 < edit_distance(text, county) <= allowed
 
 
+def is_slip_of(text, county):
+    """Whether text is county with one letter added, dropped or changed, or two neighbors swapped ('YAHMILL' for
+    YAMHILL), keeping the first letter."""
+    if len(county) < 5 or text[0] != county[0] or text == county:
+        return False
+    if edit_distance(text, county) == 1:
+        return True
+    differences = [i for i, (a, b) in enumerate(zip(text, county)) if a != b]
+    return (len(text) == len(county) and len(differences) == 2 and differences[1] == differences[0] + 1 and
+            text[differences[0]] == county[differences[1]] and text[differences[1]] == county[differences[0]])
+
+
 def find_closing_parenthesis(text, start):
     depth = 0
     for position in range(start, len(text)):
@@ -1016,11 +1028,24 @@ def find_cached_county_mentions(text, counties):
         beside_county = any(is_exact[i] for i in (index - 1, index + 1) if 0 <= i < len(items))
         # 'EMMETT (TOWNSHIP OF WAWATAN)' for Emmet
         heads_places = re.match(r'\s*\(\s*' + PLACE_LIST_LEAD, text[end:]) is not None
-        if (name == item and not beside_county and not heads_places and
-                not is_parallel_heading(text, start, end, exact_spans)):
+        # A name standing alone in the row's last parenthetical ('ASPHALT ROLLER (SEDQWICK)'), or with a detail
+        # between it and its county word ('(YAHMILL (NORTH) COUNTY)'), is in the place a county list would be, and
+        # counts when it is a close misspelling
+        is_lone_scope = (re.search(r'\(\s*$', text[:start]) is not None and
+                         re.fullmatch(r'\s*\)[\s.]*', text[end:]) is not None)
+        heads_detail = re.match(r'\s*\([^()]*\)\s*' + COUNTY_WORD + r'(?![A-Z])', text[end:]) is not None
+        if name == item and not beside_county and not heads_places and not is_parallel_heading(
+                text, start, end, exact_spans):
+            if is_lone_scope or heads_detail:
+                # Job words sit there too ('(HANDYMAN)' is two letters from Hardeman), so only one slip counts
+                county = next((county for county in counties if county not in mentioned and
+                               is_slip_of(name, county.upper())), None)
+                if county is not None:
+                    mentions.append((county, start, start + len(name)))
             continue
         county = next((county for county in counties if county not in mentioned and is_misspelling(name, county)),
                       None)
+        # get_list_misspelling's wider reach would take job words there ('(OILER)', '(CRANES)', '(COMMON)')
         if county is None and is_county_list_item(text, items, is_exact, index, name != item):
             county = get_list_misspelling(name, counties, mentioned)
         if county is not None:
