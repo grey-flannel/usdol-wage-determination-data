@@ -7,7 +7,8 @@ import orjson
 from usdol_wage_determination_model import WageDetermination
 
 from dataset import get_county_fips
-from parse_document import get_construction_types, get_excluded_scopes, get_header_counties, get_independent_cities
+from parse_document import get_boundary_scope, get_construction_types, get_excluded_scopes, get_header_counties
+from parse_document import get_independent_cities
 from parse_document import get_job_wages, get_minimum_wages, get_publication_date, get_restrictions
 from parse_document import name_independent_cities, unquote_document
 
@@ -44,6 +45,7 @@ def create_located_wage_determinations(decision_number, modification_number, act
     if not counties and fallback_counties:
         counties = name_independent_cities(list(fallback_counties))
         independent_cities = get_independent_cities(list(fallback_counties), counties)
+    counties, boundary_areas = get_boundary_scope(state, document, counties)
     usps_state = USPS_STATE_CODES.get(state, state)
     locations = {}
     for county in counties:
@@ -75,6 +77,8 @@ def create_located_wage_determinations(decision_number, modification_number, act
         location = locations[county]
         if job_wage.areas and county in job_wage.areas:
             location = {**location, 'area': job_wage.areas[county]}
+        elif county in boundary_areas:
+            location = {**location, 'area': boundary_areas[county]}
         wage_determination = {
             **common,
             'construction_type': construction_type,

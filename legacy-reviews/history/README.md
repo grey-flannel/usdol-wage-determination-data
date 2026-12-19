@@ -51,7 +51,7 @@ Counts come from the committed files: a document is corrected when its review ha
 | CT | 45 | 17 | 63 | 8 / 9 | Pilot. Nearly all edits set `location.area` on a county a block covers in part; ELEC0488-004 limited to Hartland after grading. |
 | DC | 8 | 4 | 32 | 1 / 1 | A broken sewer, gas and water line heading and doubled parentheses. |
 | DE | 12 | 0 | 0 | 0 / 2 | None needed. |
-| FL | 236 | 5 | 137 | 1 / 0 | Aucilla River dredging split (FL20260002, FL20260140) drops the counties on the other side, Jefferson keeps its part; Hendry area; 13,422 to 10,314. |
+| FL | 236 | 5 | 137 | 1 / 0 | Aucilla River dredging split (FL20260002, FL20260140) drops the counties on the other side, Jefferson keeps its part; Hendry area; 13,422 to 10,314. The parser took over the Aucilla split in #60 and those four reviews' 136 edits were dropped, so only FL20260015.0's remain. |
 | GA | 189 | 0 | 0 | 0 / 1 | None needed. |
 | GU | 5 | 0 | 0 | 0 / 0 | None needed. |
 | HI | 2 | 0 | 0 | 0 / 0 | None needed. |
@@ -98,7 +98,7 @@ Counts come from the committed files: a document is corrected when its review ha
 | WY | 6 | 0 | 0 | 0 / 0 | None needed. |
 | Total | 4855 | 736 | 17941 | 227 / 247 | |
 
-Where a commit message and the files differ, the files are used. Pennsylvania's commit message says seven corrected documents; the files show 19, because the seven reviews were carried to twelve earlier modifications. The legacy documents publish 612,872 records. 4,821 are at the `reviewed` level; 34 stay `parsed` because of structural flags the review does not clear: 30 `county-fips` (mostly Virginia independent cities, #30) and 4 `county-without-records` (the Aucilla River split in FL20260002 and FL20260140, #60).
+Where a commit message and the files differ, the files are used. Pennsylvania's commit message says seven corrected documents; the files show 19, because the seven reviews were carried to twelve earlier modifications. The legacy documents publish 612,872 records. 4,821 are at the `reviewed` level; 34 stayed `parsed` at the close because of structural flags the review does not clear: 30 `county-fips` (mostly Virginia independent cities, #30) and 4 `county-without-records` (the Aucilla River split in FL20260002 and FL20260140, which the parser has read since #60, so those four are now `reviewed` with no edits).
 
 ## Grading results
 

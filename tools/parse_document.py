@@ -119,6 +119,35 @@ LEGACY_COUNTY_NAMES = {
 }
 
 
+# Statewide decisions divided by a natural boundary the header names, by state: the counties wholly on one side of it
+# and the counties it crosses, which keep the header's words as their area on either side. Florida's two dredging
+# decisions divide the state at the Aucilla River (FL20260002 east of it, FL20260140 west); the counties come from their
+# legacy reviews, mapped from Census county boundaries and checked independently (legacy-reviews/FL/FL20260002.1.json).
+HEADER_BOUNDARIES = {
+    'FL': (r'WEST OF THE AUCILLA RIVER',
+           frozenset({'Bay', 'Calhoun', 'Escambia', 'Franklin', 'Gadsden', 'Gulf', 'Holmes', 'Jackson', 'Leon',
+                      'Liberty', 'Okaloosa', 'Santa Rosa', 'Wakulla', 'Walton', 'Washington'}),
+           frozenset({'Jefferson'})),
+}
+
+
+def get_boundary_scope(state, document, counties):
+    """The counties a decision covers on its side of a boundary in HEADER_BOUNDARIES, and the area of each one the
+    boundary crosses, read from the header's parenthetical ('(Excluding West of the Aucilla River and its tributary
+    waterways)' keeps the east side), or the counties as they are and no areas."""
+    if state not in HEADER_BOUNDARIES:
+        return counties, {}
+    side_pattern, side_counties, crossed = HEADER_BOUNDARIES[state]
+    header = document[:document.find('Modification Number') if 'Modification Number' in document else 3000]
+    match = re.search(r'\(([^()]*?' + side_pattern + r'[^()]*)\)', collapse_whitespace(header), re.IGNORECASE)
+    if match is None:
+        return counties, {}
+    area = match[1].strip()
+    excluded = re.match(EXCLUSION, area.upper()) is not None
+    kept = [county for county in counties if county in crossed or (county in side_counties) != excluded]
+    return kept, {county: area for county in kept if county in crossed}
+
+
 def is_statewide(document):
     return re.search(r'^Count(?:y|ies): [^\n]*\bStatewide\b', document, re.MULTILINE) is not None
 

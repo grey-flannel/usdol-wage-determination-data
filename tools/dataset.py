@@ -5,7 +5,8 @@ import re
 import unicodedata
 
 from county_fips import CENSUS_COUNTIES
-from parse_document import get_construction_types, get_counties, get_excluded_scopes, name_independent_cities
+from parse_document import get_boundary_scope, get_construction_types, get_counties, get_excluded_scopes
+from parse_document import name_independent_cities
 from parse_document import get_unmeasured_point_lists, is_flat_layout, unquote_document
 
 
@@ -157,9 +158,11 @@ def check_document(state, document, records, index_entry=None, fallback_counties
     too_long = [c for c in classifications if len(c) > MAX_CLASSIFICATION_LENGTH]
     if too_long:
         flags.append({'check': 'classification-length', 'lengths': sorted(len(c) for c in too_long)[-5:]})
-    # Counties a header line excludes from every construction type are meant to have no records
+    # Counties a header line excludes from every construction type, or that lie across a boundary the header limits the
+    # decision by, are meant to have no records
     excluded = get_excluded_scopes(document, counties)
     wholly_excluded = {county for county in counties if all((t, county) in excluded for t in construction_types)}
+    wholly_excluded |= set(counties) - set(get_boundary_scope(state, document, counties)[0])
     covered_counties = {record['location']['county'] for record in records}
     uncovered_counties = [c for c in counties if c not in covered_counties and c not in wholly_excluded]
     if uncovered_counties:

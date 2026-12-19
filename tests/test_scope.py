@@ -408,6 +408,19 @@ def test_bare_county_list_after_the_footnotes_is_the_scope():
     assert 'MARIPOSA' not in row('CA20260018.5', 'LABORER, GUNITE - AREA B: GROUP 1- GROUP 1').notes
 
 
+def test_statewide_decision_divided_by_a_river_keeps_its_side():
+    west = {'Bay', 'Calhoun', 'Escambia', 'Franklin', 'Gadsden', 'Gulf', 'Holmes', 'Jackson', 'Leon', 'Liberty',
+            'Okaloosa', 'Santa Rosa', 'Wakulla', 'Walton', 'Washington'}
+    # '(West of the Aucilla River and all tributary waterways)'; Jefferson, which the river bounds, keeps those words
+    west_records = build('FL20260140.2')
+    assert {r.location.county for r in west_records} == west | {'Jefferson'}
+    assert {r.location.area for r in west_records if r.location.county == 'Jefferson'} == {
+        'West of the Aucilla River and all tributary waterways'}
+    # '(Excluding West of the Aucilla River and its tributary waterways)'
+    east_counties = {r.location.county for r in build('FL20260002.2')}
+    assert 'Jefferson' in east_counties and not east_counties & west and len(east_counties) == 52
+
+
 def test_zone_pay_schedule_naming_counties_and_cities_is_not_scope():
     # '(ZONE 1: BASE RATE. ZONE 2: $3.00. ZONE 3: $6.00. FOR THE FOLLOWING COUNTIES: MULTNOMAH; CLACKAMAS; ...
     # FOR THE FOLLOWING CITIES: ALBANY, BEND, COOS BAY, ...)' applies to every county
