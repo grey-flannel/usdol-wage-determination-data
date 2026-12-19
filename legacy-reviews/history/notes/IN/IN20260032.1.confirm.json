@@ -1,0 +1,6 @@
+{"verdicts": [
+ {"edit": 1, "verdict": "confirm", "reason": "lines 34-35 print '(2) Loader' with one parenthesis; the parser doubled it"},
+ {"edit": 2, "verdict": "confirm", "reason": "lines 41-43 print '(2) Mason Tender - Cement/Concrete' unwrapped; parser doubled the parenthesis"},
+ {"edit": 3, "verdict": "confirm", "reason": "lines 49-50 print '(1) Pipelayer'; parser doubled the parenthesis"}],
+ "missed": [],
+ "unsure": []}

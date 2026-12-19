@@ -1,0 +1,6 @@
+{"verdicts": [
+ {"edit": 1, "verdict": "confirm", "reason": "line 37 prints an underscore as a print artifact"},
+ {"edit": 2, "verdict": "confirm", "reason": "line 38 prints an underscore as a print artifact"},
+ {"edit": 3, "verdict": "confirm", "reason": "line 39 prints an underscore as a print artifact"}],
+ "missed": [],
+ "unsure": []}

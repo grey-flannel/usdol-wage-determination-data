@@ -1,0 +1,5 @@
+{"verdicts": [
+ {"edit": 1, "verdict": "confirm", "reason": "lines 26-31 cover the county excluding the three towns, which CARP0276-010 prices; area text is the source's words"},
+ {"edit": 2, "verdict": "confirm", "reason": "lines 58-59 list only these towns (typo TOWNSPHIP printed in source); ELEC0086-005 is the remainder of the county"}],
+ "missed": [],
+ "unsure": [{"item": "ENGI0158-024 excavating and paving and tunnel and shaft rows cover building, heavy and highway", "resolution": "source's 'For EXCAVATION AND PAVING:' lines (305, 373, 462) name no construction type; favor the worker, records keep all three types"}]}

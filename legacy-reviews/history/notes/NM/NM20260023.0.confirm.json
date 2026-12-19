@@ -1,0 +1,3 @@
+{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "lines 38-40 print '(4) Bobcat/Skid Loader, Loader (Front End)' with a single opening parenthesis; the doubled one is parser wrapping"},
+ {"edit": 2, "verdict": "confirm", "reason": "lines 38 and 41 print '(8)Crane' under Power Equipment Operator; the doubled parenthesis is parser wrapping"}],
+ "missed": [], "unsure": []}

@@ -1,0 +1,5 @@
+{"verdicts": [
+ {"edit": 1, "verdict": "confirm", "reason": "lines 390-401 are headed REMANINDER OF COUNTY; IRON0012-009 (lines 375-388) prices Benson, Hope and Wells townships"},
+ {"edit": 2, "verdict": "confirm", "reason": "lines 514-518 name no towns; PLUM0007-002 and PLUM0112-002 price named towns of Hamilton, so this block covers the rest"}],
+ "missed": [],
+ "unsure": [{"item": "ENGI0158-003 headed BUILDING in a Heavy and Highway decision (lines 209-273)", "resolution": "heading names only a type the decision lacks and no other row of the block names a decision type; the records stand for heavy and highway, favoring the worker"}]}

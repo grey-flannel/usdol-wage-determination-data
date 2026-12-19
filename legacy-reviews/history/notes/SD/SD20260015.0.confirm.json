@@ -1,0 +1,4 @@
+{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "lines 54-55: source heading is followed by an indented '(1) Tower Crane' row; the parser added a parenthesis"},
+              {"edit": 2, "verdict": "confirm", "reason": "lines 56-58: same wrapping of '(3) Hydro Crane; Crane (All Other Types)'"}],
+ "missed": [],
+ "unsure": []}

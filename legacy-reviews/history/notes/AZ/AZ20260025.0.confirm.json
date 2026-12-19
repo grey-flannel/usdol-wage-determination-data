@@ -1,0 +1,6 @@
+{"verdicts": [
+{"edit":1,"verdict":"confirm","reason":"lines 71-73 print (CRANE) then (2) under 15 tons; no doubled parenthesis in source"},
+{"edit":2,"verdict":"confirm","reason":"lines 74-75 print (3) 15 tons to 100 tons, Tower Crane as a sub-row"},
+{"edit":3,"verdict":"confirm","reason":"line 76 prints (4) 100 tons and over as a sub-row"}],
+"missed": [],
+"unsure": []}

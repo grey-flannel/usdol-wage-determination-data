@@ -1,0 +1,4 @@
+{"verdicts":[{"edit":1,"verdict":"confirm","reason":"line 435 reads MONROE COUNTY; (EXCEPT TOBYHANNA DEPOT), and PLAS9592-002 prices the depot; area in the source's words"}],
+"missed":[],
+"unsure":[{"item":"ENGI0542-004 parsed as highway only (lines 128-210)","resolution":"source names highway and water line construction, no heavy; no edit, records stand"},
+{"item":"TEAM0229-003 first group fringe 0.00","resolution":"source prints 0.00 (lines 505-507); records stand"}]}

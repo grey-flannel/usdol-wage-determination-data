@@ -1,0 +1,8 @@
+{"verdicts": [
+ {"edit": 1, "verdict": "confirm", "reason": "lines 149-153: the heading `(1)  Work on Wood-Framed ... 4 Stories` is plain indented text the parser wrapped in a second parenthesis; the one-parenthesis form is right"},
+ {"edit": 2, "verdict": "confirm", "reason": "same (1) heading over Stocker/Scrapper, lines 149-155"},
+ {"edit": 3, "verdict": "confirm", "reason": "lines 157-159: `(2)  All other Work` is a heading, not a parenthetical in the source"},
+ {"edit": 4, "verdict": "confirm", "reason": "same (2) heading over Stocker/Scrapper, lines 157-161"}
+],
+ "missed": [],
+ "unsure": []}

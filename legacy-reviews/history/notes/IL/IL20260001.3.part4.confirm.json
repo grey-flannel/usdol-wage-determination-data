@@ -1,0 +1,9 @@
+{"verdicts": [
+ {"edit": 3, "verdict": "confirm", "reason": "lines 2816-2831: footnote A gives 4 hours paid holiday for Christmas Eve; a part day recorded as the holiday, favoring the worker"},
+ {"edit": 4, "verdict": "confirm", "reason": "lines 2938-2943: Zone C is West of Illinois Route 78 & North of U.S. Route 30 in Jo Daviess, Carroll and Whiteside only; area text matches the source; Zone A's Whiteside part is the south side, SHEE0219-001 covers the east"}
+],
+"missed": [],
+"unsure": [
+ {"item": "SHEE0091-002 Zone A parenthetical (2932-2948)", "resolution": "the parenthetical may qualify every county named, but the source does not say so; records keep it on Whiteside only, which leaves the other six counties whole (favors the worker)"},
+ {"item": "ROOF0002-005 Pike (Remainder)", "resolution": "source prints Pike (Remainder) and ROOF0112-001 prices Pike (Northern Half); records keep the printed text"}
+]}

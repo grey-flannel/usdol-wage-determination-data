@@ -1,0 +1,5 @@
+{"verdicts":[
+{"edit":1,"verdict":"confirm","reason":"lines 58-60: source opens '(2) Roller...' under the job heading, not a double parenthesis"},
+{"edit":2,"verdict":"confirm","reason":"lines 61-62: '(4) Bobcat/Skid Loader, Loader (Front End)' printed with one opening parenthesis"},
+{"edit":3,"verdict":"confirm","reason":"line 63: '(8) Crane' printed with one opening parenthesis"}],
+"missed":[],"unsure":[]}

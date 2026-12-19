@@ -1,0 +1,3 @@
+{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "source lines 57-63 print this boundary text over the block's only row; the area text matches it exactly"}],
+ "missed": [],
+ "unsure": [{"item": "BRAZ0003-009 and IRON0075-002 zone pay", "resolution": "zones are distance premiums from Phoenix/Tucson kept in notes; Navajo cannot be placed in one with certainty, so the records stand"}]}

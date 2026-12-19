@@ -1,0 +1,7 @@
+{"verdicts": [
+{"edit":1,"verdict":"confirm","reason":"line 37 prints _General under Laborers"},
+{"edit":2,"verdict":"confirm","reason":"line 38 prints _Mortar mixer"},
+{"edit":3,"verdict":"confirm","reason":"line 39 prints _Pipelayer"},
+{"edit":4,"verdict":"confirm","reason":"line 46 prints _Backhoe"},
+{"edit":5,"verdict":"confirm","reason":"line 47 prints _Bulldozer"}],
+"missed": [], "unsure": []}

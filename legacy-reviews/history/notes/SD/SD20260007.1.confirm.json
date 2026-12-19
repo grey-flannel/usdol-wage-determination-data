@@ -1,0 +1,10 @@
+{"verdicts": [],
+ "missed": [
+  {"op": "set", "match": {"job.classification": "POWER EQUIPMENT OPERATOR ((1) Tower Crane)"},
+   "set": {"job.classification": "POWER EQUIPMENT OPERATOR (1) Tower Crane"},
+   "source_lines": "52-53", "reason": "Source prints '(1) Tower Crane' indented; the doubled parenthesis is parser garble"},
+  {"op": "set", "match": {"job.classification": "POWER EQUIPMENT OPERATOR ((3) Hydro Crane; Crane (All Other Types))"},
+   "set": {"job.classification": "POWER EQUIPMENT OPERATOR (3) Hydro Crane; Crane (All Other Types)"},
+   "source_lines": "53-55", "reason": "Source prints '(3) Hydro Crane; Crane (All Other Types)' indented; the doubled parenthesis is parser garble"}
+ ],
+ "unsure": []}

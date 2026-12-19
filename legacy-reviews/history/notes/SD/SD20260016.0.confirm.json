@@ -1,0 +1,3 @@
+{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "lines 54-55 print POWER EQUIPMENT OPERATOR over '(1) Tower Crane'; the cited lines 40-41 are wrong but the doubled parenthesis is parser garble"},
+{"edit": 2, "verdict": "confirm", "reason": "lines 56-57 print '(3) Hydro Crane; Crane (All Other Types)' under the heading; doubled parenthesis is parser garble"}],
+"missed": [], "unsure": []}

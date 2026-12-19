@@ -1,0 +1,3 @@
+{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "ASBE0022-003 (lines 28-34) names no counties; ASBE0021-009 (19-27) prices the same insulator job for Freestone and Trinity, leaving Tyler"},
+              {"edit": 2, "verdict": "confirm", "reason": "same as edit 1 for Trinity"}],
+ "missed": [], "unsure": []}

@@ -1,0 +1,6 @@
+{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "line 559 names Lewis County with only these townships; PLUM0073-003 prices the others"}],
+ "missed": [],
+ "unsure": [
+  {"item": "ENGI0158-010 BUILDING-only rows in a Heavy and Highway decision", "resolution": "lines 199-306 head the rows BUILDING but the block's county line names Lewis and St Lawrence; records stand (favor the worker), and ENGI0158-020 stays in all counties since 010 prices building"},
+  {"item": "LABO1822-004 county lines", "resolution": "lines 450-452 name Lewis and St Lawrence, then all three counties; records keep all three"},
+  {"item": "IRON0440-005 Jefferson remainder", "resolution": "line 433 prints REMAINDER OF JEFFERSON COUNTY and the leftover townships are not listed; records keep it as written"}]}

@@ -1,0 +1,2 @@
+{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "lines 133-143: block prints 'Excluding the City of Portland' under the county; source's words"},
+ {"edit": 2, "verdict": "confirm", "reason": "lines 145-155: block prints 'City of Portland' only"}], "missed": [], "unsure": []}

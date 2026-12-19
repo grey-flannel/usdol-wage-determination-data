@@ -1,0 +1,10 @@
+{"verdicts": [
+ {"edit": 1, "verdict": "confirm", "reason": "lines 126-133 name no counties; PLUM0145-005 (lines 145-154) prices the same plumber/pipefitter job for Mesa, so Mesa is not in the remainder"},
+ {"edit": 2, "verdict": "confirm", "reason": "lines 151-154 print one parenthesis pair after PLUMBER; the parser doubled it"},
+ {"edit": 3, "verdict": "confirm", "reason": "lines 199-202 print (Excludes drywall finishing and taping): Brush, Roller and Spray; the parser doubled the parenthesis"}
+],
+"missed": [],
+"unsure": [
+ {"item": "ENGI0009-007 Scraper text printed twice (lines 92-98)", "resolution": "source itself prints the Single bowl text twice; records keep it"},
+ {"item": "PLUM0058-011 in counties other than Mesa", "resolution": "PLUM0003-002 prices Plumber and PLUM0208-002 Pipefitter separately, a different job from the combined plumber/pipefitter; records keep the other counties (favor the worker)"}
+]}

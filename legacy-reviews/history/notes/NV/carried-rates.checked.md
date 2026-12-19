@@ -1,0 +1,3 @@
+PROBLEMS: 0
+
+I checked every parsed row in carried-rates.txt (NV20260002.0 with 17 blocks, and NV20260041.0 through NV20260044.0 with ENGI0012-006 each) against the block printed above it. Each rate and fringe matches its source line, the 4% on ELEC0396-004 is 0.040, and the Savings Account footnotes in LABO0872-009 (26.57 + 5.55 = 32.12) and LABO0872-010 (26.62 + 4.22 = 30.84) are folded into the fixed fringe correctly. Classification text matches, including the wrapped lines (Communication Technician Only, Inert Gas Welder, Lead Burner, Waterproofing, the Paver line) and the indented subclassifications, which are in parentheses. No block has a paid-holiday footnote and no row has holidays. Zone pay lines stay out of the rows, as expected.

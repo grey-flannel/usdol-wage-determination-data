@@ -1,0 +1,4 @@
+{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "lines 693-696 name the remainder of Norfolk, Middlesex and Suffolk; PAIN0035-015 prices Cambridge, Everett, Malden, Medford, Sommerville separately"},
+              {"edit": 2, "verdict": "confirm", "reason": "same header; PAIN0035-015 prices Boston and Chelsea separately"}],
+ "missed": [],
+ "unsure": [{"item": "LABO0022-013 unbalanced parentheses in classifications", "resolution": "source prints them so; records keep it"}]}

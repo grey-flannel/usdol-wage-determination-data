@@ -1,0 +1,7 @@
+{"verdicts": [],
+ "missed": [],
+ "unsure": [
+  {"item": "CARP0196-006 and CARP0360-006 stray COUNTIES OR PARTS OF COUNTIES EAST OF THE 120TH MERIDIAN (lines 99-100, 124-125)", "resolution": "stray heading text that names no county and ties to no row; Pacific keeps the north-of-line area, all other counties whole"},
+  {"item": "CARP0096-007 Lewis (Piledriver only)", "resolution": "block prices only millwrights, Lewis millwrights are CARP0096-002 and Lewis piledrivers CARP0196-006; records stand"},
+  {"item": "ELEC0048-003 zone pay", "resolution": "mile-based zone pay is priced by script; records stand"}
+ ]}

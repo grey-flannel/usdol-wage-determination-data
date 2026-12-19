@@ -1,0 +1,3 @@
+{"verdicts": [], "missed": [],
+ "unsure": [{"item": "Am Samoa Statewide header vs five district records", "resolution": "statewide decisions are expanded to the Census districts in the corpus; records stand"},
+            {"item": "Power equiment operators typo", "resolution": "source line 33 prints it so; records keep it"}]}

@@ -1,0 +1,8 @@
+{"verdicts": [
+{"edit":1,"verdict":"confirm","reason":"line 37 prints _General; underscore is a print artifact"},
+{"edit":2,"verdict":"confirm","reason":"line 38 prints _Mason tender"},
+{"edit":3,"verdict":"confirm","reason":"line 45 prints _Backhoe"},
+{"edit":4,"verdict":"confirm","reason":"line 46 prints _Bulldozer"},
+{"edit":5,"verdict":"confirm","reason":"line 47 prints _Front end loader"},
+{"edit":6,"verdict":"confirm","reason":"line 48 prints _Grader"}],
+"missed": [], "unsure": []}

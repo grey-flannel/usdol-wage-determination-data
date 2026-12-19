@@ -1,0 +1,1 @@
+{"verdicts": [], "missed": [], "unsure": [{"item": "Line 8 Bayam?n printed garbled; records carry Bayamo'n", "resolution": "deliberate spelling from the parser's LEGACY_COUNTY_NAMES table, matching the flat layout; FIPS 72021 is right, records stand"}]}

@@ -1,0 +1,6 @@
+{"verdicts": [
+ {"edit": 1, "verdict": "confirm", "reason": "lines 58-60: (2) Roller sits under the heading with no opening parenthesis in the source; the doubling is parser garble"},
+ {"edit": 2, "verdict": "confirm", "reason": "lines 58, 61-62: (4) Bobcat/Skid Loader, Loader (Front End) is printed with one opening parenthesis"},
+ {"edit": 3, "verdict": "confirm", "reason": "lines 58, 63: (8) Crane is printed with one opening parenthesis"}],
+ "missed": [],
+ "unsure": []}

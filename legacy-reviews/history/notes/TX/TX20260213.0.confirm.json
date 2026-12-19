@@ -1,0 +1,5 @@
+{"verdicts": [
+ {"edit": 1, "verdict": "confirm", "reason": "ASBE0022-003 (line 29) names no counties; ASBE0021-007 (22), ASBE0053-002 (38), ASBE0087-005 (47) price the insulator job for the other five, leaving Washington; Limestone drop right"},
+ {"edit": 2, "verdict": "confirm", "reason": "San Augustine priced by ASBE0021-007 (line 22)"},
+ {"edit": 3, "verdict": "confirm", "reason": "Shelby priced by ASBE0021-007 (line 22)"}],
+ "missed": [], "unsure": []}

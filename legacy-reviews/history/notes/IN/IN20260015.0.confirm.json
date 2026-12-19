@@ -1,0 +1,3 @@
+{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "lines 116-117 print 'Sheet metal worker (Including HVAC Duct Work)' with one parenthesis; the inner pair is parser garble"}],
+ "missed": [],
+ "unsure": []}

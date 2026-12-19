@@ -1,0 +1,8 @@
+{"verdicts": [
+ {"edit": 68, "verdict": "confirm", "reason": "lines 1757-1948 print `(1) New Construction` with a single parenthesis; the parser doubled it"},
+ {"edit": 69, "verdict": "confirm", "reason": "source prints `(2) Establishment Warranty Period` with one parenthesis; parser garble"},
+ {"edit": 70, "verdict": "confirm", "reason": "LABO0261-009 label `(1) New Construction` is printed with one parenthesis; parser garble"},
+ {"edit": 71, "verdict": "confirm", "reason": "LABO0261-009 label `(2) Establishment Warranty Period` is printed with one parenthesis; parser garble"}
+],
+"missed": [],
+"unsure": [{"item": "LABO0067-006 Santa Cruz in neither area list (lines 1662-1688)", "resolution": "source names Santa Cruz in no area but prints both rates; records keep both Area 1 and Area 2 rows for it, favoring the worker"}]}

@@ -1,0 +1,8 @@
+{"verdicts": [
+ {"edit": 1, "verdict": "confirm", "reason": "BRMA0001-005 (lines 24-34) names no county; BRMA0001-007 prices Berkshire by name, so 005 covers only the remaining counties"},
+ {"edit": 2, "verdict": "confirm", "reason": "lines 392-405: PLUM0104-004 has no lettered fringe and its only footnote gives Independence Day and Labor Day as paid holidays"}],
+ "missed": [
+ {"op": "set", "match": {"rate_identifier": "LABO0473-005", "location.county": "Hampden"},
+  "set": {"location.area": null}, "basis": "geography",
+  "source_lines": "275-277", "reason": "Chesterfield, Cummington, Goshen, Middlefield, Plainfield and Worthington are all Hampshire County towns, so the exception does not limit Hampden, which is covered whole"}],
+ "unsure": [{"item": "LABO1421-002 names no county (lines 349-368)", "resolution": "LABO0022-002, LABO0473-005 and LABO0473-006 together leave no remainder; dropping every record would lose the block, so records stand whole"}]}

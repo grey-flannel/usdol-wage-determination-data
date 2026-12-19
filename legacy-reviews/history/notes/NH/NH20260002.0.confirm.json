@@ -1,0 +1,4 @@
+{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "lines 24-25 print 'Carpenter (includes drywall hanging)'; inner parentheses are parser garble"},
+              {"edit": 2, "verdict": "confirm", "reason": "lines 37-38 print 'Plumber (includes HVAC piping)'; inner parentheses are parser garble"}],
+ "missed": [],
+ "unsure": [{"item": "Painter (_(does not include drywall finishing)) lines 33-35", "resolution": "source prints the underscore and its own parenthesis; records keep it"}]}

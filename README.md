@@ -143,9 +143,8 @@ print('\n'.join(lines[first - 1:last]))
 
 A parsed flat-layout document with no flags is `validated`; with any, it stays `parsed`, the
 model's lowest verification level. A legacy-layout document (published before 2026-05-18)
-stays `parsed` whatever the checks say until it has been reviewed against its source (below),
-since its rows take their counties from block paragraphs and area definitions that audits
-kept finding misread; a reviewed one with no flags is `reviewed`. The manifest gives each document's `layout`. Records are published either way, each carrying the level as
+is `reviewed` once it has been checked against its source (below) and has no flags, and
+`parsed` otherwise. Every legacy document in the data set has been reviewed. The manifest gives each document's `layout`. Records are published either way, each carrying the level as
 `verification`. The records in `wage-determinations/` carry neither `verification` nor
 `provenance`, since a commit hash there would change on every commit. The checks are:
 
@@ -191,6 +190,11 @@ than add more parser rules for forms that turn up in a few of them, each one is 
 against its source, and the corrections are kept in the repository and applied by the
 pipeline. Misreads of legacy text are corrected this way, not with new legacy-only parser
 rules; a misread shared with the flat layout still gets a general fix in the parser.
+
+Every legacy document was reviewed between 2026-12-13 and 2026-12-18.
+[`legacy-reviews/history/`](legacy-reviews/history/README.md) records how, with the per-state
+results, the grading, the owner's decisions and how to redo a review that a parser change
+breaks.
 
 Each document is read by two independent model readers. The first checks every rate block
 against the parsed records and writes a list of edits

@@ -1,0 +1,4 @@
+{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "line 67 prints (1) with its own parenthesis; the parser doubled it"},
+              {"edit": 2, "verdict": "confirm", "reason": "line 68 prints (2) with its own parenthesis; the parser doubled it"}],
+ "missed": [],
+ "unsure": []}

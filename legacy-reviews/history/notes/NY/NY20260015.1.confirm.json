@@ -1,0 +1,6 @@
+{"verdicts": [
+ {"edit": 1, "verdict": "confirm", "reason": "lines 383-390 list exactly these townships for the northern zone; all are Madison County towns"},
+ {"edit": 2, "verdict": "confirm", "reason": "lines 391-392 price only the Township of Georgetown"},
+ {"edit": 3, "verdict": "confirm", "reason": "lines 396-397 limit the block to the townships adjoining Onondaga County's eastern border, in the source's words"}],
+ "missed": [],
+ "unsure": [{"item": "PLUM0267-007 which Madison townships adjoin Onondaga", "resolution": "source does not name them; area keeps the header's words, no geography edit"}]}

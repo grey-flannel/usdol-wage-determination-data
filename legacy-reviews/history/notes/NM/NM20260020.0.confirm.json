@@ -1,0 +1,6 @@
+{"verdicts": [
+ {"edit": 1, "verdict": "confirm", "reason": "lines 57-59 print the (2) label under the heading, so the parser's wrapper doubled the parenthesis"},
+ {"edit": 2, "verdict": "confirm", "reason": "lines 57, 60-61 print the (4) label under the heading; doubled parenthesis is parser garble"},
+ {"edit": 3, "verdict": "confirm", "reason": "lines 57, 62 print the (8) label under the heading; doubled parenthesis is parser garble"}],
+ "missed": [],
+ "unsure": []}

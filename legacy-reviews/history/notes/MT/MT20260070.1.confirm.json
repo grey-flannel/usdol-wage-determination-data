@@ -1,0 +1,9 @@
+{"verdicts": [
+{"edit":1,"verdict":"confirm","reason":"line 29 opens with (1) after the group heading; the parser doubled the parenthesis"},
+{"edit":2,"verdict":"confirm","reason":"lines 31-32, same doubling"},
+{"edit":3,"verdict":"confirm","reason":"line 34, same doubling"},
+{"edit":4,"verdict":"confirm","reason":"lines 35-36, same doubling"},
+{"edit":5,"verdict":"confirm","reason":"lines 37-38, same doubling"},
+{"edit":6,"verdict":"confirm","reason":"lines 39-41, same doubling"},
+{"edit":7,"verdict":"confirm","reason":"lines 42-49, same doubling"}],
+"missed": [], "unsure": []}

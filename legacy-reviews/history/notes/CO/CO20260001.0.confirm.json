@@ -1,0 +1,11 @@
+{"verdicts": [
+  {"edit": 1, "verdict": "confirm", "reason": "lines 35-41 print one opening parenthesis; records had two"},
+  {"edit": 2, "verdict": "confirm", "reason": "lines 133-135 print one opening parenthesis; records had two"}],
+ "missed": [
+  {"op": "set", "match": {"rate_identifier": "PLUM0058-009", "location.county": "Kit Carson"},
+   "set": {"location.area": "Including towns of Dfalgler, Seibert, Vona, Stratton and Bethune"},
+   "source_lines": "235-242", "reason": "Block names only these towns of Kit Carson; PLUM0003-006 and PLUM0208-005 price parts of the same county, so the rest is theirs"},
+  {"op": "set", "match": {"rate_identifier": "PLUM0058-009", "location.county": "Lincoln"},
+   "set": {"location.area": "Including towns of Geona and Arriba in the southern portion of the county"},
+   "source_lines": "235-242", "reason": "Block names only these towns of Lincoln; PLUM0003-006 and PLUM0208-005 price parts of the same county, so the rest is theirs"}],
+ "unsure": [{"item": "PLUM0058-009 Kit Carson and Lincoln kept whole", "resolution": "settled as missed edits setting the named towns as area, per the brief's towns-only and remainder rules"}]}

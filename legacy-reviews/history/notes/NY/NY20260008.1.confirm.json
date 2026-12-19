@@ -1,0 +1,6 @@
+{"verdicts": [],
+ "missed": [],
+ "unsure": [
+  {"item": "LABO0621-002 Cattaraugus and Chautauqua Remaining Townships row (lines 571-645)", "resolution": "source prints 'Remaining Townships'; the 27 Chautauqua towns split exactly between LABO0621-001's list and this block's own 11-town list, so the printed words are the right area and records stand"},
+  {"item": "ELEC0041-007 and ELEC0041-008 'ERIE, CATTARAUGUS (towns ...)' (lines 113-164)", "resolution": "read as Erie whole plus the listed Cattaraugus towns, as ELEC0106-002's 'CHAUTAUQUA, CATTARAUGUS (Remainder of County)' is; the extra Erie record favors the worker, so records stand"}
+ ]}

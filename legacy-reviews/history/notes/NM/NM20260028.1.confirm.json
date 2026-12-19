@@ -1,0 +1,4 @@
+{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "lines 58-60 print the heading then (2) Roller(Dirt and Grade Compaction) with one parenthesis; parser doubled it"},
+              {"edit": 2, "verdict": "confirm", "reason": "lines 58 and 61 print (4) Bobcat/Skid Loader with one parenthesis; parser doubled it"}],
+ "missed": [],
+ "unsure": [{"item": "ELEC0611-019 Zone 1 (lines 32-51)", "resolution": "only Zone 1 is priced, a mileage zone around towns not counties; the one county keeps the record whole"}]}

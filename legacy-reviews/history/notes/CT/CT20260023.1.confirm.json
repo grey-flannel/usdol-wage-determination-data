@@ -1,0 +1,2 @@
+{"verdicts": [{"edit": 1, "verdict": "reject", "reason": "line 177 prints 'capacity))' itself; the record keeps the source's typo"}],
+ "missed": []}

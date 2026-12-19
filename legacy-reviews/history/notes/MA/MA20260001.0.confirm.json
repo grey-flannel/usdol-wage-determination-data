@@ -1,0 +1,12 @@
+{"verdicts": [
+ {"edit": 1, "verdict": "confirm", "reason": "lines 34-49: Zone A names Barnstable, Bristol, Middlesex and Norfolk only"},
+ {"edit": 2, "verdict": "confirm", "reason": "lines 34-49: Zone A names no part of Suffolk"},
+ {"edit": 3, "verdict": "confirm", "reason": "lines 44-49: Zone B names Barnstable, Bristol and Norfolk only"},
+ {"edit": 4, "verdict": "confirm", "reason": "lines 44-49: Zone B names no part of Suffolk"},
+ {"edit": 5, "verdict": "confirm", "reason": "lines 977-978: Bristol is limited to the portion within 35 miles of Boston City Hall (SFMA0669-001 prices the part beyond it)"}
+],
+ "missed": [],
+ "unsure": [
+  {"item": "LABO0022-001 heavy-construction heading in a Building decision", "resolution": "source prints the heading over rates with no county or type limit; records stand (favor the worker)"},
+  {"item": "LABO0022-004 no counties beside LABO0022-003/005", "resolution": "the other blocks leave no clear remainder; dropping would lose records on a doubtful reading, so records stand"}
+ ]}

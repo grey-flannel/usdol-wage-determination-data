@@ -1,0 +1,13 @@
+{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "lines 68-83 list only these towns under WORCESTER CHAPTER; all are Worcester County towns, and the records already cover Worcester only"}],
+ "missed": [
+  {"op": "set", "match": {"rate_identifier": "CARP0723-002", "location.county": "Middlesex"},
+   "set": {"location.area": "Cambridge, Malden, Medford, Somerville"},
+   "source_lines": "253-257", "reason": "Zone 1 consists of Boston, Islands of Boston Harbor, Brookline, Cambridge, Dedham, Malden, Medford and Somerville; these four are Middlesex towns", "basis": "geography"},
+  {"op": "set", "match": {"rate_identifier": "CARP0723-002", "location.county": "Norfolk"},
+   "set": {"location.area": "Brookline, Dedham, Islands of Boston Harbor"},
+   "source_lines": "253-257", "reason": "Brookline and Dedham are Norfolk towns; Boston Harbor islands lie in several counties, kept in each to favor the worker", "basis": "geography"},
+  {"op": "set", "match": {"rate_identifier": "CARP0723-002", "location.county": "Suffolk"},
+   "set": {"location.area": "Boston, Islands of Boston Harbor"},
+   "source_lines": "253-257", "reason": "Boston is the Suffolk part of Zone 1", "basis": "geography"}
+ ],
+ "unsure": [{"item": "CARP0723-002 (lines 253-269) parenthetical 'Consists of Boston, ...' kept as the area for Middlesex, Norfolk and Suffolk alike", "resolution": "settled by the three missed edits splitting the towns by county; Islands of Boston Harbor kept in Suffolk and Norfolk"}]}

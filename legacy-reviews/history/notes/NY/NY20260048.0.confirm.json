@@ -1,0 +1,4 @@
+{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "lines 90-93: the unclosed Allegany township list runs into CATTARAUGUS (Remainder of County)"},
+              {"edit": 2, "verdict": "confirm", "reason": "lines 90-92: Allegany's area is exactly the 14 townships listed; the wording matches the source"}],
+ "missed": [],
+ "unsure": []}

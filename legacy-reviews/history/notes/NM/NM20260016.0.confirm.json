@@ -1,0 +1,6 @@
+{"verdicts": [
+{"edit":1,"verdict":"confirm","reason":"lines 58-60 print (2) Roller(...) once; the extra parenthesis is parser garble"},
+{"edit":2,"verdict":"confirm","reason":"lines 58, 61-62 print (4) Bobcat/Skid Loader, Loader (Front End) with no outer parenthesis"},
+{"edit":3,"verdict":"confirm","reason":"lines 58, 63 print (8) Crane with no outer parenthesis"}],
+"missed": [],
+"unsure": [{"item":"ELEC0611-020 zones 2 to 4 (lines 44-51)","resolution":"zone 1 rate only is a row; zones 2 to 4 are percentage premiums over it, kept in notes per the brief, records stand"}]}

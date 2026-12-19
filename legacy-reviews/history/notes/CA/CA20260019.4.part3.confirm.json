@@ -1,0 +1,9 @@
+{"verdicts": [
+{"edit": 85, "verdict": "confirm", "reason": "lines 2500-2514: neither area's list names Marin; PAIN0016-013 prices it separately"},
+{"edit": 86, "verdict": "confirm", "reason": "lines 2500-2514: neither area's list names Yolo; PAIN1237-002 prices it separately"},
+{"edit": 87, "verdict": "confirm", "reason": "source prints (1) once; parser doubled the parenthesis"},
+{"edit": 88, "verdict": "confirm", "reason": "source prints (2) once; parser doubled the parenthesis"}],
+ "missed": [],
+ "unsure": [
+{"item": "PAIN1176-001 HIGHWAY IMPR0VEMENT heading in residential-only decision", "resolution": "ambiguous, favor the worker; records keep all 18 counties and the source typo"},
+{"item": "PLAS0300-005 and TEAM0094-001 name no counties", "resolution": "no same-job block beside them (PLAS0300-002 is plasterer); statewide stands"}]}

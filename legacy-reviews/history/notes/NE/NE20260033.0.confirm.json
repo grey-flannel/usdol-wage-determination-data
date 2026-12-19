@@ -1,0 +1,3 @@
+{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "lines 136-143: the Grader/Blade list ends 'Wagne Coutneis', plainly Wayne; no other Wayne Grader/Blade row exists; FIPS 31179 is Wayne County"}],
+ "missed": [],
+ "unsure": [{"item": "Keya Paha has no Grader/Blade record (lines 136-144)", "resolution": "the source's list omits Keya Paha and no other row prices it, so there is no rate to give; records stand"}]}

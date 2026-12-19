@@ -1,0 +1,5 @@
+{"verdicts": [],
+ "missed": [{"op": "set", "match": {"rate_identifier": "PLUM0357-001", "location.county": "Kalamazoo"},
+  "set": {"location.area": "Excluding Fort Custer"},
+  "source_lines": "142-151", "reason": "Block paragraph carves Fort Custer out of the county, so the records cover only part of Kalamazoo"}],
+ "unsure": [{"item": "PLUM0357-001 Excluding Fort Custer", "resolution": "settled as a missed area edit"}]}

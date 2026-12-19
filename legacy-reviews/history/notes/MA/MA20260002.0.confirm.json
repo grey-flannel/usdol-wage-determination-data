@@ -1,0 +1,10 @@
+{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "lines 53-59 list exactly these towns under WORCESTER, text matches the source including its spellings"}],
+ "missed": [
+  {"op": "set", "match": {"rate_identifier": "ENGI0098-005", "location.county": "Worcester"},
+   "set": {"location.area": "Athol, Barre, Brookfield, East Brookfield, Hardwick, New Braintree, North Brookfield, Oakham, Petersham, Phillipston, Royalston, Strutbridge, Templeton, Warren, West Brookfield, Winchendon"},
+   "source_lines": "177-182, 276-363", "reason": "ENGI0098-005 names no towns beside ENGI0004-003, which prices power equipment operators for Worcester except these towns, so it covers the towns ENGI0004-003 leaves"}
+ ],
+ "unsure": [
+  {"item": "LABO0022-013 doubled parentheses", "resolution": "source itself prints unbalanced parentheses at lines 446-447; records keep the text"},
+  {"item": "LABO0022-003 no Worcester records", "resolution": "no row names Worcester, so no records is right"}
+ ]}

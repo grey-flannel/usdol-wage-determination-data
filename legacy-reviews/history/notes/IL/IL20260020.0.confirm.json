@@ -1,0 +1,5 @@
+{"verdicts": [
+ {"edit": 1, "verdict": "confirm", "reason": "line 780 heads TEAM0786-001 COOK COUNTY - BUILDING AND RESIDENTIAL; TEAM0731-001 (line 749) prices Cook heavy and highway"},
+ {"edit": 2, "verdict": "confirm", "reason": "same heading, lines 778-806; highway is not covered by this block"}],
+ "missed": [],
+ "unsure": [{"item": "TEAM0330-004 parenthetical after OGLE (lines 484-487), De Kalb", "resolution": "the parenthetical follows OGLE and TEAM0722-005 prices the same Ogle part alone; no other teamster block prices De Kalb, so De Kalb stays whole (favor the worker)"}]}

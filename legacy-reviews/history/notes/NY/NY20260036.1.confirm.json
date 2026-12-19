@@ -1,0 +1,5 @@
+{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "lines 89-93 print the heading ENTIRE COUNTY, except Township of Genoa over both rows"}],
+ "missed": [{"op": "set", "match": {"rate_identifier": "ELEC0241-004"},
+  "set": {"location.area": "Township of Genoa"},
+  "source_lines": "89-97", "reason": "ELEC0043-009 covers the county except the Township of Genoa, so the REMAINDER OF COUNTY block leaves only Genoa"}],
+ "unsure": [{"item": "ELEC0241-004 REMAINDER OF COUNTY", "resolution": "remainder rule: the only other block of the job excludes Genoa alone, so the remainder is plainly the Township of Genoa; written as a missed edit"}]}

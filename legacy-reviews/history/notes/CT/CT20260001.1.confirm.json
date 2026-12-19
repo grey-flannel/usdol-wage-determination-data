@@ -1,0 +1,18 @@
+{"verdicts": [
+ {"edit": 1, "verdict": "confirm", "reason": "lines 30-31 list exactly these Litchfield towns"},
+ {"edit": 2, "verdict": "confirm", "reason": "lines 33-39 list these New Haven towns; text matches including the printed 'Hamden. Madison'"},
+ {"edit": 3, "verdict": "confirm", "reason": "lines 40-42 list exactly these Tolland towns"},
+ {"edit": 4, "verdict": "confirm", "reason": "lines 57-59 heading names these Tolland towns"},
+ {"edit": 5, "verdict": "confirm", "reason": "lines 77-85 list Litchfield and New Haven towns exactly as given, FIPS 09005 and 09009 are right"},
+ {"edit": 6, "verdict": "confirm", "reason": "lines 117-118 Plymouth Township only"},
+ {"edit": 7, "verdict": "confirm", "reason": "lines 119-121 list exactly these Middlesex towns"},
+ {"edit": 8, "verdict": "confirm", "reason": "lines 122-125 whole county excluding the named towns; source prints 'Middlebury,Milford' without a space, harmless spacing fix"},
+ {"edit": 9, "verdict": "confirm", "reason": "lines 132-136 list exactly these Fairfield towns"},
+ {"edit": 10, "verdict": "confirm", "reason": "lines 137-138 'Except Plymouth' in the source's words, whole county minus Plymouth"},
+ {"edit": 11, "verdict": "confirm", "reason": "lines 139-141 list exactly these New Haven towns"}
+],
+ "missed": [
+ {"op": "set", "match": {"rate_identifier": "CARP0326-017", "location.county": "Fairfield"},
+  "set": {"location.area": "Bethel, Bridgeport, Brookfield, Danbury, Darien, Easton, Fairfield, Greenwich, Monroe, New Canaan, New Fairfield, Newtown, Norwalk, Redding, Ridgefield, Shelton, Sherman, Stamford, Stratford, Trumbull, Weston, Westport, Wilton"},
+  "source_lines": "72-76", "reason": "Block lists towns; per brief a town list is the area even when it is the whole county"}
+ ]}

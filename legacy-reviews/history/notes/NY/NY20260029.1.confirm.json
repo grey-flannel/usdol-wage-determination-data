@@ -1,0 +1,8 @@
+{"verdicts": [
+ {"edit": 1, "verdict": "confirm", "reason": "lines 46-48 list exactly these townships plus the City of Batavia; area text matches the source"},
+ {"edit": 2, "verdict": "confirm", "reason": "lines 400-402 limit the block to the eastern portion including the City of Batavia, the complement of ENGI0017-005's western part"},
+ {"edit": 3, "verdict": "confirm", "reason": "lines 850-852 (GENESEE-Townships of ...) list exactly these seven townships"}],
+ "missed": [],
+ "unsure": [
+ {"item": "ENGI0158-034 beside ENGI0017-005 and ENGI0158-013", "resolution": "block has no heading and prices Operating Engineer groups, not the Power equipment operators classification of the other two, so remainder rule does not clearly apply; records stand whole (favor the worker)"},
+ {"item": "ELEC0086-005 REMAINDER OF COUNTY", "resolution": "source prints it so; records keep it because the towns left by ELEC0041-009/-010 are split (Batavia, Elba) and not plain"}]}

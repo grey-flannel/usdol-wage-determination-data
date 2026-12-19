@@ -1,0 +1,6 @@
+{"verdicts": [
+ {"edit": 1, "verdict": "confirm", "reason": "lines 38-40: parser wrapped (2) Roller text in a second parenthesis; source has one"},
+ {"edit": 2, "verdict": "confirm", "reason": "lines 38, 41: doubled parenthesis is parser garble; the L27.70ader text is printed that way and kept"},
+ {"edit": 3, "verdict": "confirm", "reason": "lines 38, 42: doubled parenthesis is parser garble"}],
+ "missed": [],
+ "unsure": [{"item": "garbled (4) Bobcat/Skid L27.70ader row at 27.70 beside Loader at 22.81 (lines 41-42)", "resolution": "source prints both rows so; text follows the source and favoring the worker keeps both records"}]}

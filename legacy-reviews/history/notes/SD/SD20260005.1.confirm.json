@@ -1,0 +1,4 @@
+{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "lines 63-64: source prints (1) Tower Crane indented under the heading with no outer parenthesis; the parser wrapped it"},
+              {"edit": 2, "verdict": "confirm", "reason": "lines 63-66: same garble on (3) Hydro Crane; Crane (All Other Types)"}],
+ "missed": [],
+ "unsure": []}

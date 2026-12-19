@@ -1,0 +1,6 @@
+{"verdicts": [],
+ "missed": [],
+ "unsure": [
+  {"item": "CARPENTER vs CARPENTER (Dock Builder), lines 62-74, 244-254", "resolution": "both whole-county; no town or county is left over for the remainder rule, records stand"},
+  {"item": "PLUM0009-028 excludes Dunellen, Middlesex and South Plainfield but not Piscataway, which PLUM0024-021 prices", "resolution": "source prints the lists so (lines 234-235, 247-248); both blocks name towns, so the remainder rule does not apply and records keep the overlap, favoring the worker"}
+ ]}

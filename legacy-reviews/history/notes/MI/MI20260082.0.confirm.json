@@ -1,0 +1,5 @@
+{"verdicts": [],
+ "missed": [{"op": "set", "match": {"rate_identifier": "PAIN0845-005", "location.county": "Eaton"},
+  "set": {"location.area": "Does not include the townships of Bellevue and Olivet"},
+  "source_lines": "190-199", "reason": "Block paragraph carves two townships out of the county, so the records cover only part of Eaton; same form as other states' carve-outs"}],
+ "unsure": [{"item": "PAIN0845-005 excluded townships", "resolution": "settled as a missed area edit"}]}

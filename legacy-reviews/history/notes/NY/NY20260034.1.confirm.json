@@ -1,0 +1,3 @@
+{"verdicts": [],
+ "missed": [],
+ "unsure": [{"item": "TEAM0118-003 Truck drivers Groups 1-5 beside TEAM0449-001 bare Truck drivers", "resolution": "group rows are not the bare job, so the remainder rule does not narrow them; TEAM0449-001 stays limited to Yates, Ridgeway and Shelby and the group rows stay whole, favoring the worker"}]}
