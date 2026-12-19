@@ -7475,86 +7475,6 @@
         "county_fips": "06001"
       },
       "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "building",
-      "location": {
-        "state": "CA",
-        "county": "Alameda",
-        "county_fips": "06001"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "building",
-      "location": {
-        "state": "CA",
-        "county": "Alameda",
-        "county_fips": "06001"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
       "rate_identifier": "PAIN0016-001",
       "survey_date": "2025-01-01",
       "job": {
@@ -15989,86 +15909,6 @@
         "county_fips": "06009"
       },
       "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "building",
-      "location": {
-        "state": "CA",
-        "county": "Calaveras",
-        "county_fips": "06009"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "building",
-      "location": {
-        "state": "CA",
-        "county": "Calaveras",
-        "county_fips": "06009"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
       "rate_identifier": "PAIN0016-003",
       "survey_date": "2025-01-01",
       "job": {
@@ -24461,86 +24301,6 @@
         }
       ],
       "notes": "FOOTNOTES: WORK ON JOBS WHERE HEAT-PROTECTIVE CLOTHING IS REQUIRED: $2.00 PER HOUR ADDITIONAL. WORK AT GRINDERS: $.25 PER HOUR ADDITIONAL. MANHOLE WORK: $2.00 PER DAY ADDITIONAL"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "building",
-      "location": {
-        "state": "CA",
-        "county": "Contra Costa",
-        "county_fips": "06013"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "building",
-      "location": {
-        "state": "CA",
-        "county": "Contra Costa",
-        "county_fips": "06013"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
     },
     {
       "decision_number": "CA20260018",
@@ -33030,86 +32790,6 @@
         "county_fips": "06019"
       },
       "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "building",
-      "location": {
-        "state": "CA",
-        "county": "Fresno",
-        "county_fips": "06019"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "building",
-      "location": {
-        "state": "CA",
-        "county": "Fresno",
-        "county_fips": "06019"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
       "rate_identifier": "PAIN0016-003",
       "survey_date": "2025-01-01",
       "job": {
@@ -41505,86 +41185,6 @@
         "county_fips": "06031"
       },
       "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "building",
-      "location": {
-        "state": "CA",
-        "county": "Kings",
-        "county_fips": "06031"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "building",
-      "location": {
-        "state": "CA",
-        "county": "Kings",
-        "county_fips": "06031"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
       "rate_identifier": "PAIN0016-003",
       "survey_date": "2025-01-01",
       "job": {
@@ -49941,86 +49541,6 @@
         "county_fips": "06039"
       },
       "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "building",
-      "location": {
-        "state": "CA",
-        "county": "Madera",
-        "county_fips": "06039"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "building",
-      "location": {
-        "state": "CA",
-        "county": "Madera",
-        "county_fips": "06039"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
       "rate_identifier": "PAIN0016-003",
       "survey_date": "2025-01-01",
       "job": {
@@ -57785,7 +57305,7 @@
       "rate_identifier": "LABO1130-007",
       "survey_date": "2023-06-26",
       "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
+        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS) (MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES)"
       },
       "wage": {
         "currency": "USD",
@@ -57804,7 +57324,7 @@
           }
         }
       ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
+      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW."
     },
     {
       "decision_number": "CA20260018",
@@ -57945,7 +57465,7 @@
       "rate_identifier": "LABO1130-007",
       "survey_date": "2023-06-26",
       "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
+        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN (MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES)"
       },
       "wage": {
         "currency": "USD",
@@ -57964,7 +57484,7 @@
           }
         }
       ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
+      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW."
     },
     {
       "decision_number": "CA20260018",
@@ -66183,7 +65703,7 @@
       "rate_identifier": "LABO1130-007",
       "survey_date": "2023-06-26",
       "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
+        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS) (MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES)"
       },
       "wage": {
         "currency": "USD",
@@ -66202,7 +65722,7 @@
           }
         }
       ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
+      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW."
     },
     {
       "decision_number": "CA20260018",
@@ -66343,7 +65863,7 @@
       "rate_identifier": "LABO1130-007",
       "survey_date": "2023-06-26",
       "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
+        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN (MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES)"
       },
       "wage": {
         "currency": "USD",
@@ -66362,7 +65882,7 @@
           }
         }
       ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
+      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW."
     },
     {
       "decision_number": "CA20260018",
@@ -75135,86 +74655,6 @@
         "county_fips": "06053"
       },
       "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "building",
-      "location": {
-        "state": "CA",
-        "county": "Monterey",
-        "county_fips": "06053"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "building",
-      "location": {
-        "state": "CA",
-        "county": "Monterey",
-        "county_fips": "06053"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
       "rate_identifier": "PAIN0016-001",
       "survey_date": "2025-01-01",
       "job": {
@@ -83610,86 +83050,6 @@
         "county_fips": "06069"
       },
       "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "building",
-      "location": {
-        "state": "CA",
-        "county": "San Benito",
-        "county_fips": "06069"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "building",
-      "location": {
-        "state": "CA",
-        "county": "San Benito",
-        "county_fips": "06069"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
       "rate_identifier": "PAIN0016-001",
       "survey_date": "2025-01-01",
       "job": {
@@ -92030,86 +91390,6 @@
           }
         }
       ]
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "building",
-      "location": {
-        "state": "CA",
-        "county": "San Francisco",
-        "county_fips": "06075"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "building",
-      "location": {
-        "state": "CA",
-        "county": "San Francisco",
-        "county_fips": "06075"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
     },
     {
       "decision_number": "CA20260018",
@@ -100560,86 +99840,6 @@
         "county_fips": "06077"
       },
       "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "building",
-      "location": {
-        "state": "CA",
-        "county": "San Joaquin",
-        "county_fips": "06077"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "building",
-      "location": {
-        "state": "CA",
-        "county": "San Joaquin",
-        "county_fips": "06077"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
       "rate_identifier": "PAIN0016-003",
       "survey_date": "2025-01-01",
       "job": {
@@ -108931,86 +108131,6 @@
         "county_fips": "06081"
       },
       "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "building",
-      "location": {
-        "state": "CA",
-        "county": "San Mateo",
-        "county_fips": "06081"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "building",
-      "location": {
-        "state": "CA",
-        "county": "San Mateo",
-        "county_fips": "06081"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
       "rate_identifier": "PAIN0016-001",
       "survey_date": "2025-01-01",
       "job": {
@@ -117274,86 +116394,6 @@
           }
         }
       ]
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "building",
-      "location": {
-        "state": "CA",
-        "county": "Santa Clara",
-        "county_fips": "06085"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "building",
-      "location": {
-        "state": "CA",
-        "county": "Santa Clara",
-        "county_fips": "06085"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
     },
     {
       "decision_number": "CA20260018",
@@ -125727,86 +124767,6 @@
         "county_fips": "06087"
       },
       "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "building",
-      "location": {
-        "state": "CA",
-        "county": "Santa Cruz",
-        "county_fips": "06087"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "building",
-      "location": {
-        "state": "CA",
-        "county": "Santa Cruz",
-        "county_fips": "06087"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
       "rate_identifier": "PAIN0016-001",
       "survey_date": "2025-01-01",
       "job": {
@@ -133648,7 +132608,7 @@
       "rate_identifier": "LABO1130-007",
       "survey_date": "2023-06-26",
       "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
+        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS) (MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES)"
       },
       "wage": {
         "currency": "USD",
@@ -133667,7 +132627,7 @@
           }
         }
       ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
+      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW."
     },
     {
       "decision_number": "CA20260018",
@@ -133808,7 +132768,7 @@
       "rate_identifier": "LABO1130-007",
       "survey_date": "2023-06-26",
       "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
+        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN (MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES)"
       },
       "wage": {
         "currency": "USD",
@@ -133827,7 +132787,7 @@
           }
         }
       ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
+      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW."
     },
     {
       "decision_number": "CA20260018",
@@ -142058,7 +141018,7 @@
       "rate_identifier": "LABO1130-007",
       "survey_date": "2023-06-26",
       "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
+        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS) (MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES)"
       },
       "wage": {
         "currency": "USD",
@@ -142077,7 +141037,7 @@
           }
         }
       ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
+      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW."
     },
     {
       "decision_number": "CA20260018",
@@ -142218,7 +141178,7 @@
       "rate_identifier": "LABO1130-007",
       "survey_date": "2023-06-26",
       "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
+        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN (MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES)"
       },
       "wage": {
         "currency": "USD",
@@ -142237,7 +141197,7 @@
           }
         }
       ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
+      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW."
     },
     {
       "decision_number": "CA20260018",
@@ -151061,86 +150021,6 @@
         "county_fips": "06001"
       },
       "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "CA",
-        "county": "Alameda",
-        "county_fips": "06001"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "CA",
-        "county": "Alameda",
-        "county_fips": "06001"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
       "rate_identifier": "PAIN0016-001",
       "survey_date": "2025-01-01",
       "job": {
@@ -159575,86 +158455,6 @@
         "county_fips": "06009"
       },
       "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "CA",
-        "county": "Calaveras",
-        "county_fips": "06009"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "CA",
-        "county": "Calaveras",
-        "county_fips": "06009"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
       "rate_identifier": "PAIN0016-003",
       "survey_date": "2025-01-01",
       "job": {
@@ -168047,86 +166847,6 @@
         }
       ],
       "notes": "FOOTNOTES: WORK ON JOBS WHERE HEAT-PROTECTIVE CLOTHING IS REQUIRED: $2.00 PER HOUR ADDITIONAL. WORK AT GRINDERS: $.25 PER HOUR ADDITIONAL. MANHOLE WORK: $2.00 PER DAY ADDITIONAL"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "CA",
-        "county": "Contra Costa",
-        "county_fips": "06013"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "CA",
-        "county": "Contra Costa",
-        "county_fips": "06013"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
     },
     {
       "decision_number": "CA20260018",
@@ -176616,86 +175336,6 @@
         "county_fips": "06019"
       },
       "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "CA",
-        "county": "Fresno",
-        "county_fips": "06019"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "CA",
-        "county": "Fresno",
-        "county_fips": "06019"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
       "rate_identifier": "PAIN0016-003",
       "survey_date": "2025-01-01",
       "job": {
@@ -185091,86 +183731,6 @@
         "county_fips": "06031"
       },
       "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "CA",
-        "county": "Kings",
-        "county_fips": "06031"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "CA",
-        "county": "Kings",
-        "county_fips": "06031"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
       "rate_identifier": "PAIN0016-003",
       "survey_date": "2025-01-01",
       "job": {
@@ -193527,86 +192087,6 @@
         "county_fips": "06039"
       },
       "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "CA",
-        "county": "Madera",
-        "county_fips": "06039"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "CA",
-        "county": "Madera",
-        "county_fips": "06039"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
       "rate_identifier": "PAIN0016-003",
       "survey_date": "2025-01-01",
       "job": {
@@ -201371,7 +199851,7 @@
       "rate_identifier": "LABO1130-007",
       "survey_date": "2023-06-26",
       "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
+        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS) (MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES)"
       },
       "wage": {
         "currency": "USD",
@@ -201390,7 +199870,7 @@
           }
         }
       ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
+      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW."
     },
     {
       "decision_number": "CA20260018",
@@ -201531,7 +200011,7 @@
       "rate_identifier": "LABO1130-007",
       "survey_date": "2023-06-26",
       "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
+        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN (MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES)"
       },
       "wage": {
         "currency": "USD",
@@ -201550,7 +200030,7 @@
           }
         }
       ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
+      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW."
     },
     {
       "decision_number": "CA20260018",
@@ -209769,7 +208249,7 @@
       "rate_identifier": "LABO1130-007",
       "survey_date": "2023-06-26",
       "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
+        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS) (MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES)"
       },
       "wage": {
         "currency": "USD",
@@ -209788,7 +208268,7 @@
           }
         }
       ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
+      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW."
     },
     {
       "decision_number": "CA20260018",
@@ -209929,7 +208409,7 @@
       "rate_identifier": "LABO1130-007",
       "survey_date": "2023-06-26",
       "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
+        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN (MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES)"
       },
       "wage": {
         "currency": "USD",
@@ -209948,7 +208428,7 @@
           }
         }
       ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
+      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW."
     },
     {
       "decision_number": "CA20260018",
@@ -218721,86 +217201,6 @@
         "county_fips": "06053"
       },
       "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "CA",
-        "county": "Monterey",
-        "county_fips": "06053"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "CA",
-        "county": "Monterey",
-        "county_fips": "06053"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
       "rate_identifier": "PAIN0016-001",
       "survey_date": "2025-01-01",
       "job": {
@@ -227196,86 +225596,6 @@
         "county_fips": "06069"
       },
       "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "CA",
-        "county": "San Benito",
-        "county_fips": "06069"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "CA",
-        "county": "San Benito",
-        "county_fips": "06069"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
       "rate_identifier": "PAIN0016-001",
       "survey_date": "2025-01-01",
       "job": {
@@ -235616,86 +233936,6 @@
           }
         }
       ]
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "CA",
-        "county": "San Francisco",
-        "county_fips": "06075"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "CA",
-        "county": "San Francisco",
-        "county_fips": "06075"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
     },
     {
       "decision_number": "CA20260018",
@@ -244146,86 +242386,6 @@
         "county_fips": "06077"
       },
       "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "CA",
-        "county": "San Joaquin",
-        "county_fips": "06077"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "CA",
-        "county": "San Joaquin",
-        "county_fips": "06077"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
       "rate_identifier": "PAIN0016-003",
       "survey_date": "2025-01-01",
       "job": {
@@ -252517,86 +250677,6 @@
         "county_fips": "06081"
       },
       "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "CA",
-        "county": "San Mateo",
-        "county_fips": "06081"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "CA",
-        "county": "San Mateo",
-        "county_fips": "06081"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
       "rate_identifier": "PAIN0016-001",
       "survey_date": "2025-01-01",
       "job": {
@@ -260860,86 +258940,6 @@
           }
         }
       ]
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "CA",
-        "county": "Santa Clara",
-        "county_fips": "06085"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "CA",
-        "county": "Santa Clara",
-        "county_fips": "06085"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
     },
     {
       "decision_number": "CA20260018",
@@ -269313,86 +267313,6 @@
         "county_fips": "06087"
       },
       "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "CA",
-        "county": "Santa Cruz",
-        "county_fips": "06087"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "heavy",
-      "location": {
-        "state": "CA",
-        "county": "Santa Cruz",
-        "county_fips": "06087"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
       "rate_identifier": "PAIN0016-001",
       "survey_date": "2025-01-01",
       "job": {
@@ -277234,7 +275154,7 @@
       "rate_identifier": "LABO1130-007",
       "survey_date": "2023-06-26",
       "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
+        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS) (MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES)"
       },
       "wage": {
         "currency": "USD",
@@ -277253,7 +275173,7 @@
           }
         }
       ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
+      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW."
     },
     {
       "decision_number": "CA20260018",
@@ -277394,7 +275314,7 @@
       "rate_identifier": "LABO1130-007",
       "survey_date": "2023-06-26",
       "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
+        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN (MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES)"
       },
       "wage": {
         "currency": "USD",
@@ -277413,7 +275333,7 @@
           }
         }
       ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
+      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW."
     },
     {
       "decision_number": "CA20260018",
@@ -285644,7 +283564,7 @@
       "rate_identifier": "LABO1130-007",
       "survey_date": "2023-06-26",
       "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
+        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS) (MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES)"
       },
       "wage": {
         "currency": "USD",
@@ -285663,7 +283583,7 @@
           }
         }
       ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
+      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW."
     },
     {
       "decision_number": "CA20260018",
@@ -285804,7 +283724,7 @@
       "rate_identifier": "LABO1130-007",
       "survey_date": "2023-06-26",
       "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
+        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN (MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES)"
       },
       "wage": {
         "currency": "USD",
@@ -285823,7 +283743,7 @@
           }
         }
       ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
+      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW."
     },
     {
       "decision_number": "CA20260018",
@@ -294647,86 +292567,6 @@
         "county_fips": "06001"
       },
       "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "CA",
-        "county": "Alameda",
-        "county_fips": "06001"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "CA",
-        "county": "Alameda",
-        "county_fips": "06001"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
       "rate_identifier": "PAIN0016-001",
       "survey_date": "2025-01-01",
       "job": {
@@ -303161,86 +301001,6 @@
         "county_fips": "06009"
       },
       "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "CA",
-        "county": "Calaveras",
-        "county_fips": "06009"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "CA",
-        "county": "Calaveras",
-        "county_fips": "06009"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
       "rate_identifier": "PAIN0016-003",
       "survey_date": "2025-01-01",
       "job": {
@@ -311633,86 +309393,6 @@
         }
       ],
       "notes": "FOOTNOTES: WORK ON JOBS WHERE HEAT-PROTECTIVE CLOTHING IS REQUIRED: $2.00 PER HOUR ADDITIONAL. WORK AT GRINDERS: $.25 PER HOUR ADDITIONAL. MANHOLE WORK: $2.00 PER DAY ADDITIONAL"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "CA",
-        "county": "Contra Costa",
-        "county_fips": "06013"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "CA",
-        "county": "Contra Costa",
-        "county_fips": "06013"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
     },
     {
       "decision_number": "CA20260018",
@@ -320202,86 +317882,6 @@
         "county_fips": "06019"
       },
       "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "CA",
-        "county": "Fresno",
-        "county_fips": "06019"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "CA",
-        "county": "Fresno",
-        "county_fips": "06019"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
       "rate_identifier": "PAIN0016-003",
       "survey_date": "2025-01-01",
       "job": {
@@ -328677,86 +326277,6 @@
         "county_fips": "06031"
       },
       "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "CA",
-        "county": "Kings",
-        "county_fips": "06031"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "CA",
-        "county": "Kings",
-        "county_fips": "06031"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
       "rate_identifier": "PAIN0016-003",
       "survey_date": "2025-01-01",
       "job": {
@@ -337113,86 +334633,6 @@
         "county_fips": "06039"
       },
       "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "CA",
-        "county": "Madera",
-        "county_fips": "06039"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "CA",
-        "county": "Madera",
-        "county_fips": "06039"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
       "rate_identifier": "PAIN0016-003",
       "survey_date": "2025-01-01",
       "job": {
@@ -344957,7 +342397,7 @@
       "rate_identifier": "LABO1130-007",
       "survey_date": "2023-06-26",
       "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
+        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS) (MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES)"
       },
       "wage": {
         "currency": "USD",
@@ -344976,7 +342416,7 @@
           }
         }
       ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
+      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW."
     },
     {
       "decision_number": "CA20260018",
@@ -345117,7 +342557,7 @@
       "rate_identifier": "LABO1130-007",
       "survey_date": "2023-06-26",
       "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
+        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN (MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES)"
       },
       "wage": {
         "currency": "USD",
@@ -345136,7 +342576,7 @@
           }
         }
       ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
+      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW."
     },
     {
       "decision_number": "CA20260018",
@@ -353355,7 +350795,7 @@
       "rate_identifier": "LABO1130-007",
       "survey_date": "2023-06-26",
       "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
+        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS) (MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES)"
       },
       "wage": {
         "currency": "USD",
@@ -353374,7 +350814,7 @@
           }
         }
       ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
+      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW."
     },
     {
       "decision_number": "CA20260018",
@@ -353515,7 +350955,7 @@
       "rate_identifier": "LABO1130-007",
       "survey_date": "2023-06-26",
       "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
+        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN (MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES)"
       },
       "wage": {
         "currency": "USD",
@@ -353534,7 +350974,7 @@
           }
         }
       ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
+      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW."
     },
     {
       "decision_number": "CA20260018",
@@ -362307,86 +359747,6 @@
         "county_fips": "06053"
       },
       "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "CA",
-        "county": "Monterey",
-        "county_fips": "06053"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "CA",
-        "county": "Monterey",
-        "county_fips": "06053"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
       "rate_identifier": "PAIN0016-001",
       "survey_date": "2025-01-01",
       "job": {
@@ -370782,86 +368142,6 @@
         "county_fips": "06069"
       },
       "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "CA",
-        "county": "San Benito",
-        "county_fips": "06069"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "CA",
-        "county": "San Benito",
-        "county_fips": "06069"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
       "rate_identifier": "PAIN0016-001",
       "survey_date": "2025-01-01",
       "job": {
@@ -379202,86 +376482,6 @@
           }
         }
       ]
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "CA",
-        "county": "San Francisco",
-        "county_fips": "06075"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "CA",
-        "county": "San Francisco",
-        "county_fips": "06075"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
     },
     {
       "decision_number": "CA20260018",
@@ -387732,86 +384932,6 @@
         "county_fips": "06077"
       },
       "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "CA",
-        "county": "San Joaquin",
-        "county_fips": "06077"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "CA",
-        "county": "San Joaquin",
-        "county_fips": "06077"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
       "rate_identifier": "PAIN0016-003",
       "survey_date": "2025-01-01",
       "job": {
@@ -396103,86 +393223,6 @@
         "county_fips": "06081"
       },
       "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "CA",
-        "county": "San Mateo",
-        "county_fips": "06081"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "CA",
-        "county": "San Mateo",
-        "county_fips": "06081"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
       "rate_identifier": "PAIN0016-001",
       "survey_date": "2025-01-01",
       "job": {
@@ -404446,86 +401486,6 @@
           }
         }
       ]
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "CA",
-        "county": "Santa Clara",
-        "county_fips": "06085"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "CA",
-        "county": "Santa Clara",
-        "county_fips": "06085"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
     },
     {
       "decision_number": "CA20260018",
@@ -412899,86 +409859,6 @@
         "county_fips": "06087"
       },
       "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "35.50",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "CA",
-        "county": "Santa Cruz",
-        "county_fips": "06087"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
-      "rate_identifier": "LABO1130-007",
-      "survey_date": "2023-06-26",
-      "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
-      },
-      "wage": {
-        "currency": "USD",
-        "rate": "36.46",
-        "fringe": {
-          "fixed": "27.30"
-        }
-      },
-      "minimum_wages": [
-        {
-          "order": "Executive Order 13658",
-          "rate": "13.65",
-          "effective": {
-            "start_date": "2026-05-11",
-            "end_date": "2026-12-31"
-          }
-        }
-      ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
-    },
-    {
-      "decision_number": "CA20260018",
-      "modification_number": 5,
-      "publication_date": "2026-05-18",
-      "effective": {
-        "start_date": "2026-05-18",
-        "end_date": "2026-07-14"
-      },
-      "active": false,
-      "construction_type": "highway",
-      "location": {
-        "state": "CA",
-        "county": "Santa Cruz",
-        "county_fips": "06087"
-      },
-      "restrictions": "Dredging Projects-Includes Dredging Projects (does not include hopper dredge work); Heavy Construction Projects (excludes water well drilling)",
       "rate_identifier": "PAIN0016-001",
       "survey_date": "2025-01-01",
       "job": {
@@ -420820,7 +417700,7 @@
       "rate_identifier": "LABO1130-007",
       "survey_date": "2023-06-26",
       "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
+        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS) (MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES)"
       },
       "wage": {
         "currency": "USD",
@@ -420839,7 +417719,7 @@
           }
         }
       ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
+      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW."
     },
     {
       "decision_number": "CA20260018",
@@ -420980,7 +417860,7 @@
       "rate_identifier": "LABO1130-007",
       "survey_date": "2023-06-26",
       "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
+        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN (MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES)"
       },
       "wage": {
         "currency": "USD",
@@ -420999,7 +417879,7 @@
           }
         }
       ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
+      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW."
     },
     {
       "decision_number": "CA20260018",
@@ -429230,7 +426110,7 @@
       "rate_identifier": "LABO1130-007",
       "survey_date": "2023-06-26",
       "job": {
-        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS)"
+        "classification": "LABORER, WRECKING - AREA B: GROUP 1- SKILLED WRECKER (REMOVING AND SALVAGING OF SASH, WINDOWS AND MATERIALS) (MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES)"
       },
       "wage": {
         "currency": "USD",
@@ -429249,7 +426129,7 @@
           }
         }
       ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
+      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW."
     },
     {
       "decision_number": "CA20260018",
@@ -429390,7 +426270,7 @@
       "rate_identifier": "LABO1130-007",
       "survey_date": "2023-06-26",
       "job": {
-        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN"
+        "classification": "LABORER, GUNITE - AREA B: GROUP 1- GROUP 1: STRUCTURAL NOZZLEMAN (MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES)"
       },
       "wage": {
         "currency": "USD",
@@ -429409,7 +426289,7 @@
           }
         }
       ],
-      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW. MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES"
+      "notes": "FOOTNOTES: LABORERS WORKING OFF OR WITH OR FROM BOS'N CHAIRS, SWINGING SCAFFOLDS, BELTS SHALL RECEIVE $0.25 PER HOUR ABOVE THE APPLICABLE WAGE RATE. THIS SHALL NOT APPLY TO WORKERS ENTITLED TO RECEIVE THE WAGE RATE SET FORTH IN GROUP 1-A BELOW."
     },
     {
       "decision_number": "CA20260018",

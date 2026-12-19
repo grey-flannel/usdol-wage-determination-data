@@ -1963,7 +1963,32 @@ def split_notes(text, counties):
         if not is_note and find_county_mentions(scope.upper(), counties):
             classification = f'{classification} {scope}'
             notes = notes[:scope_start].strip()
+    # Or with no parentheses, as a sentence of its own, for a row that names no county before its notes: '... IN GROUP
+    # 1-A BELOW.   MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES' (CA20260018.5's LABO1130-007)
+    elif not find_county_mentions(classification.upper(), counties) and (
+            scope := get_trailing_county_list(notes, counties)):
+        classification = f'{classification} ({scope})'
+        notes = notes.rstrip()[:-len(scope)].rstrip()
     return classification, notes
+
+
+def get_trailing_county_list(notes, counties):
+    """A list of the decision's counties ending in COUNTIES that closes the notes as a sentence of its own, with
+    nothing in it but county names and list words, or None."""
+    notes = notes.rstrip()
+    if not re.search(COUNTY_WORD + r'\s*\.?$', notes):
+        return None
+    for boundary in reversed(list(re.finditer(r'\.\s+(?=[A-Z])', notes))):
+        scope = notes[boundary.end():]
+        if not re.fullmatch(r"[A-Z .,&']+", scope):
+            return None
+        mentions = find_county_mentions(scope.upper(), counties)
+        rest = scope.upper()
+        for _, start, end in sorted(mentions, key=lambda m: -m[1]):
+            rest = rest[:start] + rest[end:]
+        if mentions and re.fullmatch(r'(?:[\s,.&]|(?<![A-Z])AND(?![A-Z]))*' + COUNTY_WORD + r'[\s.]*', rest):
+            return scope
+    return None
 
 
 def get_trailing_parenthetical(text):

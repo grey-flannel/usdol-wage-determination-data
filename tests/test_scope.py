@@ -400,6 +400,14 @@ def test_only_one_slip_makes_a_lone_parenthetical_a_county():
     assert not is_slip_of('HANDYMAN', 'HARDEMAN') and not is_slip_of('BERNALLLILO', 'BERNALILLO')
 
 
+def test_bare_county_list_after_the_footnotes_is_the_scope():
+    # '... IN GROUP 1-A BELOW.        MARIPOSA, MERCED, STANISLAUS, AND TUOLUMNE , COUNTIES'
+    expected = {'Mariposa', 'Merced', 'Stanislaus', 'Tuolumne'}
+    assert scoped_counties('CA20260018.5', 'LABORER, WRECKING - AREA B: GROUP 1- SKILLED') == expected
+    assert scoped_counties('CA20260018.5', 'LABORER, GUNITE - AREA B: GROUP 1- GROUP 1') == expected
+    assert 'MARIPOSA' not in row('CA20260018.5', 'LABORER, GUNITE - AREA B: GROUP 1- GROUP 1').notes
+
+
 def test_zone_pay_schedule_naming_counties_and_cities_is_not_scope():
     # '(ZONE 1: BASE RATE. ZONE 2: $3.00. ZONE 3: $6.00. FOR THE FOLLOWING COUNTIES: MULTNOMAH; CLACKAMAS; ...
     # FOR THE FOLLOWING CITIES: ALBANY, BEND, COOS BAY, ...)' applies to every county
