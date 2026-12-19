@@ -515,6 +515,17 @@ def test_issues_group_by_decision_and_error_and_do_not_duplicate_open_ones():
         [('update', 7), ('create', None)]
 
 
+def test_a_review_that_no_longer_applies_is_not_filed_for_the_fix_agent():
+    review_failure = failure('TX20220249.1', 'the edits match no record')
+    review_failure['error']['type'] = 'ReviewError'
+    issues = get_issues({'newly_failed': ['TX20220249.1', 'WY20260003.1'],
+                         'documents': [review_failure, failure('WY20260003.1')]}, threshold=25)
+    assert [(issue['title'], issue['label']) for issue in issues] == [
+        ('TX20220249 review no longer applies: ReviewError: the edits match no record', 'review-failure'),
+        ('WY20260003 fails to parse: ValueError: Unrecognized rate: X', 'parse-failure')]
+    assert 'Redo the review' in issues[0]['body']
+
+
 def test_many_new_failures_file_one_format_changed_issue():
     keys = [f'CA2026{n:04}.1' for n in range(30)]
     issues = get_issues({'newly_failed': keys, 'documents': [failure(key) for key in keys]}, threshold=25)

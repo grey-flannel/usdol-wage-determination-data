@@ -172,7 +172,9 @@ set from the manifest and `documents.tar.gz` of the latest release tagged `data-
 files, the manifest, `index.json`, `changes.json`, `failures.json` and the documents archive, with
 `changes.md` as the notes. It then runs `file_issues.py`, which files or updates one issue
 labelled `parse-failure` per decision and error, matched to open issues by a hidden marker
-so none is duplicated. More than 25 newly failing documents in one run get a single "format
+so none is duplicated. A legacy document whose committed review no longer applies
+(`ReviewError`) is labelled `review-failure` instead, which the fix agent doesn't take, since
+the fix is a redone review. More than 25 newly failing documents in one run get a single "format
 changed" issue instead. Flagged documents get no issues. Preview what it would do with:
 
 ```bash
