@@ -421,6 +421,14 @@ def test_statewide_decision_divided_by_a_river_keeps_its_side():
     assert 'Jefferson' in east_counties and not east_counties & west and len(east_counties) == 52
 
 
+def test_rows_referring_to_the_footer_carry_its_text():
+    # 'Laborers: Group 1 (See Group Description in Footer)', with the groups defined after the last rate block
+    for prefix in ('LABORERS: GROUP 1 (SEE', 'LABORERS: GROUP 3 (SEE'):
+        notes = row('NV20260065.3', prefix).notes
+        assert notes.startswith('LABORERS: Group 1 - Fire watchmen') and notes.endswith('Shotcrete/Gunnite.')
+    assert all('Fire watchmen' not in (w.notes or '') for w in rows('NV20260065.3', 'LABORERS: GROUP 1A'))
+
+
 def test_zone_pay_schedule_naming_counties_and_cities_is_not_scope():
     # '(ZONE 1: BASE RATE. ZONE 2: $3.00. ZONE 3: $6.00. FOR THE FOLLOWING COUNTIES: MULTNOMAH; CLACKAMAS; ...
     # FOR THE FOLLOWING CITIES: ALBANY, BEND, COOS BAY, ...)' applies to every county

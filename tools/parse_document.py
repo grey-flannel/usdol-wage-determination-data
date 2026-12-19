@@ -2328,7 +2328,37 @@ def get_flat_job_wages(state, document):
     set_place_scopes(state, job_wages, counties)
     resolve_remaining_counties(job_wages, counties)
     resolve_unscoped_blocks(job_wages, counties)
-    return add_zone_rows(state, add_area_premium_rows(state, job_wages, counties), counties)
+    job_wages = add_zone_rows(state, add_area_premium_rows(state, job_wages, counties), counties)
+    add_footer_notes(job_wages, body)
+    return job_wages
+
+
+# A row sending the reader to the text after the last rate block: 'Laborers: Group 1 (See Group Description in Footer)',
+# '(SEE FOOTER FOR PEO CLASS DESCRIPTIONS)', 'SEE LABORERS: LABORER I IN FOOTER', but not 'FOOTERS/FOUNDATIONS'
+FOOTER_REFERENCE = re.compile(r'(?<![A-Z])(?:SEE|IN)(?![A-Z])[^.;]{0,60}?(?<![A-Z])FOOTER(?![A-Z])', re.IGNORECASE)
+
+
+def get_flat_footer(body):
+    """The text between the last rate block and the WELDERS paragraph, where some documents define the groups their
+    rows name, collapsed to one paragraph, or None."""
+    blocks_end = [m.end() for m in re.finditer(r'^-{64}[ \t]*$', body, re.MULTILINE)]
+    if not blocks_end:
+        return None
+    footer = body[blocks_end[-1]:]
+    footer = footer[:footer.find('WELDERS - ')] if 'WELDERS - ' in footer else footer
+    footer = collapse_whitespace(re.sub(r'^\s*-{20,}\s*$', ' ', footer, flags=re.MULTILINE))
+    return footer or None
+
+
+def add_footer_notes(job_wages, body):
+    """Give every row that refers to the footer the footer's text in its notes. The group headings in it vary too much
+    to split it by group, and every such reference has a footer to go with it."""
+    footer = None
+    for job_wage in job_wages:
+        if FOOTER_REFERENCE.search(job_wage.job['classification']):
+            footer = footer or get_flat_footer(body)
+            if footer:
+                job_wage.notes = add_note(job_wage.notes, footer)
 
 
 # A row that prints one area's rate and prices the other by a premium in prose (California's operating engineers:

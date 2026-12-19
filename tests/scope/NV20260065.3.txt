@@ -1,0 +1,839 @@
+"General Decision Number: NV20260065 11/05/2026
+
+
+State: Nevada
+
+
+Construction Types: Heavy
+
+
+Counties: Nevada Counties of 
+Lincoln
+
+
+
+
+Excludes Nevada Test Site (NTS), Tonopah Test Range (TTR) and National 
+Test and Training Range (NTTR)
+
+
+Modification Number     Publication Date
+          0                06/22/2026
+          1                06/25/2026
+          2                07/30/2026
+          3                11/05/2026
+
+
+ SANV2025-001 10/01/2025
+                                                     Rates                  Fringes
+Air Balance Technician: Journeyman..................$ 62.09                  34.28
+Boilermaker: Journeyman.............................$ 79.07                  0.00
+Bricklayer: Journeyman..............................$ 56.66                  21.82
+Carpenter: Journeyman...............................$ 52.12                  30.90
+Carpenter: Welder...................................$ 54.12                  30.90
+Cement Mason: Journeyman ...........................$ 55.14                  20.47
+Electrician-Communication Technician: 
+Communication-Installer/Technician..................$ 42.34                  23.70
+Electrician-Lineman/Groundman/Heavy Equipment 
+Operator: Heavy Equip Op............................$ 49.98                  20.92
+Electrician-Lineman/Groundman/Heavy Equipment 
+Operator: Lineman...................................$ 64.75                  23.74
+Electrician-Neon Sign: Journeyman...................$ 48.12                  21.56
+Electrician-Wireman: Cable Splicer..................$ 61.33                  30.11
+Electrician-Wireman: Wireman........................$ 60.83                  30.09
+Elevator Constructor: Journeyman Mech...............$ 72.36                  46.67
+Fence Erector: Journeyman...........................$ 41.03                  34.24
+Flagperson: Journeyman..............................$ 39.53                  34.24
+Floorcoverer: Journeyman............................$ 48.92                  21.05
+Highway Stripers: Journeyman........................$ 41.03                  34.24
+Hod Carrier-Brick Mason Tender: Journeyman .........$ 41.34                  34.24
+Laborers: Group 1 (See Group Description in Footer).$ 41.03                  34.24
+Laborers: Group 1A (Flagger/flag person (including 
+the operation of appropriate vehicles); Pilot car; 
+Final clean up subject to this rate shall mean: 
+Final and micro cleaning, Polishing furniture, 
+Polishing stainless steel in hotel kitchens, 
+Sweeping and vacuuming hallways and finished rooms 
+and completed casino areas, Washing windows on 
+first floor and similar duties).....................$ 39.53                  34.24
+Laborers: Group 2 (The spreading and pouring and 
+raking and tamping of all asphalt and concrete 
+materials and the bull floating (strike off) of all 
+concrete; The operation and maintenance of Bo Mag 
+Rollers; Installation of septic tanks, cesspools 
+and drain fields; Use of Tools � Operation of all 
+hand, pneumatic, electric, motor combustion or 
+air-driven tools or equipment; Asphalt; Asphalt 
+raker, ironer, spreader, and luteman; Buggymobile 
+man; Cesspool digger and installer; Chuck tender 
+(except tunnels); Pot tender and form man; Making 
+and caulking of all non-metallic pipe joints; 
+Operators and tenders of pneumatic and electric 
+tools, vibrating machines, hand propelled trenching 
+machines, vacuum truck/hydro excavation operation, 
+and all associated components for its operation, 
+impact wrench multi-plate and similar mechanical 
+tools not separately classified herein Riprap 
+stonepaver (mechanical); Roto-scraper; Sandblaster 
+(pot tender); Septic tank digger and installer 
+(lead man); Tank scaler and cleaner; Tree climber, 
+faller, chain saw operator, Pittsburgh chipper and 
+similar type brush shredders).......................$ 41.24                  34.24
+Laborers: Group 3 (See Group Description in Footer).$ 41.34                  34.24
+Laborers: Group 3A (Forms/Molds; Slope paving; The 
+handling, laying and placing of forms used for 
+curbing, gutters, roads, and sidewalks and the 
+stripping of same; Laying out, moving, connecting, 
+storing and handling all hoses for all pumps; 
+Handling, mixing or pouring of concrete and 
+handling and placing of other materials for 
+saddles, beds, or foundations for the protection of 
+pipes, wires, conduits, etc.; Operation of all rock 
+and concrete drills; Handling and laying of all 
+blasting mats; All work in connection with 
+blasting, handling and storage of explosives, 
+carrying to point of blasting, Loading holes, 
+setting fuses, making primers and exploding 
+charges; All securing of surface with wire mesh and 
+any other material and setting of necessary bolts 
+and rods to anchor same; Video, x-ray, CCTV 
+operation; Placement of all concrete, including red 
+concrete by any means; Concrete Specialist; Mud 
+cutter; Concrete vibrator operator, all sizes; 
+Concrete polishing and grinding; Concrete Dumper; 
+Slickline/Hoseman/Dumpman ).........................$ 42.34                  34.24
+Laborers: Group 4 (The nozzle operations on 
+sandblasting and guniting operations; The blasting 
+and dynamiting of all rock; Cribber or shorer, 
+lagging, sheeting, trench bracing, hand guided 
+lagging hammer; Head rock slinger; 
+Powderman-blaster, all work of loading holes, 
+placing and blasting of all powder and explosives 
+of whatever type, regardless of method used for 
+such loading and placing; Sandblaster (nozzleman); 
+Steel header-board man).............................$ 41.43                  34.24
+Laborers: Group 5 (The operating and servicing of 
+all rock drilling machines; Driller (core, diamond 
+or wagon), Air track drill (all types); Joy driller 
+model TW-M-2A. Gardner-Denver model DH 143 and 
+similar type drills (in accordance with Memorandum 
+of Understanding between Laborers and Operating 
+Engineers dated Miami, Florida, February 3, 1954); 
+Gas and oil pipeline fusion; Gas and oil pipeline 
+wrappers )..........................................$ 41.53                  34.24
+Laborers: Group 6A (Shaft, Raise, Stop Miner).......$ 54.19                  34.24
+Laborers: Group 6B (Miner-Tunnel (Hard Rock)........$ 53.69                  34.24
+Laborers: Group 6C (Bull Gang, Mucker, Trackman)....$ 53.44                  34.24
+Laborers: Group 6D (Miner-Welder)...................$ 54.05                  34.24
+Laborers: Group 6E (Tunnel Boring Machine)..........$ 53.69                  34.24
+Laborers: Group 6F High Scaler......................$ 60.15                  34.24
+Laborers: Group 7 (All removal, abatement, 
+encapsulation or decontamination of asbestos, lead 
+and other toxic and hazardous waste or materials, 
+which shall include but not be limited to: the 
+erection, building, moving, servicing and 
+dismantling of all enclosures, scaffolding, 
+barricades, decontamination facilities, negative 
+air machines for asbestos removal, etc.; the 
+operation and servicing of all tools and equipment 
+normally used in asbestos removal or abatement of 
+such waste or materials, including, without 
+limitation, negative air machines for asbestos 
+removal; the sorting, labeling, bagging, cartoning, 
+crating, packaging and movement of such waste or 
+materials for disposal; the clean-up of work site 
+and all other work and stand-by time incidental to 
+the removal, abatement, encapsulation or 
+decontamination of such waste or materials; and the 
+performance of safety watch duties on job sites 
+where work is performed under this Agreement; 
+Hazardous waste work to include chemical cleanup, 
+drum handlers, transformers, divers, infra-red 
+Destruction machines, plasma arc plants; Asbestos 
+removal; Asbestos Abatement; Lead Abatement; 
+Hazardous Waste Abatement; Petro-Chemical 
+Abatement; Radiation Remediation; Microbial 
+Remediation ).......................................$ 41.34                  34.24
+Laborers: Group 8 (Attending to, handling and 
+fueling single diaphragm pumps, insulation pumps, 
+plasterer pumps, monocoat pumps, grout pumps; Mason 
+finisher; Plaster Tending shall consist of 
+preparation of materials and the handling and 
+conveying of materials to be used by mechanics of 
+other crafts, whether such preparation is by hand 
+or any other process. After the material has been 
+prepared, tending shall include the supplying and 
+conveying of said material and other materials, to 
+such mechanic, whether by bucket, hod, wheelbarrow, 
+buggy or other motorized unit for such purpose, 
+including forklifts.)...............................$ 42.43                  34.24
+Mechanical Insulator: Journeyman ...................$ 64.80                  23.83
+Millwright: Journeyman .............................$ 50.83                  33.14
+Millwright: Welder (certified)(add $3 to Journey 
+base)...............................................$ 53.83                  33.14
+Operating Engineers: Group 1 (Bargeman; Blade 
+Operator Assistant; Brakeman; Compressor Operator; 
+Ditch Witch, with seat or similar type equipment; 
+Elevator Operator - inside; Engineer Oiler; 
+Forklift Operator (under 5 tons); Generator 
+Operator; Generator, Pump or Compressor Plant 
+Operator; Inertial Profiler; Pump Operator; 
+Signalman; Steam Cleaner/Pressure Washer; 
+Switchman)..........................................$ 61.79                  40.69
+Operating Engineers: Group 2 (Asphalt-Rubber Plant 
+Operator (Nurse Tank Operator); Coil Rig Operator; 
+Concrete Mixer Operator - Skip Type; Conveyor 
+Operator; Fireman; Forklift Operator (over 5 tons); 
+Heliostat Assembly System (Operator Related Work); 
+Hydrostatic Pump Operator; Oiler Crusher (Asphalt 
+or Concrete Plant): PJU Side Dump Jack; 
+Profilograph; Rotary Drill Helper (Oilfield); 
+Screening and Conveyor Machine Operator (or similar 
+types); Skiploader (wheel type up to 3/4 yd. 
+without attachment); Tar Pot Fireman; Temporary 
+Heating Plant Operator; Trenching Machine Oiler)....$ 62.74                  40.69
+Operating Engineers: Group 3 (Asphalt-Rubber Blend 
+Operator; Bobcat or similar type (Skid Steer); 
+Equipment Graser (rack); Ford Ferguson (with 
+dragtype attachments); Helicopter Radioman 
+(ground); Stationary Pipe Wrapping and Cleaning 
+Machine Operator)...................................$ 63.03                  40.69
+Operating Engineers: Group 4 (All Terrain 
+Placers/All Terrain Stone Slingers; Asphalt Plant 
+Fireman; Backhoe Operator (Mini-Max or similar 
+type); Boring Machine  and/or pilot Tube Machine 
+Operator; Boring System Electronic Tracking 
+Locator; Boxman or Mixerman (Asphalt or Concrete); 
+Chip Spreading Machine Operator; Concrete Cleaning 
+Decontamination Machine Operator; Concrete Pump 
+Operator (small portable); Direct Push Operator 
+(Geoprobe or similar types); Drilling Machine 
+Operator, Small Auger Types (Texoma Super 
+Economatic, or similar types - Huges 100 or 200, or 
+similar types - drilling depth of 30' maximum); 
+Equipment Greaser (Grease Truck); Excavator 
+Track/Rubber-Tired- with all attachments (Operating 
+weight under 21,000 lbs.); Guard Rail Poast Driver 
+Operator; Highline Cableway Signalman; Horizontal 
+Directional Drilling Machine; Hydraulic Casing 
+Oscillator Operator - drilling depth of 30' 
+maximum; Hydrovac Operator; Hydra-Hammer-Aero 
+Stomper; Micro Tunneling (above ground tunnel); 
+Power Concrete Curing Machine Operator; Power 
+Concrete Saw Operator; Power - Driven Jumbo Form 
+Setter Operator; Power Sweeper Operator; Rock Wheel 
+Saw/Trencher; Roller Operator (compacting); Screed 
+Operator (Asphalt or Concrete); Trenching Machine 
+Operator (up to 6 ft); Vacuum or Muck Truck)........$ 64.52                  40.69
+Operating Engineers: Group 5 (Equipment Greaser 
+(Grease Truck/Multi-Shift)).........................$ 65.62                  40.69
+Operating Engineers: Group 6 (Articulating Material 
+Hauler; Asphalt Plant Engineer; Batch Plant 
+Operator; Bit Sharpener; Concrete Joint Machine 
+Operator (canal and similar type); Concrete Placer 
+Operator; Concrete Planer Operator; Dandy Digger; 
+Deck Engine Operator; Deck Engineer; Derrickman 
+(Oilfield Type); DeSanding Plant Operator; Drilling 
+Machine Operator, Bucket or Auger Types (Caldweld 
+100 Bucket or similar types - Watson 1000 Auger or 
+similar types - Texoma 330, 500, or 600 Auger or 
+similar types - drilling depth of 45' maximum); 
+Drilling Machine Operator (including water wells); 
+Force Feed Loader; High Rail Swivel Dump; Hydraulic 
+Oscillator Operator (drilling depth of 45' 
+maximum); Hydro Seeder Machine Operator (straw, 
+pulp, or seed); Jackson Track Maintainer, or 
+similar type; Machine Tool Operator; Maginnis 
+Internal Full Slab Vibrator; Mechanical Berm, curb 
+or gutter (concrete or asphalt); Mechanical 
+Finisher Operator (concrete, Clary-Johnson-Bidwell 
+or similar); Micro Tunnel System (below ground); 
+MST 2200, Track Dumps; Pavement Breaker Operator 
+(truck mounted); Prentice High Rail Loader; Railcar 
+Mover; Road Oil Mixing Machine Operator; Roller 
+Operator (asphalt or finish); Rubber-Tired Earth 
+Moving Equipment (single engine, up to and 
+including 25 yds.); Self-Propelled Tar Pipelining 
+Machine Operator; Rumble Strip Grinder (or similar 
+types); Skiploader Operator (crawler and wheel 
+type, over 3/4 yd. and up to and including 1 1/2 
+yds.); Slip Form Pump Operator (power driven 
+hydraulic lifting device for concrete forms); 
+Tractor Operator- Bulldozer, Tamper-Scraper (single 
+engine, up to 100 h.p. flywheel and similar types, 
+up to and including D-5 and similar types); Tugger 
+Hoist Operator (1 drum); Ultra High-Pressure 
+Waterjet Cutting Tool System Operator; Vacuum 
+Blasting Machine Operator; Volumetric Mixer 
+Operator; Welder-General)...........................$ 64.74                  40.69
+Operating Engineers: Group 7 (Welder - General 
+(Multi-Shift))......................................$ 65.84                  40.69
+Operating Engineers: Group 8 (Allroad Mobile Timber 
+Harvester (Albach or similar types); Asphalt or 
+Concrete Spreading Operator (Tamping or Finishing); 
+Asphalt Paving Machine Operator (Barber Greene or 
+similar type); Asphalt-Rubber Distributor Operator; 
+Backhoe Operator (up to and including 3/4 yd.) 
+Small Ford, Case, or similar; Backhoe Operator 
+(over 3/4 yd. and up to 5 cu. yd. M.R.C.); Barrier 
+Rail Mover (BTM Series 200 or similar types); Cable 
+Bundling Machine Operator; Cable Trenching Machine 
+Operator (Spider Plow or similar types); Cast in 
+Place Pipe Laying Machine Operator; Cold Foamed 
+Asphalt Recycler; Combination Mixer and Compressor 
+Operator (Gunite Work); Compactor Operator - self 
+propelled; Concrete Mixer Operator - Paving; 
+Crushing Plant Operator (Non-Portable); Drill 
+Doctor; Drilling Machine Operator, Bucket or Auger 
+Types (Caldweld 150 Bucket or similar types - 
+Watson 1500, 2000, 2500 Auger or similar types - 
+Texoma 700, 800 Auger or similar types - drilling 
+depth of 60' maximum); Elevating Grader Operator; 
+Excavator Track/Rubber-Tired - with all attachments 
+(Operating Weight 21,000 lbs. - 100,000 lbs.); 
+Global Positioning Systems/GPS; Grade Checker; 
+Gradall Operator; Grouting Machine Operator; Heavy 
+Duty Repairman; Heavy Equipment Robotics Operator; 
+Hydraulic Casing Oscillator Operator (drilling 
+depth of 60; Maximum); Hydraulic Operated Grout 
+Plant (excludes hand loading); Kalamazoo Ballast 
+Regulator or similar type; Kalamazoo Switch Tamper, 
+or similar type; Klemm Drill Operator or similar 
+type; Kolman Belt Loader or similar type; Le 
+Tourneau Blob Compactor or similar type; Lo Drill; 
+Loader Operator (Athey, Euclid, Sierra and similar 
+types); Master Environmental Maintenance Mechanic; 
+Mobark Chipper or Similar Types; Ozzie Padder or 
+similar types; PC 490 Slot Saw; Pneumatic Concrete 
+Placing Machine Operator (Hackley-Presswell or 
+similar type); Portable Crushing Plant Operator; 
+Prentice 721E Hydro-Az; Pumpcrete Gun Operator; RCM 
+Cementing Unit Operator; Rail/Switch Grinder 
+Operator (Harsco or similar types); Rail Tie Crane 
+(Kershaw or similar type); Rock Drill or similar 
+types; Rotary Drill Operator (excluding Caison 
+type); Roto Mill Operator; Rubber-Tired Earth 
+Moving Equipment Operator (single engine, 
+Caterpillar, Euclid, Athey Wagon, and similar types 
+with any and all attachments over 25 yds. and up to 
+and including 50 cu. yds.); Tubber-Tired Earth 
+Moving Equipment Operator (multiple engine - up to 
+and including 25 yds.); Soil Remediation plant 
+operator (C.M.I. Enviro Tech Thermal or Similar 
+Types; Oile Required Group 2); Soil Stabilizer and 
+Reclaimer; Surface Heaters and Planer Operator;  
+Tie Adzer; Track Spike Puller Machine Operator 
+(Nordco or similar types); Tractor Compressor Drill 
+Combination Operator; Tractor Operator (any type 
+larger than D-5 100 flywheel h.p. and over, or 
+similar - Bulldozer, Tamper, Scraper, and push 
+Tractor, single engine); Tractor Operator (boom 
+attachments); Traveling Pipe Wrapping, Cleaning and 
+Bending Machine Operator; Trenching Machine 
+Operator (over 6 ft. depth capacity, manufacturer's 
+rating); Trenching Machine with Road Miner 
+Attachment (over 6 ft. depth capacity, 
+manufacturer's rating); Ultra High-Pressure 
+Waterjet Cutting Tool System Mechanic; Water Pull 
+(compaction)).......................................$ 64.85                  40.69
+Operating Engineers: Group 9 (Heavy Duty Repairman 
+(Multi-Shift))......................................$ 65.95                  40.69
+Operating Engineers: Group 10 (Backhoe Operator 
+(over 5 cu. Yds. M.R.c>); Drilling Machine 
+Operator, Bucket or Auger Types (Calweld 200 B 
+Bucket or similar types - Watson 3000 or 5000 Auger 
+or similar types - Texoma 900 Auger or similar 
+types - drilling depth of 105' maximum); Dual Drum 
+Mixer; Heavy Duty Repairman - Welder Combination; 
+Hydraulic Casing Oscillator Operator - drilling 
+depth of 15' maximum; Monorail Locomotive Operator 
+(diesel, gas, or electric); Motor Patrol - Blade 
+Operator (single engine); Multiple Engine Tractor 
+Operator (Euclid and similar type - except Quad 9 
+Cat.); Pneumatic Pipe Ramming Tool and similar 
+types; Pre-Stressed Wrapping Machine Operator (2 
+Operators required); Production Tamper - Harsco or 
+similar; Rail Dynamic Stabilizer; Rubber - Tired 
+Earth Moving Equipment Operator (single engine, 
+over 50 yds.); Rubber - Tired Earth Moving 
+Equipment Operator (multiple engine, Euclid, 
+Caterpillar and similar - over 25 yds. and up to 50 
+yds.); Tower Crane Repairman; Tractor Loader 
+Operator (crawler and wheel-type over 6 1/2 yds.); 
+Unmanned Aircraft Systems (UAS Drones) Operator 
+(when used in conjunction with hoisting and placing 
+materials); Welder-Certified; Woods mixer Operator 
+(and similar Pugmill equipment))....................$ 64.97                  40.69
+Operating Engineers: Group 11 (Dynamic Compactor 
+LDC350 (or similar types); Heavy Duty Repairman - 
+Welder Combination (Multi-Shift); Welder - 
+Certified (Multi-Shift))............................$ 66.07                  40.69
+Operating Engineers: Group 12 (Auto Grader 
+Operator; Automatic Slip Form Operator; Backhoe 
+Operator (over 7 cu. yds. M.R.S.); Drilling Machine 
+Operator, Bucket or Auger Types (Calweld, Auger 200 
+CA or similar types - Watson, Auger 6000 or similar 
+types- Hughes Super Duty, Auger 200 or similar 
+types, drilling depth of 175' maximum); Excavator 
+Track/Rubber Tired - with all attachments 
+(operating Weight 100,000 lbs. - 200,000 lbs.); Hoe 
+Ram or similar with compressor; Hydraulic Casing 
+Oscillator Operator - drilling depth of 175' 
+maximum; Mass Excavator Operator - Less than 750 
+cu. yds.; Mechanical Finishing Machine Operator; 
+Mobile Form Traveler Operator; Motor Patrol 
+Operator (multi-engine); Pipe Mobile Machine 
+Operator; Rubber-Tired Earth Moving Equipment 
+Operator (multiple engine, Euclid, Caterpillar and 
+similar type, over 50 cu. yds.); Rubber-Tired 
+Self-Loading Scraper Operator (paddle-wheel-Auger 
+type self-loading 2 or more units); Vermeer Rock 
+Trencher (or similar type)).........................$ 65.14                  40.69
+Operating Engineers: Group 13 (Rubber-Tired Earth 
+Moving Equipment Operator, operating equipment with 
+the Push-Pull System (single engine, up to and 
+including 25 yds.)).................................$ 65.24                  40.69
+Operating Engineers: Group 14 (Canal Liner Operator 
+(not less than 4 employees) - Operator, Oiler, 
+Welder, Mechanic, Grade Checker required); Canal 
+Trimmer Operator (Operator, Oiler, and 2 other 
+employees); Drilling Machine Operator, Bucket or 
+Auger types (Calweld, Auger 200 CA or similar types 
+- Watson, August 6000 or similar types-Hughes Super 
+Duty, Auger 200 or similar types - drilling depth 
+of 300' maximum); Remote Controlled Earth Moving 
+Equipment Operator (no 1 Operator shall operate 
+more than 2 pieces of earth moving equipment at one 
+time - $1.00 per hour additional to base rate); 
+Wheel Excavator Operator (over 750 cu. yds. per 
+hour))..............................................$ 65.27                  40.69
+Operating Engineers: Group 15 (Rubber-tired Earth 
+Moving Equipment Operator, operating equipment with 
+the Push-Pull System (single engine, Caterpillar, 
+Euclid, Athey Wagon, and similar types with any and 
+all attachments over 25 yds. And up to and 
+including 50 cu. yds.); Rubber-Tired Earth Moving 
+Equipment Operator, operating equipment with the 
+Push-Pull System (multiple engine - up to and 
+including 25 yds))..................................$ 65.35                  40.69
+Operating Engineers: Group 16 (Excavator 
+Track/Rubber-Tired with all attachments (Operating 
+Weight exceeding 200,000 lbs.); Rubber-Tired Earth 
+Moving Equipment Operator, operating equipment with 
+the Push-Pull System (single engine, over 50 yds.); 
+Rubber-Tired Earth Moving Equipment Operator, 
+operating equipment with the Push-Pull System 
+(multiple engine, Euclid, Caterpillar and similar, 
+over 25 yds. and up to 50 yds)).....................$ 65.47                  40.69
+Operating Engineers: Group 17 (Rubber-Tired Earth 
+Moving Equipment Operator, operating equipment with 
+the Push-Pull System (multiple engine, Euclid, 
+Caterpillar and similar type, over 50 cu. yds.); 
+Tandem Tractor Operator (operating crawler type 
+tractors in tandem - Quad 9 and similar type))......$ 65.64                  40.69
+Operating Engineers: Group 18 (Rubber-Tired Earth 
+Moving Equipment operator, operating in Tandem 
+(scrapers, belly dumps, and similar types in any 
+combination, excluding compaction units - single 
+engine, up to and including 25 yds.))...............$ 65.74                  40.69
+Operating Engineers: Group 19 (Rotex concrete Belt 
+Operator (or similar types); Rubber-Tired Earth 
+moving Equipment Operator, operating in tandem 
+(scrapers, belly dumps, and similar types in any 
+combination, including compaction units - single 
+engine, Caterpillar, Euclid, Athey Wagon, and 
+similar types with any and all attachments over 25 
+yds. and up to and including 50 cu. yds.); 
+Rubber-Tired Earth Moving Equipment Operator, 
+operating in tandem (scrapers, belly dumps, and 
+similar types in any combination, excluding 
+compaction units - single engine, Caterpillar, 
+Euclid, Athey Wagon and similar types with any and 
+all attachments over 25 yds. and up to and 
+including 50 cu. yds.)).............................$ 65.85                  40.69
+Operating Engineers: Group 20 (Rubber-Tired Earth 
+Moving Equipment Operator, operating in Tandem 
+(scrapers, belly dumps, and similar types in any 
+combination, excluding compaction units  - single 
+engine, over 50 yds.); Rubber-Tired Earth Moving 
+Equipment Operator, operating in tandem (scrapers, 
+belly dumps, and similar types in any combination, 
+excluding compaction units- multiple engine, 
+Euclid, Caterpillar and similar, over 25 yds. and 
+up to 50 yds.)).....................................$ 65.97                  40.69
+Operating Engineers: Group 21 (Rubber-Tired Earth 
+moving Equipment Operator, operating in tandem 
+(scrapers, belly dumps, and similar types in any 
+combination, excluding compaction units-multiple 
+engine, Euclid, Caterpillar and similar type, over 
+50 cu. yds.)).......................................$ 66.14                  40.69
+Operating Engineers: Group 22 (Rubber-Tired Earth 
+moving Equipment Operator, operating equipment with 
+the Tandem Push-Pull System (single engine, up to 
+and including 25 yds))..............................$ 66.24                  40.69
+Operating Engineers: Group 23 (Rubber-Tired Earth 
+Moving Equipment Operator, operating equipment with 
+the Tandem Push-Pull System (single engine, 
+Caterpillar, Euclid, Athey Wagon, and similar types 
+with any and all attachments over 25 yds. And up to 
+and including 50 cu. yds.); Rubber-Tired Earth 
+Moving Equipment Operator, operating equipment with 
+the Tandem Push-Pull system (multiple engine, up to 
+and including 25 yds.)).............................$ 66.35                  40.69
+Operating Engineers: Group 24 (Rubber-Tired Earth 
+Moving Equipment Operator, operating equipment with 
+the Tandem Push-Pull System (single engine, over 50 
+yds.); Rubber-Tired Earth moving Equipment 
+Operator, operating equipment with the Tandem 
+Push-Pull System (multiple engine, Euclid, 
+Caterpillar and similar, over 25 yds. and up to 50 
+yds.))..............................................$ 66.47                  40.69
+Operating Engineers: Group 25 (Concrete Pump 
+Operator - truck mounted (Oiler required when boom 
+over 105' or 36 meters); Pedestal Concrete Pump 
+operator; Rubber-Tired Earth Moving Equipment 
+Operator, operating equipment with the Tandem 
+Push-Pull System (multiple engine, Euclid, 
+caterpillar and similar type, over 50 cu. yds.); 
+Spyder Excavator Operator, with all attachments)....$ 66.64                  40.69
+Operating Engineers-Cranes, Piledriver & Hoisting 
+Equipment: Group 1 (A-Frame or Winch Truck 
+Operator; Ross Carrier Operator (jobsite))..........$ 64.38                  40.69
+Operating Engineers-Cranes, Piledriver & Hoisting 
+Equipment: Group 2 (Bridge-Type Unloader and 
+Turntable Operator; Helicopter Hoist Operator)......$ 64.52                  40.69
+Operating Engineers-Cranes, Piledriver & Hoisting 
+Equipment: Group 3 (Hydraulic Boom Truck (Pitman); 
+Knuckleboom; Spyder Crane (or similar type); 
+Stinger Crane (Austin-Western or similar type); 
+Tugger Hoist Operator (1 drum)).....................$ 64.74                  40.69
+Operating Engineers-Cranes, Piledriver & Hoisting 
+Equipment: Group 4 (Bridge Crane Operator; Creter 
+Crane Operator (Chicago Boom and similar type); 
+Lift Mobile Operator; Lift Slab Machine Operator 
+(Vagtborg and similar types); Material 
+Hoist/Manlift Operator; Ojjo Earth Truss Driver 
+Machine Operator or similar types; PD10 Pile driver 
+(or similar types); polar Gantry Crane Operator; 
+Prentice Shelf-Loader; Self-Climbing Scaffold (or 
+similar type); Shovel, Dragline, Clamshell Operator 
+(over 3/4 yd. and up u. yds. M.R.C.); Silent Piler 
+(Giken or similar types); Snobble Unit (pin-n-go or 
+similar type); Tugger Hoist Operator (2 drum))......$ 64.85                  40.69
+Operating Engineers-Cranes, Piledriver & Hoisting 
+Equipment: Group 5 (Pedestal Crane Operator; 
+Shovel, Dragline, Clamshell Operator (over 5 cu. 
+yds. M.R.C.); Tower Crane Repairman; Tugger Hoist 
+Operator (3 drum))..................................$ 64.97                  40.69
+Operating Engineers-Cranes, Piledriver & Hoisting 
+Equipment: Group 6 (Crawler Transporter Operator 
+(Track or Rubber-Tired, Goldhofer or similar type); 
+Derrick Barge Operator (up to and including 25 ton 
+capacity); Hoist Operator, Stiff Legs, Guy Derrick 
+or similar type (up to and including 25 ton 
+M.R.C.); Shovel, Dragline, Clamshell Operator 9over 
+7 cu. yds. M.R.C.); Timber Handler - Sennebogen or 
+similar types (tree hoisting/removal/site 
+clearing); Rotational Telehandler Operator (when 
+Crane Certification is required); Self-Propelled 
+Modular Transporter (schuerle, Goldhofer or similar 
+types)).............................................$ 65.14                  40.69
+Operating Engineers-Cranes, Piledriver & Hoisting 
+Equipment: Group 7 (Derrick Barge Operator (over 25 
+tons, up to and including 50-ton M.R.C.); Highline 
+Cableway Operator; Hoist Operator, Stiff Legs, Guy 
+Derrick or similar type (over 25 tons, up to and 
+including 50-ton M.R.C.); K-Crane; Polar Crane 
+Operator; Self-Erecting Tower Crane Operator 
+Maximum Lifting Capacity 10 tons; 1 ton operator)...$ 65.31                  40.69
+Operating Engineers-Cranes, Piledriver & Hoisting 
+Equipment: Group 8 (Oiler (40 tons up to and 
+including 200 tons M.R.C.)).........................$ 65.47                  40.69
+Operating Engineers-Cranes, Piledriver & Hoisting 
+Equipment: Group 9 (Oiler (over 200 tons))..........$ 66.15                  40.69
+Operating Engineers-Cranes, Piledriver & Hoisting 
+Equipment: Group 10 (ABI/Fundex Machine; Derrick 
+Barge Operator (over 50 tons, up to and including 
+100-ton M.R.C); Hoist Operator, Stiff Legs, Guy 
+Derrick or similar type (over 50 tons, up to and 
+including 100-ton M.R.C); Vibrocat Stone Column 
+Operator or similar typer)..........................$ 66.31                  40.69
+Operating Engineers-Cranes, Piledriver & Hoisting 
+Equipment: Group 11 (Crane Heavy Duty Repairman)....$ 66.61                  40.69
+Operating Engineers-Cranes, Piledriver & Hoisting 
+Equipment: Group 12 (Crane Operator (up to and 
+including 40-ton capacity)).........................$ 66.94                  40.69
+Operating Engineers-Cranes, Piledriver & Hoisting 
+Equipment: Group 13 (Derrick Barge Operator (over 
+100 tons, up to and including 200-ton M.R.C); Hoist 
+Operator, Stiff Legs, Guy Derrick or similar type 
+(over 100 tons, up to and including 200-ton M.R.C)).$ 67.31                  40.69
+Operating Engineers-Cranes, Piledriver & Hoisting 
+Equipment: Group 14 (Luffing Boom Oiler)............$ 68.15                  40.69
+Operating Engineers-Cranes, Piledriver & Hoisting 
+Equipment: Group 15 (Derrick Barge Operator (over 
+200 tons, up to and including 300-ton M.R.C); Hoist 
+Operator, Stiff Legs, Guy Derrick or similar type 
+(over 200 tons, up to and including 300-ton M.R.C)).$ 68.31                  40.69
+Operating Engineers-Cranes, Piledriver & Hoisting 
+Equipment: Group 16 (Crane Operator (over 40 tons, 
+up to and including 79 ton M.R.C.)..................$ 68.36                  40.69
+Operating Engineers-Cranes, Piledriver & Hoisting 
+Equipment: Group 17 (Crane Operator (over 80 Tons, 
+up to and including 150-ton M.R.C.).................$ 68.86                  40.69
+Operating Engineers-Cranes, Piledriver & Hoisting 
+Equipment: Group 18 (Derrick Barge Operator (over 
+300 tons); Helicopter Pilot; Hoist Operator, Stiff 
+Legs, Guy Derrick or similar type (over 300 tons); 
+Tower Crane Operator (over 300 tons))...............$ 69.31                  40.69
+Operating Engineers-Cranes, Piledriver & Hoisting 
+Equipment: Group 19 (Crane Operator (over 150 tons, 
+up to and including 200-ton M.R.C.))................$ 70.89                  40.69
+Operating Engineers-Cranes, Piledriver & Hoisting 
+Equipment: Group 20 (Crane Operator (over 200 tons, 
+up to and including 250-ton M.R.C.))................$ 71.50                  40.69
+Operating Engineers-Cranes, Piledriver & Hoisting 
+Equipment: Group 21 (Crane Operator (over 250 tons, 
+up to and including 300-ton M.R.C.))................$ 72.11                  40.69
+Operating Engineers-Cranes, Piledriver & Hoisting 
+Equipment: Group 22 (Crane Operator (over 300 tons, 
+up to and including 350-ton M.R.C.))................$ 72.87                  40.69
+Operating Engineers-Cranes, Piledriver & Hoisting 
+Equipment: Group 23 (Crane Operator (over 350 tons, 
+up to and including 500-ton M.R.C.))................$ 73.33                  40.69
+Operating Engineers-Cranes, Piledriver & Hoisting 
+Equipment: Group 24 (Crane Operator (over 50 tons 
+M.R.C.))............................................$ 73.83                  40.69
+Operating Engineers-Tunnel: Group 1 (Heavy Duty 
+Repairman Helper)...................................$ 63.64                  40.69
+Operating Engineers-Tunnel: Group 2 (Skiploader 
+(wheel type up to 3/4 yd. without attachment))......$ 64.59                  40.69
+Operating Engineers-Tunnel: Group 3 (Chainman; 
+Power-Driver Jumbo Form Setter Operator)............$ 64.88                  40.69
+Operating Engineers-Tunnel: Group 4 (Sinkey 
+Locomotive or Motorman (up to and including 10 
+tons); Rodman)......................................$ 65.02                  40.69
+Operating Engineers-Tunnel: Group 5 (Bit Sharpener; 
+Equipment Greaser (Grease Truck); Instrumentman; 
+Multi Service Vehicle (MSV) Operator; Slip Form 
+Pump Operator (power driven hydraulic lifting 
+device for concrete forms); Tugger Hoist Operator 
+(1 drum); Tunnel Locomotive Operator (over 10 and 
+up to including 30 tons); Welder - General).........$ 65.24                  40.69
+Operating Engineers-Tunnel: Group 6 (Backhoe 
+Operator (up to and including 3/4 yd.) Small Ford, 
+Case or similar type; Drill Doctor; Grouting 
+Machine Operator; Heading Shield Operator; Heavy 
+Duty Repairman; Jumbo Pipe Carrier; Loader Operator 
+(Athey, Euclid, Sierra and similar types); Mucking 
+Machine Operator (1/4 yd); Pneumatic Concrete 
+Placing Machine Operator (Hackley-Presswell or 
+similar type); Pneumatic Heading Shield (tunnel); 
+Pumpcrete Gun Operator; Tractor Compressor Drill 
+Combination Operator; Tugger Hoist Operator (2 
+drum); Tunnel Locomotive Operator (over 30 tons))...$ 65.35                  40.69
+Operating Engineers-Tunnel: Group 7 (Heavy Duty 
+Repairman- Welder Combination)......................$ 65.47                  40.69
+Operating Engineers-Tunnel: Group 8 (Party Chief)...$ 65.64                  40.69
+Operating Engineers-Tunnel: Group 9 (Certified 
+Chief of Party; Tunnel Mole Boring Machine 
+Operator)...........................................$ 65.77                  40.69
+Piledriver: Certified Welder........................$ 53.32                  30.90
+Piledriver: Diver-Diving (Wet Pay)..................$ 117.10                  30.90
+Piledriver: Driverman...............................$ 52.32                  30.90
+Piledriver: Stand By Diver..........................$ 58.55                  30.90
+Piledriver: Tender..................................$ 57.55                  30.90
+Plumber/Pipefitter: Journeyman .....................$ 63.00                  27.93
+Tile, Terrazzo, Marble: Finisher....................$ 39.49                  15.18
+Tile, Terrazzo, Marble: Terrazzo/Marble Mason.......$ 54.92                  19.27
+Tile, Terrazzo, Marble: Tile Setter.................$ 52.23                  19.21
+Traffic Barrier Erector: Traffic Barrier Erector....$ 41.03                  34.24
+Truck Driver: Truck Driver..........................$ 67.62                  0.00
+Well Driller: Well Driller..........................$ 62.72                  0.00
+----------------------------------------------------------------
+
+LABORERS: Group 1 -  Fire watchmen; Laborers, construction specialists; 
+Seeding; Clearing and grubbing; Clean-up stone-laying in the performance 
+of the laying of all types of stone or manufactured curb; Rip-rap (manual); 
+Paving blocks; Belgium Block; The handling, loading and unloading and 
+stringing of all materials (not including masonry); The handling, loading and 
+stringing of all wood products by hand or power; The sharpening of all air 
+tool bits and drills and bull points; Laying, spreading and storing of all 
+tarpaulins; Tending of all Crafts regardless of work by any and all methods; 
+Any and all types of heaters, fans, air conditioners, or other cooling devices 
+to be tended, handled and fueled by laborers at all times; The placing, setting 
+and maintenance of all flares, blinker lights and reflectors; Overhead signs; 
+Handling and moving all furniture; Asphalt striping and other asphalt painting; 
+The signing of all materials, manufactured or otherwise, which are handled or 
+put in place by laborers; Handling, unloading, loading, assembling and laying 
+of all multiplate; The handling, tending and maintaining of all generators; 
+Landscape nurseries; Sound barrier installation; Demolition or dismantling for 
+all purposes; Water proofing; IBC barrier; Installation and maintenance of all 
+playground fixtures and equipment; The preparation of trenches, and footings 
+for above ground or underground lines or cables; The handling of all rods, 
+wood; The rigging of pipe; Handling and conveying all materials; concreting, 
+backfilling, grading and resurfacing and all other labor connected therewith. 
+Clearing and site preparation as described herein; Loading, unloading, sorting, 
+stockpiling; Backfilling and compacting of all ditches, resurfacing of roads, 
+streets, etc., and/or restoration of, lawns and landscaping; Resurfacing and 
+paving of all ditches in preparation for the laying of all pipe; Unloading, 
+handling, distribution steel by hand; All clean-up, including general, 
+construction, janitorial, final, and micro cleaning; all cleaning and removal of 
+debris, rubbish, and refuse of any type and kind for all trades on all jobs, and 
+final cleaning operation on any project or part thereof before the project or 
+any part thereof is turned over to the owner. Washing or cleaning of walls, 
+partitions, ceilings, windows, bathrooms, kitchens, laboratories and all fixtures 
+and facilities therein. Mopping, washing, waxing and polishing or dusting of all 
+floors. Sweeping, cleaning, wash down and wiping of construction facility, 
+equipment; and furnishing and removal and loading or burning of all debris 
+including crates, boxes, and packaging waste material. Wire brushing of 
+windows, scraping of floor, removal of surplus material from all fixtures within 
+confines of structure; Cleaning and clearing of all debris in building and 
+construction, including all clean-up regardless of craft, construction clean-up 
+including all pressure washing and final construction clean-up before TCO is 
+issued will be performed by Laborers; If clean-up composite crews are utilized, 
+the work shall be performed by Laborers only; Provisions of drinking water to 
+all trades per OSHA standards (29 CFR Part 1926 Subpart D); Unloading, 
+handling and distribution, by hand, of all materials, fixtures, furnishings, and 
+appliances from point of delivery to stockpiles and from stockpiles to 
+approximate point of installation; Drying of plaster, concrete, mortar, or other 
+aggregate, when done by salamander heat or other drying process; Tool trailers 
+and light tool repair; The operating and servicing of all rock drilling machines; 
+Road guarding; Warehouse storage loading and unloading, safety men; 
+Unloading, sorting, stockpiling, coating; Sanitation station clean-up and 
+maintenance; All walk behind equipment regardless of horsepower; 
+Renewable energy � hydrogen, geothermal, etc. in connection with Laborers 
+work; Traffic Control Tech, Person and working Traffic Control Supervisor; 
+Signal Men � Signal men on all construction work defined herein, including 
+traffic control signal men or Flagmen at construction sites; All pressure 
+washing, all surface preparation for, but not limited to, steel, patching and 
+grouting, dry packing of concrete and filling of form bolt holes; Subgrader, 
+finish/fine grader with the use of granule or non-granule material, vapor 
+barriers, lasers, string line, setting and leveling on highway, street paving, 
+sidewalks, driveways, airport runways and similar type heavy construction; 
+Gas and oil pipeline Laborer; Ground Cover � Maintenance, installation and 
+removal of any and all ground cover including but not limited to grass, sod, 
+turf, artificial turf, synthetic grass, crumb rubber, rubber infill, playgrounds, 
+installation of sports fields, and any other structures covered within the 
+scope of this agreement. Guinea chaser; Solar Projects - Laborer, general, 
+construction, demolition or Solar- stringing of posts, installation of posts 
+and piles, installation and bolting together of all rakes, tray tables and 
+torque tubes. Running all bobcats or similar type, forklifts, Turchi or similar 
+equipment, regardless of horsepower, for post installation. Trashing out 
+crates, cardboard boxes and trash within the solar arrays and solar project 
+boundaries. Laborer, packing rod steel and pans; Laborer, temporary water 
+lines (portable type); Laborer, loading and unloading solar panels, crates 
+and pallets; Laborer, handling and setting of all solar panels; Landscape 
+gardener (Must have knowledge of plant materials and how to plant them. 
+Lays out plant arrangements to follow the landscape plan); Stone pavers; 
+Nurseryman; Tarman and mortar man, kettle man, potman and man 
+applying asphalt, lay cold creosote, fine and similar type materials. 
+(�Applying� means applying, dipping, brushing or handling of such 
+materials for pipe wrapping and water proofing.); Underground Laborer, 
+including caisson bellowers; Window cleaner; Scaffold Erector - (Excludes 
+Tenders); Fence Erector - chain link; mortarless, barrier wall and/or 
+retaining walls. Fence Erector includes, but is not limited, to: erecting or 
+repairing, but not limited to, chain link, wooden, metal, vinyl, steel, bolards, 
+tortoise, wire/wire mesh, or temporary fencing; Mixing and pouring concrete 
+around bases of posts and tamping soil into post hole to embed post; 
+Digging post holes with spade, post hole digger or power-driven auger; 
+Aligning posts through the use of lines or by sighting; Verifying vertical 
+alignment of posts with plumb bob or spirit level. The handling, loading, 
+unloading, distributing and erecting of chain-link fence and wire fence; The 
+handling, the loading and unloading and distribution and installation of all 
+guard rails, highway signs, and road markers; Mechanical Stabilized Earth 
+Wall; Material Handler - for all trades, including but not limited to stacking 
+and packing of all drywall, taping mud, paint, wallpaper and material 
+associated there with including demolition of said materials; Clean-Up - 
+All construction clean-up, post clean-up and final clean-up (picking up 
+debris, sweeping, scraping and janitorial work, including final clean-up), 
+on all jobsites shall be the work of the Laborers, including mass jobsite 
+clean-up of all contractors and subcontractors, except as provided in 
+Group 1A; Tool Crib; Light Tool Repairman; Certified Firewatch; Rigging 
+and signaling when assigned by the contractor and/or performing the 
+work of a Laborer or tending another craft.
+
+LABORERS: Group 3- Assembling and placing of Gabion and all similar types 
+of baskets; The cutting and chipping of all joints; Handling and placing of wire
+ mesh on roads and bridges; Applying of sealers and hardeners and epoxy 
+on concrete and asphalt work; The operating of all types of machines used 
+to seal any type of joints; The operating and servicing of mortar mixers 
+(including, but not limited to, maxi mixers and/or mega mixers) and 
+conveyers used in laborers� and bricklayers work regardless of number; 
+Welding (excluding machinery, tools, structural steel); The operating of all 
+air, gas, electric, oil and other types of motor driving tools including all 
+pusher type equipment; all walk behind saws, all concrete saws, drilling 
+and coring equipment; all casings and augers on all drilling rigs; Mesh and 
+material for use in reinforcing concrete construction; Trenches, Manholes-
+Cutting of streets and ways for laying of pipes, cables or conduits for all 
+purposes; digging of trenches, ditches, manholes, etc. Cutting or jack 
+hammering of streets, roads, sidewalks or aprons by hand or the use of air
+ or other tools. Use and maintenance of all walk behind concrete saws, 
+drilling and coring equipment, all augers and casings on drilling rigs; The 
+leveling, grading and other preparation prior to laying pipe or conduit for 
+any purpose; Wrapping, coating, treating, handling, distribution, laying and 
+making of joints of water mains, water pipes, gas mains and all pipe 
+including placing, setting and removal of skids; Cribbing; Driving of sheet 
+piling; Lagging and shoring of all ditches; Trenches and manholes; Sewers, 
+drains; Driving of sheet piling; Lagging; Bracing; Shoring and cribbing; Pipe 
+laying; Leveling and making of the joint of any pipe used for main or side 
+sewers and storm sewers; The laying of all types of pipe and conduit; Laying 
+of lateral sewer pipe from main sewer or side sewer to building or structure; 
+Laying, leveling and making of the joint of all multicell conduit or 
+multi-purpose pipe; Cutting of holes in walls, footings, piers or other 
+obstructions for the passage of pipe or conduit for any purpose and the 
+pouring of concrete to secure said holes; Digging under streets, roadways, 
+aprons or other paved surfaces for the passage of pipe, by hand, earth auger 
+or any other method and manual and hydraulic jacking of pipe under said 
+surfaces; Oil, brine, chemical transmission lines and related work, fiber optics, 
+communication lines and cathodic protection; Drilling and Blasting - All work 
+of drilling, jack hammering, and blasting; Installation of all temporary lines; 
+The aging and curing of concrete, mortar, and other materials applied to 
+walls, floors, ceilings, and foundations of buildings and structures, highways, 
+airports, overpasses and underpasses, tunnels, bridges, approaches, 
+viaducts, ramps or other similar surfaces by any mode or method; Laborers 
+will perform the erection, planking, and removal of all scaffolds for lathers, 
+plasterers, bricklayers, and other construction trade crafts as well as the 
+building, planking or installation and removal of all staging, swinging and 
+hanging scaffolds, including maintenance thereof; Where self-supported 
+scaffolds or specially designed scaffolds are built by Carpenters, Laborers 
+shall tend Carpenters on erection thereof; the dismantling of said scaffolds 
+as well as preparation for foundation or mud stills of said scaffolds and 
+maintenance of same shall be done by Laborers; Street sweepers and 
+vacuum trucks; Installation of manholes and catch basins; the placing of 
+all pre-cast and pre-stressed materials, except when placed or installed 
+by the manufacturer pursuant to its collective bargaining agreement; 
+The operating and maintaining of the hydraulic seeder, concrete curb 
+machine, asphalt curb machine, snorkel, stump remover, self-propelled 
+concrete saw, hydraulic motorized pin puller, scissor cars and all aerial 
+man lifts; Culverts and multiplate; Treating, handling, distribution and 
+lowering or raising of all pipe or multiplate s when used for flat work on 
+grading, setting and leveling; All of the laying of clay, terra-cotta, ironstone,
+vitrified concrete, ductile iron, or other pipe and the making of joints for 
+main or side sewers and storm sewers and all the pipe for drainage; 
+Assembly in place, bolting and lining up of sectional metal or other pipe, 
+including corrugated pipe Operation of remote-controlled robotic tools in 
+connection with Laborers work; Cutting torch operator; Welding in 
+connection with Laborers work; Gas and oil pipeline Laborer, certified; 
+Jackhammer and/or pavement beaker; Laying and the connection of all 
+metallic and non-metallic pipe, p.v.c., drop inlet, and duct bank including 
+landscape sprinklers, sewer pipe, drain pipe and underground tile; Cement 
+dumper (on one yard or larger mixers and handling bulk cement); Concrete 
+core cutter; Concrete curer, impervious membrane and oiler of all materials; 
+Concrete saw man, excluding tractor type, cutting scoring old or new 
+concrete; Operator of cement grinding machine; Rock slinger; Scaler (using 
+boswain chair or safety belt or power tools under 100 feet); Forklift - A 
+journeyman shall hold forklift certification at time of referral and duration 
+of employment. Bobcat/skidsteer (or similar type), Gannon tractor; 
+LaserBobcat incidental to trade and forklift; Working dust control monitor, 
+all dust control equipment including all water truck and dump trucks; 
+Dust control/single axle dump trucks and water trucks on intermittent 
+use; Hod Carrrier-Mason Tender/Mason Finisher; The unloading, loading, 
+handling, stringing, paving, and tending of all brick, all block, all stone and 
+all other masonry products; Decorative Rock Installer - (Ponds, Waterfalls, 
+etc.). Concrete striking, floating, epoxy finish, self-leveling material, and 
+overlay; Shotcrete/Gunnite.
+----------------------------------------------------------------------------------------------------
+WELDERS - Receive rate prescribed for craft performing
+operation to which welding is incidental.
+"
