@@ -415,6 +415,21 @@ def test_the_records_hash_does_not_change_with_the_parser_version():
     assert changed['records_sha256'] != first['records_sha256']
 
 
+def test_a_rate_row_printed_twice_gives_its_records_once():
+    # SAM.gov prints some rows twice in a block, as KS20260122.2 does ENGI0101-002's drill rig caissons operator
+    row = 'ASBESTOS WORKER/HEAT & FROST INSULATOR..............$ 36.66                  11.83\n'
+    entry, records = parse_document_entry('NM20260044.1', NM_MOD_1, True, None, None)
+    doubled_entry, doubled_records = parse_document_entry('NM20260044.1', NM_MOD_1.replace(row, row * 2), True,
+                                                          None, None)
+    assert entry['duplicate_records'] == 0
+    copies = [r for r in records if r['job']['classification'] == 'ASBESTOS WORKER/HEAT & FROST INSULATOR']
+    assert copies
+    assert doubled_entry['duplicate_records'] == len(copies)
+    assert doubled_entry['record_count'] == entry['record_count']
+    assert doubled_entry['records_sha256'] == entry['records_sha256']
+    assert [{**r, 'provenance': None} for r in doubled_records] == [{**r, 'provenance': None} for r in records]
+
+
 def test_manifest_entry_lists_the_source_typos_corrected():
     # MT20260068.1 prints group 1's rate as 2,347.00
     document = read_document('MT20260068.1', Path(__file__).parent / 'corrections')

@@ -49,7 +49,9 @@ Lines file keeps the nested shape and is the form checked against the model.
   A `missing` document has nothing else, because SAM.gov did not have it. A `failed` one
   has `error`. A parsed one has `source_sha256`, `publication_date`, `active`, `end_date`,
   `layout` (`flat` or `legacy`, see Verification), `verification`, `flags`,
-  `record_count`, `records_sha256` and `corrections`.
+  `record_count`, `duplicate_records`, `records_sha256` and `corrections`.
+- `duplicate_records` counts the records left out because they were identical in every
+  field to another record of the document, where SAM.gov prints a rate row twice.
 - `records_sha256` hashes a document's records without their `verification` and
   `provenance`, so it changes only when what the parser read from the document changes.
 

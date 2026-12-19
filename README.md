@@ -95,7 +95,8 @@ The data set directory holds:
   outcome (`parsed`, `failed` with the error, or `missing`), the source SHA-256, publication
   date, `active`, end date, record count, a SHA-256 of its records, the check flags and the
   verification level, whether the document has a review (`reviewed`) and how many edits it
-  holds (`review_edits`). Also the run time, model version and parser commit. The records hash
+  holds (`review_edits`), and how many records were left out as exact copies of another
+  (`duplicate_records`). Also the run time, model version and parser commit. The records hash
   leaves out each record's `verification` and `provenance`, so it moves only when what the
   parser read from the document does, not with the parser commit or the checks' verdict.
 - `index.json`: the active index as SAM.gov last returned it, which `--offline-index` can
@@ -1082,6 +1083,11 @@ Four more scripts support bulk work and exploration:
   modification of the same decision, which still has the definitions, is narrower.
 - Flat-layout documents cut off some long classifications mid-word, and fold percentage
   fringes into the dollar amount.
+- Flat-layout documents print some rate rows twice in a block (KS20260122.2 prints
+  `ENGI0101-002`'s drill rig caissons operator on two lines). `refresh.py` keeps the
+  first of records identical in every field and counts the rest in the manifest entry's
+  `duplicate_records`. The 2026-12-19 data set had 9,205 such records in 260 documents,
+  most of them in Kentucky, Michigan and Kansas.
 - Legacy-layout statewide decisions (`Counties: New York Statewide.`) list no counties.
   `refresh.py` gives such a modification the header counties of the decision's latest
   flat-layout modification that parsed, or failing that the SAM.gov index's counties for

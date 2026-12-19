@@ -4,6 +4,8 @@ No I/O."""
 import re
 import unicodedata
 
+import orjson
+
 from county_fips import CENSUS_COUNTIES
 from parse_document import get_boundary_scope, get_construction_types, get_counties, get_excluded_scopes
 from parse_document import name_independent_cities
@@ -26,6 +28,22 @@ def document_key(decision_number, modification_number):
 def split_document_key(key):
     decision_number, modification_number = key.split('.')
     return decision_number, int(modification_number)
+
+
+def drop_duplicate_records(records, source_lines):
+    """The records with every exact copy of an earlier one left out, their source lines, and how many were left out.
+
+    SAM.gov prints some flat-layout rate rows twice in a block (KS20260122.2's ENGI0101-002), which the parser reads
+    faithfully into identical records. A copy tells a consumer nothing and double counts the row, so the first is kept.
+    """
+    kept, kept_lines, seen = [], [], set()
+    for record, lines in zip(records, source_lines, strict=True):
+        key = orjson.dumps(record, option=orjson.OPT_SORT_KEYS)
+        if key not in seen:
+            seen.add(key)
+            kept.append(record)
+            kept_lines.append(lines)
+    return kept, kept_lines, len(records) - len(kept)
 
 
 def next_year_decision_number(decision_number):

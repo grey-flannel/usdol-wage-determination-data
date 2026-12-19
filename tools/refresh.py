@@ -35,7 +35,7 @@ from usdol_wage_determination_model import TUPLE_COLUMNS, Provenance, WageDeterm
 
 from build_records import create_located_wage_determinations, serialize_wage_determinations
 from dataset import check_document, compare_manifests, describe_changes, document_key, get_end_dates
-from dataset import split_document_key
+from dataset import drop_duplicate_records, split_document_key
 from parse_document import CORRECTION_NOTE_PATTERN, get_counties, get_publication_date, is_flat_layout
 from parse_document import read_header_county_list
 from review_edits import ReviewError, apply_edits
@@ -284,16 +284,19 @@ def parse_document(key, text, active, end_date, index_entry, fallback_counties=N
                 raise ReviewError('the edits leave no records')
             source_lines = [source_lines[origin] for origin, _ in corrected]
             records = [record for _, record in corrected]
+        records, source_lines, duplicates = drop_duplicate_records(records, source_lines)
     except Exception as error:  # noqa: BLE001 - any parse error is an outcome to record, not a crash
         entry.update(outcome='failed', error={'type': type(error).__name__, 'message': str(error)[:1000]},
-                     record_count=0, records_sha256=None, flags=[], layout=None, verification=None, corrections=[])
+                     record_count=0, duplicate_records=0, records_sha256=None, flags=[], layout=None, verification=None,
+                     corrections=[])
         return entry, [], []
     flags = check_document(key[:2], text, records, index_entry, fallback_counties)
     layout = 'flat' if is_flat_layout(text) else 'legacy'
     verification = 'parsed' if flags else 'validated' if layout == 'flat' else \
         REVIEWED_VERIFICATION if review is not None else 'parsed'
-    entry.update(outcome='parsed', error=None, record_count=len(records), records_sha256=hash_records(records),
-                 flags=flags, layout=layout, verification=verification, corrections=get_corrections(records))
+    entry.update(outcome='parsed', error=None, record_count=len(records), duplicate_records=duplicates,
+                 records_sha256=hash_records(records), flags=flags, layout=layout, verification=verification,
+                 corrections=get_corrections(records))
     return entry, records, list(source_lines)
 
 
