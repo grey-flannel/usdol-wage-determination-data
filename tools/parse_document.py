@@ -1678,6 +1678,43 @@ def drop_other_type_rows(job_wages, construction_types, counties):
     return [job_wage for job_wage in job_wages if not is_other_type_row(job_wage)]
 
 
+def get_group_frame(classification):
+    """The job a group row prices, ahead of its group label and without construction type words, in letters only:
+    'POWEREQUIPMENTOPERATORS' for both 'POWER EQUIPMENT OPERATORS (HEAVY & HIGHWAY): GROUP 7' and 'POWER EQUIPMENT
+    OPERATORS: GROUP 3', or None for a row with no group label."""
+    head = re.match(r'(.*?)(?<![A-Z])GROUP\s+[A-Z0-9]', classification.upper())
+    if head is None:
+        return None
+    return re.sub(r'[^A-Z]', '', re.sub(r'(?<![A-Z])(?:BUILDING|HEAVY|HIGHWAY|RESIDENTIAL|CONSTRUCTION|AND)(?![A-Z])',
+                                        '', head[1]))
+
+
+def type_untyped_rows(job_wages, construction_types):
+    """Give a flat group row naming no construction type the types every other row of its rate block names, when they
+    are the same few of the decision's types, at least two rows name them and every row is a group of the same job:
+    SAM.gov's conversion of NY20260002 keeps '(HEAVY & HIGHWAY)' on every group of ENGI0158-026 but GROUP 3, whose
+    legacy block is headed HEAVY & HIGHWAY, and the group would otherwise take the building rates' place beside
+    ENGI0158-008. A row of another job or kind of work in the block (NY20260007's oilostatic pipeline groups beside
+    building steel erection) keeps every type."""
+    decision_types = frozenset(construction_types)
+    blocks = collections.defaultdict(list)
+    for job_wage in job_wages:
+        blocks[job_wage.rate_identifier].append(job_wage)
+    for rows in blocks.values():
+        untyped = [row for row in rows if row.construction_types is None and not row.named_types]
+        typed = [row for row in rows if row.construction_types is not None]
+        if not untyped or len(typed) < 2 or len(typed) + len(untyped) != len(rows):
+            continue
+        types = {row.construction_types for row in typed}
+        frames = {get_group_frame(row.job['classification']) for row in rows}
+        if len(types) != 1 or len(frames) != 1 or None in frames:
+            continue
+        block_types = next(iter(types))
+        if block_types and block_types < decision_types:
+            for row in untyped:
+                row.construction_types = block_types
+
+
 def get_unscoped_text(classification, counties):
     """The classification up to where its county scope starts, in capitals."""
     text = classification.upper()
@@ -2233,6 +2270,7 @@ def get_flat_job_wages(state, document):
         raise ValueError(f'Every one of the {num_rows} rates names only counties outside the decision')
     job_wages = drop_other_state_rows(job_wages, document)
     job_wages = drop_other_type_rows(job_wages, construction_types, counties)
+    type_untyped_rows(job_wages, construction_types)
     set_place_scopes(state, job_wages, counties)
     resolve_remaining_counties(job_wages, counties)
     resolve_unscoped_blocks(job_wages, counties)

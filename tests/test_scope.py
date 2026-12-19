@@ -182,6 +182,15 @@ def test_type_list_after_the_jobs_comma_or_in_a_parenthetical_of_its_own_is_a_sc
             if r.job.classification.upper().startswith(prefix)} == expected
 
 
+def test_untyped_group_takes_the_types_of_the_other_groups_of_its_job():
+    # SAM.gov dropped '(HEAVY & HIGHWAY)' from ENGI0158-026's GROUP 3 and 'BUILDING' from two of ENGI0158-008's groups
+    types = {}
+    for r in build('NY20260002.2'):
+        types.setdefault((r.rate_identifier, r.job.classification), set()).add(str(r.construction_type))
+    assert types['ENGI0158-026', 'POWER EQUIPMENT OPERATORS: GROUP 3'] == {'heavy', 'highway'}
+    assert all(t == {'building'} for (identifier, _), t in types.items() if identifier == 'ENGI0158-008')
+
+
 def test_lone_heavy_after_the_job_is_not_a_scope():
     # 'LABORERS: HEAVY (BLASTERS)': heavy can be job text, so the row keeps every type
     assert all(w.construction_types is None for w in rows('NY20260003.2', 'LABORERS'))
