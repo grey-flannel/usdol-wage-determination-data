@@ -1190,9 +1190,12 @@ def get_county_scope(classification, counties):
     included = {county for county, _, _ in mentions} - excluded
     if len(included) == 1 and not re.search(COUNTY_WORD, text):
         end = next(end for county, _, end in mentions if county in included)
+        start = next(start for county, start, _ in mentions if county in included)
         if (not re.match(r'\s*[:.]?\s*(?:\)|$)', text[end:]) and not get_detail_span(text, end) and
-                not get_heading_part_span(text, *next(m[1:] for m in mentions if m[0] in included), mentions)):
+                not get_heading_part_span(text, start, end, mentions)):
             included = set()  # A lone county name mid-sentence is more likely an ordinary word than a scope
+        elif re.search(r'[A-Z]\s*:\s*$', text[:start]) and re.match(r'\s*\.?\s*$', text[end:]):
+            included = set()  # The kind of job after its colon ('OPERATOR: CRANE' in Crane County's decision)
     if included:
         return frozenset(included), False
     if excluded:

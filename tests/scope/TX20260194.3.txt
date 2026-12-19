@@ -1,0 +1,56 @@
+"General Decision Number: TX20260194 12/10/2026
+
+
+State: Texas
+
+
+Construction Types: Building
+
+
+Counties: Texas Counties of 
+Borden, Crane and Dawson
+
+
+
+
+ 
+
+
+Modification Number     Publication Date
+          0                01/02/2026
+          1                05/18/2026
+          2                12/03/2026
+          3                12/10/2026
+
+
+ SUTX2009-081 04/20/2009
+                                                     Rates                  Fringes
+ACOUSTICAL CEILING MECHANIC.........................$ 14.50                  0.00
+BRICKLAYER..........................................$ 17.76                  0.00
+CARPENTER, INCLUDES DRYWALL HANGING (EXCLUDES 
+ACOUSTICAL CEILING INSTALLATION)....................$ 13.46                  0.00
+CEMENT MASON/CONCRETE FINISHER......................$ 13.27                  0.00
+ELECTRICIAN.........................................$ 15.85                  0.00
+LABORER:  COMMON OR GENERAL.........................$ 8.72                  0.00
+LABORER:  LANDSCAPE & IRRIGATION....................$ 8.50                  0.22
+LABORER:  MASON TENDER - BRICK......................$ 12.02                  0.00
+LABORER:  MORTAR MIXER..............................$ 9.50                  0.00
+LATHER..............................................$ 12.00                  0.00
+OPERATOR:  BACKHOE/EXCAVATOR/TRACKHOE...............$ 13.75                  0.00
+OPERATOR:  BULLDOZER................................$ 12.80                  0.43
+OPERATOR:  CRANE....................................$ 21.33                  0.00
+OPERATOR:  FORKLIFT.................................$ 14.58                  0.00
+OPERATOR:  LOADER (FRONT END).......................$ 10.54                  0.00
+PAINTER:  BRUSH, ROLLER AND SPRAY...................$ 15.80                  0.00
+PLASTERER...........................................$ 12.00                  0.00
+ROOFER..............................................$ 15.10                  1.29
+SHEET METAL WORKER, INCLUDES HVAC DUCT INSTALLATION.$ 18.00                  0.00
+TILE SETTER.........................................$ 15.00                  0.00
+TRUCK DRIVER........................................$ 11.24                  0.35
+----------------------------------------------------------------
+
+----------------------------------------------------------------------------------------------------
+WELDERS - Receive rate prescribed for craft performing
+operation to which welding is incidental.
+================================================================
+"

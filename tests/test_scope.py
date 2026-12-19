@@ -371,6 +371,13 @@ def test_county_names_inside_job_text_are_not_scope():
     assert 'Greene' not in row('MO20260001.5', 'POWER EQUIPMENT OPERATORS: GROUP 2').counties
 
 
+def test_job_kind_after_the_colon_is_not_a_county():
+    # 'OPERATOR:  CRANE' in the decision for Borden, Crane and Dawson Counties
+    assert row('TX20260194.3', 'OPERATOR: CRANE').counties is None
+    assert {r.location.county for r in build('TX20260194.3') if r.job.classification.upper() == 'OPERATOR: CRANE'} \
+        == {'Borden', 'Crane', 'Dawson'}
+
+
 def test_zone_pay_schedule_naming_counties_and_cities_is_not_scope():
     # '(ZONE 1: BASE RATE. ZONE 2: $3.00. ZONE 3: $6.00. FOR THE FOLLOWING COUNTIES: MULTNOMAH; CLACKAMAS; ...
     # FOR THE FOLLOWING CITIES: ALBANY, BEND, COOS BAY, ...)' applies to every county
