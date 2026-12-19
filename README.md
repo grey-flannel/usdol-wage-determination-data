@@ -648,10 +648,11 @@ Export a record file as CSV. The header is the model's `TUPLE_COLUMNS` and each 
 uv run tools/write-to-csv.py wage-determinations/0.9.1/TX20220249.1.json TX20220249.1.csv
 ```
 
-Regenerate the JSON Schema after upgrading the model:
+Copy the JSON Schema from the model repository, at the tag of the installed model version, after
+upgrading the model:
 
 ```bash
-uv run tools/write-json-schema.py
+uv run tools/get-json-schema.py
 ```
 
 Check the code with:

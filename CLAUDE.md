@@ -19,7 +19,7 @@ uv run tools/file_issues.py data/dataset/failures.json --dry-run
 uv run tools/compare-flat-successors.py --details out.json   # legacy vs flat-successor scope agreement over data/dataset/documents
 uv run tools/create-wage-determinations.py TX20220249,TX20230249   # comma list or a file of decision numbers
 uv run tools/validate-record.py <file.json>
-uv run tools/write-json-schema.py      # regenerates schema/wage-determination.json from the model
+uv run tools/get-json-schema.py        # copies schema/wage-determination.json from the model repo at the installed model's tag
 uv run tools/write-county-fips.py      # rewrites tools/county_fips.py from the Census national county file (downloads it, or takes a path)
 uv run tools/write-county-places.py    # rewrites tools/county_places.py (the counties of each city and township) from Census code files
 uv run tools/write-county-distances.py # rewrites tools/county_distances.py (zone pay base points and county distances) from Census files and the Census Geocoder
@@ -93,7 +93,7 @@ Legacy-layout documents (all superseded, text fixed) are corrected by review, no
 - Footnote markers like `+a+b` on a rate line are unreliable: the same footnote can appear under a line with no marker. Trigger special cases on the footnote text in the rate block (as `has_vacation_footnote` does), not on the markers.
 - `tests/test_published_records.py` rebuilds each record file in the newest `wage-determinations/` folder from `tests/documents/{decision}.{mod}.txt`, taking `active` and the effective end date from the published record, since both come from SAM.gov. The superseding-document lookup that finds the end date is not covered. CI (`.github/workflows/test.yml`) runs ruff and pytest on every push and pull request, and actionlint (with shellcheck) over the workflows; run `actionlint` locally after changing one. `.github/actionlint.yaml` silences the two things in `fix-parse-failures.yml` that actionlint 1.7.12 doesn't know yet.
 - A document that fails to parse is logged and skipped, so read the console output.
-- CSV (`write-to-csv.py`) and Parquet (`refresh.py`'s `PARQUET_SCHEMA`) take their columns from the model's `TUPLE_COLUMNS`; Parquet types the non-string ones in `PARQUET_TYPES` and derives the periodic totals in `get_field`, and `tests/test_exports.py` checks both against `model_dump_tuple`. When the model adds a column that isn't a string, add its type; rerun `write-json-schema.py` after any model upgrade.
+- CSV (`write-to-csv.py`) and Parquet (`refresh.py`'s `PARQUET_SCHEMA`) take their columns from the model's `TUPLE_COLUMNS`; Parquet types the non-string ones in `PARQUET_TYPES` and derives the periodic totals in `get_field`, and `tests/test_exports.py` checks both against `model_dump_tuple`. When the model adds a column that isn't a string, add its type; rerun `get-json-schema.py` after any model upgrade.
 - `data/decision-numbers.txt` and `data/project-data.csv` list the target decisions.
 
 ## To-dos and known gaps
