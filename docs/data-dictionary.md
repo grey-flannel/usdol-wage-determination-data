@@ -319,6 +319,10 @@ the corrected records, search `notes` for `Corrected source typo`. The Data Issu
 in the [README](../README.md#data-issues) gives each correction's documents and the
 evidence for it, or says it is unconfirmed.
 
+A record found to be wrong after it was published is corrected from `corrections.json` in the
+repository. It keeps its `id`, and its document's manifest entry lists the correction under
+`corrections`, by the record's `id` with the fields changed and the reason.
+
 ## Loading the data
 
 With pandas, which reads Parquet through pyarrow:

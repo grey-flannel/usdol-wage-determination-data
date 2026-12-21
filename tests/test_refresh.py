@@ -16,6 +16,7 @@ import refresh as refresh_module
 from dataset import RELEASE_FOOTER
 from file_issues import get_issues, plan_actions
 from parse_document import get_construction_types, get_counties
+from record_corrections import CorrectionError
 from refresh import DatasetError, parse_document_entry, refresh
 from sam_client import SamClient, SamError
 
@@ -250,6 +251,51 @@ def test_reparsing_named_documents_changes_only_them(tmp_path, fake, name):
     after = record_files(tmp_path)
     assert {file for file in before if before[file] != after[file]} == {'NM.jsonl.gz', 'NM.parquet'}
     assert '36.67' in {r['wage']['rate'] for r in read_records(tmp_path, 'NM') if r.get('wage')}
+
+
+def get_asbestos_record(dataset_path):
+    return next(r for r in read_records(dataset_path, 'NM') if r['modification_number'] == 1 and
+                r['job']['classification'] == 'ASBESTOS WORKER/HEAT & FROST INSULATOR')
+
+
+def test_a_correction_changes_one_published_record_and_holds(tmp_path, fake):
+    run(tmp_path, fake)
+    before, record = read_records(tmp_path, 'NM'), get_asbestos_record(tmp_path)
+    corrections = [{'id': record['id'], 'set': {'wage.rate': '40.00', 'location.area': 'North'}, 'reason': 'Line 20.'}]
+
+    def run_corrected(**options):
+        return refresh(tmp_path, fake.client(), log=lambda _: None, corrections=corrections, **options)
+
+    entry = run_corrected()['documents']['NM20260044.1']
+    assert read_json(tmp_path / 'changes.json')['records_changed'] == ['NM20260044.1']
+    assert entry['corrections'] == [f'{record["id"]}: wage.rate, location.area corrected. Line 20.']
+    expected = {**record, 'wage': {**record['wage'], 'rate': '40.00'},
+                'location': {**record['location'], 'area': 'North'}}
+    after = read_records(tmp_path, 'NM')
+    assert after == [expected if r['id'] == record['id'] else r for r in before]
+    # Later runs change nothing, with the correction, without it, or parsing the document again
+    for options in ({}, {'reparse': ['NM20260044.1']}):
+        assert run_corrected(**options)['documents']['NM20260044.1']['corrections'] == entry['corrections']
+        assert not read_json(tmp_path / 'changes.json')['changed']
+        assert get_asbestos_record(tmp_path) == expected
+    run(tmp_path, fake)
+    assert not read_json(tmp_path / 'changes.json')['changed']
+
+
+@pytest.mark.parametrize(('correction', 'message'), [
+    ({'id': 'NM20260044.1-0000000000000000', 'set': {'notes': 'x'}}, 'names no published record'),
+    ({'id': 'NM20260044.9-0000000000000000', 'set': {'notes': 'x'}}, 'not held: NM20260044.9'),
+    ({'set': {'active': False}}, 'active is not a field a correction can set'),
+    ({'set': {'wage.rate': 'lots'}}, 'the corrected record is not valid'),
+    ({'set': {'wage.rte': '40.00'}}, 'wage.rte'),
+])
+def test_a_correction_that_does_not_apply_stops_the_run(tmp_path, fake, correction, message):
+    run(tmp_path, fake)
+    before = outputs(tmp_path)
+    correction = {'id': get_asbestos_record(tmp_path)['id'], 'reason': 'Test.', **correction}
+    with pytest.raises(CorrectionError, match=message):
+        refresh(tmp_path, fake.client(), log=lambda _: None, corrections=[correction])
+    assert outputs(tmp_path) == before
 
 
 def test_a_reparse_that_fails_stops_an_online_run_and_is_reported_offline(tmp_path, fake):

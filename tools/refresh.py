@@ -40,10 +40,13 @@ from build_records import create_located_wage_determinations, serialize_wage_det
 from dataset import check_document, compare_manifests, describe_changes, document_key, get_end_dates
 from dataset import drop_duplicate_records, get_record_ids, split_document_key
 from parse_document import CORRECTION_NOTE_PATTERN, get_publication_date
+from record_corrections import CorrectionError, correct_records, describe_correction, get_document_key
 from sam_client import DOCUMENT_URL, SamClient, SamError
 
 
 DEFAULT_DATASET = pathlib.Path('data', 'dataset')
+# Corrections to single published records (record_corrections.py), which correct-record.py adds to
+DEFAULT_CORRECTIONS = pathlib.Path(__file__).parent.parent / 'corrections.json'
 # Give up fetching for this run after this many documents in a row fail every retry: SAM.gov is down
 MAX_CONSECUTIVE_FETCH_ERRORS = 5
 
@@ -326,6 +329,20 @@ def carry_document(key, entry, records, active, end_date, validate):
     return {**entry, 'published_sha256': hash_records(records)}, records
 
 
+def read_corrections(path):
+    return read_json(path, [])
+
+
+def correct_document(entry, records, corrections):
+    """A document's manifest entry and records with its corrections applied, the same as they were when an earlier run
+    applied them."""
+    records = correct_records(records, corrections)
+    descriptions = [describe_correction(correction) for correction in corrections]
+    return {**entry, 'corrections': [*(text for text in entry['corrections'] if text not in descriptions),
+                                     *descriptions],
+            'records_sha256': hash_unstamped_records(records), 'published_sha256': hash_records(records)}, records
+
+
 def read_published_records(records_path, state):
     """A state's published records by document key, or nothing when it has none."""
     records = {}
@@ -400,7 +417,7 @@ NEW_RECORDS = 'records.new'
 
 
 def update_state(dataset_path, state, keys, to_parse, previous_documents, decisions, end_dates, index, parser_commit,
-                 validate):
+                 corrections, validate):
     """Parse the state's documents in to_parse, carry the others forward, write its record files to
     NEW_RECORDS, and return its documents' manifest entries.
 
@@ -415,12 +432,15 @@ def update_state(dataset_path, state, keys, to_parse, previous_documents, decisi
             modification_number == decisions[decision_number]['revision_number']
         end_date = end_dates.get((decision_number, modification_number))
         if key not in to_parse:
-            documents[key], state_records[key] = carry_document(key, previous_documents[key], published.get(key, []),
-                                                                latest, end_date, validate)
-            continue
-        documents[key], state_records[key] = parse_document_entry(
-            key, read_document(dataset_path, key), latest, end_date, index.get(decision_number) if latest else None,
-            parser_commit)
+            entry, records = carry_document(key, previous_documents[key], published.get(key, []), latest, end_date,
+                                            validate)
+        else:
+            entry, records = parse_document_entry(key, read_document(dataset_path, key), latest, end_date,
+                                                  index.get(decision_number) if latest else None, parser_commit)
+        document_corrections = [c for c in corrections if get_document_key(c['id']) == key]
+        if document_corrections and entry['outcome'] == 'parsed':
+            entry, records = correct_document(entry, records, document_corrections)
+        documents[key], state_records[key] = entry, records
     records = [record for document_records in state_records.values() for record in document_records]
     if records:
         write_records(dataset_path / NEW_RECORDS, state, records)
@@ -428,7 +448,7 @@ def update_state(dataset_path, state, keys, to_parse, previous_documents, decisi
 
 
 def update_states(dataset_path, keys_by_state, to_parse, previous_documents, decisions, end_dates, index,
-                  parser_commit, validate, workers):
+                  parser_commit, corrections, validate, workers):
     """Update every state, in worker processes when workers is more than 1, and return the manifest entries of all of
     them in state order, as one process taking the states in turn would."""
     def arguments(state):
@@ -439,7 +459,7 @@ def update_states(dataset_path, keys_by_state, to_parse, previous_documents, dec
                 {number: entry for number, entry in decisions.items() if in_state(number)},
                 {document: date for document, date in end_dates.items() if in_state(document[0])},
                 {number: entry for number, entry in index.items() if in_state(number)},
-                parser_commit, validate)
+                parser_commit, [c for c in corrections if in_state(c['id'])], validate)
 
     states = sorted(keys_by_state)
     if workers <= 1:
@@ -456,12 +476,13 @@ def update_states(dataset_path, keys_by_state, to_parse, previous_documents, dec
 
 
 def refresh(dataset_path, sam_client=None, index=None, max_fetch=None, now=None, log=print, workers=1,
-            reparse=()):
+            reparse=(), corrections=()):
     """Run the pipeline over a data set directory and return the new manifest.
 
     Pass a SamClient to fetch the index and documents, or an index (list of search results) to work offline.
     workers is how many states are handled at once, each in a worker process; fetching stays in this process. With 1,
     the default, no worker process is started. reparse names published documents to parse again (select_reparse).
+    corrections are the corrections to published records, all applied on every run (record_corrections.py).
 
     An online run can become a release, so it refuses to reparse everything, and stops if a published document it
     reparses fails, rather than drop the document's records. Offline, that is a result to read in changes.json.
@@ -516,9 +537,12 @@ def refresh(dataset_path, sam_client=None, index=None, max_fetch=None, now=None,
     keys_by_state = {}
     for key in document_keys:
         keys_by_state.setdefault(key[:2], []).append(key)
+    unheld = sorted({get_document_key(c['id']) for c in corrections} - document_keys)
+    if unheld:
+        raise CorrectionError(f'corrections name documents not held: {", ".join(unheld)}')
     validate = previous.get('model_version') not in (None, model_version)
     documents = update_states(dataset_path, keys_by_state, to_parse, previous_documents, decisions, end_dates, index,
-                              parser_commit, validate, workers)
+                              parser_commit, corrections, validate, workers)
     lost = sorted(key for key in reparse_keys if documents[key]['outcome'] != 'parsed')
     if lost and sam_client is not None:
         raise DatasetError(f'published documents no longer parse: {", ".join(lost[:20])}')
@@ -569,15 +593,16 @@ def main():
                              'or, offline only, all')
     arguments = parser.parse_args()
     arguments.dataset.mkdir(parents=True, exist_ok=True)
+    corrections = read_corrections(DEFAULT_CORRECTIONS)
     try:
         if arguments.offline_index:
             refresh(arguments.dataset, index=orjson.loads(arguments.offline_index.read_bytes()),
-                    workers=arguments.workers, reparse=arguments.reparse)
+                    workers=arguments.workers, reparse=arguments.reparse, corrections=corrections)
         else:
             with httpx.Client(timeout=60.0) as http_client:
                 refresh(arguments.dataset, SamClient(http_client), max_fetch=arguments.max_fetch,
-                        workers=arguments.workers, reparse=arguments.reparse)
-    except (SamError, DatasetError, OSError, ValueError) as error:
+                        workers=arguments.workers, reparse=arguments.reparse, corrections=corrections)
+    except (SamError, DatasetError, CorrectionError, OSError, ValueError) as error:
         print(f'Refresh failed: {error}', file=sys.stderr)
         return 1
     return 0

@@ -254,6 +254,28 @@ One-time setup:
 1. Create the repository's `website` environment, limited to the main branch (Settings,
    Environments). The workflow names the bucket and role itself, since neither is secret.
 
+## Correcting a Record
+
+`corrections.json` holds corrections to single published records, of either layout, for an
+error a parser fix can't reach. Add one by the record's `id`, over a data set holding it:
+
+```bash
+tools/restore-dataset.bash data/latest
+uv run tools/correct-record.py VI20260001.0-1b2c40aae86a0d50 wage.rate=7.35 \
+  --reason 'Source line 20 reads 7.35' --dataset data/latest
+```
+
+It prints the record before and after, and writes nothing unless the result is valid under
+the model. Commit the file, and the next refresh publishes the correction, updates the
+manifest's hashes and lists it under `corrections` in the document's entry. A correction can
+set or remove (`FIELD=null`) a record's own fields, but not add or drop a record or change a
+field the whole document shares. Give `location.county` and `location.county_fips` together.
+The record keeps its `id`, even where the corrected fields are ones the `id` was made from.
+
+Every correction applies on every run, so leave it in the file: it then holds through a
+`--reparse` too. Taking one out doesn't undo it. One that names no published record, as after
+a reparse that changes the record's `id`, stops the run.
+
 ## Legacy Documents
 
 SAM.gov published in an earlier layout until early 2026. The data set's 4,855 documents in
@@ -265,9 +287,8 @@ against its source, and the records carry their corrections.
 The parser that read the layout, the corrections and an account of the reviews are in the
 repository's history at the tag
 [`legacy-parser`](https://github.com/grey-flannel/usdol-wage-determination-data/tree/legacy-parser/legacy-reviews/history).
-To correct a record, or to make the records over for a new major version of the model, work
-from there. Published records are checked against the manifest's hashes, so a correction has
-to update `records_sha256` and `published_sha256` for its document as well.
+To make the records over for a new major version of the model, work from there. To correct
+one, see Correcting a Record.
 
 ## Automatic Fixes
 

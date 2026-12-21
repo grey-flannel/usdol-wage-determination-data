@@ -251,7 +251,7 @@ CHANGE_KINDS = {
     'decisions_deactivated': 'Decisions that left the active index',
     'modifications_added': 'Modifications added',
     'modifications_missing': 'Modifications SAM.gov does not have',
-    'records_changed': 'Documents reparsed whose records changed',
+    'records_changed': 'Documents whose records were corrected or reparsed',
     'records_superseded': 'Documents whose active flag or end date changed',
     'newly_failed': 'Documents that newly fail to parse',
     'newly_parsed': 'Documents that newly parse',
