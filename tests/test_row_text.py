@@ -1858,3 +1858,19 @@ def test_remaining_counties_of_a_job_in_a_craft_that_names_every_county():
         'ELEC0071-006', 'LINE CONSTRUCTION: GROUNDMAN (DEARBORN AND OHIO\nCOUNTIES)'), (
         'ELEC0481-001', 'ELECTRICIAN (DEARBORN, LAKE, MARION AND OHIO\nCOUNTIES)'), (
         'ELEC1393-001', 'LINE CONSTRUCTION:: LINEMAN (REMAINING COUNTIES)'))[2][0] == {'Lake', 'Marion'}
+
+
+def test_scope_lost_from_one_modification_comes_from_the_others():
+    # OH20260001.3: every other modification prints (STATEWIDE) on ELEC0071-010's rows
+    assert scope_rows('OH', 'Adams, Allen, Hardin and Van Wert', (
+        'ELEC0071-010', 'LINE CONSTRUCTION: EQUIPMENT OPERATOR'), (
+        'ELEC0245-001', 'LINE CONSTRUCTION: EQUIPMENT OPERATOR (ALLEN,\nHARDIN & VAN WERT)'))[0][0] == {
+            'Adams', 'Allen', 'Hardin', 'Van Wert'}
+    # CA20260018.5: CA20260018.4 defines the areas
+    counties = 'Alameda, Merced, Monterey, San Benito, Santa Clara and Santa Cruz'
+    assert [names for names, _ in scope_rows('CA', counties, (
+        'LABO0270-003', 'LABORER, TRAFFIC CONTROL/LANE CLOSURE: ESCORT\nDRIVER, FLAG PERSON (Area B)'), (
+        'LABO0270-003', 'LABORER, TRAFFIC CONTROL/LANE CLOSURE: ESCORT\nDRIVER, FLAG PERSON (Area A)'), (
+        'SHEE0104-001', 'SHEET METAL WORKER:  (AREA 2)'))] == [
+            {'Monterey', 'San Benito', 'Santa Cruz'}, {'Santa Clara'},
+            {'Alameda', 'Monterey', 'San Benito', 'Santa Clara', 'Santa Cruz'}]

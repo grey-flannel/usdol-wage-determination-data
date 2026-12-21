@@ -1699,6 +1699,32 @@ def covers_construction_types(row, other):
 STATEWIDE = r'(?<![A-Z])STATEWIDE(?![A-Z])'
 
 
+# Counties of rate blocks whose scope SAM.gov left out of one flat modification, by state and rate identifier, then by
+# the label that ends the row ('' for any row): taken from the decision's other modifications, which state it. None
+# stands for every county.
+LOST_BLOCK_SCOPES = {
+    # OH20260001.3 drops the STATEWIDE that every other modification has
+    ('OH', 'ELEC0071-010'): {'': None},
+    # CA20260018.5 drops the area definitions; CA20260018.4 has them, and from .6 on the rows name the counties
+    ('CA', 'LABO0270-003'): {'(AREA A)': ('Santa Clara',), '(AREA B)': ('Monterey', 'San Benito', 'Santa Cruz')},
+    # CA20260018.5 also drops this block's Area 1 and Area 3 rows. Area 2 is Monterey and San Benito, but its rate stays
+    # in the block's other counties, which would otherwise have none.
+    ('CA', 'SHEE0104-001'): {'(AREA 2)': ('Alameda', 'Contra Costa', 'Monterey', 'San Benito', 'San Francisco',
+                                          'San Mateo', 'Santa Clara', 'Santa Cruz')},
+}
+
+
+def restore_lost_scopes(state, job_wages, counties):
+    """Give the rows naming no county in a block of LOST_BLOCK_SCOPES the counties it has there."""
+    for row in job_wages:
+        if row.counties is not None or row.remaining_counties or row.areas:
+            continue
+        for label, names in LOST_BLOCK_SCOPES.get((state, row.rate_identifier), {}).items():
+            scope = frozenset(counties if names is None else set(names) & set(counties))
+            if row.job['classification'].upper().endswith(label) and scope:
+                row.counties = scope
+
+
 def resolve_unscoped_blocks(job_wages, counties):
     """Give the rows of a rate block that names no counties, beside blocks that price the same classification for
     named counties, the remaining counties only: IN20260004's ROOF0119-005 'ROOFER', with no county line, beside
@@ -2173,6 +2199,7 @@ def get_flat_job_wages(state, document):
     type_untyped_rows(job_wages, construction_types)
     set_place_scopes(state, job_wages, counties)
     resolve_remaining_counties(job_wages, counties)
+    restore_lost_scopes(state, job_wages, counties)
     resolve_unscoped_blocks(job_wages, counties)
     job_wages = add_zone_rows(state, add_area_premium_rows(state, job_wages, counties), counties)
     add_footer_notes(job_wages, body)
