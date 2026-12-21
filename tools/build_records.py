@@ -104,8 +104,3 @@ def serialize_wage_determinations(wage_determinations):
     for serialized_wage_determination in serialized_wage_determinations:
         WageDetermination(**serialized_wage_determination)  # Confirm the output round-trips through the model
     return serialized_wage_determinations
-
-
-def dump_wage_determination_records(decision_number, modification_number, serialized_wage_determinations):
-    wage_determination_records = {f'{decision_number}.{modification_number}': serialized_wage_determinations}
-    return orjson.dumps(wage_determination_records, option=orjson.OPT_INDENT_2)

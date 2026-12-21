@@ -192,9 +192,7 @@ jobs:
                in the special-case tables CLAUDE.md describes.
             5. Add a test built from the real source text of a failing document, in the existing test files or a
                new tests/test_*.py, with any excerpt under tests/scope/.
-            6. Keep `uv run pytest` and `uv run ruff check tools/ tests/` passing. A test in
-               tests/test_published_records.py failing means a published record changed: avoid that if you can,
-               and explain it if you cannot.
+            6. Keep `uv run pytest` and `uv run ruff check tools/ tests/` passing.
             7. Run `uv run tools/refresh.py data/autofix/dataset --offline-index data/autofix/dataset/index.json --workers 1`
                (one process, since your commands run in a sandbox) and read data/autofix/dataset/changes.json,
                which lists what your change moved against the baseline. Report the documents that now parse, the
@@ -204,7 +202,7 @@ jobs:
             8. Update README.md if the change alters documented parser behavior.
 
             Rules: change only tools/parse_document.py, tools/build_records.py, files under tests/ (not
-            tests/documents/, tests/test_published_records.py or any conftest.py), README.md and CLAUDE.md. Do not
+            tests/documents/ or any conftest.py), README.md and CLAUDE.md. Do not
             commit or push; leave the changes in the working tree, and delete any scratch files you made outside
             data/. Do not add imports or reach for files, the network or the environment from parser or test code.
             Workflow steps you cannot influence will check all of this, rerun the tests and decide whether the fix
@@ -272,8 +270,6 @@ jobs:
         run: |
           cp tools/autofix.py "$RUNNER_TEMP/autofix.py"
           uv run pytest --collect-only -q -p no:cacheprovider > "$RUNNER_TEMP/base-collect.txt"
-          newest=$(printf '%s\n' wage-determinations/*/ | sort -V | tail -1)
-          find "$newest" -name '*.json' | wc -l > "$RUNNER_TEMP/golden-count.txt"
           tools/restore-dataset.bash "$DATASET"
           uv run tools/refresh.py "$DATASET" --offline-index "$DATASET/index.json" > /dev/null
 
@@ -314,7 +310,7 @@ jobs:
             --lint-status "$(cat "$RUNNER_TEMP/lint-status" 2>/dev/null || echo 1)" \
             --test-status "$(cat "$RUNNER_TEMP/test-status" 2>/dev/null || echo 1)" \
             --junit "$RUNNER_TEMP/results.xml" --base-collect "$RUNNER_TEMP/base-collect.txt" \
-            --golden-count "$(cat "$RUNNER_TEMP/golden-count.txt")" --changes "$RUNNER_TEMP/changes.json" \
+            --changes "$RUNNER_TEMP/changes.json" \
             --manifest "$RUNNER_TEMP/manifest.json" --keys "$KEYS" > "$RUNNER_TEMP/verdict.json"
           cat "$RUNNER_TEMP/verdict.json"
           echo "decision=$(jq -r .decision "$RUNNER_TEMP/verdict.json")" >> "$GITHUB_OUTPUT"

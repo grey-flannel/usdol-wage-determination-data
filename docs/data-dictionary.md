@@ -259,8 +259,8 @@ JSON and the two `first` and `last` columns in Parquet.
 Birthday`.
 
 `schema/wage-determination.json` in this repository is the JSON Schema of one record.
-`write-to-csv.py` writes the same columns as CSV, with empty strings for missing values
-and every value as text.
+`tools/write-to-csv.py` turns a record file into CSV with the same columns, with empty
+strings for missing values and every value as text.
 
 ## Following changes between releases
 

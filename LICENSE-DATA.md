@@ -1,8 +1,7 @@
 # Data License
 
-The published data, meaning the files in the `data-*` GitHub releases and the records
-under `wage-determinations/`, is dedicated to the public domain under CC0 1.0 Universal,
-whose legal code follows. The code in this repository is under the MIT License
+The published data, meaning the files in the `data-*` GitHub releases, is dedicated to the
+public domain under CC0 1.0 Universal, whose legal code follows. The code in this repository is under the MIT License
 (see [LICENSE.md](LICENSE.md)).
 
 ```text

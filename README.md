@@ -16,8 +16,6 @@ describes the release files and every record field and column.
 ## Prerequisites
 
 - [uv](https://docs.astral.sh/uv/) - package management and script execution
-- [Sublime Text](https://www.sublimetext.com/) - only for `check-wage-determination.py`,
-  which opens documents with the `subl` command
 
 Install dependencies with:
 
@@ -26,7 +24,7 @@ uv sync
 ```
 
 Note that every script must be run from the repository root, because paths such as
-`data/documents` are relative to the current directory.
+`data/dataset` are relative to the current directory.
 
 ## Refresh Pipeline
 
@@ -147,8 +145,7 @@ A parsed flat-layout document with no flags is `validated`; with any, it stays `
 model's lowest verification level. A legacy-layout document (published before 2026-05-18)
 is `reviewed` once it has been checked against its source (below) and has no flags, and
 `parsed` otherwise. Every legacy document in the data set has been reviewed. The manifest gives each document's `layout`. Records are published either way, each carrying the level as
-`verification`. The records in `wage-determinations/` carry neither `verification` nor
-`provenance`, since a commit hash there would change on every commit. The checks are:
+`verification`. The checks are:
 
 - `index-counties` and `index-construction-types`: the header's counties (compared without
   case, periods or `Saint` spelled out, and with the index's `*` independent cities named
@@ -586,8 +583,8 @@ The workflow has four jobs:
    pull request, or comments.
 
 A fix may change only `tools/parse_document.py`, `tools/build_records.py`, `README.md`,
-`CLAUDE.md` and `.py` or `.txt` files under `tests/`, other than `tests/documents/`,
-`tests/test_published_records.py` and any `conftest.py`. It may not delete files or change
+`CLAUDE.md` and `.py` or `.txt` files under `tests/`, other than `tests/documents/` and
+any `conftest.py`. It may not delete files or change
 file modes. Anything else, `legacy-reviews/` included, rejects the patch.
 
 The fix lands on the default branch without review, as a commit by `github-actions[bot]`,
@@ -595,7 +592,6 @@ and the issue is closed, when all of these hold:
 
 - `ruff check tools/ tests/` and `pytest` pass, with no test skipped or lost.
 - Every document the issue names now parses.
-- No published record in `wage-determinations/` changes (`test_published_records.py` passes).
 - No other document newly fails to parse, is newly flagged or has records that change, in a
   rerun of the whole data set from the latest release before and after the patch.
 - `CLAUDE.md` is unchanged.
@@ -635,91 +631,46 @@ Before turning it on:
 4. Let the refresh workflow publish a release with `index.json`; releases made before it
    was added lack one, and the workflow stops without it.
 
-## Manual Pipeline
+## Parsing
 
-1. Fetch: `create-wage-determinations.py` takes decision numbers and walks modification
-   numbers 0, 1, 2 and so on, requesting each from the SAM.gov API until one is missing.
-   Responses are cached on disk by [cachier](https://github.com/python-cachier/cachier).
-   If SAM.gov has no copy, the script falls back to a local file in `data/documents/`.
-2. Save: the raw text of each document goes to
-   `data/documents/<STATE>/<decision>.<mod>.txt`.
-3. Parse: `parse_document.py` reads the publication date, counties and construction
-   types from the header, then splits the rate blocks into job classifications and
-   wages. The effective end date comes from the publication date of the next
-   modification. SAM.gov has published two layouts, and the parser handles both (see
-   Document Layouts).
-4. Expand: each document becomes one record per construction type, county and job that
-   the job's rate applies to, validated against the model. `build_records.py` does this and,
-   like `parse_document.py`, does no I/O.
-5. Write: records land in `data/wage-determinations/<STATE>/<decision>.<mod>.json`, as
-   an object keyed by `<decision>.<mod>` whose value is the list of records.
-6. Review: compare the parsed rows with the source document by hand
-   (`check-wage-determination.py`).
-7. Publish: copy the verified files into `wage-determinations/<model-version>/`
-   (`copy-wage-determinations.bash`).
+`tools/parse_document.py` reads the publication date, counties and construction types
+from a document's header, then splits the rate blocks into job classifications and
+wages. SAM.gov has published two layouts, and the parser handles both (see Document
+Layouts). `tools/build_records.py` expands each document into one record per
+construction type, county and job that the job's rate applies to, validated against the
+model. Neither does any I/O; `refresh.py` fetches, writes and publishes.
 
-A document that fails to parse is logged and skipped, so read the console output.
-
-## Output
-
-- `data/` is gitignored scratch space: the SAM.gov index, downloaded documents and
-  working JSON. The exception is the handmade documents listed under Data Issues.
-- `wage-determinations/<model-version>/` is the published deliverable, one JSON file per
-  verified decision and modification. The folder name is the version of the model
-  package that produced it. Older version folders are deliberately kept, so a parser
-  change that breaks something shows up when you diff the new folder against an old one.
-- `schema/wage-determination.json` is the JSON Schema (draft 2020-12) for a single
-  record, generated from the model.
+`data/` is gitignored scratch space, where the data set lives by default.
+`schema/wage-determination.json` is the JSON Schema (draft 2020-12) for a single record,
+copied from the model repository.
 
 ## Usage
 
-Create records for one or more decision numbers, as a comma-separated list or a file
-with one decision number per line:
-
-```bash
-uv run tools/create-wage-determinations.py TX20220249,TX20230249
-uv run tools/create-wage-determinations.py data/decision-numbers.txt
-```
-
-Print the parsed rows for each modification and open the source document in Sublime
-Text, again taking either a list or a file:
-
-```bash
-uv run tools/check-wage-determination.py TX20220249
-```
-
-Validate a record file against the model, which prints `Validated` or the error:
-
-```bash
-uv run tools/validate-record.py data/wage-determinations/TX/TX20220249.1.json
-```
-
-Check for parser regressions by running the tests, which rebuild every record file in
-the newest published folder from its source document in `tests/documents/` and compare
-byte for byte. They make no network calls: `active` and the effective end date come from
-SAM.gov rather than the document, so the tests take them from the published records,
-and the lookup of the superseding document that sets the end date is not tested. Run
-them after any parser change and before publishing. CI runs them, with ruff, on every
-push and pull request:
+Run the tests, which make no network calls. They drive the pipeline end to end over real
+documents in `tests/documents/` with SAM.gov faked, and check parsing with excerpts of
+real documents. CI runs them, with ruff, on every push and pull request:
 
 ```bash
 uv run pytest
 ```
 
-Promote verified records to the published folder. This script has no arguments: it
-names the folder after the installed model version and copies a hard-coded list of
-files, so edit the list to publish more decisions. It also copies each published record's
-source document into `tests/documents/`, where the tests need it, so commit those too:
+The tests cover a few dozen documents. Regressions across the rest show up in a rerun of
+the whole data set from the latest release (`refresh.py --offline-index`, see Refresh
+Pipeline), whose `changes.md` lists every document whose records moved. Run it before
+committing any parser change.
+
+Validate a record, one JSON object in a file, against the model, which prints `Validated`
+or the error:
 
 ```bash
-tools/copy-wage-determinations.bash
+uv run tools/validate-record.py record.json
 ```
 
-Export a record file as CSV. The header is the model's `TUPLE_COLUMNS` and each row its
-`model_dump_tuple`:
+Export a release's record file as CSV. The header is the model's `TUPLE_COLUMNS` and each
+row its `model_dump_tuple`:
 
 ```bash
-uv run tools/write-to-csv.py wage-determinations/0.9.1/TX20220249.1.json TX20220249.1.csv
+uv run tools/write-to-csv.py NM.jsonl.gz NM.csv
 ```
 
 Copy the JSON Schema from the model repository, at the tag of the installed model version, after
@@ -747,17 +698,6 @@ the source before blaming either side:
 ```bash
 uv run tools/compare-flat-successors.py --details disagreements.json
 ```
-
-Four more scripts support bulk work and exploration:
-
-- `get-index.py` downloads the full SAM.gov search index to `data/index.json` (about
-  76 MB) and takes no arguments.
-- `download-documents.py` bulk-downloads the raw documents listed in the index into
-  `data/documents/`, skipping files that already exist. It takes an optional
-  comma-separated list of decision numbers, for example
-  `uv run tools/download-documents.py TX20220249,AZ20240039`.
-- `get-records.py` and `get-summaries.py` are ad-hoc exploration scripts with hard-coded
-  inputs.
 
 ## Document Layouts
 
@@ -1077,8 +1017,6 @@ Four more scripts support bulk work and exploration:
   numbers in `provenance.source_lines` still count lines of the stored document. 183
   documents quote some text twice (`""""SU""""`, `water pumps (under 3"""")`); a run of
   quotes of any length is read as one.
-- AZ20240039 modifications 6 and 7 and CO20230022.3 are not on SAM.gov. Handmade copies
-  are committed under `data/documents/` and used when SAM.gov has no document.
 - Flat-layout documents no longer define their numbered areas (`TILE LAYER AREA 2`), so
   a rate that names only an area is written for every county in the document. The legacy
   modification of the same decision, which still has the definitions, is narrower.
@@ -1093,7 +1031,6 @@ Four more scripts support bulk work and exploration:
   `refresh.py` gives such a modification the header counties of the decision's latest
   flat-layout modification that parsed, or failing that the SAM.gov index's counties for
   the decision, each once (the index names some twice, like St Joseph for MI20260158).
-  `create-wage-determinations.py` doesn't, so it still skips them.
 - A fringe percentage keeps three places, or four when the source gives that many, so
   a legacy `9.25%` is written as 0.0925.
 - Paid holidays recorded include Inauguration Day (`INAUGURAL DAY`), Patriots' Day,
@@ -1166,7 +1103,7 @@ Four more scripts support bulk work and exploration:
 
 The code in this repository is licensed under the MIT License. See the
 [LICENSE](LICENSE.md) file for details. The published data, meaning the files in the
-`data-*` GitHub releases and the records under `wage-determinations/`, is dedicated to the
+`data-*` GitHub releases, is dedicated to the
 public domain under [CC0 1.0 Universal](LICENSE-DATA.md).
 
 This is not an official U.S. Department of Labor or SAM.gov publication, and it is not

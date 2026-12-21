@@ -33,16 +33,13 @@ TRUSTED_PERMISSIONS = {'admin', 'maintain', 'write'}
 DOCUMENT_KEY = re.compile(r'^- `([A-Z]{2}[0-9]{8}\.[0-9]{1,3})` \(published ', re.MULTILINE)
 MAX_KEYS = 100
 
-# What a fix may touch. Everything else, including wage-determinations/, tests/documents/, .github/, pyproject.toml,
-# uv.lock and this file, is refused.
+# What a fix may touch. Everything else, including tests/documents/, .github/, pyproject.toml, uv.lock and this file,
+# is refused.
 ALLOWED_FILES = {'tools/parse_document.py', 'tools/build_records.py', 'README.md', 'CLAUDE.md'}
 ALLOWED_TEST_SUFFIXES = ('.py', '.txt')
 # CLAUDE.md is read as instructions by every later agent session, so a change to it always gets a human look
 REVIEW_FILES = {'CLAUDE.md'}
 REGULAR_FILE_MODE = '100644'
-# The published-record comparison decides whether a fix may land, so a fix can't edit it; nor add a conftest.py,
-# which could reach into how every test runs
-PROTECTED_TESTS = {'tests/test_published_records.py'}
 
 # Builtins that reach outside plain data handling; a parser fix has no use for any it didn't already use
 RISKY_BUILTINS = {'__import__', 'breakpoint', 'compile', 'delattr', 'dir', 'eval', 'exec', 'exit', 'getattr',
@@ -50,7 +47,6 @@ RISKY_BUILTINS = {'__import__', 'breakpoint', 'compile', 'delattr', 'dir', 'eval
 # Modules a new test file may import: what the existing tests use, less the HTTP client and the pipeline's I/O
 NEW_TEST_IMPORTS = {'build_records', 'copy', 'dataset', 'datetime', 'decimal', 'itertools', 'orjson',
                     'parse_document', 'pathlib', 'pytest', 're', 'usdol_wage_determination_model'}
-GOLDEN_TEST_MODULE = 'test_published_records'
 AGENT_TEXT_LIMIT = 5000
 LIST_LIMIT = 50
 
@@ -120,7 +116,8 @@ def parse_raw_diff(output):
 def is_allowed_path(path):
     if path in ALLOWED_FILES:
         return True
-    return path.startswith('tests/') and not path.startswith('tests/documents/') and path not in PROTECTED_TESTS \
+    # Nor a conftest.py, which could reach into how every test runs
+    return path.startswith('tests/') and not path.startswith('tests/documents/') \
         and path.endswith(ALLOWED_TEST_SUFFIXES) and '/.' not in path and path.split('/')[-1] != 'conftest.py'
 
 
@@ -239,18 +236,14 @@ def run_gate(base):
 # Judging the result
 
 def read_junit(text):
-    """Counts from pytest's JUnit XML, splitting the published-record tests from the rest."""
-    summary = {'total': 0, 'failed': [], 'skipped': 0, 'golden_total': 0, 'golden_failed': []}
+    """Counts from pytest's JUnit XML."""
+    summary = {'total': 0, 'failed': [], 'skipped': 0}
     for case in ElementTree.fromstring(text).iter('testcase'):  # noqa: S314 - see the import
-        name = f'{case.get("classname")}::{case.get("name")}'
-        golden = case.get('classname', '').split('.')[-1] == GOLDEN_TEST_MODULE
-        failed = case.find('failure') is not None or case.find('error') is not None
+        summary['total'] += 1
         if case.find('skipped') is not None:
             summary['skipped'] += 1
-        prefix = 'golden_' if golden else ''
-        summary[f'{prefix}total'] += 1
-        if failed:
-            summary[f'{prefix}failed'].append(name)
+        if case.find('failure') is not None or case.find('error') is not None:
+            summary['failed'].append(f'{case.get("classname")}::{case.get("name")}')
     return summary
 
 
@@ -259,12 +252,12 @@ def read_collected_count(text):
     return int(match[1]) if match else None
 
 
-def get_verdict(gate, lint_status, test_status, tests, base_count, golden_count, changes, manifest, keys):
+def get_verdict(gate, lint_status, test_status, tests, base_count, changes, manifest, keys):
     """land, review or reject, with the reasons, from checks the workflow ran itself.
 
     reject: the patch is outside the allowlist, or lint, tests or the issue's documents fail.
-    review: it works, but a published record changes, another document's records change, newly fail or are newly
-    flagged, or the gate wants a person.
+    review: it works, but another document's records change, it newly fails or is newly flagged, or the gate wants a
+    person.
     land: none of the above.
     """
     rejections = list(gate['path_problems'])
@@ -278,21 +271,15 @@ def get_verdict(gate, lint_status, test_status, tests, base_count, golden_count,
                 rejections.append(f'{len(tests["failed"])} tests fail: {", ".join(tests["failed"][:10])}')
             if tests['skipped']:
                 rejections.append(f'{tests["skipped"]} tests are skipped')
-            total = tests['total'] + tests['golden_total']
-            if base_count is None or total < base_count:
-                rejections.append(f'{total} tests ran, fewer than the {base_count} before the fix')
-            if tests['golden_total'] != golden_count:
-                rejections.append(f'{tests["golden_total"]} published-record tests ran, not {golden_count}')
-            if test_status != 0 and not tests['failed'] and not tests['golden_failed']:
+            if base_count is None or tests['total'] < base_count:
+                rejections.append(f'{tests["total"]} tests ran, fewer than the {base_count} before the fix')
+            if test_status != 0 and not tests['failed']:
                 rejections.append(f'pytest exited with {test_status} without a failing test')
         documents = (manifest or {}).get('documents', {})
         still_failing = [key for key in keys if documents.get(key, {}).get('outcome') != 'parsed']
         if still_failing:
             rejections.append(f'still not parsed: {", ".join(f"`{key}`" for key in still_failing[:20])}')
     reviews = list(gate['review_reasons'])
-    if tests and tests['golden_failed']:
-        names = ', '.join(name.split('[')[-1].rstrip(']') for name in tests['golden_failed'][:20])
-        reviews.append(f'published records in `wage-determinations/` change: {names}')
     newly_failed = (changes or {}).get('newly_failed', [])
     if newly_failed:
         reviews.append(f'{len(newly_failed)} other documents newly fail to parse')
@@ -420,7 +407,7 @@ def main():
     gate = commands.add_parser('gate')
     gate.add_argument('base')
     verdict = commands.add_parser('verdict')
-    for name in ('--gate', '--junit', '--base-collect', '--changes', '--manifest', '--keys', '--golden-count'):
+    for name in ('--gate', '--junit', '--base-collect', '--changes', '--manifest', '--keys'):
         verdict.add_argument(name, required=True)
     verdict.add_argument('--lint-status', type=int, required=True)
     verdict.add_argument('--test-status', type=int, required=True)
@@ -459,7 +446,7 @@ def main():
         base_collect = read_text(arguments.base_collect)
         result = get_verdict(read_json(arguments.gate), arguments.lint_status, arguments.test_status, tests,
                              read_collected_count(base_collect) if base_collect else None,
-                             int(arguments.golden_count), read_json(arguments.changes), read_json(arguments.manifest),
+                             read_json(arguments.changes), read_json(arguments.manifest),
                              [key for key in arguments.keys.split(',') if key])
         print(json.dumps(result, indent=2))
     elif arguments.command == 'recheck':

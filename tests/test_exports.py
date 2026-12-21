@@ -23,14 +23,18 @@ exports_path = Path(__file__).parent / 'exports'
 
 
 def test_csv_header_and_rows_follow_the_model(tmp_path):
-    published = max((repo_path / 'wage-determinations').iterdir(), key=lambda p: [int(n) for n in p.name.split('.')])
-    input_path = published / 'NY20260002.2.json'
+    dataset_path = tmp_path / 'dataset'
+    (dataset_path / 'documents' / 'NY').mkdir(parents=True)
+    shutil.copy(documents_path / 'NY20260002.2.txt', dataset_path / 'documents' / 'NY' / 'NY20260002.2.txt')
+    refresh(dataset_path, index=[], log=lambda _: None)
+    input_path = dataset_path / 'records' / 'NY.jsonl.gz'
     output_path = tmp_path / 'records.csv'
     subprocess.run([sys.executable, repo_path / 'tools' / 'write-to-csv.py', input_path, output_path],  # noqa: S603
                    check=True, capture_output=True, cwd=repo_path)
     with open(output_path, newline='') as output_file:
         rows = list(csv.reader(output_file))
-    records = orjson.loads(input_path.read_bytes())['NY20260002.2']
+    records = [orjson.loads(line) for line in gzip.open(input_path)]
+    assert records
     assert tuple(rows[0]) == TUPLE_COLUMNS
     assert [tuple(row) for row in rows[1:]] == [WageDetermination(**record).model_dump_tuple() for record in records]
 

@@ -129,12 +129,12 @@ def test_allowed_paths(path):
     assert check_paths([('100644', '100644', 'M', path)]) == []
 
 
-@pytest.mark.parametrize('path', ['wage-determinations/0.6.0/TX20220249.1.json', 'tests/documents/TX20220249.1.txt',
+@pytest.mark.parametrize('path', ['schema/wage-determination.json', 'tests/documents/TX20220249.1.txt',
                                   '.github/workflows/test.yml', 'pyproject.toml', 'uv.lock', 'tools/autofix.py',
                                   'tools/refresh.py', 'tools/new_module.py', 'tests/.hidden.py', 'tests/data.json',
                                   'legacy-reviews/CT/CT20260001.1.json', 'data/documents/AZ/AZ20240039.6.txt',
                                   '.claude/settings.json', 'conftest.py',
-                                  'tests/conftest.py', 'tests/scope/conftest.py', 'tests/test_published_records.py'])
+                                  'tests/conftest.py', 'tests/scope/conftest.py'])
 def test_protected_and_unlisted_paths_are_refused(path):
     assert check_paths([('100644', '100644', 'M', path)]) == [f'`{path}` is outside the paths a fix may change']
 
@@ -233,28 +233,25 @@ def junit(*cases):
     return f'<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest">{body}</testsuite></testsuites>'
 
 
-PASSING = junit(('test_row_text', 'test_a', ''), ('test_scope', 'test_b', ''),
-                ('test_published_records', 'test_published_record_regenerates[TX20220249.1]', ''))
+PASSING = junit(('test_row_text', 'test_a', ''), ('test_scope', 'test_b', ''), ('test_refresh', 'test_c', ''))
 CLEAN_GATE = {'changed': ['tools/parse_document.py'], 'path_problems': [], 'review_reasons': []}
 FIXED_MANIFEST = {'documents': {'TX20240271.7': {'outcome': 'parsed'}, 'TX20240271.6': {'outcome': 'parsed'}}}
 KEYS = ['TX20240271.7', 'TX20240271.6']
 
 
-def verdict(gate=CLEAN_GATE, lint_status=0, test_status=0, junit_text=PASSING, base_count=3, golden_count=1,
+def verdict(gate=CLEAN_GATE, lint_status=0, test_status=0, junit_text=PASSING, base_count=3,
             changes=None, manifest=FIXED_MANIFEST):
     tests = read_junit(junit_text) if junit_text else None
-    return get_verdict(gate, lint_status, test_status, tests, base_count, golden_count,
+    return get_verdict(gate, lint_status, test_status, tests, base_count,
                        changes or {'newly_parsed': KEYS, 'newly_failed': [], 'records_changed': []},
                        manifest, KEYS)
 
 
-def test_junit_counts_split_out_the_published_record_tests():
+def test_junit_counts_failures_and_skips():
     text = junit(('test_scope', 'test_a', '<failure message="x" />'), ('test_scope', 'test_b', '<skipped />'),
-                 ('test_published_records', 'test_published_record_regenerates[TX20220249.1]', '<failure />'),
-                 ('test_published_records', 'test_published_record_regenerates[TX20230249.0]', ''))
+                 ('test_refresh', 'test_c', '<error />'), ('test_refresh', 'test_d', ''))
     assert read_junit(text) == {
-        'total': 2, 'failed': ['tests.test_scope::test_a'], 'skipped': 1, 'golden_total': 2,
-        'golden_failed': ['tests.test_published_records::test_published_record_regenerates[TX20220249.1]']}
+        'total': 4, 'failed': ['tests.test_scope::test_a', 'tests.test_refresh::test_c'], 'skipped': 1}
 
 
 def test_collected_count_is_read_from_pytest_output():
@@ -266,13 +263,6 @@ def test_a_clean_fix_lands():
     result = verdict()
     assert (result['decision'], result['rejections'], result['reviews']) == ('land', [], [])
     assert result['changes']['newly_parsed'] == KEYS
-
-
-def test_a_changed_published_record_needs_review():
-    text = PASSING.replace('</testcase></testsuite>', '<failure message="changed" /></testcase></testsuite>')
-    result = verdict(test_status=1, junit_text=text)
-    assert result['decision'] == 'review'
-    assert result['reviews'] == ['published records in `wage-determinations/` change: TX20220249.1']
 
 
 def test_the_gate_and_new_failures_elsewhere_need_review():
@@ -301,7 +291,6 @@ def test_a_fix_that_moves_other_documents_needs_review():
      '1 tests fail: tests.test_row_text::test_a'),
     ({'junit_text': PASSING.replace('test_a">', 'test_a"><skipped />')}, '1 tests are skipped'),
     ({'base_count': 4}, '3 tests ran, fewer than the 4 before the fix'),
-    ({'golden_count': 2}, '1 published-record tests ran, not 2'),
     ({'test_status': 2}, 'pytest exited with 2 without a failing test'),
     ({'manifest': {'documents': {'TX20240271.7': {'outcome': 'parsed'}, 'TX20240271.6': {'outcome': 'failed'}}}},
      'still not parsed: `TX20240271.6`'),
@@ -321,14 +310,12 @@ def test_agent_text_cannot_break_out_of_its_block():
 
 
 def test_comments_carry_the_reasons_and_the_agent_report():
-    review = verdict(test_status=1, junit_text=PASSING.replace(
-        '</testcase></testsuite>', '<failure /></testcase></testsuite>'),
-        changes={'newly_parsed': KEYS, 'newly_failed': [], 'records_changed': ['TX20240271.5']})
+    review = verdict(changes={'newly_parsed': KEYS, 'newly_failed': [], 'records_changed': ['TX20240271.5']})
     agent = {'outcome': 'fixed', 'summary': 'Split the notes marker.', 'moved_documents': '1 record changed'}
     comment = make_comment('review', review, agent, 'https://github.com/o/r/pull/5', 'https://github.com/o/r/runs/1')
     assert comment.startswith('The automatic fix works but needs review before it merges: '
                               'https://github.com/o/r/pull/5.\n')
-    assert '- published records in `wage-determinations/` change: TX20220249.1' in comment
+    assert '- 1 other documents have records that change: `TX20240271.5`' in comment
     assert 'Documents whose records changed (1): `TX20240271.5`' in comment
     assert '```text\nSplit the notes marker.\n```' in comment
     assert 'needs-human' not in comment
