@@ -1,14 +1,17 @@
-"""Bring a data set directory up to date with SAM.gov: fetch new modifications, parse everything, check, write.
+"""Bring a data set directory up to date with SAM.gov: fetch new modifications, parse them, check, write.
 
-Usage: refresh.py [DATASET] [--max-fetch N] [--offline-index INDEX_JSON] [--workers N] [--cache DIR]
-                  [--states NY,CT]
+Usage: refresh.py [DATASET] [--max-fetch N] [--offline-index INDEX_JSON] [--workers N] [--reparse NAMES]
 
-DATASET defaults to data/dataset. --offline-index reads the active index from a saved file (a JSON list of search
-results, as each online run saves to DATASET/index.json) and fetches nothing. --workers parses that many states at
-once, in worker processes (default: one per CPU; 1 parses in this process). --cache DIR reuses parse results kept in
-DIR from earlier runs of the same code on the same inputs; it is for local runs, never a workflow. --states, offline
-only, parses just those states and leaves the others' outputs as they were. Exits 0 when the run completes, whatever
-the documents did; nonzero only when the run itself breaks.
+DATASET defaults to data/dataset. A document is parsed once: its published records are carried forward from run to
+run, checked against the manifest's hashes, and only their active flag and end date change. A run parses the documents
+it fetched, the ones that failed before, and the ones --reparse names. When the installed model's version differs from
+the manifest's, every record carried forward is validated against it, and one that isn't valid stops the run.
+
+--offline-index reads the active index from a saved file (a JSON list of search results, as each online run saves to
+DATASET/index.json) and fetches nothing. --workers handles that many states at once, in worker processes (default: one
+per CPU; 1 stays in this process). --reparse parses published documents again: a comma-separated list of documents
+(NY20260002.2), decisions (NY20260002) or states (NY), or, offline only, all. Legacy-layout documents are never parsed
+again. Exits 0 when the run completes, whatever the documents did; nonzero only when the run itself breaks.
 """
 
 import argparse
@@ -22,9 +25,9 @@ import multiprocessing
 import os
 import pathlib
 import re
+import shutil
 import subprocess  # noqa: S404 - only to read the parser's git commit
 import sys
-import zlib
 
 import httpx
 import orjson
@@ -263,7 +266,7 @@ def parse_document_entry(key, text, active, end_date, index_entry, fallback_coun
 def parse_document(key, text, active, end_date, index_entry, fallback_counties=None, review=None):
     """What parse_document_entry makes before it stamps the records with their provenance: the manifest entry, the
     records without verification or provenance, and each record's source lines. Nothing in it depends on the
-    parser's commit, so it can be cached by its inputs (see parse_cached_document)."""
+    parser's commit."""
     decision_number, modification_number = split_document_key(key)
     entry = {'decision_number': decision_number, 'modification_number': modification_number, 'state': key[:2],
              'source_sha256': sha256(text.encode()), 'active': active, 'end_date': end_date,
@@ -313,45 +316,75 @@ def stamp_document_entry(entry, records, source_lines, parser_version):
     WageDetermination(**records[0], id=ids[0], verification=verification, provenance=provenances[source_lines[0]])
     for provenance in provenances.values():
         Provenance(**provenance)  # Each record's differs from the first's only in its lines
-    return entry, [{'id': record_id, **record, 'verification': verification, 'provenance': provenances[lines]}
-                   for record_id, record, lines in zip(ids, records, source_lines, strict=True)]
+    records = [{'id': record_id, **record, 'verification': verification, 'provenance': provenances[lines]}
+               for record_id, record, lines in zip(ids, records, source_lines, strict=True)]
+    entry['published_sha256'] = hash_records(records)
+    return entry, records
 
 
-# Bump to drop every cached parse when what parse_document returns changes shape
-CACHE_FORMAT = 1
+class DatasetError(Exception):
+    """The published data set isn't what its manifest says, or a run would make it worse. Stops the run."""
 
 
-def get_code_digest():
-    """A digest of the code and dependencies that make records: every tools/*.py (more than parsing imports, which
-    only costs a miss when another tool changes) and uv.lock."""
-    root = pathlib.Path(__file__).parent.parent
-    digest = hashlib.sha256()
-    for path in [*sorted(root.glob('tools/*.py')), root / 'uv.lock']:
-        digest.update(path.name.encode() + b'\0' + (path.read_bytes() if path.exists() else b'') + b'\0')
-    return digest.hexdigest()
+# Fields of a published record the records hash leaves out
+STAMPED_FIELDS = {'id', 'verification', 'provenance'}
+# What the model writes for a record with no end date
+NO_END_DATE = datetime.date.max.isoformat()
 
 
-def parse_cached_document(cache_path, code_digest, key, text, active, end_date, index_entry, fallback_counties,
-                          review):
-    """parse_document, through a cache of its results in cache_path, one gzipped JSON file per key. The key is a
-    digest of every input of the result: the source text, the other arguments, the review, the installed model and
-    the code (code_digest). An entry that can't be read is a miss and is written again."""
-    inputs = [CACHE_FORMAT, code_digest, importlib.metadata.version('usdol-wage-determination-model'), key,
-              sha256(text.encode()), active, end_date, index_entry, fallback_counties, review]
-    digest = sha256(orjson.dumps(inputs, option=orjson.OPT_SORT_KEYS))
-    path = pathlib.Path(cache_path, digest[:2], f'{digest}.json.gz')
+def hash_unstamped_records(records):
+    return hash_records([{name: value for name, value in record.items() if name not in STAMPED_FIELDS}
+                         for record in records])
+
+
+def carry_document(key, entry, records, active, end_date, validate):
+    """A published document's manifest entry and records, brought forward unparsed: checked against the entry's
+    hashes, validated against the installed model if asked, and given the active flag and end date they have now."""
+    if 'published_sha256' in entry:
+        intact = hash_records(records) == entry['published_sha256']
+    else:  # Published before 2026-12-22, when the manifest only had the hash of the unstamped records
+        intact = hash_unstamped_records(records) == entry['records_sha256']
+    if not intact:
+        raise DatasetError(f'{key}: the published records are not the ones the manifest describes')
+    if (active, end_date) != (entry['active'], entry['end_date']):
+        records = [{**record, 'active': active,
+                    'effective': {**record['effective'], 'end_date': end_date or NO_END_DATE}} for record in records]
+        entry = {**entry, 'active': active, 'end_date': end_date, 'records_sha256': hash_unstamped_records(records)}
+    if validate:
+        for record in records:
+            try:
+                WageDetermination(**record)
+            except ValueError as error:
+                raise DatasetError(f'{record["id"]} is not valid under the installed model: {error}') from None
+    return {**entry, 'published_sha256': hash_records(records)}, records
+
+
+def read_published_records(records_path, state):
+    """A state's published records by document key, or nothing when it has none."""
+    records = {}
     try:
-        entry, records, source_lines = orjson.loads(gzip.decompress(path.read_bytes()))
-        # JSON gives the line pairs back as lists, which a set can't hold
-        return entry, records, [tuple(lines) if lines is not None else None for lines in source_lines]
-    except (OSError, EOFError, ValueError, TypeError, zlib.error):
+        with gzip.open(records_path / f'{state}.jsonl.gz') as records_file:
+            for line in records_file:
+                record = orjson.loads(line)
+                records.setdefault(document_key(record['decision_number'], record['modification_number']),
+                                   []).append(record)
+    except FileNotFoundError:
         pass
-    result = parse_document(key, text, active, end_date, index_entry, fallback_counties, review)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    partial = path.with_name(f'{path.name}.{os.getpid()}.tmp')
-    partial.write_bytes(gzip.compress(orjson.dumps(result), compresslevel=1, mtime=0))
-    partial.replace(path)  # Whole or not at all, should the run stop part way
-    return result
+    return records
+
+
+def select_reparse(names, documents):
+    """The published documents that names (document keys, decision numbers, states or ALL) pick out to parse again,
+    leaving out the legacy layout, whose records are final. A name that picks out nothing is an error."""
+    selected = set()
+    for name in names:
+        matches = {key for key, entry in documents.items() if entry['outcome'] == 'parsed' and
+                   entry['layout'] != 'legacy' and
+                   name in ('ALL', key, entry['decision_number'], entry['state'])}
+        if not matches:
+            raise ValueError(f'{name} names no published document that can be parsed again')
+        selected |= matches
+    return selected
 
 
 def get_provenance(source_sha256, decision_number, modification_number, source_lines, parser_version):
@@ -413,86 +446,98 @@ def get_failures(documents, changes, generated):
     return {'generated': generated, 'newly_failed': changes['newly_failed'], 'documents': failures}
 
 
-def parse_state(dataset_path, state, keys, decisions, end_dates, index, parser_commit, reviews_path,
-                cache_path=None, code_digest=None):
-    """Parse one state's documents, write its record files, and return their manifest entries.
+# Where a run writes the record files until every check has passed, so one that stops leaves the data set as it was
+NEW_RECORDS = 'records.new'
 
-    States are parsed independently of each other, so each can run in its own worker process: decisions and index
-    need only hold the state's own. Within a state the documents go latest first, so a legacy statewide modification
-    can take its counties from a later flat one. With a cache_path, parse results are taken from and kept in it
-    (parse_cached_document).
+
+def update_state(dataset_path, state, keys, to_parse, previous_documents, decisions, end_dates, index, parser_commit,
+                 reviews_path, validate):
+    """Parse the state's documents in to_parse, carry the others forward, write its record files to
+    NEW_RECORDS, and return its documents' manifest entries.
+
+    States are independent of each other, so each can run in its own worker process: the other arguments need only hold
+    the state's own. Within a state the documents go latest first, so a legacy statewide modification can take its
+    counties from a later flat one.
     """
     documents, state_records = {}, {}
+    published = read_published_records(dataset_path / 'records', state)
     for key in sorted(keys, key=split_document_key, reverse=True):
         decision_number, modification_number = split_document_key(key)
         latest = decisions[decision_number]['active'] and \
             modification_number == decisions[decision_number]['revision_number']
+        end_date = end_dates.get((decision_number, modification_number))
+        if key not in to_parse:
+            documents[key], state_records[key] = carry_document(key, previous_documents[key], published.get(key, []),
+                                                                latest, end_date, validate)
+            continue
         text = read_document(dataset_path, key)
-        fallback_counties = get_fallback_counties(dataset_path, key, text, documents, decisions[decision_number])
-        inputs = (key, text, latest, end_dates.get((decision_number, modification_number)),
-                  index.get(decision_number) if latest else None, fallback_counties,
-                  read_json(pathlib.Path(reviews_path, state, f'{key}.json'), None))
-        result = parse_cached_document(cache_path, code_digest, *inputs) if cache_path else parse_document(*inputs)
-        documents[key], state_records[key] = stamp_document_entry(*result, parser_commit)
+        documents[key], state_records[key] = parse_document_entry(
+            key, text, latest, end_date, index.get(decision_number) if latest else None,
+            get_fallback_counties(dataset_path, key, text, documents, decisions[decision_number]), parser_commit,
+            read_json(pathlib.Path(reviews_path, state, f'{key}.json'), None))
     records = [record for key in sorted(keys, key=split_document_key) for record in state_records[key]]
     if records:
-        write_records(dataset_path / 'records', state, records)
+        write_records(dataset_path / NEW_RECORDS, state, records)
     return documents
 
 
-def parse_states(dataset_path, keys_by_state, decisions, end_dates, index, parser_commit, reviews_path, workers,
-                 cache_path=None, code_digest=None):
-    """Parse every state's documents, in worker processes when workers is more than 1, and return the manifest
-    entries of all of them in state order, as one process parsing the states in turn would."""
+def update_states(dataset_path, keys_by_state, to_parse, previous_documents, decisions, end_dates, index,
+                  parser_commit, reviews_path, validate, workers):
+    """Update every state, in worker processes when workers is more than 1, and return the manifest entries of all of
+    them in state order, as one process taking the states in turn would."""
     def arguments(state):
         def in_state(number):
             return number[:2] == state
-        return (dataset_path, state, keys_by_state[state],
+        return (dataset_path, state, keys_by_state[state], {key for key in to_parse if in_state(key)},
+                {key: entry for key, entry in previous_documents.items() if in_state(key)},
                 {number: entry for number, entry in decisions.items() if in_state(number)},
-                {decision: date for decision, date in end_dates.items() if in_state(decision[0])},
+                {document: date for document, date in end_dates.items() if in_state(document[0])},
                 {number: entry for number, entry in index.items() if in_state(number)},
-                parser_commit, reviews_path, cache_path, code_digest)
+                parser_commit, reviews_path, validate)
 
     states = sorted(keys_by_state)
     if workers <= 1:
-        results = {state: parse_state(*arguments(state)) for state in states}
+        results = {state: update_state(*arguments(state)) for state in states}
     else:
         # Spawned, as macOS starts them, rather than forked from a process that may hold threads (Linux's default)
         context = multiprocessing.get_context('spawn')
         with concurrent.futures.ProcessPoolExecutor(max_workers=workers, mp_context=context) as executor:
             # The states with the most documents go first, so a big one doesn't start last and hold up the end
-            futures = {state: executor.submit(parse_state, *arguments(state))
+            futures = {state: executor.submit(update_state, *arguments(state))
                        for state in sorted(states, key=lambda state: -len(keys_by_state[state]))}
             results = {state: futures[state].result() for state in states}
     return {key: entry for state in states for key, entry in results[state].items()}
 
 
-def refresh(dataset_path, sam_client=None, index=None, max_fetch=None, now=None, log=print,
-            reviews_path=None, workers=1, cache_path=None, code_digest=None, states=None):
+def refresh(dataset_path, sam_client=None, index=None, max_fetch=None, now=None, log=print, reviews_path=None,
+            workers=1, reparse=()):
     """Run the pipeline over a data set directory and return the new manifest.
 
     Pass a SamClient to fetch the index and documents, or an index (list of search results) to work offline.
     reviews_path holds the document reviews, as {state}/{key}.json, DEFAULT_REVIEWS when None. workers is how many
-    states are parsed at once, each in a worker process; fetching stays in this process. With 1, the default, no
-    worker process is started.
-    cache_path, if given, is a directory of parse results to reuse (parse_cached_document); code_digest stands in for
-    the digest of the code there (get_code_digest), for tests. A cached result gives the same outputs as a fresh one.
+    states are handled at once, each in a worker process; fetching stays in this process. With 1, the default, no
+    worker process is started. reparse names published documents to parse again (select_reparse).
 
-    states, if given, limits parsing to those states, offline only. Every other state's record files and manifest
-    entries are left as the previous run wrote them, and the changes compare only the states parsed.
+    An online run can become a release, so it refuses to reparse everything, and stops if a published document it
+    reparses fails, rather than drop the document's records. Offline, that is a result to read in changes.json.
     """
     reviews_path = DEFAULT_REVIEWS if reviews_path is None else reviews_path
-    if states is not None and sam_client is not None:
-        raise ValueError('a run limited to some states must be offline')
+    reparse = {name.upper() for name in reparse}
+    if 'ALL' in reparse and sam_client is not None:
+        raise ValueError('reparsing everything is a test of the parser, so it must be offline')
     dataset_path = pathlib.Path(dataset_path)
-
-    def selected(key):
-        return states is None or key[:2] in states
-
     generated = (now or datetime.datetime.now(datetime.UTC)).isoformat(timespec='seconds')
     parser_commit = get_parser_commit()
+    model_version = importlib.metadata.version('usdol-wage-determination-model')
     previous = read_json(dataset_path / 'manifest.json', {})
     previous_documents = previous.get('documents', {})
+    published = {key for key, entry in previous_documents.items() if entry['outcome'] == 'parsed'}
+    document_keys = list_documents(dataset_path)
+    textless = sorted(published - document_keys)
+    if textless:
+        raise DatasetError(f'no source text for published documents: {", ".join(textless[:20])}')
+    reparse_keys = select_reparse(reparse, previous_documents)
+
     if index is None:
         index = sam_client.get_active_index()
         log(f'Indexed {len(index)} active decisions')
@@ -500,7 +545,6 @@ def refresh(dataset_path, sam_client=None, index=None, max_fetch=None, now=None,
         (dataset_path / 'index.json').write_bytes(orjson.dumps(index))
     index = {entry['fullReferenceNumber'].upper(): entry for entry in index}
 
-    document_keys = list_documents(dataset_path)
     decisions = get_decisions(previous.get('decisions', {}), index, document_keys)
     wanted = get_wanted_documents(decisions, document_keys, previous_documents)
     missing, fetch_errors = [], []
@@ -509,10 +553,12 @@ def refresh(dataset_path, sam_client=None, index=None, max_fetch=None, now=None,
         log(f'Fetching {len(to_fetch)} of {len(wanted)} documents not yet held')
         missing, fetch_errors = fetch_documents(dataset_path, sam_client, to_fetch, log)
         document_keys = list_documents(dataset_path)
-    not_fetched = len([key for key in wanted if selected(key) and key not in document_keys and key not in missing])
+    not_fetched = len([key for key in wanted if key not in document_keys and key not in missing])
 
-    publication_dates = {}
-    for key in filter(selected, document_keys):  # End dates come from the decision's state alone
+    to_parse = (document_keys - published) | reparse_keys
+    publication_dates = {split_document_key(key): previous_documents[key]['publication_date']
+                         for key in document_keys - to_parse}
+    for key in to_parse:
         try:
             publication_dates[split_document_key(key)] = get_publication_date(read_document(dataset_path, key))
         except (TypeError, ValueError):
@@ -520,20 +566,20 @@ def refresh(dataset_path, sam_client=None, index=None, max_fetch=None, now=None,
     active_decisions = {number for number, entry in decisions.items() if entry['active']}
     end_dates = get_end_dates(publication_dates, active_decisions)
 
-    records_path = dataset_path / 'records'
-    records_path.mkdir(parents=True, exist_ok=True)
+    records_path, new_records_path = dataset_path / 'records', dataset_path / NEW_RECORDS
+    shutil.rmtree(new_records_path, ignore_errors=True)
+    new_records_path.mkdir(parents=True)
     keys_by_state = {}
-    for key in filter(selected, document_keys):
+    for key in document_keys:
         keys_by_state.setdefault(key[:2], []).append(key)
-    if cache_path is not None and code_digest is None:
-        code_digest = get_code_digest()
-    documents = parse_states(dataset_path, keys_by_state, decisions, end_dates, index, parser_commit, reviews_path,
-                             workers, cache_path, code_digest)
-    states_written = {entry['state'] for entry in documents.values() if entry['record_count']}
-    for path in records_path.iterdir():
-        if selected(path.name) and path.name.split('.')[0] not in states_written:
-            path.unlink()
-    documents.update({key: entry for key, entry in previous_documents.items() if not selected(key)})
+    validate = previous.get('model_version') not in (None, model_version)
+    documents = update_states(dataset_path, keys_by_state, to_parse, previous_documents, decisions, end_dates, index,
+                              parser_commit, reviews_path, validate, workers)
+    lost = sorted(key for key in reparse_keys if documents[key]['outcome'] != 'parsed')
+    if lost and sam_client is not None:
+        raise DatasetError(f'published documents no longer parse: {", ".join(lost[:20])}')
+    shutil.rmtree(records_path, ignore_errors=True)
+    new_records_path.rename(records_path)
 
     # A modification SAM.gov lacks stays recorded as missing until it turns up
     for key in missing + [k for k, e in previous_documents.items() if e['outcome'] == 'missing']:
@@ -544,7 +590,7 @@ def refresh(dataset_path, sam_client=None, index=None, max_fetch=None, now=None,
 
     manifest = {
         'generated': generated,
-        'model_version': importlib.metadata.version('usdol-wage-determination-model'),
+        'model_version': model_version,
         'parser_commit': parser_commit,
         'decisions': decisions,
         'documents': dict(sorted(documents.items(), key=lambda item: split_document_key(item[0]))),
@@ -556,13 +602,11 @@ def refresh(dataset_path, sam_client=None, index=None, max_fetch=None, now=None,
     (dataset_path / 'changes.md').write_text(describe_changes(changes, generated))
     write_json(dataset_path / 'failures.json', get_failures(manifest['documents'], changes, generated))
 
-    if states is not None:
-        documents = {key: entry for key, entry in documents.items() if selected(key)}
-        log(f'Partial run of {", ".join(sorted(states))} only: the other states\' records and manifest entries are '
-            'left as they were, and the counts below are of these states')
     outcomes = [entry['outcome'] for entry in documents.values()]
     flagged = sum(1 for entry in documents.values() if entry.get('flags'))
-    log(f'{outcomes.count("parsed")} parsed ({flagged} flagged), {outcomes.count("failed")} failed, '
+    log(f'{len(to_parse)} documents parsed, {len(document_keys) - len(to_parse)} carried forward'
+        f'{" and validated against model " + model_version if validate else ""}')
+    log(f'{outcomes.count("parsed")} published ({flagged} flagged), {outcomes.count("failed")} failed, '
         f'{outcomes.count("missing")} missing on SAM.gov, {not_fetched} not fetched, {len(fetch_errors)} fetch errors; '
         f'{sum(entry.get("record_count", 0) for entry in documents.values())} records')
     return manifest
@@ -575,24 +619,21 @@ def main():
     parser.add_argument('--offline-index', type=pathlib.Path,
                         help='read the active index from this file, fetch nothing')
     parser.add_argument('--workers', type=int, default=os.cpu_count() or 1,
-                        help='parse this many states at once in worker processes (default: one per CPU)')
-    parser.add_argument('--cache', type=pathlib.Path,
-                        help='reuse parse results kept in this directory (local runs only, never in a workflow)')
-    parser.add_argument('--states', type=lambda text: {state.strip().upper() for state in text.split(',')},
-                        help='parse only these states, as NY,CT, leaving the others as they were (offline only)')
+                        help='handle this many states at once in worker processes (default: one per CPU)')
+    parser.add_argument('--reparse', type=lambda text: [name.strip() for name in text.split(',')], default=[],
+                        help='parse these published documents, decisions or states again, as NY20260002.2,CT; '
+                             'or, offline only, all')
     arguments = parser.parse_args()
-    if arguments.states and not arguments.offline_index:
-        parser.error('--states needs --offline-index, so that a partial run is never a release')
     arguments.dataset.mkdir(parents=True, exist_ok=True)
     try:
         if arguments.offline_index:
             refresh(arguments.dataset, index=orjson.loads(arguments.offline_index.read_bytes()),
-                    workers=arguments.workers, cache_path=arguments.cache, states=arguments.states)
+                    workers=arguments.workers, reparse=arguments.reparse)
         else:
             with httpx.Client(timeout=60.0) as http_client:
                 refresh(arguments.dataset, SamClient(http_client), max_fetch=arguments.max_fetch,
-                        workers=arguments.workers, cache_path=arguments.cache)
-    except (SamError, OSError) as error:
+                        workers=arguments.workers, reparse=arguments.reparse)
+    except (SamError, DatasetError, OSError, ValueError) as error:
         print(f'Refresh failed: {error}', file=sys.stderr)
         return 1
     return 0

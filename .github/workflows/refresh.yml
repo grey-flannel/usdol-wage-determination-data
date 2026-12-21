@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: '17 9 * * *'  # daily; GitHub disables schedules in a repository with no activity for 60 days
   workflow_dispatch:
+    inputs:
+      reparse:
+        description: Published documents, decisions or states to parse again, as NY20260002.2,CT (usually none)
+        type: string
 
 permissions:
   contents: write
@@ -26,21 +30,17 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2  # setup-uv publishes no floating major tag
       - run: uv sync --locked
 
+      # The published records are the data set: this run carries them forward, so it stops without them
       - name: Restore the data set from the latest data release
-        run: |
-          mkdir -p "$DATASET"
-          tag=$(tools/latest-data-release.bash)
-          if [ -z "$tag" ]; then
-            echo "No data release yet, so this run fetches everything"
-            exit 0
-          fi
-          echo "Restoring from $tag"
-          gh release download "$tag" --pattern manifest.json --pattern documents.tar.gz --dir "$DATASET"
-          tar -xzf "$DATASET/documents.tar.gz" -C "$DATASET"
-          rm "$DATASET/documents.tar.gz"
+        run: tools/restore-dataset.bash "$DATASET"
 
       - name: Refresh
-        run: uv run tools/refresh.py "$DATASET"
+        env:
+          REPARSE: ${{ inputs.reparse }}
+        run: |
+          options=()
+          if [ -n "$REPARSE" ]; then options+=(--reparse "$REPARSE"); fi
+          uv run tools/refresh.py "$DATASET" "${options[@]}"
 
       - name: Publish a release if anything changed
         run: |

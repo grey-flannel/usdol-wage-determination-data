@@ -17,7 +17,7 @@ import refresh as refresh_module
 from dataset import RELEASE_FOOTER
 from file_issues import get_issues, plan_actions
 from parse_document import get_construction_types, get_counties
-from refresh import parse_document_entry, refresh
+from refresh import DatasetError, parse_document_entry, refresh
 from sam_client import SamClient, SamError
 
 
@@ -163,7 +163,7 @@ def test_a_new_model_version_is_a_change_even_when_no_records_hash_moves(tmp_pat
     assert '## Model version (1)' in (tmp_path / 'changes.md').read_text()
 
 
-NOW =datetime.datetime(2026, 6, 1, tzinfo=datetime.UTC)
+NOW = datetime.datetime(2026, 6, 1, tzinfo=datetime.UTC)
 
 
 def outputs(dataset_path):
@@ -188,50 +188,93 @@ def test_parsing_states_in_worker_processes_writes_what_one_process_does(tmp_pat
                                                  for suffix in ('jsonl.gz', 'parquet')}
 
 
-def test_cached_parse_results_give_what_a_fresh_parse_does(tmp_path, monkeypatch):
-    cache = tmp_path / 'cache'
-
-    def run_cached(name, code_digest='code'):
-        refresh(tmp_path / name, three_states().client(), now=NOW, log=lambda _: None, cache_path=cache,
-                code_digest=code_digest)
-        return outputs(tmp_path / name)
-
-    refresh(tmp_path / 'fresh', three_states().client(), now=NOW, log=lambda _: None)
-    assert run_cached('cold') == outputs(tmp_path / 'fresh')
-    entries = sorted(cache.glob('*/*.json.gz'))
-    assert len(entries) == 5
-    # A warm cache parses nothing, and an entry that can't be read is parsed again
-    entries[0].write_bytes(b'not gzip')
-    parsed = []
-    parse_document = refresh_module.parse_document
-    monkeypatch.setattr(refresh_module, 'parse_document', lambda *args: parsed.append(args[0]) or parse_document(*args))
-    assert run_cached('warm') == outputs(tmp_path / 'fresh')
-    assert len(parsed) == 1
-    # Other code misses every entry
-    parsed.clear()
-    assert run_cached('other code', code_digest='changed') == outputs(tmp_path / 'fresh')
-    assert len(parsed) == 5
+def fail_to_parse(*arguments):
+    raise AssertionError(f'{arguments[0]} was parsed')
 
 
-def test_a_run_of_some_states_leaves_the_others_as_they_were(tmp_path, monkeypatch):
-    fake = three_states()
+def edit_document(dataset_path, key, old, new):
+    path = dataset_path / 'documents' / key[:2] / f'{key}.txt'
+    text = path.read_text(newline='')
+    assert old in text
+    path.write_text(text.replace(old, new), newline='')
+
+
+def test_published_records_are_carried_forward_unparsed(tmp_path, fake, monkeypatch):
     refresh(tmp_path, fake.client(), now=NOW, log=lambda _: None)
-    full = outputs(tmp_path)
-    # A parser change that only moves New York's records, and a partial run that parses New York alone
-    for path in (tmp_path / 'records').glob('NY.*'):
-        path.unlink()
-    parsed = []
-    parse_document = refresh_module.parse_document
-    monkeypatch.setattr(refresh_module, 'parse_document', lambda *args: parsed.append(args[0]) or parse_document(*args))
-    messages = []
-    refresh(tmp_path, index=fake.index, now=NOW, log=messages.append, states={'NY'})
-    assert parsed == ['NY20260002.2']
-    assert outputs(tmp_path) == full | {name: outputs(tmp_path)[name] for name in ('changes.json', 'changes.md')}
-    assert not read_json(tmp_path / 'changes.json')['changed']
-    assert messages[0].startswith('Partial run of NY only')
-    assert messages[1].startswith('1 parsed')
-    with pytest.raises(ValueError, match='offline'):
-        refresh(tmp_path, fake.client(), now=NOW, log=lambda _: None, states={'NY'})
+    first = outputs(tmp_path)
+    monkeypatch.setattr(refresh_module, 'parse_document', fail_to_parse)
+    refresh(tmp_path, fake.client(), now=NOW, log=lambda _: None)
+    second = outputs(tmp_path)
+    assert {name for name in first if first[name] != second[name]} == {'changes.json', 'changes.md'}
+
+
+def test_a_document_that_failed_is_parsed_again_until_it_parses(tmp_path, fake, monkeypatch):
+    with monkeypatch.context() as patch:
+        # A parser that can't read any of them
+        patch.setattr(refresh_module, 'create_located_wage_determinations', lambda *arguments: 1 / 0)
+        assert run(tmp_path, fake)['documents']['NY20260002.2']['outcome'] == 'failed'
+    assert run(tmp_path, fake)['documents']['NY20260002.2']['outcome'] == 'parsed'
+    changes = read_json(tmp_path / 'changes.json')
+    assert changes['newly_parsed'] == ['NM20260044.0', 'NM20260044.1', 'NY20260002.2']
+
+
+def test_published_records_that_do_not_match_the_manifest_stop_the_run(tmp_path, fake):
+    run(tmp_path, fake)
+    path = tmp_path / 'records' / 'NM.jsonl.gz'
+    path.write_bytes(gzip.compress(gzip.decompress(path.read_bytes()).replace(b'"36.66"', b'"36.67"')))
+    before = outputs(tmp_path)
+    with pytest.raises(DatasetError, match='NM20260044.1: the published records are not the ones'):
+        run(tmp_path, fake)
+    assert outputs(tmp_path) == before
+
+
+def test_a_new_model_version_stops_the_run_when_a_published_record_is_not_valid(tmp_path, fake):
+    run(tmp_path, fake)
+    records = read_records(tmp_path, 'NY')
+    records[0]['construction_type'] = 'orbital'
+    (tmp_path / 'records' / 'NY.jsonl.gz').write_bytes(
+        gzip.compress(b''.join(orjson.dumps(record) + b'\n' for record in records)))
+    manifest = read_json(tmp_path / 'manifest.json')
+    manifest['documents']['NY20260002.2']['published_sha256'] = refresh_module.hash_records(records)
+    (tmp_path / 'manifest.json').write_bytes(orjson.dumps(manifest))
+    run(tmp_path, fake)  # The same model version, so its records aren't validated again
+    (tmp_path / 'manifest.json').write_bytes(orjson.dumps({**manifest, 'model_version': '0.0.1'}))
+    with pytest.raises(DatasetError, match=f'{records[0]["id"]} is not valid under the installed model'):
+        run(tmp_path, fake)
+
+
+@pytest.mark.parametrize('name', ['NM20260044.1', 'nm20260044', 'NM'])
+def test_reparsing_named_documents_changes_only_them(tmp_path, fake, name):
+    run(tmp_path, fake)
+    before = record_files(tmp_path)
+    # Stands in for a parser change: the same document read differently
+    edit_document(tmp_path, 'NM20260044.1', '$ 36.66', '$ 36.67')
+    run(tmp_path, fake)
+    assert record_files(tmp_path) == before
+    refresh(tmp_path, fake.client(), log=lambda _: None, reparse=[name])
+    assert read_json(tmp_path / 'changes.json')['records_changed'] == ['NM20260044.1']
+    after = record_files(tmp_path)
+    assert {file for file in before if before[file] != after[file]} == {'NM.jsonl.gz', 'NM.parquet'}
+    assert '36.67' in {r['wage']['rate'] for r in read_records(tmp_path, 'NM') if r.get('wage')}
+
+
+def test_a_reparse_that_fails_stops_an_online_run_and_is_reported_offline(tmp_path, fake):
+    run(tmp_path, fake)
+    edit_document(tmp_path, 'NM20260044.1', NM_MOD_1[NM_MOD_1.index('Modification Number'):], '')
+    before = outputs(tmp_path)
+    with pytest.raises(DatasetError, match='no longer parse: NM20260044.1'):
+        refresh(tmp_path, fake.client(), log=lambda _: None, reparse=['NM'])
+    assert outputs(tmp_path) == before
+    refresh(tmp_path, index=fake.index, log=lambda _: None, reparse=['all'])
+    assert read_json(tmp_path / 'changes.json')['newly_failed'] == ['NM20260044.1']
+
+
+def test_a_reparse_of_everything_or_of_nothing_is_refused(tmp_path, fake):
+    run(tmp_path, fake)
+    with pytest.raises(ValueError, match='must be offline'):
+        refresh(tmp_path, fake.client(), log=lambda _: None, reparse=['all'])
+    with pytest.raises(ValueError, match='TX names no published document'):
+        refresh(tmp_path, fake.client(), log=lambda _: None, reparse=['NM', 'TX'])
 
 
 def test_new_modification_supersedes_the_previous_one(tmp_path):
@@ -344,9 +387,10 @@ def test_header_counties_that_differ_from_the_index_flag_the_document(tmp_path, 
     assert manifest['documents']['NM20260044.1']['verification'] == 'validated'
     failures = read_json(tmp_path / 'failures.json')
     assert [(f['key'], f['outcome']) for f in failures['documents']] == [('NY20260002.2', 'flagged')]
-    # Put the county back in the index, and the document is validated again; its records hash doesn't move
+    # Put the county back in the index: the document keeps its flag until it's reparsed; its records hash doesn't move
     fake.index[1] = index_entry('NY20260002', 2, NY_MOD_2)
-    manifest = run(tmp_path, fake)
+    assert run(tmp_path, fake)['documents']['NY20260002.2'] == entry
+    manifest = refresh(tmp_path, fake.client(), log=lambda _: None, reparse=['NY20260002.2'])
     assert manifest['documents']['NY20260002.2']['verification'] == 'validated'
     assert {r['verification'] for r in read_records(tmp_path, 'NY')} == {'validated'}
     changes = read_json(tmp_path / 'changes.json')
@@ -508,11 +552,11 @@ def test_a_review_corrects_a_legacy_documents_records(tmp_path):
     before = read_records(tmp_path, 'TX')
     entry = parsed['documents']['TX20220249.1']
     assert (entry['reviewed'], entry['review_edits']) == (False, 0)
+    tmp_path = tmp_path / 'reviewed'
     entry = run_reviewed(tmp_path, TX_2022_REVIEW)['documents']['TX20220249.1']
     assert (entry['outcome'], entry['reviewed'], entry['review_edits']) == ('parsed', True, 2)
     assert (entry['layout'], entry['verification'], entry['record_count']) == ('legacy', 'reviewed', len(before) + 1)
     assert entry['records_sha256'] != parsed['documents']['TX20220249.1']['records_sha256']
-    assert read_json(tmp_path / 'changes.json')['records_changed'] == ['TX20220249.1']
     after = read_records(tmp_path, 'TX')
     for record in after:
         assert orjson.loads(WageDetermination(**record).model_dump_json()) == record

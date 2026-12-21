@@ -254,7 +254,7 @@ CHANGE_KINDS = {
     'decisions_deactivated': 'Decisions that left the active index',
     'modifications_added': 'Modifications added',
     'modifications_missing': 'Modifications SAM.gov does not have',
-    'records_changed': 'Documents whose records changed with the parser or model',
+    'records_changed': 'Documents reparsed whose records changed',
     'records_superseded': 'Documents whose active flag or end date changed',
     'newly_failed': 'Documents that newly fail to parse',
     'newly_parsed': 'Documents that newly parse',
@@ -270,7 +270,7 @@ def compare_manifests(previous, current):
     previous_documents = previous.get('documents', {})
     current_documents = current['documents']
     changes = {kind: [] for kind in CHANGE_KINDS}
-    # Every record is rewritten by the new model, even where no records hash moves, so it is a release of its own
+    # Every published record is validated against the new model, so the release says which version they meet
     if previous.get('model_version') and previous['model_version'] != current['model_version']:
         changes['model_version_changed'] = [f'{previous["model_version"]} to {current["model_version"]}']
     changes['decisions_added'] = sorted(d for d in current_decisions if d not in previous_decisions)

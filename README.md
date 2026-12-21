@@ -30,15 +30,19 @@ Note that every script must be run from the repository root, because paths such 
 
 `tools/refresh.py` keeps a data set directory in step with SAM.gov. Each run:
 
-1. Loads the previous `manifest.json` and documents from the directory, if any.
+1. Loads the previous `manifest.json`, documents and records from the directory. The published
+   records are the data set: a document is parsed once, and its records are carried forward
+   from release to release after that.
 2. Fetches the index of active decisions from the SAM.gov search API. If the index can't
    be fetched in full, the run stops with a nonzero exit code.
 3. Fetches every modification, 0 through the latest, of every active decision that isn't
    already held, latest modifications first, at about four requests a second with retries.
    A modification SAM.gov doesn't have is recorded as missing and only asked for again
    while it is the latest one.
-4. Parses every document held, not just new ones, so a parser fix reaches the whole data
-   set. `active` is true only for the latest modification of a decision still in the
+4. Parses the documents it fetched, any that failed to parse before, and any `--reparse`
+   names. Every other document's records are read back and checked against the manifest's
+   hash of them; a mismatch stops the run. Only their `active` flag and effective end date
+   can change. `active` is true only for the latest modification of a decision still in the
    index. A modification's effective end date is the publication date of the next
    modification held; for the last modification of a decision that has left the index it
    is the publication date of modification 0 of next year's decision, if held. Decisions
@@ -46,44 +50,40 @@ Note that every script must be run from the repository root, because paths such 
    whose header names no counties, is parsed with the counties of a later modification or
    the index (see Data Issues). A legacy document with a review in `legacy-reviews/` has
    the review's corrections applied to its records (see Legacy Review).
-5. Runs structural checks on each parsed document (see below) and writes the outputs. A
-   document that fails to parse is recorded and the run carries on; the exit code is 0
-   unless the run itself broke.
+5. When the installed model's version differs from the manifest's, validates every record
+   carried forward against it. No document is parsed again for it, and a record that isn't
+   valid stops the run, so a model release that published records don't meet needs a
+   migration first. A field the new version adds stays empty on them.
+6. Runs structural checks on each document it parsed (see below) and writes the outputs. A
+   document that fails to parse is recorded, tried again by the next run, and doesn't stop
+   this one; the exit code is 0 unless the run itself broke. Nothing in the directory
+   changes when it does, other than newly fetched documents and `index.json`.
 
 ```bash
 uv run tools/refresh.py                       # data/dataset/
 uv run tools/refresh.py some/dir --max-fetch 500
 uv run tools/refresh.py --offline-index data/dataset/index.json   # index saved by the last online run, fetches nothing
-uv run tools/refresh.py --offline-index data/dataset/index.json --workers 1   # parse in this process only
-uv run tools/refresh.py --offline-index data/dataset/index.json --cache data/parse-cache   # reuse earlier parses
-uv run tools/refresh.py --offline-index data/dataset/index.json --states NY,CT   # parse only these states
+uv run tools/refresh.py --offline-index data/dataset/index.json --reparse NY20260002.2,CT   # parse these again
+uv run tools/refresh.py --offline-index data/dataset/index.json --reparse all   # what a parser change moves
 ```
 
-A first run on an empty directory fetches about 11,000 documents, which takes about an hour.
-Parsing is spread over worker processes, one state at a time each, `--workers` of them (one
-per CPU by default; `1` starts none). Fetching stays in the main process, so the request
-rate doesn't change, and the outputs are byte for byte what one process writes. Parsing all
-13,374 documents takes about 5 minutes in one process and under 2 with 8 workers, at a
-peak of about 5 GB of memory across them (California, the largest state, needs about 4.5 GB
-of it).
+A parser fix reaches only the documents parsed after it. To correct published records with
+it, name them: `--reparse` takes a comma-separated list of documents (`NY20260002.2`),
+decisions (`NY20260002`) or states (`NY`), and the refresh workflow takes the same list as
+its `reparse` input when run by hand. An online run stops, rather than drop published
+records, when a document it reparses fails. Legacy-layout documents are never parsed again.
 
-For local reruns while working on the parser, `--cache DIR` keeps each document's parse
-result in `DIR` and reuses it while nothing it depends on has changed: the source text, the
-document's other inputs (whether it is active, its end date, its index entry, fallback
-counties and review), the installed model version and the code (every `tools/*.py` and
-`uv.lock`). A commit that changes no code reuses it and still stamps records with the new
-commit. A warm cache brings a full run down to about 30 seconds, and its outputs are byte
-for byte those of a fresh parse; about 200 MB holds the whole corpus, and nothing prunes it,
-so delete the directory whenever. Before committing a parser change, run over the whole
-corpus; the change misses the cache, so every document is parsed again. The cache is never
-used by a workflow: anything that can write to it could put records in a release, so it is
-opt-in and for local runs only.
+`--reparse all` parses every flat-layout document, to test a parser change: run it before the
+change and again after it, and the second run's `changes.json` lists what the change moved.
+It matters even though published records stay as they are, since the next modification of a
+decision mostly repeats the last one's rows. It works only with `--offline-index`, so it can
+never become a release. Run it over a copy of the data set, or restore the directory after.
 
-`--states NY,CT` parses only the states named, which takes seconds for most. It works only
-with `--offline-index`, so a partial run can never be published. The other states' record
-files and manifest entries are left as the last run wrote them, so `changes.json` and
-`changes.md` show only what moved in the states parsed, and the run's summary says it was
-partial and counts those states alone. Rerun the whole corpus before committing.
+`tools/restore-dataset.bash DIR` fills a directory from the latest release. The work is
+spread over processes, one state at a time each, `--workers` of them (one per CPU by default;
+`1` starts none), and the outputs are byte for byte what one process writes. A run with
+nothing new takes under a minute with 8 workers and reparsing everything about 2, at a peak
+of several GB of memory across them.
 
 The data set directory holds:
 
@@ -94,16 +94,17 @@ The data set directory holds:
   date, `active`, end date, record count, a SHA-256 of its records, the check flags and the
   verification level, whether the document has a review (`reviewed`) and how many edits it
   holds (`review_edits`), and how many records were left out as exact copies of another
-  (`duplicate_records`). Also the run time, model version and parser commit. The records hash
+  (`duplicate_records`). `published_sha256` is the hash of its records exactly as published,
+  which the next run checks them against. Also the run time, model version and the parser
+  commit of the run (a record's own is in its `provenance`). `records_sha256`
   leaves out each record's `id`, `verification` and `provenance`, so it moves only when what the
   parser read from the document does, not with the parser commit or the checks' verdict.
 - `index.json`: the active index as SAM.gov last returned it, which `--offline-index` can
   read back.
 - `records/<STATE>.jsonl.gz`: the records, one JSON object per line, each valid against the
-  model, in decision and modification order. Unchanged data parsed by the same commit gives
-  byte-identical files. Each record carries its document's `verification` level and its
+  model, in decision and modification order. Unchanged data gives byte-identical files. Each record carries its document's `verification` level and its
   `provenance`: the source document's SHA-256, its SAM.gov URL, the lines of the document
-  it was read from as `source_lines` and the parser commit as `parser_version`.
+  it was read from as `source_lines` and the commit that parsed it as `parser_version`.
   `source_lines` is the first and last line, counted from 1, of the record's rate block:
   from the identifier line (`ELEC0011-004 06/01/2025`) through the block's last line
   before the dashed line under it, footnotes included. Records split from one row, like an
@@ -115,8 +116,8 @@ The data set directory holds:
   periodic fringe totals, the holiday list and the two source line numbers typed.
   `minimum_wages` is a JSON array.
 - `changes.json` and `changes.md`: what this run changed against the previous manifest:
-  a new model version, decisions added or gone from the index, modifications added or missing, documents whose
-  records changed with the parser or model, documents whose `active` flag or end date
+  a new model version, decisions added or gone from the index, modifications added or missing, reparsed documents whose
+  records changed, documents whose `active` flag or end date
   changed, and documents that newly fail, parse, or are flagged or cleared.
 - `failures.json`: every document that fails or is flagged, with the error or flags and its
   source URL.
@@ -150,7 +151,8 @@ is `reviewed` once it has been checked against its source (below) and has no fla
 - `index-counties` and `index-construction-types`: the header's counties (compared without
   case, periods or `Saint` spelled out, and with the index's `*` independent cities named
   as the parser names them) and construction types match the index. Only the latest
-  modification is compared, since the index describes only that one.
+  modification is compared, since the index describes only that one, and only when it is
+  parsed, so a flag stays on the document until it is parsed again.
 - `classification-rate-text`: no classification holds the text of a rate line (a dotted
   leader, or a rate followed by a fringe), which would mean a row swallowed the next. Other
   dollar amounts are expected: premium schedules without a heading stay in the
@@ -165,7 +167,7 @@ is `reviewed` once it has been checked against its source (below) and has no fla
   `tools/write-county-distances.py` and rerun that script.
 
 `.github/workflows/refresh.yml` runs the refresh daily and on demand. It restores the data
-set from the manifest and `documents.tar.gz` of the latest release tagged `data-*`, runs
+set (`tools/restore-dataset.bash`) from the latest release tagged `data-*`, without which it stops, runs
 `refresh.py`, and when `changes.json` shows a change publishes a release tagged
 `data-YYYY-MM-DD` (with `-2`, `-3` and so on for further runs that day) holding the record
 files, the manifest, `index.json`, `changes.json`, `failures.json` and the documents archive, with

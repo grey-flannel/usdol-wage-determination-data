@@ -136,7 +136,7 @@ jobs:
             cp "data/autofix/dataset/documents/${key:0:2}/$key.txt" data/autofix/failing/ || echo "$key is not held"
           done
           uv run tools/refresh.py data/autofix/dataset --offline-index data/autofix/dataset/index.json \
-            > data/autofix/baseline.log
+            --reparse all > data/autofix/baseline.log
 
       # CLAUDE_CODE_SUBPROCESS_ENV_SCRUB also runs the agent's commands in their own PID namespace on Linux, which needs
       # bubblewrap and socat: without them no command starts. Ubuntu's AppArmor default blocks the unprivileged user
@@ -193,9 +193,11 @@ jobs:
             5. Add a test built from the real source text of a failing document, in the existing test files or a
                new tests/test_*.py, with any excerpt under tests/scope/.
             6. Keep `uv run pytest` and `uv run ruff check tools/ tests/` passing.
-            7. Run `uv run tools/refresh.py data/autofix/dataset --offline-index data/autofix/dataset/index.json --workers 1`
+            7. Run `uv run tools/refresh.py data/autofix/dataset --offline-index data/autofix/dataset/index.json --reparse all --workers 1`
                (one process, since your commands run in a sandbox) and read data/autofix/dataset/changes.json,
-               which lists what your change moved against the baseline. Report the documents that now parse, the
+               which lists what your change moved against the baseline. Published records are never parsed again when
+               a fix lands, but the next modification of each decision is, so what moves here shows what it would do to
+               them. Report the documents that now parse, the
                documents whose records changed, and any that newly fail. A change that moves the records of any
                document other than the issue's, or newly flags one, goes to review before it merges. That is
                expected of a general fix, so still fix the pattern, and say why each moved document is right.
@@ -271,7 +273,7 @@ jobs:
           cp tools/autofix.py "$RUNNER_TEMP/autofix.py"
           uv run pytest --collect-only -q -p no:cacheprovider > "$RUNNER_TEMP/base-collect.txt"
           tools/restore-dataset.bash "$DATASET"
-          uv run tools/refresh.py "$DATASET" --offline-index "$DATASET/index.json" > /dev/null
+          uv run tools/refresh.py "$DATASET" --offline-index "$DATASET/index.json" --reparse all > /dev/null
 
       - uses: actions/download-artifact@v8
         with:
@@ -299,7 +301,7 @@ jobs:
           echo $? > "$RUNNER_TEMP/lint-status"
           uv run pytest -p no:cacheprovider --junitxml="$RUNNER_TEMP/results.xml"
           echo $? > "$RUNNER_TEMP/test-status"
-          uv run tools/refresh.py "$DATASET" --offline-index "$DATASET/index.json"
+          uv run tools/refresh.py "$DATASET" --offline-index "$DATASET/index.json" --reparse all
           cp "$DATASET/changes.json" "$DATASET/manifest.json" "$RUNNER_TEMP/"
 
       - name: Decide
