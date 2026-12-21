@@ -1,6 +1,8 @@
 """Data set logic for the refresh pipeline: end dates, county FIPS codes, structural checks and run-to-run changes.
 No I/O."""
 
+import decimal
+import hashlib
 import re
 import unicodedata
 
@@ -29,6 +31,41 @@ def split_document_key(key):
     decision_number, modification_number = key.split('.')
     return decision_number, int(modification_number)
 
+
+# Hex digits of a record's identifying fields kept in its id: 64 bits, far past a document's record count
+RECORD_ID_DIGITS = 16
+
+
+def get_identity(record):
+    """The fields that say which job, rate block and place a record prices, apart from its document."""
+    location = {name: value for name, value in record['location'].items() if name != 'county_fips'}
+    return [record['construction_type'], location, record['rate_identifier'], record['survey_date'], record['job']]
+
+
+def get_rate_order(record):
+    """Where a record falls among records of the same identity: by rate, then by everything else, so the order
+    doesn't depend on the order the parser read them in."""
+    rate = (record.get('wage') or {}).get('rate')
+    return (rate is not None, decimal.Decimal(rate) if rate is not None else 0,
+            orjson.dumps(record, option=orjson.OPT_SORT_KEYS))
+
+
+def get_record_ids(key, records):
+    """Each record's id: the document key, then the first RECORD_ID_DIGITS hex digits of a SHA-256 of its identity
+    (KS20260122.2-3f9a1c0e7b2d4a61). Records of one identity differ only in what the source prints without saying
+    which applies, as IA20260028.1's four unlabelled ZONE 5 operator rates; the lowest rate keeps the plain id and
+    the others add -2, -3 and so on in rate order. The id leaves out the wage, notes and holidays, so it holds
+    through a correction to them."""
+    digests = [hashlib.sha256(orjson.dumps(get_identity(record), option=orjson.OPT_SORT_KEYS)).hexdigest()
+               [:RECORD_ID_DIGITS] for record in records]
+    groups = {}
+    for index, digest in enumerate(digests):
+        groups.setdefault(digest, []).append(index)
+    ids = [None] * len(records)
+    for digest, indexes in groups.items():
+        for rank, index in enumerate(sorted(indexes, key=lambda i: get_rate_order(records[i])), start=1):
+            ids[index] = f'{key}-{digest}' + (f'-{rank}' if rank > 1 else '')
+    return ids
 
 def drop_duplicate_records(records, source_lines):
     """The records with every exact copy of an earlier one left out, their source lines, and how many were left out.

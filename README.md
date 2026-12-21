@@ -95,7 +95,7 @@ The data set directory holds:
   verification level, whether the document has a review (`reviewed`) and how many edits it
   holds (`review_edits`), and how many records were left out as exact copies of another
   (`duplicate_records`). Also the run time, model version and parser commit. The records hash
-  leaves out each record's `verification` and `provenance`, so it moves only when what the
+  leaves out each record's `id`, `verification` and `provenance`, so it moves only when what the
   parser read from the document does, not with the parser commit or the checks' verdict.
 - `index.json`: the active index as SAM.gov last returned it, which `--offline-index` can
   read back.

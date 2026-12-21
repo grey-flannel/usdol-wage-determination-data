@@ -19,9 +19,13 @@ export function expandRecords(document) {
     const provenance = { ...document.provenance };
     if (sourceLines !== undefined) provenance.source_lines = sourceLines;
     for (const scope of scopes) {
+      const ids = scope.ids || [];
+      let next = 0;
       for (const constructionType of scope.construction_types) {
         for (const location of scope.locations) {
+          const id = ids[next++];
           const record = { ...fields, construction_type: constructionType, location };
+          if (id !== undefined) record.id = `${document.key}-${id}`;
           for (const name of DOCUMENT_FIELDS) {
             if (document[name] !== undefined) record[name] = document[name];
           }

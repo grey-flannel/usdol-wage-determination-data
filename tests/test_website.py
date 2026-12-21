@@ -35,10 +35,11 @@ def expand(document):
         if 'source_lines' in row:
             provenance['source_lines'] = row.pop('source_lines')
         for scope in scopes:
+            ids = iter(scope['ids'])
             for construction_type in scope['construction_types']:
                 for location in scope['locations']:
-                    yield {**shared, **row, 'construction_type': construction_type, 'location': location,
-                           'provenance': provenance}
+                    yield {'id': f'{document["key"]}-{next(ids)}', **shared, **row,
+                           'construction_type': construction_type, 'location': location, 'provenance': provenance}
 
 
 def canonical(records):

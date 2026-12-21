@@ -52,7 +52,7 @@ Lines file keeps the nested shape and is the form checked against the model.
   `record_count`, `duplicate_records`, `records_sha256` and `corrections`.
 - `duplicate_records` counts the records left out because they were identical in every
   field to another record of the document, where SAM.gov prints a rate row twice.
-- `records_sha256` hashes a document's records without their `verification` and
+- `records_sha256` hashes a document's records without their `id`, `verification` and
   `provenance`, so it changes only when what the parser read from the document changes.
 
 `failures.json` lists each document that failed (`outcome` `failed`, with `error`) or was
@@ -197,9 +197,21 @@ is lower than the wage.
 
 ### Identifier
 
-`id`, the model's stable record identifier, is empty on every record for now, because its
-scheme is not decided. Use `decision_number`, `modification_number`, the location, the
-`rate_identifier` and the job to identify a record.
+`id` identifies a record within the data set, for example `KS20260122.2-3f9a1c0e7b2d4a61`.
+It is the document key (`<decision>.<modification>`), a dash, and the first 16 hex digits
+of a SHA-256 over the record's identity: its construction type, its location other than
+`county_fips` (state, county, area and zone), `rate_identifier`, `survey_date` and `job`.
+The wage, fringe, holidays and notes are left out, so the id holds through a correction to
+them. Each modification's records have their own ids; the same row in the next
+modification has a different one.
+
+A few records share an identity and differ only in rate, where the source prints a job
+more than once without saying which rate applies (IA20260028.1 prints `POWER EQUIPMENT
+OPERATOR: ZONE 5` at four rates). The lowest rate keeps the plain id and the others add
+`-2`, `-3` and so on in rate order.
+
+`id` is not part of `records_sha256`. A parser change that rewrites a record's
+classification, location or rate block gives it a new id.
 
 ## Columns
 
@@ -211,7 +223,7 @@ JSON and the two `first` and `last` columns in Parquet.
 
 | JSON path | Parquet type | Meaning | When empty |
 | --- | --- | --- | --- |
-| `id` | string | Stable record identifier. | Always, for now. |
+| `id` | string | Record identifier, `<decision>.<modification>-<16 hex digits>[-n]`. | Never. |
 | `decision_number` | string | State code, year and sequence, `^[A-Z]{2}[0-9]{8}$`. | Never. |
 | `modification_number` | int32 | 0 for the original, then counting up. | Never. |
 | `publication_date` | date32 | Date the modification was published. | Never. |

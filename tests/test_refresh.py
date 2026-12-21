@@ -415,12 +415,14 @@ def test_the_records_hash_does_not_change_with_the_parser_version():
     assert changed['records_sha256'] != first['records_sha256']
 
 
+ASBESTOS_ROW = 'ASBESTOS WORKER/HEAT & FROST INSULATOR..............$ 36.66                  11.83\n'
+
+
 def test_a_rate_row_printed_twice_gives_its_records_once():
     # SAM.gov prints some rows twice in a block, as KS20260122.2 does ENGI0101-002's drill rig caissons operator
-    row = 'ASBESTOS WORKER/HEAT & FROST INSULATOR..............$ 36.66                  11.83\n'
     entry, records = parse_document_entry('NM20260044.1', NM_MOD_1, True, None, None)
-    doubled_entry, doubled_records = parse_document_entry('NM20260044.1', NM_MOD_1.replace(row, row * 2), True,
-                                                          None, None)
+    doubled_entry, doubled_records = parse_document_entry('NM20260044.1', NM_MOD_1.replace(ASBESTOS_ROW,
+                                                          ASBESTOS_ROW * 2), True, None, None)
     assert entry['duplicate_records'] == 0
     copies = [r for r in records if r['job']['classification'] == 'ASBESTOS WORKER/HEAT & FROST INSULATOR']
     assert copies
@@ -428,6 +430,33 @@ def test_a_rate_row_printed_twice_gives_its_records_once():
     assert doubled_entry['record_count'] == entry['record_count']
     assert doubled_entry['records_sha256'] == entry['records_sha256']
     assert [{**r, 'provenance': None} for r in doubled_records] == [{**r, 'provenance': None} for r in records]
+
+
+def test_every_record_has_an_id_that_holds_through_a_rate_correction():
+    _, records = parse_document_entry('NM20260044.1', NM_MOD_1, True, None, None, parser_version='a' * 40)
+    ids = [record['id'] for record in records]
+    assert all(re.fullmatch(r'NM20260044\.1-[0-9a-f]{16}', record_id) for record_id in ids)
+    assert len(set(ids)) == len(ids)
+    _, again = parse_document_entry('NM20260044.1', NM_MOD_1.replace('$ 36.66', '$ 36.67'), True, None, None,
+                                    parser_version='b' * 40)
+    assert [record['id'] for record in again] == ids
+
+
+def test_records_the_source_tells_apart_only_by_rate_number_their_ids_in_rate_order():
+    # IA20260028.1 prints POWER EQUIPMENT OPERATOR: ZONE 5 at four rates, its group labels lost
+    lower = ASBESTOS_ROW.replace('$ 36.66', '$ 30.00')
+    _, records = parse_document_entry('NM20260044.1', NM_MOD_1, True, None, None)
+    _, split = parse_document_entry('NM20260044.1', NM_MOD_1.replace(ASBESTOS_ROW, ASBESTOS_ROW + lower), True,
+                                    None, None)
+    ids = {(r['location']['county'], r['construction_type'], r['wage']['rate']): r['id'] for r in split
+           if r['job']['classification'] == 'ASBESTOS WORKER/HEAT & FROST INSULATOR'}
+    original = {(r['location']['county'], r['construction_type']): r['id'] for r in records
+                if r['job']['classification'] == 'ASBESTOS WORKER/HEAT & FROST INSULATOR'}
+    assert original
+    for (county, construction_type), record_id in original.items():
+        assert ids[county, construction_type, '30.00'] == record_id
+        assert ids[county, construction_type, '36.66'] == f'{record_id}-2'
+    assert len({r['id'] for r in split}) == len(split)
 
 
 def test_manifest_entry_lists_the_source_typos_corrected():

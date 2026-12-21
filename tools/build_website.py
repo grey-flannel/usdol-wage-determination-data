@@ -87,21 +87,31 @@ def fold_records(key, records):
     rows = {}
     for record in records:
         row = {name: value for name, value in record.items()
-               if name not in DOCUMENT_FIELDS and name not in ('construction_type', 'location', 'provenance')}
+               if name not in DOCUMENT_FIELDS and name not in ('id', 'construction_type', 'location', 'provenance')}
         if 'source_lines' in record['provenance']:
             row['source_lines'] = record['provenance']['source_lines']
         locations = rows.setdefault(orjson.dumps(row, option=orjson.OPT_SORT_KEYS), (row, {}))[1]
         location = record['location']
-        types = locations.setdefault(orjson.dumps(location, option=orjson.OPT_SORT_KEYS), (location, []))[1]
-        types.append(record['construction_type'])
+        types = locations.setdefault(orjson.dumps(location, option=orjson.OPT_SORT_KEYS), (location, {}))[1]
+        types[record['construction_type']] = get_id_suffix(key, record['id'])
     document['rows'] = []
     for row, locations in rows.values():
         scopes = {}
         for location, types in locations.values():
-            scopes.setdefault(tuple(types), []).append(location)
-        row['scopes'] = [{'construction_types': list(types), 'locations': places} for types, places in scopes.items()]
+            scopes.setdefault(tuple(types), []).append((location, types))
+        # A scope's ids follow its expansion, construction type by location, each without the document key
+        row['scopes'] = [{'construction_types': list(types), 'locations': [location for location, _ in places],
+                          'ids': [ids[construction_type] for construction_type in types for _, ids in places]}
+                         for types, places in scopes.items()]
         document['rows'].append(row)
     return document
+
+
+def get_id_suffix(key, record_id):
+    prefix = f'{key}-'
+    if not record_id.startswith(prefix):
+        raise ValueError(f'{key}: record id {record_id} does not start with the document key')
+    return record_id[len(prefix):]
 
 
 def summarize_document(key, entry, records, file_name):

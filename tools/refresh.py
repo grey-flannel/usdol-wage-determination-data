@@ -35,7 +35,7 @@ from usdol_wage_determination_model import TUPLE_COLUMNS, Provenance, WageDeterm
 
 from build_records import create_located_wage_determinations, serialize_wage_determinations
 from dataset import check_document, compare_manifests, describe_changes, document_key, get_end_dates
-from dataset import drop_duplicate_records, split_document_key
+from dataset import drop_duplicate_records, get_record_ids, split_document_key
 from parse_document import CORRECTION_NOTE_PATTERN, get_counties, get_publication_date, is_flat_layout
 from parse_document import read_header_county_list
 from review_edits import ReviewError, apply_edits
@@ -301,19 +301,20 @@ def parse_document(key, text, active, end_date, index_entry, fallback_counties=N
 
 
 def stamp_document_entry(entry, records, source_lines, parser_version):
-    """The entry and the records of parse_document, each record given the document's verification level and its
-    provenance."""
+    """The entry and the records of parse_document, each record given its id, the document's verification level and
+    its provenance. None of them is in the records hash."""
     if not records:
         return entry, []
     decision_number, modification_number, verification = \
         entry['decision_number'], entry['modification_number'], entry['verification']
     provenances = {lines: get_provenance(entry['source_sha256'], decision_number, modification_number, lines,
                                          parser_version) for lines in set(source_lines)}
-    WageDetermination(**records[0], verification=verification, provenance=provenances[source_lines[0]])
+    ids = get_record_ids(document_key(decision_number, modification_number), records)
+    WageDetermination(**records[0], id=ids[0], verification=verification, provenance=provenances[source_lines[0]])
     for provenance in provenances.values():
         Provenance(**provenance)  # Each record's differs from the first's only in its lines
-    return entry, [{**record, 'verification': verification, 'provenance': provenances[lines]}
-                   for record, lines in zip(records, source_lines, strict=True)]
+    return entry, [{'id': record_id, **record, 'verification': verification, 'provenance': provenances[lines]}
+                   for record_id, record, lines in zip(ids, records, source_lines, strict=True)]
 
 
 # Bump to drop every cached parse when what parse_document returns changes shape
