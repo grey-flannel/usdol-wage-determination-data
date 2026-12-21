@@ -1,7 +1,0 @@
-{"verdicts": [],
- "missed": [
-  {"op": "set", "match": {"rate_identifier": "ELEC0364-003", "location.county": "Boone"}, "set": {"location.area": null}, "source_lines": "89-95", "reason": "Boone (All) is the whole county, which carries no area"},
-  {"op": "set", "match": {"rate_identifier": "ELEC0461-006", "location.county": "Kendall"}, "set": {"location.area": null}, "source_lines": "97-103", "reason": "KENDALL (All) is the whole county, which carries no area"},
-  {"op": "set", "match": {"rate_identifier": "ELEC0117-001", "location.county": "McHenry"}, "set": {"location.area": null}, "source_lines": "71-77", "reason": "McHENRY (All) is the whole county, which carries no area"}
- ],
- "unsure": []}

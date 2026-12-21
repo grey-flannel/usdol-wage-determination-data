@@ -5,10 +5,8 @@ Usage: file_issues.py FAILURES_JSON [--dry-run] [--threshold N]
 A signature is a decision number and the error its modifications fail with, so a decision whose modifications all
 fail the same way gets one issue. Each issue body carries a hidden signature marker; an open issue with the same
 marker is updated rather than duplicated. When more than --threshold documents newly fail in one run, a single
-"format changed" issue is filed instead. Flagged documents get no issues; they are listed in failures.json. A
-document whose legacy review no longer applies (ReviewError) gets an issue labelled review-failure, not
-parse-failure, since its fix is a redone review, which the fix-parse-failures agent can't make. Uses
-the gh CLI, which takes its token from GH_TOKEN. --dry-run prints what would be done and changes nothing.
+"format changed" issue is filed instead. Flagged documents get no issues; they are listed in failures.json. Uses the
+gh CLI, which takes its token from GH_TOKEN. --dry-run prints what would be done and changes nothing.
 """
 
 import argparse
@@ -20,10 +18,7 @@ import sys
 
 
 LABEL = 'parse-failure'
-REVIEW_LABEL = 'review-failure'
-LABEL_DESCRIPTIONS = {LABEL: 'A SAM.gov document the refresh pipeline could not parse',
-                      REVIEW_LABEL: 'A legacy document whose committed review no longer applies to its parsed records'}
-REVIEW_ERROR = 'ReviewError'
+LABEL_DESCRIPTION = 'A SAM.gov document the refresh pipeline could not parse'
 DEFAULT_THRESHOLD = 25
 MARKER = re.compile(r'<!-- signature: ([0-9a-f]+) -->')
 
@@ -57,9 +52,9 @@ def group_failures(failures):
     return dict(sorted(groups.items()))
 
 
-def make_issue(signature, title, lines, label=LABEL):
+def make_issue(signature, title, lines):
     body = '\n'.join([*lines, '', f'<!-- signature: {get_signature_id(signature)} -->', ''])
-    return {'signature': signature, 'title': title[:250], 'body': body, 'label': label}
+    return {'signature': signature, 'title': title[:250], 'body': body}
 
 
 def get_issues(failures, threshold):
@@ -81,18 +76,9 @@ def get_issues(failures, threshold):
         error = group[0]['error']
         modifications = f'{len(group)} modification{"s" if len(group) > 1 else ""} of `{group[0]["decision_number"]}`'
         message = ['', '```text', error['message'], '```', '', *map(describe_failure, group)]
-        if error['type'] == REVIEW_ERROR:
-            lines = [f'The committed legacy review of {modifications} no longer applies to the parsed records, '
-                     'usually because a parser change moved them:', *message, '',
-                     'Redo the review against the new records (README: Legacy Review, and '
-                     '`legacy-reviews/history/README.md`) or rewrite its edits; never delete it to make the '
-                     'document parse.']
-            title = f'{group[0]["decision_number"]} review no longer applies: {get_error_summary(error)}'
-            issues.append(make_issue(signature, title, lines, REVIEW_LABEL))
-        else:
-            lines = [f'{modifications} fail to parse with:', *message]
-            title = f'{group[0]["decision_number"]} fails to parse: {get_error_summary(error)}'
-            issues.append(make_issue(signature, title, lines))
+        lines = [f'{modifications} fail to parse with:', *message]
+        title = f'{group[0]["decision_number"]} fails to parse: {get_error_summary(error)}'
+        issues.append(make_issue(signature, title, lines))
     return issues
 
 
@@ -133,20 +119,17 @@ def main():
     with open(arguments.failures, 'rb') as failures_file:
         failures = json.load(failures_file)
     issues = get_issues(failures, arguments.threshold)
-    labels = sorted({issue['label'] for issue in issues})
-    open_issues = [open_issue for label in labels
-                   for open_issue in json.loads(gh('issue', 'list', '--label', label, '--state', 'open', '--limit',
-                                                   '1000', '--json', 'number,title,body'))]
+    open_issues = json.loads(gh('issue', 'list', '--label', LABEL, '--state', 'open', '--limit', '1000', '--json',
+                                'number,title,body')) if issues else []
     actions = plan_actions(issues, open_issues)
-    if not arguments.dry_run:
-        for label in sorted({issue['label'] for _, _, issue in actions}):
-            gh('label', 'create', label, '--force', '--color', 'd93f0b', '--description', LABEL_DESCRIPTIONS[label])
+    if actions and not arguments.dry_run:
+        gh('label', 'create', LABEL, '--force', '--color', 'd93f0b', '--description', LABEL_DESCRIPTION)
     for action, number, issue in actions:
         print(f'{action} {"#" + str(number) if number else "issue"}: {issue["title"]}')
         if arguments.dry_run:
             continue
         if action == 'create':
-            gh('issue', 'create', '--title', issue['title'], '--label', issue['label'], '--body-file', '-',
+            gh('issue', 'create', '--title', issue['title'], '--label', LABEL, '--body-file', '-',
                stdin=issue['body'])
         else:
             gh('issue', 'edit', str(number), '--title', issue['title'], '--body-file', '-', stdin=issue['body'])

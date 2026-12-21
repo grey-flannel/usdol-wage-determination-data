@@ -1,6 +1,0 @@
-{"verdicts": [
- {"edit": 1, "verdict": "confirm", "reason": "lines 124-143: heading reads 'pipe type cable installation and maintenance jobs'; Heavy Equipment Operator row lost 'installation and'"},
- {"edit": 2, "verdict": "confirm", "reason": "same shared heading, lines 124-143; Lineman & Cable Splicer row"},
- {"edit": 3, "verdict": "confirm", "reason": "same shared heading, lines 124-143; Material Man row"}],
- "missed": [],
- "unsure": [{"item": "ELEV0001-002 footnote b paid vacation percentages not in fringe fields", "resolution": "source prints it as prose; no model field for it, records stand"}]}

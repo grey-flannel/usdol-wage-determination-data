@@ -49,11 +49,14 @@ Lines file keeps the nested shape and is the form checked against the model.
   A `missing` document has nothing else, because SAM.gov did not have it. A `failed` one
   has `error`. A parsed one has `source_sha256`, `publication_date`, `active`, `end_date`,
   `layout` (`flat` or `legacy`, see Verification), `verification`, `flags`,
-  `record_count`, `duplicate_records`, `records_sha256` and `corrections`.
+  `record_count`, `duplicate_records`, `records_sha256`, `published_sha256` and `corrections`.
 - `duplicate_records` counts the records left out because they were identical in every
   field to another record of the document, where SAM.gov prints a rate row twice.
 - `records_sha256` hashes a document's records without their `id`, `verification` and
   `provenance`, so it changes only when what the parser read from the document changes.
+  `published_sha256` hashes them whole, as the lines of the state's JSON Lines file. A
+  document is parsed once and its records carried forward from release to release, with only
+  `active` and `effective.end_date` changing, unless a correction is published.
 
 `failures.json` lists each document that failed (`outcome` `failed`, with `error`) or was
 flagged (`outcome` `flagged`, with `flags`), with its SAM.gov URL and path under
@@ -106,11 +109,10 @@ To see only the wages now in force, keep `active` records.
 ### Verification and provenance
 
 `verification` is `validated` for a document in SAM.gov's flat layout (published from
-2026-05-18 on) that passed every structural check, and `parsed` for any document a check
-flagged and for every legacy-layout document. `parsed` is the model's lowest level and
-`validated` the next. A legacy document stays `parsed` until two independent readers have checked
-every rate block of it against the source and their agreed corrections are applied (README.md's
-legacy review section); it is then `reviewed`, unless a check flags it. The model also defines
+2026-05-18 on) that passed every structural check, and `parsed`, the model's lowest level, for
+any document a check flagged. A legacy-layout document, published before then, is `reviewed`,
+unless a check flagged it: two independent readers checked every rate block of it against the
+source, and its records carry their corrections. The model also defines
 `sample_audited` and `hand_checked`, which no record in these releases carries. A
 `parsed` record is published all the same, so filter on `verification` if you need only the
 checked ones.

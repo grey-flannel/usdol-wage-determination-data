@@ -1,8 +1,0 @@
-{"verdicts": [],
- "missed": [],
- "unsure": [
-  {"item": "BROH0044-002 (lines 217-228) and CARP0351-006 (lines 352-359) county list in classification", "resolution": "source prints the county list under the job name; records keep it and cover exactly those counties (BROH0044 reads KICKING as Licking, the only block giving Licking bricklayers)"},
-  {"item": "ELEC0648-001 (lines 816-826) townships on Butler and Warren", "resolution": "settled by the caller: the townships lie in Warren, Butler whole"},
-  {"item": "ELEC0071-010 (lines 592-602) Statewide beside ELEC0071-005", "resolution": "block says Statewide; records keep all 88 counties for its three rows"},
-  {"item": "ENGI0018-004 (line 1009) YANDOT COUNTIES", "resolution": "source typo for Wyandot; Wyandot has the records, and the 76 counties match the list"}
- ]}

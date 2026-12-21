@@ -76,26 +76,6 @@ def test_independent_city_named_like_a_county_is_kept_apart():
                                                         'Roanoke City']
 
 
-@pytest.mark.parametrize(('name', 'counties'), [
-    # 'County: Arlington County in Virginia.' over 'Including the independent city of Alexandria*.'
-    ('VA20260004.0', ['Arlington', 'Alexandria']),
-    # 'Includes the independent cities of Fairfax* and Falls Church*', named as the flat layout names them
-    ('VA20260178.0', ['Fairfax', 'Fairfax City', 'Falls Church']),
-    # 'Galax* and Grayson' over '*including the independent city of Galax': already listed, not added again
-    ('VA20260072.0', ['Galax', 'Grayson']),
-    # A blank line between the list and 'Including the independent cities of Fredericksburg*, Manassas*, ...'
-    ('VA20260210.0', ['Clarke', 'Culpeper', 'Fauquier', 'Frederick', 'Prince William', 'Rappahannock', 'Spotsylvania',
-                      'Stafford', 'Warren', 'Fredericksburg', 'Manassas', 'Manassas Park', 'Winchester']),
-])
-def test_legacy_independent_cities_under_the_county_list_are_counties(name, counties):
-    assert get_counties('VA', read(name)) == counties
-
-
-def test_legacy_independent_cities_under_the_county_list_get_city_codes():
-    assert {(r.location.county, r.location.county_fips) for r in build('VA20260178.0')} == {
-        ('Fairfax', '51059'), ('Fairfax City', '51600'), ('Falls Church', '51610')}
-
-
 def test_decision_prefix_maps_to_usps_code():
     assert {r.location.state for r in build('CM20260002.1')} == {'MP'}
 

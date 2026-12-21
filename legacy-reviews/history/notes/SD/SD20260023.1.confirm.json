@@ -1,4 +1,0 @@
-{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "lines 64-65 print (1) Tower Crane under the heading with no outer parenthesis; the parser doubled it"},
-              {"edit": 2, "verdict": "confirm", "reason": "lines 66-67 print (3) Hydro Crane; Crane (All Other Types) with no outer parenthesis; the parser doubled it"}],
- "missed": [],
- "unsure": []}

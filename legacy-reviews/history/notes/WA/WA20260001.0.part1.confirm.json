@@ -1,7 +1,0 @@
-{"verdicts": [],
- "missed": [],
- "unsure": [
-  {"item": "CARP0096-007 Lewis (Piledriver only)", "resolution": "block's only row is MILLWRIGHT, so Lewis (piledriver only) gets no row here; CARP0096-002 prices Lewis millwrights. Records stand."},
-  {"item": "ELEC0048-003 zone pay in miles", "resolution": "priced afterwards by script; notes keep it"},
-  {"item": "CARP0196-006 / CARP0360-006 stray '120TH MERIDIAN' fragment", "resolution": "fragment is a leftover heading from another section, not part of Pacific's boundary; area stops at PACIFIC OCEAN as the records have it"}
- ]}

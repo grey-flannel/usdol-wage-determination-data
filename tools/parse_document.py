@@ -1,9 +1,9 @@
 """Parse the text of a Davis-Bacon wage determination document into job wage rows.
 
-SAM.gov has published two layouts. The legacy layout (through early 2026) puts footnotes and group
-definitions in their own paragraphs under each rate block. The flat layout (from 2026-05-18) folds everything
-about a rate into the classification text ahead of the rate: the job, its group, the counties and construction
-types it covers, and its footnotes.
+Only the flat layout SAM.gov has published since 2026-05-18 is read, which folds everything about a rate into the
+classification text ahead of the rate: the job, its group, the counties and construction types it covers, and its
+footnotes. The records of the documents before it, in the legacy layout, are final; the parser and reviews that made
+them are in the repository's history, at the tag legacy-parser.
 """
 
 import collections
@@ -38,15 +38,8 @@ class JobWage:
     construction_types: frozenset | None = None
     remaining_counties: bool = False
     areas: dict | None = None  # Part of a county the row is limited to, by county
-    # Legacy: counties no area definition of the row's block places, which keep the row unless another block gives
-    # them its classification (resolve_unplaced_counties)
-    unplaced_counties: frozenset = frozenset()
-    # Legacy: the block heading put after the classification (add_legacy_block_label), which the welder check leaves out
-    block_label: str = ''
     # The first and last line of the document, counted from 1, that the row was read from: its rate block
     source_lines: tuple | None = None
-    # Legacy: the block's paragraph over its rates, which the flat layout folds into the classification
-    block_header: str = ''
     # Places a detail after a county says the row includes there, by county (get_county_inclusions)
     inclusions: dict | None = None
     # The construction types the row's text names where they scope it, the decision's or not (get_named_types)
@@ -91,6 +84,12 @@ def is_flat_layout(document):
     return re.search(r'^Count(?:y|ies): .*Count(?:y|ies) of\s*$', document, re.MULTILINE) is not None
 
 
+def check_layout(document):
+    """Fail on a document that isn't in the flat layout, the only one this parser reads."""
+    if not is_flat_layout(document):
+        raise ValueError('Not in the flat layout: the header has no "Counties: ... Counties of" line')
+
+
 def get_publication_date(document):
     match = re.search(r'General Decision Number: ([A-Z]{2}[0-9]{6,8}) ([0-9/]{10})', document)
     return to_iso_date(match[2])
@@ -113,16 +112,10 @@ def name_independent_cities(names):
     return [f'{name[:-1]} City' if name.endswith('*') and name[:-1] in names else name.rstrip('*') for name in names]
 
 
-# Legacy header county names written differently from the flat layout and the index, by state
-LEGACY_COUNTY_NAMES = {
-    ('PR', 'Bayam\ufffdn'): "Bayamo'n",  # The legacy text lost the accent of Bayamón; the flat layout writes Bayamo'n
-}
-
-
 # Statewide decisions divided by a natural boundary the header names, by state: the counties wholly on one side of it
 # and the counties it crosses, which keep the header's words as their area on either side. Florida's two dredging
 # decisions divide the state at the Aucilla River (FL20260002 east of it, FL20260140 west); the counties come from their
-# legacy reviews, mapped from Census county boundaries and checked independently (legacy-reviews/FL/FL20260002.1.json).
+# legacy reviews, mapped from Census county boundaries and checked independently (at the tag legacy-parser).
 HEADER_BOUNDARIES = {
     'FL': (r'WEST OF THE AUCILLA RIVER',
            frozenset({'Bay', 'Calhoun', 'Escambia', 'Franklin', 'Gadsden', 'Gulf', 'Holmes', 'Jackson', 'Leon',
@@ -148,46 +141,16 @@ def get_boundary_scope(state, document, counties):
     return kept, {county: area for county in kept if county in crossed}
 
 
-def is_statewide(document):
-    return re.search(r'^Count(?:y|ies): [^\n]*\bStatewide\b', document, re.MULTILINE) is not None
-
-
 def read_header_county_list(document):
-    """The header's county list as written, with SAM.gov's asterisk on each independent city, followed in a legacy
-    header by the independent cities named under the list that it doesn't already name."""
-    if is_flat_layout(document):
-        match = re.search(r'^Count(?:y|ies): [^\n]*Count(?:y|ies) of\s*\n(.+?)\n\s*\n', document,
-                          re.MULTILINE | re.DOTALL)
-        return split_text_list(collapse_whitespace(match[1])) if match else []
-    # A legacy statewide decision names no counties
-    if is_statewide(document):
-        return []
-    match = re.search(r'Count(?:y|ies): (.+?) Count(?:y|ies) in', collapse_whitespace(document))
-    names = split_text_list(match[1]) if match else []
-    return names + [f'{city}*' for city in read_legacy_independent_cities(document) if f'{city}*' not in names]
-
-
-# The paragraph under a legacy county list, right under it or after a blank line, naming the independent cities the
-# decision also covers: 'Including the independent city of Alexandria*.', '*including the independent cities of
-# Roanoke and Salem', 'Includes the independent ciities of Manassas* and Manassas Park*'
-LEGACY_INDEPENDENT_CITIES = (r'^Count(?:y|ies): (?:[ \t]*\S[^\n]*\n)*?[^\n]*\bCount(?:y|ies) in\s+[A-Za-z ]+\.[ \t]*\n'
-                             r'(?:[ \t]*\n)?[ \t]*\*?[ \t]*Includ(?:es|ing) the independent ci\w+ of\s+'
-                             r'([^\n]+(?:\n[ \t]*\S[^\n]*)*)')
-
-
-def read_legacy_independent_cities(document):
-    """The independent cities a legacy header names under its county list, without their asterisks."""
-    match = re.search(LEGACY_INDEPENDENT_CITIES, document.split('Modification Number')[0],
-                      re.MULTILINE | re.IGNORECASE)
-    return [name.rstrip('*') for name in split_text_list(collapse_whitespace(match[1]).rstrip('.'))] if match else []
+    """The header's county list as written, with SAM.gov's asterisk on each independent city."""
+    match = re.search(r'^Count(?:y|ies): [^\n]*Count(?:y|ies) of\s*\n(.+?)\n\s*\n', document, re.MULTILINE | re.DOTALL)
+    return split_text_list(collapse_whitespace(match[1])) if match else []
 
 
 def get_header_counties(state, document):
     """The header's counties, and the names among them that SAM.gov marks as independent cities."""
     names = read_header_county_list(document)
     counties = name_independent_cities(names)
-    if not is_flat_layout(document):
-        counties = [LEGACY_COUNTY_NAMES.get((state, name), name) for name in counties]
     return check_counties(counties), get_independent_cities(names, counties)
 
 
@@ -238,33 +201,6 @@ def get_excluded_scopes(document, counties):
             mentions = find_county_mentions(county_text.upper(), counties)
             excluded_scopes.update((construction_type, county) for construction_type in construction_types
                                    for county, _, _ in mentions)
-    if not is_flat_layout(document):
-        excluded_scopes.update(get_legacy_header_exclusions(header, counties))
-    return excluded_scopes
-
-
-LEGACY_HEADER_TYPES = r'(?<![A-Z])([A-Z]+(?: (?:AND|&) [A-Z]+)*) CONSTRUCTION PROJECTS'
-LEGACY_HEADER_SCOPE_PATTERNS = (
-    # BUILDING CONSTRUCTION PROJECTS (For all counties except COLUMBIA, FULTON, GREENE & MONTGOMERY)
-    (LEGACY_HEADER_TYPES + r' \(?FOR ALL COUNTIES EXCEPT ([^()]+)', False),
-    # BUILDING CONSTRUCTION PROJECTS FOR BROOME COUNTY ONLY; HEAVY CONSTRUCTION PROJECTS: CHAUTAUQUA AND ERIE COUNTIES
-    (LEGACY_HEADER_TYPES + r'(?: FOR|:) ((?:(?!CONSTRUCTION|COUNT)[^()])+?) COUNT(?:Y|IES)', True),
-)
-
-
-def get_legacy_header_exclusions(header, counties):
-    """Legacy header prose that puts construction types in only some of the counties, as the flat layout's
-    'Excludes ... Construction in ... Counties' lines do, as (construction type, county) pairs to leave out."""
-    text = collapse_whitespace(header.split('Modification Number')[0]).upper()
-    excluded_scopes = set()
-    for pattern, lists_included in LEGACY_HEADER_SCOPE_PATTERNS:
-        for match in re.finditer(pattern, text):
-            construction_types = [t for t in CONSTRUCTION_TYPES if t in match[1].lower().split()]
-            named = {county for county, _, _ in find_county_mentions(match[2], counties)}
-            if not named:
-                continue
-            excluded_counties = set(counties) - named if lists_included else named
-            excluded_scopes.update((t, county) for t in construction_types for county in excluded_counties)
     return excluded_scopes
 
 
@@ -293,44 +229,15 @@ CONSTRUCTION_TYPE_WORDS = (r'\b(?:build\w*|re+side?n\w*|heavy|highway|marine|con
                            r'count(?:y|ies))\b')
 
 
-RUN_ON_TYPE = r'(?:Building|Heavy|Highway|Residential) Construction'
-
-
-def run_on_key(text):
-    """A header line as compared with another, by its letters with '&' as 'and'."""
-    return re.sub(r'[^A-Z]', '', text.upper().replace('&', 'AND'))
-
-
 def read_header_notes(document):
-    """The header's paragraphs between the county list and the modification table, each collapsed onto one line,
-    after any paragraph a legacy header runs on from its construction type line ('Construction Types: Building, Heavy
-    and Highway' over 'DEPARTMENT OF DEFENSE - TONOPAH TEST RANGE (TTR) ...'), which the flat layout prints among the
-    others. A flat-layout block whose lines each name a construction type, as California's 'Building Construction
-    Projects', 'Heavy Construction Projects (excludes water well drilling)', is a paragraph per line; a line
-    continuing an open parenthesis or starting in lower case belongs to the line before."""
+    """The header's paragraphs between the county list and the modification table, each collapsed onto one line. A
+    block whose lines each name a construction type, as California's 'Building Construction Projects', 'Heavy
+    Construction Projects (excludes water well drilling)', is a paragraph per line; a line continuing an open
+    parenthesis or starting in lower case belongs to the line before."""
     # Notes, as on the Executive Order minimum wages, end the header in documents that put them above the table
     header = re.split(r'^\s*Note:', document.split('Modification Number')[0], flags=re.MULTILINE)[0]
     match = re.search(r'^Count(?:y|ies):.*?\n[ \t]*\n(.*)', header, re.MULTILINE | re.DOTALL)
     blocks = re.split(r'\n[ \t]*\n', match[1]) if match else []
-    # A heading over the paragraphs below printed right under a legacy county list: 'County: Boone County in
-    # Illinois.' over 'BOONE COUNTY:'
-    heading = match and re.search(r'\bCount(?:y|ies) in [^\n]*?\.[ \t]*\n((?:[ \t]*\S[^\n]*\n)*?[^\n]*:)'
-                                  r'[ \t]*\n[ \t]*\n', header[:match.start(1)])
-    if heading and not is_flat_layout(document):
-        blocks.insert(0, heading[1])
-    types = re.search(CONSTRUCTION_TYPES_LINE, header, re.MULTILINE)
-    run_on = types and re.match(r'\n([ \t]*\S.*?)(?:\n[ \t]*\n|$)', header[types.end():], re.DOTALL)
-    if run_on and not is_flat_layout(document):
-        text = ' '.join(run_on[1].split())
-        # 'Highway Construction (Applies only to ...)' is a limit; 'HEAVY CONSTRUCTION, Including ...' says what the
-        # type takes in, and a line starting in lower case is the rest of a type list the pattern didn't follow
-        wrapped = re.fullmatch(RUN_ON_TYPE + r' \((.*)\)', text, re.IGNORECASE)
-        text = wrapped[1] if wrapped else text
-        inclusion = re.match(RUN_ON_TYPE + r',? Includ', text, re.IGNORECASE)
-        # Some headers print the same line again below the county list
-        repeated = run_on_key(text) in (run_on_key(' '.join(block.split())) for block in blocks)
-        if not (inclusion or repeated or text[0].islower()):
-            blocks.insert(0, text)
     paragraphs = []
     for block in blocks:
         lines = []
@@ -339,24 +246,12 @@ def read_header_notes(document):
                 lines[-1] += ' ' + line
             elif line:
                 lines.append(line)
-        if is_flat_layout(document) and len(lines) > 1 and all(
+        if len(lines) > 1 and all(
                 re.match(r'(?:building|residential|heavy|highway|dredging)\b', line, re.IGNORECASE) for line in lines):
             paragraphs.extend(lines)
         elif lines:
             paragraphs.append(' '.join(lines))
     return [collapse_whitespace(paragraph) for paragraph in paragraphs]
-
-
-def is_county_heading(paragraph, counties):
-    """Whether a header paragraph is a list of the decision's counties heading the paragraph under it: 'CRAWFORD,
-    EFFINGHAM & JASPER COUNTIES:', 'BOONE COUNTY:', 'MACOUPIN (upper 1/2) & MONTGOMERY (upper 1/2) COUNTIES:'."""
-    upper = re.sub(r'\([^()]*\)', ' ', paragraph.upper())
-    if not upper.endswith(':'):
-        return False
-    mentions = find_county_mentions(upper, counties)
-    for _, start, end in reversed(mentions):
-        upper = upper[:start] + ' ' + upper[end:]
-    return bool(mentions) and re.fullmatch(r'(?:[\s,&:]|AND|' + COUNTY_WORD + r')*', upper) is not None
 
 
 def get_restrictions(document, counties):
@@ -375,19 +270,9 @@ def get_restrictions(document, counties):
     if types and re.search(r'HEAVY\s+AND\s+DREDGING', types[1], re.IGNORECASE):
         names.append(r'\bdredg\w*')
     restrictions = []
-    paragraphs = read_header_notes(document)
-    for index, paragraph in enumerate(paragraphs):
-        # A paragraph under a heading of the decision's counties ('CRAWFORD, EFFINGHAM & JASPER COUNTIES:') is
-        # written for those counties, so it is kept as written, heading and all
-        if index and is_county_heading(paragraphs[index - 1], counties):
-            restrictions.append(f'{paragraphs[index - 1]} {paragraph}')
-            continue
-        if is_county_heading(paragraph, counties):
-            continue
+    for paragraph in read_header_notes(document):
         for pattern in (*HEADER_EXCLUSION_PATTERNS, *HEADER_BOILERPLATE):
             paragraph = re.sub(pattern, '', paragraph, flags=re.IGNORECASE | re.MULTILINE)
-        for pattern, _ in LEGACY_HEADER_SCOPE_PATTERNS:
-            paragraph = re.sub(pattern + '(?: ONLY)?', '', paragraph, flags=re.IGNORECASE)
         paragraph = collapse_whitespace(paragraph).strip(' ;,')
         rest = paragraph
         for pattern in (STANDARD_DEFINITION, INCLUSION, CONSTRUCTION_TYPE_WORDS, *names):
@@ -452,11 +337,6 @@ def welders_present(document):
     return 'WELDERS - Receive rate prescribed for craft' in document
 
 
-def get_unlabeled_classification(job_wage):
-    """A row's classification without the legacy block heading put after it."""
-    return job_wage.job['classification'].removesuffix(f' ({job_wage.block_label})' if job_wage.block_label else '')
-
-
 def get_line_number(document, position):
     """The line, counted from 1, that a position in the document falls on."""
     return document.count('\n', 0, position) + 1
@@ -469,7 +349,7 @@ def set_source_lines(job_wages, first, last):
 
 def get_welder_job_wage(document):
     """The welder row, read from the note's paragraph, which its notes carry as written on one line without the
-    'WELDERS - ' lead-in. A few legacy documents print the note in their last rate block as well as after it, so the
+    'WELDERS - ' lead-in. A few documents have printed the note in their last rate block as well as after it, so the
     last copy ahead of the notices is the one taken."""
     lead_in = 'WELDERS - '
     note = lead_in + 'Receive rate prescribed for craft'
@@ -483,25 +363,8 @@ def get_welder_job_wage(document):
                    source_lines=(get_line_number(document, start), get_line_number(document, end)))
 
 
-def num_rate_rows(document):
-    # A rate row's dotted leader ends '.$ '. Footnote text like 'a.$500.00 per week pension' or 'over 101ft.$.50 per
-    # each additional 50 feet' isn't a row.
-    return len(re.findall(r'\.\$ ', document))
-
-
 # Holidays and footnotes
 
-
-ELEVATOR_HOLIDAYS = [
-    'New Year\'s Day',
-    'Memorial Day',
-    'Independence Day',
-    'Labor Day',
-    'Veterans Day',
-    'Thanksgiving Day',
-    'Day After Thanksgiving',
-    'Christmas Day',
-]
 
 HOLIDAY_PATTERNS = {
     'New Year\'s Day': r'NEW YEAR[S\']*(?: DAY|(?![S\'])(?! EVE))',
@@ -619,33 +482,11 @@ def get_item_holidays(item):
     return find_holidays(item)
 
 
-def get_lettered_holiday_lists(notes):
-    """The full holiday lists of a footnote's lettered items, as {letter: holidays}."""
-    markers = list(re.finditer(r'(?<![A-Z.])([A-Z])\.(?![A-Z]\.)', notes))
-    lists = {}
-    for marker, following in zip(markers, markers[1:] + [None]):
-        holidays = get_item_holidays(correct_holiday_spelling(notes[marker.end():following.start() if following
-                                                                    else len(notes)]))
-        if len(holidays) >= 3:
-            lists.setdefault(marker[1].lower(), set()).update(holidays)
-    return lists
-
-
-def get_holidays(notes, letters=None):
-    """Read the paid holidays named in a footnote, or None if it doesn't list any.
-
-    letters are the footnote letters a legacy fringe refers to, in lower case. When the footnote gives holiday lists
-    under several letters, as SC's 'a.' with Good Friday and 'b.' without, the fringe's letters say which apply:
-    '+a+b' has both, so the holidays of either, and '+b' only b's. Without letters nothing says which list applies,
-    and the holidays of every list are kept, the reading that favors the worker.
-    """
+def get_holidays(notes):
+    """Read the paid holidays named in a footnote, or None if it doesn't list any. When it gives lists under several
+    letters, as SC's 'a.' with Good Friday and 'b.' without, nothing says which applies, and the holidays of every
+    list are kept, the reading that favors the worker."""
     notes = notes.upper()
-    if letters:
-        lists = get_lettered_holiday_lists(notes)
-        named = [holidays for letter, holidays in lists.items() if letter in letters]
-        if len(lists) >= 2 and named:
-            holidays = set().union(*named)
-            return [h for h in HOLIDAY_PATTERNS if h in holidays]
     match = re.search(HOLIDAYS_MARKER, notes)
     # A list headed as observed ('THE FOLLOWING HOLIDAYS SHALL BE OBSERVED') is read as paid, as a list whose pay
     # carries a condition ('TO RECEIVE HOLIDAY PAY, THE EMPLOYEE MUST WORK THE DAY BEFORE ...') is
@@ -754,10 +595,9 @@ PERIODIC_NEXT = re.compile(r'\s*(?:,\s*PLUS|PLUS|,|&|AND|;|\.)\s*(?:' + PERIODIC
                            PERIODIC_AMOUNT.replace(r'\$\s*', r'\$?\s*', 1) + PERIODIC_TAIL + PERIODIC_END)
 
 
-def get_periodic_fringes(text, letters=None):
+def get_periodic_fringes(text):
     """Fringe amounts the footnote states per day, week or month for every row it belongs to, in source order, as
-    model PeriodicAmount dicts, or None. letters are the footnote letters a legacy fringe refers to, in lower case:
-    an amount under another letter belongs to other rows of the block."""
+    model PeriodicAmount dicts, or None."""
     text = collapse_whitespace(text).upper()
     amounts = []
     position = 0
@@ -766,12 +606,6 @@ def get_periodic_fringes(text, letters=None):
         while (following := PERIODIC_NEXT.match(text, item[-1].end())) is not None:
             item.append(following)
         position = item[-1].end()
-        # An amount without a letter of its own is under the last letter before it, if any, as 'HEALTH AND WELFARE:
-        # $445.00 PER WEEK' is under 'a.' in IL20260009.0
-        labels = [match['label']] if match['label'] else re.findall(r'(?:^|[\s(])([A-Z])\s*[.:]\s',
-                                                                    text[:match.start()])
-        if letters is not None and labels and labels[-1].lower() not in letters:
-            continue
         for part in item:
             groups = part.groupdict()
             amount = groups.get('amount') or groups.get('h_amount')
@@ -1269,6 +1103,19 @@ COUNTY_PART_HEADING = r'(?:\s+' + COUNTY_WORD + r')?\s*(?:-|:)\s+(?=\S)'
 COUNTY_PART_POSITION = r'(?:^|[;.(]|(?<![A-Z])ZONE\s+[A-Z0-9]{1,3})\s*$'
 
 
+# A heading that names a part of a place rather than a kind of work: 'TOWNSHIPS OF BRIGHTON', 'WEST OF HWY. M-53',
+# 'REMAINDER OF COUNTY', 'WITHIN 15 MILES BEYOND THE CITY LIMITS OF PHILADELPHIA'
+PLACE_HEADING = (r'(?<![A-Z])(?:' + TOWNSHIP_WORD + r'|TOWNS?|CIT(?:Y|IES)|VILLAGES?|BOROUGHS?|PORTION|'
+                        r'PART|HALF|HALVES|THIRD|REMAINDER|RADIUS|MILES?|VICINITY|PARALLEL|MERIDIAN|HWY|THEREOF|' +
+                        DIRECTION + r'\s+(?:OF|HALF|PART|PORTION|THIRD|SIDE))(?![A-Z])|'
+                        r'(?<![0-9/])[0-9]/[0-9](?![0-9/])')
+# 'AREA 3:', 'AREA "A" -', 'Zone 1 - Macomb, Oakland and Wayne', a bare 'ZONE A' heading over a county list, and
+# 'A-1 AREA:' with the name first
+AREA_DEFINITION = (r'(?<![A-Z])(?:AREA|ZONE)\s+(?:([A-Z0-9]{1,3})\s*:|"([A-Z0-9]{1,3})"\s*-|'
+                          r'([A-Z0-9]{1,3})\s+-\s|([A-Z0-9]{1,3})\s+(?=[A-Z]))|'
+                          r'(?<![A-Z0-9-])([A-Z]-[0-9]{1,2})\s+(?:AREA|ZONE)\s*:')
+
+
 def get_heading_part_span(text, start, end, mentions):
     """Span of the part of a county written after it as a heading, or None. The part runs to the next semicolon outside
     parentheses, cut back to the end of the sentence or list item before the next county the text names other than as
@@ -1287,8 +1134,8 @@ def get_heading_part_span(text, start, end, mentions):
     part = text[part_start:part_end]
     # A county's part in each of several areas ('COLUSA COUNTY: AREA 1: EASTERN PART, AREA 2: REMAINDER') is the area
     # definitions' to read
-    if (not re.search(PLACE_WORD + '|' + LEGACY_PLACE_HEADING, part) or is_work_description(part) or
-            re.search(LEGACY_AREA_DEFINITION, part)):
+    if (not re.search(PLACE_WORD + '|' + PLACE_HEADING, part) or is_work_description(part) or
+            re.search(AREA_DEFINITION, part)):
         return None
     return part_start, part_end
 
@@ -1689,9 +1536,8 @@ def drop_other_type_rows(job_wages, construction_types, counties):
     naming no type counts as the decision's own only where it prices the job the dropped row is a kind of for the
     dropped row's counties (prices_job_for: NY20260008.2's flat 'PAINTERS: CATTARAUGUS, CHAUTAUQUA & ERIE COUNTIES'),
     since the type may be written where no pattern reads it ('BUILDING' in the middle of NY20260046.2's ENGI0158-003,
-    whose untyped row is another group of operators). A block with no such rows keeps them for every type, as
-    get_legacy_block_label keeps a heading naming only types the decision lacks, since dropping them could leave the
-    work with no rate."""
+    whose untyped row is another group of operators). A block with no such rows keeps them for every type,
+    since dropping them could leave the work with no rate."""
     decision_types = set(construction_types)
     blocks = collections.defaultdict(list)
     for job_wage in job_wages:
@@ -1722,9 +1568,9 @@ def type_untyped_rows(job_wages, construction_types):
     """Give a flat group row naming no construction type the types every other row of its rate block names, when they
     are the same few of the decision's types, at least two rows name them and every row is a group of the same job:
     SAM.gov's conversion of NY20260002 keeps '(HEAVY & HIGHWAY)' on every group of ENGI0158-026 but GROUP 3, whose
-    legacy block is headed HEAVY & HIGHWAY, and the group would otherwise take the building rates' place beside
-    ENGI0158-008. A row of another job or kind of work in the block (NY20260007's oilostatic pipeline groups beside
-    building steel erection) keeps every type."""
+    block was headed HEAVY & HIGHWAY before the conversion, and the group would otherwise take the building rates'
+    place beside ENGI0158-008. A row of another job or kind of work in the block (NY20260007's oilostatic pipeline
+    groups beside building steel erection) keeps every type."""
     decision_types = frozenset(construction_types)
     blocks = collections.defaultdict(list)
     for job_wage in job_wages:
@@ -1833,7 +1679,7 @@ def resolve_remaining_counties(job_wages, counties):
                                get_unscoped_classification(other.job['classification'], counties) == classification]
         heading = get_heading_job(job_wage)
         same_heading = [other for other in siblings if heading and get_heading_job(other) == heading]
-        # A legacy row may already hold the counties its block header names, which the remainder is taken from
+        # A row that already holds some counties takes the remainder of those
         scope = set(job_wage.counties if job_wage.counties is not None else counties)
         # A county the other rows cover only some places of, like 'LIVINGSTON (TOWNSHIPS OF BRIGHTON, ...)', has a
         # remainder; one they cover all but some places of, like 'CLINTON COUNTY (EXCEPT THE CITY OF CLINTON)', doesn't
@@ -1864,7 +1710,7 @@ def resolve_unscoped_blocks(job_wages, counties):
     ('LIVINGSTON (TOWNSHIPS OF BRIGHTON, ...)', see get_partial_counties) stays. A block that says it is statewide
     (OH20260001's ELEC0071-010 'Statewide' beside ELEC0245-001 for Allen, Hardin, Van Wert and part of Wyandot) covers
     every county, as it says. A block whose label tells its rows
-    apart ('ELECTRICIAN (Line Construction)') has a classification of its own, so this runs once labels are on."""
+    apart ('ELECTRICIAN (Line Construction)') has a classification of its own."""
     blocks = collections.defaultdict(list)
     for job_wage in job_wages:
         if job_wage.rate_identifier:
@@ -1874,7 +1720,7 @@ def resolve_unscoped_blocks(job_wages, counties):
     named_rows = [job_wage for job_wage in job_wages if job_wage.counties is not None]
     for rate_identifier, rows in blocks.items():
         if any(row.counties is not None or row.remaining_counties or row.areas or
-               re.search(STATEWIDE, row.job['classification'] + ' ' + row.block_header, re.IGNORECASE) for row in rows):
+               re.search(STATEWIDE, row.job['classification'], re.IGNORECASE) for row in rows):
             continue
         for row in rows:
             # A bare job ('ROOFER') is also the job of the kinds under its heading in another block ('Roofers:' over
@@ -1898,7 +1744,7 @@ FLAT_RATE_IDENTIFIER_LINE = re.compile(r'^\s*([A-Z]{4}[A-Z0-9-]{4,10})\s+([0-9]{
 # Thousands separators are matched so a mistyped amount like '1,315.00' can be corrected (see SOURCE_CORRECTIONS)
 FLAT_RATE_LINE = re.compile(r'^(.*?)\.*\s*\$\s*([0-9][0-9,]*\.[0-9]+)\s+'
                             r'(?:([A-Za-z][A-Za-z .\']*?)\s{2,})?([0-9][0-9,]*\.[0-9]+)\s*$')
-# A blank fringe column means no fringe, as in the legacy layout. The dotted leader is required, since footnote
+# A blank fringe column means no fringe, as SAM.gov prints one. The dotted leader is required, since footnote
 # text can end a line with a dollar amount.
 FLAT_RATE_ONLY_LINE = re.compile(r'^(.*?)\.{3,}\s*\$\s*([0-9][0-9,]*\.[0-9]+)()()\s*$')
 
@@ -2102,7 +1948,7 @@ def get_flat_row_job_wages(state, counties, construction_types, rate_identifier,
 def drop_block_county_list(classification, counties):
     """The classification without its block's county list, which SAM.gov appends in parentheses to a row that names its
     own counties: MI20260001's 'IRONWORKER - ... ERECTOR: ALLEGAN, ANTRIM, ... AND WEXFORD COUNTIES: (ALCONA, ALPENA,
-    ... LIVINGSTON, MACOM'. The row's own list is its scope, as it is for a legacy row under a block header."""
+    ... LIVINGSTON, MACOM'. The row's own list is its scope."""
     text = classification.upper()
     for opening in find_top_parentheses(text):
         inside = text[opening + 1:find_closing_parenthesis(text, opening) + 1]
@@ -2813,185 +2659,10 @@ def get_unmeasured_point_lists(records):
     return sorted(sorted(points) for points in unmeasured)
 
 
-# Legacy layout
+# Source typos
 
 
-# The line between rate blocks. Shorter lines of dashes inside a block set off a part of its text, like
-# California's crane group definitions under the rates.
-LEGACY_BLOCK_SEPARATOR = r'^[ \t]*-{64}[ \t]*$|={10}'
-
-
-def get_legacy_wage_groups(document):
-    """Each rate block's text, with the first and last line of the document, counted from 1, it was read from: the
-    block's identifier line through its last line of text."""
-    body = document.split('================================================================')[0]
-    part_starts = [0] + [match.end() for match in re.finditer(LEGACY_BLOCK_SEPARATOR, body, flags=re.MULTILINE)]
-    part_ends = [match.start() for match in re.finditer(LEGACY_BLOCK_SEPARATOR, body, flags=re.MULTILINE)]
-    groups = []
-    for part_start, part_end in zip(part_starts, part_ends + [len(body)], strict=True):
-        part = body[part_start:part_end]
-        start = re.search(r'[A-Z]{4}[0-9]{4}-[0-9]{3}|[A-Z]{4}-[A-Z]{2}-[0-9]{4}', part)
-        if start:
-            group = re.sub(r'^[ \t]*-{10,}[ \t]*$', '', part[start.start():], flags=re.MULTILINE).strip()
-            # The block ends at its last line of text, other than the shorter lines of dashes the group leaves out
-            part_lines = part[start.start():].split('\n')
-            last_index = max(i for i, line in enumerate(part_lines)
-                             if line.strip() and not re.fullmatch(r'[ \t]*-{10,}[ \t]*', line))
-            first = get_line_number(body, part_start + start.start())
-            groups.append((dedent_first_rows(group), (first, first + last_index)))
-    return groups
-
-
-def dedent_first_rows(group):
-    """The block with its 'Rates Fringes' heading replaced by a blank line, and the paragraph after it moved left by
-    the indentation of its first line, so that rows printed at the same depth as the first ('  Tile finisher....$'
-    over '  Tile setter....$') stay rows of their own rather than reading as indented under it."""
-    heading = re.search(r'\s*Rates\s*Fringes[ \t]*(?:\n[ \t]*)*?(?:\n(?=[ \t]*\S)|$)', group)
-    if not heading:
-        return group
-    paragraph, separator, rest = group[heading.end():].partition('\n\n')
-    lines = paragraph.split('\n')
-    depth = len(lines[0]) - len(lines[0].lstrip(' '))
-    lines = [line[min(depth, len(line) - len(line.lstrip(' '))):] for line in lines]
-    return group[:heading.start()] + '\n\n' + '\n'.join(lines) + separator + rest
-
-
-def parse_legacy_wage_group(wage_group):
-    wage_group_items = wage_group.split('\n\n')
-    rate_identifier, survey_date = wage_group_items[0].split()
-    classification_groups = wage_group_items[1:]
-    return rate_identifier, to_iso_date(survey_date), classification_groups
-
-
-def is_balanced(text):
-    depth = 0
-    for character in text:
-        depth += {'(': 1, ')': -1}.get(character, 0)
-        if depth < 0:
-            return False
-    return depth == 0
-
-
-def get_legacy_job(classification, subclassification=''):
-    # Group numbers ('(1) Tower Crane', '( 7) Marin, Napa, ...') stay, as the flat layout keeps them
-    classification = re.sub(r'\s+', ' ', classification).strip()
-    classification = re.sub(r'\(\s*(\d+)\s*\)', r'(\1)', classification)
-    classification = re.sub(r'\.*$', '', classification)
-    subclassification = re.sub(r'\s+', ' ', subclassification).strip()
-    subclassification = re.sub(r'\(\s*(\d+)\s*\)', r'(\1)', subclassification)
-    # A colon ending a heading or row inside the parentheses says nothing: 'GROUP 1:....$ 52.75'
-    subclassification = re.sub(r'[\s.:]*$', '', subclassification)
-    # The subclassification keeps its own parentheses ('Forklift (20 ft. and over)'), apart from a pair around all of
-    # it, since it goes in parentheses itself
-    wrapped = re.fullmatch(r'\((.*)\)', subclassification)
-    if wrapped and is_balanced(wrapped[1]):
-        subclassification = wrapped[1].strip()
-    if subclassification:
-        classification = f'{classification} ({subclassification.strip()})'
-    return {'classification': classification}
-
-
-LEGACY_FIXED_TERM = r'\$?([0-9]*\.?[0-9]+)'
-LEGACY_PERCENTAGE_TERM = r'([0-9]*\.?[0-9]+)%'
-LEGACY_FOOTNOTE_TERM = r'[A-Za-z](?:&[A-Za-z])*'
-
-
-def format_percentage(percent):
-    """A percentage as the fraction the model holds, to three places as the parser has always written it ('0.085'),
-    or four when the source gives that much ('0.5925' for 59.25%), the most the model holds."""
-    fraction = decimal.Decimal(percent) / 100
-    places = 3 if fraction == round(fraction, 3) else 4
-    return str(fraction.quantize(decimal.Decimal(1).scaleb(-places), rounding=decimal.ROUND_HALF_UP))
-
-
-def parse_legacy_fringe(fringe_string):
-    """Read a legacy fringe, a '+' list of amounts, percentages of the rate, weekly amounts and footnote letters, in any
-    order.
-
-    Returns the fringe and the footnote letters it refers to, in lower case. Amounts are added up, as are
-    percentages, so '15.725+10.10' is 25.825 and '3%+12%+1/2%+8.60' is 15.5% plus 8.60. A weekly amount like
-    '838.45/WK' is a periodic amount.
-    """
-    fixed, percentage, periodic, letters = [], [], [], set()
-    for term in fringe_string.split('+'):
-        if match := re.fullmatch(LEGACY_FIXED_TERM, term):
-            fixed.append(match[1])
-        elif match := re.fullmatch(LEGACY_PERCENTAGE_TERM, term):
-            percentage.append(decimal.Decimal(match[1]))
-        elif re.fullmatch(LEGACY_FOOTNOTE_TERM, term):
-            letters.update(term.lower().split('&'))
-        elif match := re.fullmatch(r'([0-9]*\.?[0-9]+)/WK', term):
-            periodic.append({'amount': match[1], 'period': 'week'})
-        else:
-            raise ValueError(f'Unrecognized fringe: {fringe_string}')
-    fringe = {}
-    if len(fixed) == 1:
-        fringe['fixed'] = fixed[0]  # As written
-    elif fixed:
-        fringe['fixed'] = str(sum(map(decimal.Decimal, fixed)))
-    elif not percentage:
-        fringe['fixed'] = '0.0'
-    if percentage:
-        fringe['percentage'] = format_percentage(sum(percentage))
-    if periodic:
-        fringe['periodic'] = periodic
-    return fringe, letters
-
-
-def get_legacy_wage(wage_text):
-    text = re.sub(r'\s*\+\s*', '+', collapse_whitespace(wage_text))
-    # A fraction of a percent, as in '.80+8 1/2%' or '3%+12%+1/2%+8.60'
-    text = re.sub(r'(?:(?<![0-9.])([0-9]+) )?(?<![0-9.])([0-9]+)/([0-9]+)%',
-                  lambda m: f'{int(m[1] or 0) + decimal.Decimal(m[2]) / decimal.Decimal(m[3])}%', text)
-    wage_items = text.split()
-    num_wage_items = len(wage_items)
-    if num_wage_items == 0:
-        rate = '0.00'
-        fringe_string = '0.00'
-    elif num_wage_items == 1:
-        rate = wage_items[0]
-        fringe_string = '0.00'
-    elif num_wage_items == 2:
-        rate = wage_items[0]
-        fringe_string = '0.00' if wage_items[1] == '**' else wage_items[1]
-    elif num_wage_items == 3:
-        rate = wage_items[0]
-        fringe_string = wage_items[2]
-    else:
-        raise ValueError(f'Unrecognized rate and fringe: {wage_text.strip()}')
-    fringe, letters = parse_legacy_fringe(fringe_string)
-    return {'rate': rate, 'fringe': fringe}, letters
-
-
-# Legacy documents keep zone differentials and holidays in free-form footnotes, so the ones that have been
-# checked by hand are spelled out here by state and rate identifier or classification.
-
-LEGACY_RATE_INCREASES = {
-    ('AZ', 'BRAZ0003-009'): [
-        (f' (Zone {zone} miles from the intersection of Central Ave, and Washington St., Phoenix, AZ)', increase)
-        for zone, increase in (('A: 0-60', '0.00'), ('B: 61-75', '2.00'), ('C: 75-100', '3.00'),
-                               ('D: 101-200', '3.50'), ('E: Over 200', '6.50'))
-    ],
-    ('AZ', 'IRON0075-011'): [
-        (f' (Zone {zone} miles from City Hall in Phoenix or Tucson)', increase)
-        for zone, increase in (('1: 0-60', '0.00'), ('2: 61-75', '4.00'), ('3: 75-100', '5.00'),
-                               ('4: 101-200', '6.50'))
-    ],
-    ('GA', 'SHEE0085-004'): [
-        ('', '0.00'),
-        (' (Work on swinging stages, boatswains chairs or scaffolds, booms, or scissors lifts over 50 ft. high)',
-         '1.25'),
-    ],
-}
-
-LEGACY_ZONE_NOTES = {
-    ('AZ', 'PAIN0086-006'): {
-        'ZONE A': 'ZONE A: Free Zone: A distance of 0 to 100 miles from the old Phoenix courthouse',
-        'ZONE B': 'ZONE B: A distance of 101 miles and over from the old Phoenix courthouse',
-    },
-}
-
-# Rates and fringes mistyped in the source, in either layout, by state, rate identifier, column and the text as
+# Rates and fringes mistyped in the source, by state, rate identifier, column and the text as
 # written, with the one reading the evidence supports. README.md's Data Issues table gives the documents and the
 # evidence for each.
 SOURCE_CORRECTIONS = {
@@ -3033,347 +2704,8 @@ def correct_source_typo(state, rate_identifier, column, text):
     return reading, CORRECTION_NOTE.format(column=column, source=text, reading=reading)
 
 
-def correct_legacy_wage_text(state, rate_identifier, wage_text):
-    """A legacy row's rate and fringe text with any known typo in either corrected, and the note saying so."""
-    items = wage_text.split()
-    if len(items) != 2:
-        return wage_text, None
-    rate, rate_note = correct_source_typo(state, rate_identifier, 'rate', items[0])
-    fringe, fringe_note = correct_source_typo(state, rate_identifier, 'fringe', items[1])
-    notes = ' '.join(note for note in (rate_note, fringe_note) if note) or None
-    return f'{rate} {fringe}', notes
-
-
 def add_note(notes, note):
     return f'{notes} {note}' if notes else note
-
-
-FEDERAL_HOLIDAYS = ['New Year\'s Day', 'Memorial Day', 'Independence Day', 'Labor Day', 'Thanksgiving Day',
-                    'Christmas Day']
-VA_HOLIDAYS = ELEVATOR_HOLIDAYS + ['Martin Luther King Jr. Day']
-
-# (state, classification prefix) -> paid holidays
-LEGACY_HOLIDAYS = {
-    ('MO', 'TRUCK DRIVER'): FEDERAL_HOLIDAYS,
-    ('VA', 'ASBESTOS WORKER'): VA_HOLIDAYS,
-    ('VA', 'FIRESTOPPER'): VA_HOLIDAYS,
-    ('VA', 'PLUMBER'): VA_HOLIDAYS,
-    ('VA', 'PIPEFITTER'): VA_HOLIDAYS,
-    ('VA', 'SHEET METAL WORKER'): [h for h in VA_HOLIDAYS if h != 'Day After Thanksgiving'],
-}
-
-# New Hampshire's elevator footnote is worded differently, so its split doesn't wait for has_vacation_footnote
-LEGACY_VACATION_STATES_WITHOUT_FOOTNOTE = ('NH',)
-
-
-def add_legacy_footnotes(job_wage, footnotes, letters=None):
-    """Read the holidays, any vacation contribution on every hour worked and any unconditional addition to the
-    fringe from the footnotes of a row whose fringe refers to one, as for a flat-layout row.
-
-    The footnote text goes in the notes whatever is read from it. Some blocks mark a fringe '+a+b' with no footnote
-    text at all, as the flat layout then prints them. The letters the fringe refers to say which of several lettered
-    holiday lists apply.
-    """
-    fringe = job_wage.wage['fringe']
-    holidays = get_holidays(footnotes, letters)
-    if holidays:
-        fringe['holidays'] = holidays
-    percentage = get_vacation_percentage(footnotes)
-    if percentage and 'percentage' not in fringe:
-        fringe['percentage'] = percentage
-    addition = get_fringe_addition(footnotes)
-    if addition:
-        fringe['fixed'] = str(decimal.Decimal(fringe['fixed']) + decimal.Decimal(addition))
-
-
-def apply_legacy_special_cases(state, job_wage, vacation_footnote, footnotes=None, holiday_footnote=True,
-                               letters=frozenset(), reads=True):
-    """Apply the hand-checked tables, which read a row's footnotes for it, or else read the footnotes given, when
-    reads says they govern the row. The footnotes go in the notes either way, and amounts they pay by the day, week or
-    month under the letters the fringe refers to are read whatever the tables say. The holiday tables apply only to a
-    block with a holiday footnote, since survey blocks for the same crafts have none."""
-    classification = job_wage.job['classification']
-    job_wage.notes = add_note(footnotes, job_wage.notes) if job_wage.notes else footnotes  # Keep a correction note
-    periodic = get_periodic_fringes(footnotes, letters) if footnotes and reads else None
-    if periodic:
-        fringe = job_wage.wage['fringe']
-        fringe['periodic'] = fringe.get('periodic', []) + periodic
-    rate_increases = LEGACY_RATE_INCREASES.get((state, job_wage.rate_identifier))
-    if rate_increases:
-        job_wages = []
-        for suffix, increase in rate_increases:
-            modified = copy.deepcopy(job_wage)
-            modified.job['classification'] += suffix
-            modified.wage['rate'] = str(decimal.Decimal(modified.wage['rate']) + decimal.Decimal(increase))
-            job_wages.append(modified)
-        return job_wages
-    for zone, zone_note in LEGACY_ZONE_NOTES.get((state, job_wage.rate_identifier), {}).items():
-        if zone in job_wage.job['classification']:
-            job_wage.job['classification'] = job_wage.job['classification'].replace(zone, zone_note)
-    # Some documents write the classification in mixed case ('Elevator mechanic'). The holiday tables below are
-    # readings of particular upper-case rows, and a mixed-case row of the same craft keeps its own footnote's reading.
-    if classification.upper().startswith('ELEVATOR MECHANIC'):
-        if vacation_footnote or state in LEGACY_VACATION_STATES_WITHOUT_FOOTNOTE:
-            # The footnote comes from the national elevator constructors agreement, so its holidays don't vary
-            job_wage.wage['fringe']['holidays'] = ELEVATOR_HOLIDAYS
-            return split_vacation_credit(state, job_wage)
-    for (holiday_state, prefix), holidays in LEGACY_HOLIDAYS.items():
-        if holiday_footnote and state == holiday_state and classification.startswith(prefix):
-            job_wage.wage['fringe']['holidays'] = holidays
-            return [job_wage]
-    if footnotes and reads:
-        add_legacy_footnotes(job_wage, footnotes, letters)
-    return [job_wage]
-
-
-def get_legacy_footnotes(classification_groups):
-    """The text of a rate block after its first rate row that isn't itself a rate row: footnotes, holidays, zone and
-    group definitions. The flat layout folds this same text into each of the block's rows."""
-    first_rate = next((i for i, group in enumerate(classification_groups) if '.$ ' in group), None)
-    if first_rate is None:
-        return None
-    # A rate without a dotted leader ('DIVERS - $250.00 per day') is a row of its own, not a note
-    paragraphs = [line for group in classification_groups[first_rate + 1:] if '.$ ' not in group
-                  for line in group.splitlines()
-                  if not re.fullmatch(LEGACY_DAILY_RATE_LINE, line.strip(), re.IGNORECASE)]
-    return collapse_whitespace(' '.join(paragraphs)) or None
-
-
-# A footnote item or heading starting a line: 'a. Employees will be paid', 'FOOTNOTE:', 'PAID HOLIDAYS:'
-LEGACY_FOOTNOTE_START = r'\s*(?:[A-Za-z][.)]\s|FOOTE? ?NOTES?(?![A-Z])|(?:PAID\s+)?HOLIDAYS?(?![A-Z]))'
-
-
-# The heading of a block's group definitions: 'LABORERS  CLASSIFICATIONS:'
-LEGACY_DEFINITIONS_START = r'\s*(?:[A-Z]+\s+)*CLASSIFICATIONS?\s*:'
-
-
-def get_legacy_block_notes(classification_groups):
-    """Text of a rate block that changes pay on some condition but that the rows' notes don't otherwise get: a
-    paragraph over the rates stating an amount or a percentage ('AREA 2 RECEIVES AN ADDITIONAL $2.00 PER HOUR ABOVE
-    AREA 1 RATES', 'THE RATE FOR EACH GROUP SHALL BE 90% OF THE BASE RATE'), and a footnote or the group
-    definitions ('LABORERS CLASSIFICATIONS: GROUP 1: Carloaders, ...') printed on the lines right after the last rate,
-    with no blank line between. Being conditional, it goes in the notes and is not read for pay."""
-    first_rate = next((i for i, group in enumerate(classification_groups) if '.$ ' in group), None)
-    if first_rate is None:
-        return None
-    notes = [group for group in classification_groups[:first_rate] if re.search(r'\$\s*[0-9.]|[0-9]\s*%', group)]
-    lines = [group for group in classification_groups if '.$ ' in group][-1].splitlines()
-    last_rate = max(i for i, line in enumerate(lines) if '.$ ' in line)
-    start = next((i for i in range(last_rate + 1, len(lines))
-                  if re.match(LEGACY_FOOTNOTE_START + '|' + LEGACY_DEFINITIONS_START, lines[i], re.IGNORECASE)), None)
-    if start is not None:
-        notes.append('\n'.join(lines[start:]))
-    return collapse_whitespace(' '.join(notes)) or None
-
-
-def get_legacy_block_header(classification_groups):
-    """The text of a rate block between its identifier and its first rate row, which may say what counties or
-    construction types the block covers: 'CALAVERAS AND SAN JOAQUIN COUNTIES', 'REMAINING COUNTIES', 'HEAVY &
-    HIGHWAY'. The flat layout folds this same text into each of the block's rows."""
-    first_rate = next((i for i, group in enumerate(classification_groups) if '.$ ' in group), 0)
-    return collapse_whitespace(' '.join(classification_groups[:first_rate]))
-
-
-# A paragraph over the rates that points to the area definitions or says which area the rates are for, which the
-# rows' own text and the definitions already carry
-LEGACY_AREA_POINTER = (r'(?:SEE\s+(?:AREA|ZONE)\s+(?:DESCRIPTIONS|DEFINITIONS)\s+BELOW|'
-                       r'"?(?:AREA|ZONE)\s+[A-Z0-9]{1,3}"?\s+WAGE\s+RATES\s+ARE\s+LISTED\s+BELOW)\.?')
-# A paragraph over the rates that says nothing about them that tells them apart: 'STATEWIDE', 'MICHIGAN STATEWIDE',
-# and the notice that survey rates were revised, which the decision's header also gives
-LEGACY_BLOCK_BOILERPLATE = (r'(?:[A-Z]+\s+)?STATEWIDE\.?|THE FOLLOWING RATES WERE REVISED PURSUANT TO 29 CFR .*|' +
-                            LEGACY_AREA_POINTER)
-# A name for the counties of a paragraph, ahead of them: 'NEW ORLEANS AREA - ASCENSION, ...', 'PEORIA DIVISION -
-# MARSHALL ...', 'LOWELL CHAPTER' on a line of its own, 'SOUTHWEST WASHINGTON:  CLARK, ...'
-LEGACY_COUNTY_LIST_NAME = r"\s*([A-Z][A-Z.'/& ]*?)\s*(?:\s-|:|\n)\s*$"
-# Words that make the text ahead of a county list part of the list rather than a name for it
-LEGACY_LIST_LEAD = (r'(?<![A-Z])(?:ALL|THE|THAT|THOSE|PORTIONS?|PARTS?|REMAINDER|STATEWIDE|ENTIRE|AREAS|' +
-                    COUNTY_WORD[3:-1] + r'|(?:OF|IN|TO|FROM)\s*$)(?![A-Z])')
-# A heading that names a part of a place rather than a kind of work: 'TOWNSHIPS OF BRIGHTON', 'WEST OF HWY. M-53',
-# 'REMAINDER OF COUNTY', 'WITHIN 15 MILES BEYOND THE CITY LIMITS OF PHILADELPHIA'
-LEGACY_PLACE_HEADING = (r'(?<![A-Z])(?:' + TOWNSHIP_WORD + r'|TOWNS?|CIT(?:Y|IES)|VILLAGES?|BOROUGHS?|PORTION|'
-                        r'PART|HALF|HALVES|THIRD|REMAINDER|RADIUS|MILES?|VICINITY|PARALLEL|MERIDIAN|HWY|THEREOF|' +
-                        DIRECTION + r'\s+(?:OF|HALF|PART|PORTION|THIRD|SIDE))(?![A-Z])|'
-                        r'(?<![0-9/])[0-9]/[0-9](?![0-9/])')
-LEGACY_WORK_HEADING = r'(?<![A-Z])(?:CONSTRUC\w*|WORK|PROJECTS?|INCLUD\w*)(?![A-Z])'
-
-
-def get_legacy_block_label(classification_groups, counties, state_counties=(), construction_types=()):
-    """The text of a block's header that tells its rows from another block's but that no scope holds: a heading
-    over the rates that names no county of the decision, as 'NORTH OF THE 63RD PARALLEL', 'Line Construction' and
-    'Natural Gas Pipeline Construction Only' do, and a name written ahead of a county list, as in 'NEW ORLEANS AREA
-    - ASCENSION, ... PARISHES'. The flat layout keeps this text in the classification, so the legacy rows get it
-    there too. Headings that only name construction types, area definitions, paragraphs stating an amount (which go
-    to the notes), pointers to the area definitions and notes that tell the rows apart from nothing ('STATEWIDE') are
-    left out, as is a heading naming counties of the state outside the decision. A heading naming only construction
-    types the decision doesn't have ('BUILDING CONSTRUCTION' in a heavy and highway decision) scopes nothing, so it is
-    kept as a label, as the flat layout keeps it, and the rows keep every type; drop_other_type_rows drops rows whose
-    own text names only such types beside rows of the decision's own."""
-    first_rate = next((i for i, group in enumerate(classification_groups) if '.$ ' in group), 0)
-    # The paragraphs' counties are read together, so a misspelled county heading one paragraph is matched by the
-    # heading form of a county in another (is_parallel_heading)
-    separator = ' ; '
-    header_mentions = find_county_mentions(separator.join(classification_groups[:first_rate]).upper(), counties)
-    labels = []
-    offset = 0
-    for paragraph in classification_groups[:first_rate]:
-        mentions = [(county, start - offset, end - offset) for county, start, end in header_mentions
-                    if offset <= start < offset + len(paragraph)]
-        offset += len(paragraph) + len(separator)
-        text = collapse_whitespace(paragraph)
-        upper = text.upper()
-        if not text or re.search(r'\$\s*[0-9.]|[0-9]\s*%', text) or re.fullmatch(LEGACY_BLOCK_BOILERPLATE, upper):
-            continue
-        if mentions or re.search(REMAINING_COUNTIES, upper):
-            # Only a name ahead of the counties, set off by a dash, a colon or a line break
-            name = mentions and re.fullmatch(LEGACY_COUNTY_LIST_NAME, paragraph[:min(m[1] for m in mentions)].upper())
-            if (name and not re.search(LEGACY_LIST_LEAD + '|' + EXCLUSION + '|[,;(]', name[1]) and
-                    not re.search(LEGACY_AREA_NAME, name[1])):
-                labels.append(collapse_whitespace(paragraph[name.start(1):name.end(1)]))
-            continue
-        heading = text.rstrip(' :;.')
-        if (re.fullmatch(CONSTRUCTION_TYPES_ONLY, heading.upper()) and
-                names_decision_type(heading, construction_types) or
-                find_legacy_area_definitions(text, counties) or
-                find_county_mentions(upper, state_counties) and re.search(COUNTY_WORD, upper)):
-            continue
-        wrapped = re.fullmatch(r'\((.*)\)', heading)
-        labels.append(wrapped[1].strip() if wrapped and is_balanced(wrapped[1]) else heading)
-    return ' '.join(labels)
-
-
-def names_decision_type(heading, construction_types):
-    """Whether a heading naming only construction types names one the decision has, or none at all."""
-    named = re.findall(r'(?<![a-z])(?:' + '|'.join(CONSTRUCTION_TYPES) + r')(?![a-z])', heading.lower())
-    return not named or bool(set(named) & set(construction_types))
-
-
-def add_legacy_block_label(job_wages, label, counties):
-    """Put a block's label after each of its rows' classifications, and make it the area of a row's one county when
-    it names a part of a place and no kind of work ('TOWNSHIPS OF BRIGHTON' over a plumber rate in a decision for
-    Livingston County). A pay zone measured in miles ('Zone 1 (0-25 radius miles)', from base points) isn't part of a
-    county, so it stays in the classification only; a zone of places ('ZONE 2 MIDDLETOWN AND ROXBERRY TOWNSHIPS') is."""
-    upper = label.upper()
-    is_distance_zone = re.search(LEGACY_AREA_NAME, upper) and re.search(r'(?<![A-Z])(?:RADIUS|MILES?)(?![A-Z])', upper)
-    is_place = (re.search(LEGACY_PLACE_HEADING, upper) and not re.search(LEGACY_WORK_HEADING, upper) and
-                not is_distance_zone)
-    for job_wage in job_wages:
-        classification = job_wage.job['classification']
-        if re.sub(r'[^A-Z0-9]', '', label.upper()) not in re.sub(r'[^A-Z0-9]', '', classification.upper()):
-            job_wage.job['classification'] = f'{classification} ({label})'
-            job_wage.block_label = label
-        row_counties = job_wage.counties if job_wage.counties is not None else frozenset(counties)
-        if is_place and len(row_counties) == 1 and not (job_wage.areas or {}).get(county := next(iter(row_counties))):
-            job_wage.areas = {**(job_wage.areas or {}), county: label}
-
-
-# 'AREA 3:', 'AREA "A" -', 'Zone 1 - Macomb, Oakland and Wayne', a bare 'ZONE A' heading over a county list, and
-# 'A-1 AREA:' with the name first
-LEGACY_AREA_DEFINITION = (r'(?<![A-Z])(?:AREA|ZONE)\s+(?:([A-Z0-9]{1,3})\s*:|"([A-Z0-9]{1,3})"\s*-|'
-                          r'([A-Z0-9]{1,3})\s+-\s|([A-Z0-9]{1,3})\s+(?=[A-Z]))|'
-                          r'(?<![A-Z0-9-])([A-Z]-[0-9]{1,2})\s+(?:AREA|ZONE)\s*:')
-# 'AREA 2', 'Zone 1', the first of 'ZONES 1, 2, & 3', and '(A-1)' for an area defined as 'A-1 AREA:'
-LEGACY_AREA_NAME = (r'(?<![A-Z])(?:AREA|ZONE)(?:S(?=\s+[0-9]{1,3}\s*[,&]))?\s+["\']?([A-Z0-9]{1,3})(?![A-Z0-9])|'
-                    r'\(\s*([A-Z]-[0-9]{1,2})\s*\)')
-# A county's heading over its part in each area, in capitals after a sentence or another definition: 'ELDORADO
-# COUNTY:' over 'Area 1: North Central part', but not '... border with Shasta County' or 'MONTEREY & SAN BENITO COUNTY'
-LEGACY_AREA_COUNTY_HEADING = r"(?<![A-Za-z.'])([A-Z][A-Z.']*(?: [A-Z][A-Z.']*){0,2})\s+(?:COUNTY|PARISH)\s*[:;]?\s*$"
-# What a bare 'ZONE 4' heading defines: a list of counties, or the rest of the state
-LEGACY_AREA_LIST_START = r'(?:THE\s+)?(?:COUNTIES|PARISHES)\s+OF\s|' + REMAINING_COUNTIES
-SPLIT_COUNTIES_HEADING = r'(?:THE\s+)?(?:REMAINING|FOLLOWING)\s+(?:COUNTIES|PARISHES)\s+ARE\s+SPLIT(?![A-Z])'
-LegacyAreaDefinition = collections.namedtuple('LegacyAreaDefinition', 'name start end body county')
-
-
-def find_legacy_area_definitions(text, counties):
-    """Every area definition in a block's text, from 'AREA 3:' up to the next definition or footnote heading. A bare
-    'ZONE 4' is a definition only when a list of counties follows it. A definition under a county's heading, as in
-    'ELDORADO COUNTY: Area 1: North Central part Area 2: Remainder', is that county's part in the area and carries
-    the county, or the heading's own name for a county outside the decision; the heading ends the definition before
-    it."""
-    upper = text.upper()
-    starts = [match for match in re.finditer(LEGACY_AREA_DEFINITION, upper)
-              if not match[4] or re.match(LEGACY_AREA_LIST_START, upper[match.end():]) or
-              any(re.match(county_pattern(county), upper[match.end():]) for county in counties)]
-    definitions = []
-    county = None
-    for index, match in enumerate(starts):
-        end = starts[index + 1].start() if index + 1 < len(starts) else len(text)
-        heading = re.search(NOTES_MARKER, upper[match.end():end], re.IGNORECASE)
-        # 'THE REMAINING COUNTIES ARE SPLIT BETWEEN AREA 1 AND AREA 2 AS NOTED BELOW' heads the split counties' own
-        # definitions; it says nothing about the area before it, and a county heading after it is the next one's
-        split = re.search(SPLIT_COUNTIES_HEADING, upper[match.end():end])
-        next_county = None
-        if heading and not (split and split.start() < heading.start()):
-            end = match.end() + heading.start()
-        else:
-            search_start = match.end() + (split.end() if split else 0)
-            if index + 1 < len(starts) and (
-                    county_heading := re.search(LEGACY_AREA_COUNTY_HEADING, text[search_start:end])):
-                before = text[match.end():search_start + county_heading.start()].upper()
-                if before.strip() and not re.search(r'(?:[,&]|(?<![A-Z])AND|' + PLACE_PREPOSITION + r')\s*$', before):
-                    # A misspelled heading ('MONTERREY COUNTY') is the decision county it misspells
-                    name = county_heading[1]
-                    next_county = next((county for county, start, _ in find_county_mentions(name, counties)
-                                        if start == 0), None) or get_list_misspelling(name, counties, ()) or name
-                    end = search_start + county_heading.start()
-            if split:
-                end = match.end() + split.start()
-        name = next(group for group in match.groups() if group)
-        definitions.append(LegacyAreaDefinition(name, match.start(), end, text[match.end():end].strip(' ;,.'), county))
-        county = next_county or county
-    return definitions
-
-
-def says_what_area_covers(definition, counties):
-    upper = definition.body.upper()
-    return bool(definition.county or find_county_mentions(upper, counties) or re.search(REMAINING_COUNTIES, upper))
-
-
-def strip_legacy_area_definitions(text, counties):
-    """The text without the area definitions in it that say what they cover."""
-    for definition in reversed(find_legacy_area_definitions(text, counties)):
-        if says_what_area_covers(definition, counties):
-            text = text[:definition.start] + text[definition.end:]
-    return text
-
-
-def resolve_legacy_area(definitions, area, counties):
-    """The counties, their areas and whether it is the remaining counties, as an area's definitions give them, or None
-    when they name no county. The parts of counties under their own headings are areas of those counties, unless the
-    part says nothing ('Remainder')."""
-    whole = ' '.join(definition.body for definition in definitions
-                     if definition.name == area and definition.county is None)
-    found, remaining = get_county_scope(whole, counties) if whole else (None, False)
-    found = set(found or ())
-    areas = get_county_areas(whole, counties, found) or {}
-    for definition in definitions:
-        if definition.name == area and definition.county in counties:
-            found.add(definition.county)
-            detail = collapse_whitespace(definition.body)
-            if detail and not re.match(NOT_AN_AREA, detail.upper()):
-                areas[definition.county] = detail
-    if not found and not remaining:
-        return None
-    return found, areas, remaining
-
-
-# The rest of a list of areas after the first: 'Area 1, 2, and 3', 'ZONE 1, 2, AND 3'
-LEGACY_AREA_LIST_REST = r'(?:\s*(?:,\s*(?:AND\s+|&\s*)?|&\s*|AND\s+)(?:[0-9]{1,3}|[A-Z])(?![A-Z0-9]))+'
-
-
-def get_legacy_area_names(text, counties, listed=None):
-    """The areas a text names, other than in definitions that say what they cover, with every area of a list ('Area
-    1, 2, and 3'). A set passed as listed gets the names that came in a list."""
-    stripped = strip_legacy_area_definitions(text, counties)
-    names = set()
-    for match in re.finditer(LEGACY_AREA_NAME, stripped, re.IGNORECASE):
-        names.add(next(group for group in match.groups() if group).upper())
-        rest = match[1] and re.match(LEGACY_AREA_LIST_REST, stripped[match.end():], re.IGNORECASE)
-        if rest:
-            items = re.findall(r'(?<![A-Z0-9])([0-9]{1,3}|[A-Z])(?![A-Z0-9])', re.sub(r'(?i)\bAND\b', ' ', rest[0]))
-            names |= {item.upper() for item in items}
-            if listed is not None:
-                listed |= {match[1].upper(), *(item.upper() for item in items)}
-    return names
 
 
 # The state a dredging rate is for, where a Great Lakes decision prints every lake state's rates (IL20260018): 'Class I
@@ -3393,90 +2725,6 @@ def drop_other_state_rows(job_wages, document):
             collapse_whitespace(match[1]).upper() == state_name[1].upper()]
 
 
-def drop_other_state_counties(header, state_name):
-    """A block header without the counties it names in another state: 'Carroll, Columbiana, Harrison and Jefferson
-    Counties in Ohio; Brooke and Hancock Counties in West Virginia.' in an Ohio decision keeps only the Ohio list,
-    so West Virginia's Hancock isn't read as Ohio's. A misspelling of the decision's state ('MESA COUNTY in COLRADO')
-    isn't another state."""
-    if not state_name:
-        return header
-    other_state = r'\bCOUNT(?:Y|IES)\s+IN\s+(?:THE\s+STATE\s+OF\s+)?([A-Z][A-Z ]*?)\s*[.;]?\s*$'
-    parts = [part for part in re.split(r'(?<=;)', header)
-             if not ((match := re.search(other_state, part.upper())) and
-                     edit_distance(match[1], state_name.upper()) > 2)]
-    return ' '.join(part.strip() for part in parts).strip(' ;')
-
-
-def set_legacy_area_scope(job_wage, row_text, scope):
-    """Scope a row that names one area, in a block that prices more than one, by that area's definition: 'AREA 3:
-    SACRAMENTO, ... & YOLO' for 'Drywall Installers/Lathers (Area 3)'. The definitions are in the block header, the
-    classification over the rows or the footnotes below the rates; the flat layout folds the row's own one into its
-    text. The definition narrows the counties the rest of the row's text and header give, and sets their areas.
-
-    A block that prices one area ('"AREA 1" WAGE RATES ARE LISTED BELOW', with area 2 paid more) covers every county
-    it names. An area that names none of the document's counties, and isn't the remaining counties ('Zone 5 -
-    Remaining Counties in Michigan'), leaves the row as it is, rather than lose its scope. A county that no area
-    places stays in every area's rows, with no area, when the block names it outside the definitions. When the block
-    names no counties outside them, such a county is recorded as unplaced, and resolve_unplaced_counties gives it
-    the rows unless another block gives it the same classification: SAM.gov cuts some definition lists short
-    (Sonoma, Sutter and San Mateo in CA20260019.4's landscape operators), and a wrongly dropped county is worse than
-    an extra record, but a block for one region (CA20260018.3's SHEE0104-001) shouldn't spread over the counties
-    other blocks of the craft cover."""
-    counties = scope.counties
-    if len(scope.block_areas) == 1:
-        set_single_area_parts(job_wage, scope, next(iter(scope.block_areas)))
-    if len(scope.block_areas) < 2:
-        return
-    definitions = scope.area_definitions
-    if re.search(LEGACY_AREA_DEFINITION, row_text, re.IGNORECASE):
-        definitions = definitions + find_legacy_area_definitions(row_text, counties)
-    listed = set()
-    areas = get_legacy_area_names(row_text, counties, listed)
-    # A row for one area, or for a list of them ('Area 1, 2, and 3'), which covers each area's counties. A listed area
-    # defined by no county (Iowa's 'ZONE 3 The Cities of Burlington ...') adds none.
-    if not areas or len(areas) > 1 and areas != listed:
-        return
-    resolved = [found for area in sorted(areas) if (found := resolve_legacy_area(definitions, area, counties))]
-    if not resolved:
-        return
-    area_counties = set().union(*(found for found, _, _ in resolved))
-    # A county split between the listed areas is covered whole
-    split = {county for county in area_counties if sum(county in found for found, _, _ in resolved) > 1}
-    area_details = {county: detail for _, details, _ in resolved for county, detail in details.items()
-                    if county not in split}
-    remaining = any(remaining for _, _, remaining in resolved)
-    # The counties the row's text and header give outside the definitions
-    header = strip_legacy_area_definitions(scope.header, counties)
-    text = strip_legacy_area_definitions(row_text, counties) + (f' ({header})' if header else '')
-    named, _ = get_county_scope(text, counties)
-    if remaining and not area_counties:
-        job_wage.counties, job_wage.remaining_counties, job_wage.areas = named, True, None
-        return
-    placed = set()
-    for name in {definition.name for definition in definitions}:
-        if other := resolve_legacy_area(definitions, name, counties):
-            placed |= set(counties) if other[2] else other[0]
-    narrowed = (area_counties & named) | (named - placed) if named else area_counties
-    if narrowed:
-        job_wage.counties, job_wage.remaining_counties = frozenset(narrowed), False
-        job_wage.areas = {county: area for county, area in area_details.items() if county in narrowed} or None
-        if not named:
-            job_wage.unplaced_counties = frozenset(set(counties) - placed)
-
-
-def set_single_area_parts(job_wage, scope, area):
-    """Give the counties of a row in a block that prices one area ('"AREA 1" WAGE RATES ARE LISTED BELOW', with area 2
-    paid more) their part in that area, where a definition under the county's heading gives one ('ELDORADO COUNTY:
-    Area 1: North Central part'). The row keeps its counties, since the block's note on the other area covers the
-    rest."""
-    row_counties = job_wage.counties if job_wage.counties is not None else frozenset(scope.counties)
-    for definition in scope.area_definitions:
-        detail = collapse_whitespace(definition.body)
-        if (definition.name == area and definition.county in row_counties and detail and
-                not re.match(NOT_AN_AREA, detail.upper()) and not (job_wage.areas or {}).get(definition.county)):
-            job_wage.areas = {**(job_wage.areas or {}), definition.county: detail}
-
-
 def get_county_construction_types(text, counties):
     """The construction types the detail after each county names, as in 'BROOME (Building, Heavy, and Highway) and
     CHENANGO (Heavy and Highway)', by county. Types after the plural that ends a list ('ORANGE, ULSTER, AND SULLIVAN
@@ -3489,376 +2737,6 @@ def get_county_construction_types(text, counties):
             if types:
                 named[county] = types
     return named
-
-
-def narrow_legacy_scope(job_wage, row_text, header, counties, own_counties, own_remaining):
-    """Scope a legacy row whose own text names counties, as 'LABORER (Jefferson County)' does under the block header
-    'Jefferson and Washington Counties'. The row's own list stands in for the header's, which may be written for the
-    block's other rows only ('CHAUTAUQUA COUNTY (Townships of ...)' over a row for 'CATTARAUGUS COUNTY AND CHAUTAUQUA
-    COUNTY (Remaining Townships)'). A row that only excludes counties narrows the header's list, and a row for the
-    remaining counties takes them from it."""
-    header_counties = get_county_scope(header, counties)[0] if header else None
-    if own_remaining:
-        job_wage.counties, job_wage.remaining_counties = header_counties, True
-        job_wage.areas = get_county_areas(header, counties, header_counties) if header else None
-        return
-    excludes = re.search(EXCLUSION, row_text.upper()) is not None
-    job_wage.counties = (own_counties & header_counties if excludes and header_counties else None) or own_counties
-    job_wage.remaining_counties = False
-    own_areas = get_county_areas(row_text, counties, job_wage.counties) or {}
-    # A row list that gives some of its counties a part of their own ('ESSEX; MIDDLESEX {Excluding Ashby, ...}') says
-    # the others are whole, so the header's parts, written for the block's other rows, don't go to them
-    header_areas = get_county_areas(header, counties, job_wage.counties) if header and not own_areas else None
-    job_wage.areas = {**(header_areas or {}), **own_areas} or None
-
-
-# Places named inside one county, as its part of a block: 'the Townships of Warren & Mt. Pleasant and the Village of
-# Dillonvale in JEFFERSON COUNTY'
-LEGACY_PLACES_IN_COUNTY = (r"(?<![A-Z])((?:THE\s+)?(?:" + TOWNSHIP_WORD +
-                           r"\.?|VILLAGES?|TOWNS?|BOROUGHS?|CIT(?:Y|IES))\s+OF\s[^;:()]+?)\s+IN\s+([A-Z.' ]+?)"
-                           r"\s+COUNTY(?![A-Z])")
-
-
-# A county's part named after the county list, as Washington's '*PACIFIC' is: '*PORTION OF PACIFIC COUNTY SOUTH OF A
-# STRAIGHT LINE ...', up to the end or SAM.gov's run-on 'COUNTIES OR PARTS OF COUNTIES EAST OF THE 120TH MERIDIAN'
-LEGACY_COUNTY_PORTION = (r"(?<![A-Z])PORTIONS?\s+OF\s+([A-Z][A-Z.' ]*?)\s+COUNTY\s+(" + DIRECTION +
-                         r"\s+OF\s(?:(?!COUNTIES\s+OR\s+PARTS)(?:\([^()]*\)|[^;()]))*)")
-
-
-def add_legacy_place_areas(job_wage, text, counties):
-    """Give a county of the row that the text names only as the home of some places the places as its area, and a
-    county whose part the text names on its own ('*PORTION OF PACIFIC COUNTY NORTH OF ...') that part."""
-    if not job_wage.counties:
-        return
-    upper = text.upper()
-    portions = {}
-    for match in re.finditer(LEGACY_COUNTY_PORTION, upper):
-        named = [county for county, start, _ in find_county_mentions(match[1], counties) if start == 0]
-        if len(named) == 1:
-            part = collapse_whitespace(text[match.start(2):match.end(2)]).rstrip(' ,.')
-            portions.setdefault(named[0], []).append(part)
-    for county, parts in portions.items():
-        if len(parts) == 1 and county in job_wage.counties and not (job_wage.areas or {}).get(county):
-            job_wage.areas = {**(job_wage.areas or {}), county: parts[0]}
-    mentions = find_county_mentions(upper, counties)
-    for match in re.finditer(LEGACY_PLACES_IN_COUNTY, upper):
-        named = [county for county, start, _ in mentions if start == match.start(2)]
-        if len(named) != 1 or named[0] not in job_wage.counties or (job_wage.areas or {}).get(named[0]):
-            continue
-        if sum(county == named[0] for county, _, _ in mentions) == 1:
-            places = collapse_whitespace(text[match.start(1):match.end(1)])
-            job_wage.areas = {**(job_wage.areas or {}), named[0]: places}
-
-
-# What scopes the rows of a legacy block: its header paragraph, the document's counties and construction types, the
-# area definitions of its header and footnotes, the areas its rows price, the counties of the state, and the
-# construction types its heading names on a line of their own
-LegacyScope = collections.namedtuple('LegacyScope', 'header counties construction_types area_definitions block_areas '
-                                                     'state_counties heading_types')
-
-
-def get_legacy_heading_types(classification_groups, construction_types):
-    """The construction types of a block whose header opens with a line naming only types, or has a paragraph naming
-    only types after its county line, whatever exclusion or county line goes with it ('BUILDING' over 'EXCLUDING
-    MONTGOMERY COUNTY', 'Residential' over 'DU PAGE and LAKE COUNTIES', 'WILL COUNTY' over 'RESIDENTIAL'), or None.
-    Joined into one header, the lines name no type the row patterns read. A later line counts only as a paragraph of
-    its own, since a wrapped sentence's last line ('CHENANGO (Heavy and' over 'Highway)') names its own county's types,
-    not the block's. A line naming only types the decision lacks scopes nothing; get_legacy_block_label keeps it as a
-    label."""
-    first_rate = next((i for i, group in enumerate(classification_groups) if '.$ ' in group), 0)
-    paragraphs = [collapse_whitespace(group) for group in classification_groups[:first_rate] if group.strip()]
-    first_line = next((line.strip() for group in classification_groups[:first_rate] for line in group.splitlines()
-                       if line.strip()), '')
-    named = set()
-    for line in [first_line] + paragraphs[1:]:
-        line = re.sub(r'^\(\s*|[\s:;.)]+$', '', line).upper()
-        if re.fullmatch(CONSTRUCTION_TYPES_ONLY, line):
-            named.update(re.findall(r'(?<![A-Z])(?:' + '|'.join(CONSTRUCTION_TYPES).upper() + r')(?![A-Z])', line))
-    return frozenset(name.lower() for name in named) & frozenset(construction_types) or None
-
-
-def get_legacy_rate_text(classification_groups):
-    """The text of a rate block from its first rate row to its last, where its rows name their areas."""
-    rate_groups = [i for i, group in enumerate(classification_groups) if '.$ ' in group]
-    if not rate_groups:
-        return ''
-    return collapse_whitespace(' '.join(classification_groups[rate_groups[0]:rate_groups[-1] + 1]))
-
-
-def set_legacy_scope(job_wage, row_text, scope):
-    """Scope a legacy row by the counties and construction types its text and block header name, read as the flat
-    layout's row text, which puts the header in parentheses after the classification, and by the area it names. The
-    row text keeps the headings over the row in parentheses of their own, so 'ORANGE (Excluding the town of Tuxedo)'
-    reads as it does there. Returns False for a row that, like a flat-layout row, names only counties of the state
-    outside the decision, and so has no place in it."""
-    header, counties = scope.header, scope.counties
-    row_text = re.sub(r'[\s.]+$', '', collapse_whitespace(row_text))
-    text = row_text + (f' ({header})' if header else '')
-    job_wage.counties, job_wage.remaining_counties = get_county_scope(text, counties)
-    if (job_wage.counties is None and not job_wage.remaining_counties and
-            names_only_other_counties(text, counties, scope.state_counties)):
-        return False
-    job_wage.areas = get_county_areas(text, counties, job_wage.counties)
-    own_counties, own_remaining = get_county_scope(row_text, counties)
-    if own_counties is not None or own_remaining:
-        narrow_legacy_scope(job_wage, row_text, header, counties, own_counties, own_remaining)
-    set_legacy_area_scope(job_wage, row_text, scope)
-    add_legacy_place_areas(job_wage, text, counties)
-    job_wage.inclusions = get_county_inclusions(text, counties, job_wage.counties)
-    # Construction types given county by county are left to the header lines that exclude them, and a heading naming
-    # types limits the row to them, narrowed by any its text names. A block paragraph naming only types is that
-    # heading, so it isn't read again as the row's parenthetical: 'BUILDING, HEAVY, AND HIGHWAY' over 'Building' and
-    # 'Heavy & Highway' in IL20260009.0.
-    types = scope.heading_types or scope.construction_types
-    if not get_county_construction_types(text.upper(), counties):
-        type_text = row_text if re.fullmatch(CONSTRUCTION_TYPES_ONLY, header.upper().strip(' :;.()')) else text
-        job_wage.construction_types = get_construction_type_scope(type_text, types) or scope.heading_types
-        job_wage.named_types = scope.heading_types or get_named_types(type_text)
-    else:
-        job_wage.construction_types = scope.heading_types
-    return True
-
-
-# A rate written without a dotted leader or fringe, under a block's rate rows: 'DIVERS - $250.00 per day'
-LEGACY_DAILY_RATE_LINE = r"([A-Z][A-Z'&/, ]*[A-Z])\s+-\s+\$\s*([0-9]+\.[0-9]{2})\s+PER\s+DAY"
-
-
-def get_margin_row_text(classification_lines):
-    """The indented lines printed under a rate row at the margin that belong to it, by line index of the row: the
-    jobs of a group ('Laborers (Group 1)....$ 20.99' over 'Erector & Installer (fences, guardrail & barrier); Flag
-    persons ...') or a limit on its work ('PLUMBER....$ 38.97' over 'Excludes HVAC Pipe Installation'). They start
-    on the line right after the row and end at a blank line, a footnote item or heading ('a. Employees will be paid
-    ...') or the end of the block. Lines that run straight into a rate row or another line at the margin are a
-    heading over that row or the start of its classification instead (' Cement mason/concrete' over
-    'finisher....$ 11.37'). The flat layout puts this text in the row's classification."""
-    texts = {}
-    for index, line in enumerate(classification_lines):
-        if '.$ ' not in line or line[:1] == ' ':
-            continue
-        trailing = []
-        for following in classification_lines[index + 1:]:
-            if not following.strip() or re.match(LEGACY_FOOTNOTE_START, following, re.IGNORECASE) or re.fullmatch(
-                    LEGACY_DAILY_RATE_LINE, following.strip(), re.IGNORECASE):
-                break
-            if following[:1] != ' ' or '.$ ' in following:
-                trailing = []
-                break
-            trailing.append(following)
-        if text := collapse_whitespace(' '.join(trailing)):
-            texts[index] = (text, index + 1 + len(trailing))
-    return texts
-
-
-LEGACY_TYPE_WORD = r'(?:BUILDING|HEAVY|HIGHWAY|RESIDENTIAL)'
-LEGACY_TYPE_HEADING = (r'\(?' + LEGACY_TYPE_WORD + r'(?:[ &/,]+(?:AND|' + LEGACY_TYPE_WORD + r'))*'
-                       r'(?:\s+CONSTRUCTION)?\s*:\)?')
-
-
-def process_legacy_classification_lines(state, rate_identifier, survey_date, classification_lines, vacation_footnote,
-                                        footnotes, job_wages, scope, block_lettered=False):
-    margin_row_texts = get_margin_row_text(classification_lines)
-    skip_to = 0
-    num_rows = 0
-    classification = ''
-    headings = []  # Indented lines over the rows below them, as (indentation, text), like 'BUILDING:' over 'GROUP 1'
-    row_lines = []
-    after_row = row_seen = False
-    margin_row = ''  # The classification of a row at the margin, which indented rows right under it share
-    for line_index, classification_line in enumerate(classification_lines):
-        if not classification_line.strip() or line_index < skip_to:
-            continue  # Survey blocks separate rows with lines of spaces
-        indentation = len(classification_line) - len(classification_line.lstrip(' '))
-        if not indentation and not classification.strip() and (
-                daily := re.fullmatch(LEGACY_DAILY_RATE_LINE, classification_line.strip(), re.IGNORECASE)):
-            job_wage = JobWage(rate_identifier, survey_date, get_legacy_job(daily[1]),
-                               {'rate': daily[2], 'unit': 'day', 'fringe': {'fixed': '0.00'}})
-            if set_legacy_scope(job_wage, daily[1], scope):
-                job_wages.append(job_wage)
-            continue
-        has_wage = '.$ ' in classification_line
-        if row_seen and not indentation:
-            # A line back at the margin after rows starts a new classification, as 'BRICKLAYER (HEAVY CONSTRUCTION)'
-            # does after the rows under 'BRICKLAYER (BUILDING CONSTRUCTION)', leaving behind any group definitions
-            # printed between them, as in AK20260006.0
-            classification, headings, row_lines, row_seen, margin_row = '', [], [], False, ''
-        elif after_row:
-            # An indented line after a row ends the headings at its depth
-            headings = [(i, text) for i, text in headings if i < indentation]
-        after_row = False
-        if indentation:
-            row_lines.append((indentation, classification_line))
-        else:
-            # An indented line between two at the margin is the middle of the classification they make up:
-            # 'HIGHWAY/PARKING LOT STRIPING:' over ' Truck Driver (Line Striping' over 'Truck)....$ 14.62'
-            if row_lines and not row_seen:
-                classification += ''.join(text for _, text in row_lines)
-                row_lines = []
-            classification += classification_line
-        if not has_wage:
-            continue
-        if indentation:
-            # A construction type heading ending in a colon at the rate line's own depth heads the rows after it too,
-            # as '(BUILDING CONSTRUCTION:)' does over 'GROUP 1', 'GROUP 2' and 'GROUP 3'
-            row_lines = [(i - 0.5 if i == indentation and k < len(row_lines) - 1 and
-                          re.fullmatch(LEGACY_TYPE_HEADING, text.strip(), re.IGNORECASE) else i, text)
-                         for k, (i, text) in enumerate(row_lines)]
-            # Lines indented less than the rate line are headings over this row and the ones after it
-            subclassification = ''.join(text for _, text in headings + row_lines)
-            headings += [(i, text) for i, text in row_lines if i < indentation]
-            subclassification, wage_text = subclassification.split('.$ ', 1)
-            # 'LABORER (Common or General)....$ 36.91' at the margin, then indented rows for some of its counties
-            craft = classification if classification.strip() else margin_row
-            job = get_legacy_job(craft, subclassification)
-            # For scope, each heading and the row's own text read as parentheticals, as the flat layout writes
-            # 'GROUP 3 (BUILDING)' and 'ELECTRICIAN (RESIDENTIAL)'
-            own_text = ''.join(text for i, text in row_lines if i >= indentation).split('.$ ')[0]
-            own_text = re.sub(r'[\s.]+$', '', own_text)
-            parts = [' '.join(text for _, text in group) for _, group in itertools.groupby(headings, lambda h: h[0])]
-            row_text = ' '.join([craft] + [f'({part.strip()})' for part in parts + [own_text]])
-        else:
-            classification, wage_text = classification.split('.$ ', 1)
-            own_text, skip_to = margin_row_texts.get(line_index, ('', 0))
-            # 'IRONWORKER, STRUCTURAL' over 'Structural' says it once
-            if re.sub(r'[^A-Z0-9]', '', own_text.upper()) in re.sub(r'[^A-Z0-9]', '', classification.upper()):
-                own_text = ''
-            job = get_legacy_job(classification, own_text)
-            row_text = margin_row = re.sub(r'[\s.]+$', '', classification)
-            if own_text:
-                row_text = f'{row_text} ({own_text})'
-            classification = ''
-        row_lines = []
-        if indentation:
-            # An indented rate row heads the rows indented deeper right under it, as a heading with no rate would:
-            # 'class b' under 'Levels A, B or C', 'Tunnel Work' under 'Cable Splicer'. Rows at its own depth drop it.
-            headings.append((indentation, f'{own_text} '))
-        after_row = row_seen = True
-        wage_text, correction = correct_legacy_wage_text(state, rate_identifier, wage_text)
-        wage, letters = get_legacy_wage(wage_text)
-        job_wage = JobWage(rate_identifier, survey_date, job, wage, correction)
-        num_rows += 1
-        if not set_legacy_scope(job_wage, row_text, scope):
-            continue
-        # Every row carries the block's footnotes in its notes. What they pay is read for a row whose fringe names a
-        # footnote, for every row of a block where no fringe names one, since then they govern the whole block, and
-        # for a footnote adding money to every hour, like Nevada's savings account. A row without a letter in a block
-        # where others have one may not be governed by them, so it carries them as notes only.
-        reads = bool(letters) or not block_lettered or bool(footnotes and get_fringe_addition(footnotes))
-        job_wages.extend(apply_legacy_special_cases(state, job_wage, vacation_footnote, footnotes,
-                                                    bool(re.search(r'HOLIDAY', footnotes or '', re.IGNORECASE)),
-                                                    letters, reads))
-    return num_rows
-
-
-def names_footnote_letters(state, rate_identifier, wage_group):
-    """Whether any fringe of a rate block refers to a footnote by letter, as '32.23+A' does."""
-    for line in wage_group.splitlines():
-        if '.$ ' in line:
-            try:
-                if get_legacy_wage(correct_legacy_wage_text(state, rate_identifier, line.split('.$ ', 1)[1])[0])[1]:
-                    return True
-            except ValueError:
-                continue  # The row's own parse reports it
-    return False
-
-
-def get_legacy_job_wages(state, document, counties=None):
-    counties = counties or get_counties(state, document)
-    construction_types = get_construction_types(document)
-    state_name = re.search(r'^State: (.+?)\s*$', document, re.MULTILINE)
-    state_name = state_name[1] if state_name else None
-    job_wages = []
-    labels = []  # (rows, label) of each block with a label, applied once the rows' counties are final
-    num_rows = 0
-    for wage_group, source_lines in get_legacy_wage_groups(document):
-        rate_identifier, survey_date, classification_groups = parse_legacy_wage_group(wage_group)
-        vacation_footnote = has_vacation_footnote(wage_group)
-        footnotes = get_legacy_footnotes(classification_groups)
-        header = drop_other_state_counties(get_legacy_block_header(classification_groups), state_name)
-        rate_text = get_legacy_rate_text(classification_groups)
-        area_definitions = (find_legacy_area_definitions(header, counties) +
-                            find_legacy_area_definitions(footnotes or '', counties))
-        scope = LegacyScope(header, counties, construction_types, area_definitions,
-                            get_legacy_area_names(rate_text, counties), STATE_COUNTIES.get(state, ()),
-                            get_legacy_heading_types(classification_groups, construction_types))
-        block_start = len(job_wages)
-        label = get_legacy_block_label(classification_groups, counties, STATE_COUNTIES.get(state, ()),
-                                       construction_types)
-        block_lettered = names_footnote_letters(state, rate_identifier, wage_group)
-        for classification_group in classification_groups:
-            num_rows += process_legacy_classification_lines(state, rate_identifier, survey_date,
-                                                            classification_group.splitlines(), vacation_footnote,
-                                                            footnotes, job_wages, scope, block_lettered)
-        set_source_lines(job_wages[block_start:], *source_lines)
-        for job_wage in job_wages[block_start:]:
-            job_wage.block_header = header
-        if label:
-            labels.append((job_wages[block_start:], label))
-        block_notes = get_legacy_block_notes(classification_groups)
-        if block_notes:
-            for job_wage in job_wages[block_start:]:
-                job_wage.notes = add_note(block_notes, job_wage.notes) if job_wage.notes else block_notes
-        # A statement under the rates that they are per day covers every row of the block
-        if states_daily_rates(wage_group):
-            for job_wage in job_wages[block_start:]:
-                job_wage.wage['unit'] = 'day'
-    if num_rows != num_rate_rows(document):
-        raise ValueError(f'Parsed {num_rows} rate rows but expected {num_rate_rows(document)}')
-    if num_rows and not job_wages:
-        raise ValueError(f'Every one of the {num_rows} rates names only counties outside the decision')
-    job_wages = drop_other_state_rows(job_wages, document)
-    job_wages = drop_other_type_rows(job_wages, construction_types, counties)
-    resolve_remaining_counties(job_wages, counties)
-    resolve_unplaced_counties(job_wages, counties)
-    for rows, label in labels:
-        add_legacy_block_label(rows, label, counties)
-    resolve_unscoped_blocks(job_wages, counties)
-    return job_wages
-
-
-def get_area_free_classifications(classification, counties):
-    """A row's classification compared without its area, as get_unscoped_classification compares it, both cut at
-    the area name ('SHEET METAL WORKER (AREA 1: Mechanical Contracts ...)' is 'SHEETMETALWORKER') and with the area
-    name taken out ('LABORER (A-1) (GROUP 1)' is 'LABORERGROUP'), with plural words made singular, so 'Laborers:
-    (GROUP 1)' compares as 'LABORERGROUP' too, and without a parenthesis that only excludes work, since 'SHEET METAL
-    WORKER (Excluding metal deck and siding)' is still the trade's general rate."""
-    area = re.search(LEGACY_AREA_NAME, classification, re.IGNORECASE)
-    cut = classification[:area.start()] if area else classification
-    removed = re.sub(LEGACY_AREA_NAME, ' ', classification, flags=re.IGNORECASE)
-    texts = [cut.upper(), removed.upper()]
-    texts += [re.sub(r'\(\s*' + EXCLUSION + r'[^()]*\)', ' ', text) for text in texts]
-    texts += [re.sub(r'(?<=[A-Z])S(?![A-Z])', '', text) for text in texts]
-    texts += [re.sub(OPERATOR_NAMES, 'POWER EQUIPMENT OPERATOR', text) for text in texts]
-    return {get_unscoped_classification(text, counties) for text in texts} - {''}
-
-
-# The names blocks of operating engineers give their job: 'Operating Engineer', 'OPERATOR: Power Equipment', 'POWER
-# EQUIPMENT OPERATOR', all one classification
-OPERATOR_NAMES = r'(?<![A-Z])(?:OPERATING\s+ENGINEERS?|OPERATORS?\s*:\s*POWER\s+EQUIPMENT)(?![A-Z])'
-
-
-def resolve_unplaced_counties(job_wages, counties):
-    """Give the area rows of a block the counties its definitions don't place, other than those another block gives a
-    row of one of the same classifications, compared without the area: the landscape operators of CA20260019.4 keep
-    Sonoma, which no definition places and no other block gives landscape work, while SHEE0104-001 in CA20260018.3
-    doesn't take Fresno, which SHEE0104-007 gives sheet metal workers, and LABO0238-004's eastern Washington
-    laborers don't take King County."""
-    blocks = collections.defaultdict(list)
-    for job_wage in job_wages:
-        blocks[job_wage.rate_identifier].append(job_wage)
-    keys = {rate_identifier: set().union(*(get_area_free_classifications(row.job['classification'], counties)
-                                           for row in rows))
-            for rate_identifier, rows in blocks.items()}
-    for rate_identifier, rows in blocks.items():
-        unplaced = set().union(*(row.unplaced_counties for row in rows))
-        if not unplaced:
-            continue
-        elsewhere = set().union(*(set(counties if row.counties is None else row.counties)
-                                  for other, other_rows in blocks.items()
-                                  if other != rate_identifier and keys[other] & keys[rate_identifier]
-                                  for row in other_rows))
-        for row in rows:
-            if row.unplaced_counties:
-                row.counties = row.counties | (row.unplaced_counties - elsewhere)
 
 
 def get_job_name(classification):
@@ -3884,19 +2762,14 @@ def apply_job_limited_counties(job_wages):
                 job_wage.counties = job_wage.counties - {county}
 
 
-def get_job_wages(state, document, counties=None):
-    """Parse every rate row in the document, then add the welder row if the document has the welder note.
-
-    counties stands in for the header's county list in a legacy document whose header names none. A document that
-    prices WELDER as a classification of its own, under a block heading or not, doesn't get the welder row, which
-    would give the same classification a second record with no wage.
-    """
-    if is_flat_layout(document):
-        job_wages = get_flat_job_wages(state, document)
-    else:
-        job_wages = get_legacy_job_wages(state, document, counties)
+def get_job_wages(state, document):
+    """Parse every rate row in the document, then add the welder row if the document has the welder note. A document
+    that prices WELDER as a classification of its own doesn't get the welder row, which would give the same
+    classification a second record with no wage."""
+    check_layout(document)
+    job_wages = get_flat_job_wages(state, document)
     apply_job_limited_counties(job_wages)
-    set_included_areas(job_wages, counties or get_counties(state, document))
-    if welders_present(document) and not any(get_unlabeled_classification(w).upper() == 'WELDER' for w in job_wages):
+    set_included_areas(job_wages, get_counties(state, document))
+    if welders_present(document) and not any(w.job['classification'].upper() == 'WELDER' for w in job_wages):
         job_wages.append(get_welder_job_wage(document))
     return job_wages

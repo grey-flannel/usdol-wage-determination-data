@@ -1,4 +1,0 @@
-{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "lines 37-38 print the heading with (1) Tower Crane indented under it; the double parenthesis is parser wrapping"},
-              {"edit": 2, "verdict": "confirm", "reason": "lines 39-40 likewise; inner (All Other Types) parenthesis is the source's"}],
- "missed": [],
- "unsure": []}

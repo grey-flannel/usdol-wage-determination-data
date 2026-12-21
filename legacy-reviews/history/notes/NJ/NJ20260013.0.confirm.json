@@ -1,6 +1,0 @@
-{"verdicts": [],
- "missed": [],
- "unsure": [
-  {"item": "ENGI0825-006 classifications read ((1) Backhoe ...)", "resolution": "lines 41-55 print the (1)-(4) labels in parentheses; the parser wraps the item text in its own parentheses as it does for every indented item, and nothing is lost or misstated, so records stand"},
-  {"item": "ROOF0004-001 area REMAINDER OF AREA", "resolution": "lines 90-97 print that heading; it is the remainder of Hudson County left by ROOF0008-001 (east of the Hackensack River), the source's own words are kept and the record is not left whole"}
- ]}

@@ -1,8 +1,0 @@
-{"verdicts": [
- {"edit": 1, "verdict": "confirm", "reason": "lines 676-693: Bridges sits under the HEAVY & HIGHWAY CONSTRUCTION heading, so the building record is wrong"},
- {"edit": 2, "verdict": "confirm", "reason": "lines 676-678: block names only these towns, all in Livingston County, printed in the source's words"},
- {"edit": 3, "verdict": "confirm", "reason": "block names no towns beside PAIN0004-015, which prices named towns of the only county, so it covers the rest"}],
- "missed": [],
- "unsure": [
- {"item": "CARP0276-007 building row excludes Towns of Phelps, Seneca and Geneva", "resolution": "those towns are not in Livingston County, so the exclusion removes nothing; whole county stands"},
- {"item": "IRON0033-003 REMAINDER OF COUNTY area", "resolution": "source prints REMAINDER OF COUNTY over the block; no other ironworker block names parts, records keep it"}]}

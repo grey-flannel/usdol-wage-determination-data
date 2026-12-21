@@ -1,4 +1,0 @@
-{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "lines 24-26 print (1) once; the second parenthesis is parser garble"},
-              {"edit": 2, "verdict": "confirm", "reason": "line 27 prints (2) Roller once; the second parenthesis is parser garble"}],
- "missed": [],
- "unsure": []}

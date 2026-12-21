@@ -1,4 +1,0 @@
-{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "line 41 prints a leading underscore on the indented label; print artifact"},
-              {"edit": 2, "verdict": "confirm", "reason": "line 42 prints a leading underscore on the indented label; print artifact"}],
- "missed": [],
- "unsure": []}

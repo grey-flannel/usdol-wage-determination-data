@@ -1,5 +1,0 @@
-{"verdicts": [
-{"edit": 1, "verdict": "confirm", "reason": "lines 38-40: source prints '(2) Roller(Dirt and Grade Compaction)' under the heading; the second parenthesis is parser garble"},
-{"edit": 2, "verdict": "confirm", "reason": "lines 38, 41: '(4) Bobcat/Skid Loader' under the heading; doubled parenthesis is parser garble"},
-{"edit": 3, "verdict": "confirm", "reason": "lines 38, 42: '(8) Crane' under the heading; doubled parenthesis is parser garble"}],
- "missed": [], "unsure": []}

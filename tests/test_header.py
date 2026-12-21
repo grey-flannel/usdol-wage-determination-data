@@ -7,6 +7,8 @@ read whole.
 
 from pathlib import Path
 
+import pytest
+
 from parse_document import get_construction_types, get_counties, get_minimum_wages, get_restrictions
 from parse_document import unquote_document
 
@@ -47,6 +49,35 @@ def test_construction_type_list_continued_on_a_line_starting_with_and():
     # DC20260001.1
     assert get_construction_types(DC_HEADER) == ['heavy', 'highway']
     assert restrictions(DC_HEADER) is None
+
+
+def test_construction_types_run_on_after_a_line_ending_in_and():
+    # CA20260026.2
+    header = '''"General Decision Number: CA20260026 01/23/2026
+
+Superseded General Decision Number: CA20250026
+
+State: California
+
+Construction Types: Building, Heavy (Heavy and Dredging) and
+Highway
+
+
+County: San Bernardino County in California.
+'''
+    assert get_construction_types(header) == ['building', 'heavy', 'highway']
+
+
+def test_construction_types_run_on_after_a_line_ending_in_a_comma():
+    # IL20260020.0
+    header = '''State: Illinois
+
+Construction Types: Building Landscape, Heavy Landscape,
+Highway Landscape and Residential Landscape
+
+Counties: Cook County in Illinois.
+'''
+    assert get_construction_types(header) == ['building', 'heavy', 'highway', 'residential']
 
 
 def test_continuation_naming_no_construction_type_adds_none():
@@ -131,44 +162,6 @@ def restrictions(document):
     return get_restrictions(document, get_counties(state, document))
 
 
-def test_legacy_limit_running_on_from_the_construction_type_line():
-    # NV20260001.0, whose limit sits above the county list, and ID20260036.0, whose line says what Heavy takes in
-    assert restrictions('''"General Decision Number: NV20260001 01/02/2026
-
-Superseded General Decision Number: NV20250001
-
-State: Nevada
-
-Construction Types: Building, Heavy and Highway
-DEPARTMENT OF DEFENSE - TONOPAH TEST RANGE (TTR) AND NATIONAL 
-TEST AND TRAINING RANGE (NTTR)    
-
-
-Counties: Clark, Lincoln and Nye Counties in Nevada.
-
-Modification Number     Publication Date
-          0             01/02/2026
-''') == 'DEPARTMENT OF DEFENSE - TONOPAH TEST RANGE (TTR) AND NATIONAL TEST AND TRAINING RANGE (NTTR)'
-    assert restrictions('''"General Decision Number: ID20260036 01/02/2026
-
-Superseded General Decision Number: ID20250036
-
-State: Idaho
-
-Construction Type: Heavy
-HEAVY CONSTRUCTION, Including water and sewer line construction 
-and heavy construction projects on treatment plants and 
-industrial (power plants, manufacturing plants, processing 
-plants, etc.) sites
-
-
-County: Adams County in Idaho.
-
-Modification Number     Publication Date
-          0             01/02/2026
-''') is None
-
-
 def test_flat_header_line_limiting_the_decision():
     # AZ20260005.1
     assert restrictions('''"General Decision Number: AZ20260005 05/18/2026
@@ -233,7 +226,7 @@ Modification Number     Publication Date
 ''') == 'DREDGING'
 
 
-def test_legacy_paragraph_with_a_limit_is_kept_whole():
+def test_paragraph_with_a_limit_is_kept_whole():
     # AZ20260005.0, where the limit and the residential definition share a paragraph
     assert restrictions('''"General Decision Number: AZ20260005 01/02/2026
 
@@ -358,91 +351,25 @@ Modification Number     Publication Date
 ''') is None
 
 
-def test_paragraph_under_a_county_heading_is_kept_as_written():
-    # IL20260016.0: the heading is written for some of the decision's counties, so the standard definitions under it
-    # are kept with it
-    assert restrictions('''"General Decision Number: IL20260016 01/02/2026
-
-Superseded General Decision Number: IL20250016
-
-State: Illinois
-
-Construction Types: Heavy and Highway
-
-Counties: Alexander, Clay, Crawford, Edwards, Effingham, 
-Fayette, Franklin, Gallatin, Hamilton, Hardin, Jackson, Jasper, 
-Jefferson, Johnson, Lawrence, Marion, Massac, Perry, Pope, 
-Pulaski, Randolph, Richland, Saline, Union, Wabash, Wayne, 
-White and Williamson Counties in Illinois.
-
-CRAWFORD, EFFINGHAM & JASPER COUNTIES:
-
-HEAVY CONSTRUCTION PROJECTS (including Sewer & Water Line
-Construction & Drainage Projects) & HIGHWAY CONSTRUCTION
-PROJECTS (excluding tunnels, building structures in rest area
-projects, and railroad construction; bascule, suspension &
-spandrel arch bridges; bridges designed for commercial
-navigation; bridges involving marine construction, other major
-bridges).
-
-
-Modification Number     Publication Date
-''') == (
-        'CRAWFORD, EFFINGHAM & JASPER COUNTIES: HEAVY CONSTRUCTION PROJECTS (including Sewer & Water Line Construction '
-        '& Drainage Projects) & HIGHWAY CONSTRUCTION PROJECTS (excluding tunnels, building structures in rest area '
-        'projects, and railroad construction; bascule, suspension & spandrel arch bridges; bridges designed for '
-        'commercial navigation; bridges involving marine construction, other major bridges).')
-
-
-def test_county_heading_printed_right_under_the_county_list():
-    # IL20260053.0
-    assert restrictions('''"General Decision Number: IL20260053 01/02/2026
-
-Superseded General Decision Number: IL20250053
-
-State: Illinois
-
-Construction Type: Residential
-
-County: Boone County in Illinois.
-BOONE COUNTY:
-
-RESIDENTIAL CONSTRUCTION PROJECTS (consisting of single family
-homes and apartments up to and including 4 stories)
-
-
-Modification Number     Publication Date
-''') == (
-        'BOONE COUNTY: RESIDENTIAL CONSTRUCTION PROJECTS (consisting of single family homes and apartments up to and '
-        'including 4 stories)')
-
-
-def test_header_paragraph_under_parts_of_counties_is_kept():
-    # IL20260017.3
-    assert restrictions('''"General Decision Number: IL20260017 01/30/2026
-
-Superseded General Decision Number: IL20250017
-
-State: Illinois
-
-Construction Types: Heavy and Highway
-
-Counties: Macoupin and Montgomery Counties in Illinois.
-
-MACOUPIN (upper 1/2) & MONTGOMERY (upper 1/2, INCLUDING
-WAGGONER, STANDARD CITY, & NORTH THEREOF) COUNTIES:
-
-
-HEAVY CONSTRUCTION PROJECTS (including Sewer & Water Line
-Construction & Drainage Projects)
-
-
-Modification Number     Publication Date
-''') == (
-        'MACOUPIN (upper 1/2) & MONTGOMERY (upper 1/2, INCLUDING WAGGONER, STANDARD CITY, & NORTH THEREOF) COUNTIES: '
-        'HEAVY CONSTRUCTION PROJECTS (including Sewer & Water Line Construction & Drainage Projects)')
-
-
 def test_older_documents_end_the_header_at_the_minimum_wage_note():
     # AZ20240039.7 puts the Executive Order notes above the modification table
     assert restrictions((documents_path / 'AZ20240039.7.txt').read_text()) is None
+
+
+# SAM.gov's quoting
+
+
+@pytest.mark.parametrize(('stored', 'text'), [
+    # A wrapped document with Windows line ends, as SAM.gov stores it (CA20260018.3's area heading)
+    ('"Rates\r\n""AREA 1"" WAGE RATES ARE LISTED BELOW\r\n"\r\n',
+     'Rates\r\n"AREA 1" WAGE RATES ARE LISTED BELOW\r\n\r\n'),
+    # Quoted twice in the source ('water pumps (under 3""""),'): a run of quotes is one quote
+    ('"water pumps (under 3""""), \n"\n', 'water pumps (under 3"), \n\n'),
+    # An excerpt cut off before the closing quote keeps its last line, quotes and all
+    ('"EPA LEVEL ""A""\n', 'EPA LEVEL "A"\n'),
+    # A text that doesn't open with a quote isn't quoted
+    ('EPA LEVEL ""A""\n', 'EPA LEVEL ""A""\n'),
+])
+def test_unquoting_a_document_keeps_its_lines(stored, text):
+    assert unquote_document(stored) == text
+    assert unquote_document(stored).count('\n') == stored.count('\n')

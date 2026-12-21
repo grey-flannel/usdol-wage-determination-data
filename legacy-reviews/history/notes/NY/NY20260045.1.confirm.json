@@ -1,9 +1,0 @@
-{"verdicts": [
- {"edit": 1, "verdict": "confirm", "reason": "lines 156-158 heading names exactly these townships"},
- {"edit": 2, "verdict": "confirm", "reason": "lines 634-637 heading names exactly these towns"},
- {"edit": 3, "verdict": "confirm", "reason": "BRNY0003-014 (lines 55-62) prices the same building bricklayer job for named towns"},
- {"edit": 4, "verdict": "confirm", "reason": "BRNY0003-014 and BRNY0003-015 price heavy and highway cement masons for named towns"}],
- "missed": [],
- "unsure": [
-  {"item": "BRNY0008-003 Marble, Tile and Terrazzo Finishers", "resolution": "no other block prices finishers; records stand whole"},
-  {"item": "PLUM0112-007 overlap with PLUM0267-005", "resolution": "PLUM0267-005 names towns covering the whole county; overlap kept"}]}

@@ -1,7 +1,0 @@
-{"verdicts": [
-{"edit":1,"verdict":"confirm","reason":"lines 28-29 print (6) Loader with no outer parenthesis"},
-{"edit":2,"verdict":"confirm","reason":"lines 30-31 print (8) Paver (...) with no outer parenthesis"},
-{"edit":3,"verdict":"confirm","reason":"line 37 prints (1) Common or General bare"},
-{"edit":4,"verdict":"confirm","reason":"lines 39-40 print (3) Mason Tender- Cement/Concrete bare"},
-{"edit":5,"verdict":"confirm","reason":"line 41 prints (4)  Pipelayer bare"}],
-"missed": [], "unsure": []}

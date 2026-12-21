@@ -1,5 +1,0 @@
-{"verdicts": [
-{"edit":1,"verdict":"confirm","reason":"lines 58-60 print '(2) Roller(Dirt and Grade Compaction)' with one opening parenthesis"},
-{"edit":2,"verdict":"confirm","reason":"lines 61-62 print '(4) Bobcat/Skid Loader, Loader (Front End)' with one opening parenthesis"},
-{"edit":3,"verdict":"confirm","reason":"line 63 prints '(8) Crane' with one opening parenthesis"}],
- "missed": [], "unsure": []}

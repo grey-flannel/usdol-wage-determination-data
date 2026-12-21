@@ -1,3 +1,0 @@
-{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "lines 20-31: CARP0004-014 prices Form Work Carpenter for Louisa north of the Iowa River only; the unlocated CARP0004-002 block covers the rest of Louisa"}],
- "missed": [],
- "unsure": [{"item": "ENGI0234-026 names Monona County", "resolution": "Monona is not in the decision's county list, so no record is expected; records stand"}]}

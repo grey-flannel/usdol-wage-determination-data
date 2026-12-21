@@ -1,7 +1,0 @@
-{"verdicts": [
- {"edit": 1, "verdict": "confirm", "reason": "lines 527-528: 4 hours paid for Christmas Eve Monday through Friday; part day recorded as the holiday, favoring the worker"},
- {"edit": 2, "verdict": "confirm", "reason": "lines 537-544 price only within 30 miles of St. Louis; Madison and St Clair both extend beyond (Madison north past Alton/Bunker Hill, St Clair south to Marissa), so neither is wholly inside"},
- {"edit": 3, "verdict": "confirm", "reason": "lines 545-552 REMAINDER OF COUNTIES beside the radius block; sprinkler fitter job is the same, so it covers the part beyond the radius"}
-],
-"missed": [],
-"unsure": [{"item": "whether Madison or St Clair lies wholly within 30 miles of St. Louis", "resolution": "both reach well past 30 miles, so treated as crossed; edits 2 and 3 stand"}]}

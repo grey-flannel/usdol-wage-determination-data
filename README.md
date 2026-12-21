@@ -46,10 +46,7 @@ Note that every script must be run from the repository root, because paths such 
    index. A modification's effective end date is the publication date of the next
    modification held; for the last modification of a decision that has left the index it
    is the publication date of modification 0 of next year's decision, if held. Decisions
-   that leave the index stay in the data set as inactive. A legacy statewide modification,
-   whose header names no counties, is parsed with the counties of a later modification or
-   the index (see Data Issues). A legacy document with a review in `legacy-reviews/` has
-   the review's corrections applied to its records (see Legacy Review).
+   that leave the index stay in the data set as inactive.
 5. When the installed model's version differs from the manifest's, validates every record
    carried forward against it. No document is parsed again for it, and a record that isn't
    valid stops the run, so a model release that published records don't meet needs a
@@ -71,7 +68,8 @@ A parser fix reaches only the documents parsed after it. To correct published re
 it, name them: `--reparse` takes a comma-separated list of documents (`NY20260002.2`),
 decisions (`NY20260002`) or states (`NY`), and the refresh workflow takes the same list as
 its `reparse` input when run by hand. An online run stops, rather than drop published
-records, when a document it reparses fails. Legacy-layout documents are never parsed again.
+records, when a document it reparses fails. Legacy-layout documents are never parsed again
+(see Legacy Documents).
 
 `--reparse all` parses every flat-layout document, to test a parser change: run it before the
 change and again after it, and the second run's `changes.json` lists what the change moved.
@@ -102,7 +100,8 @@ The data set directory holds:
 - `index.json`: the active index as SAM.gov last returned it, which `--offline-index` can
   read back.
 - `records/<STATE>.jsonl.gz`: the records, one JSON object per line, each valid against the
-  model, in decision and modification order. Unchanged data gives byte-identical files. Each record carries its document's `verification` level and its
+  model, in decision and modification order. Unchanged data gives byte-identical files.
+  Each record carries its document's `verification` level and its
   `provenance`: the source document's SHA-256, its SAM.gov URL, the lines of the document
   it was read from as `source_lines` and the commit that parsed it as `parser_version`.
   `source_lines` is the first and last line, counted from 1, of the record's rate block:
@@ -142,11 +141,11 @@ first, last = record['provenance']['source_lines']
 print('\n'.join(lines[first - 1:last]))
 ```
 
-A parsed flat-layout document with no flags is `validated`; with any, it stays `parsed`, the
-model's lowest verification level. A legacy-layout document (published before 2026-05-18)
-is `reviewed` once it has been checked against its source (below) and has no flags, and
-`parsed` otherwise. Every legacy document in the data set has been reviewed. The manifest gives each document's `layout`. Records are published either way, each carrying the level as
-`verification`. The checks are:
+A document with no flags is `validated`; with any, it stays `parsed`, the model's lowest
+verification level. A legacy-layout document (published before 2026-05-18) is `reviewed`,
+or `parsed` with a flag (see Legacy Documents). The manifest gives each document's
+`layout`. Records are published either way, each carrying the level as `verification`. The
+checks are:
 
 - `index-counties` and `index-construction-types`: the header's counties (compared without
   case, periods or `Saint` spelled out, and with the index's `*` independent cities named
@@ -160,22 +159,20 @@ is `reviewed` once it has been checked against its source (below) and has no fla
 - `classification-length`: no classification is longer than 3,000 characters.
 - `county-without-records` and `construction-type-without-records`: every header county
   (other than one a header line excludes outright) and construction type has a record.
-- `county-fips`: every county with records has a Census FIPS code (see Document Layouts).
+- `county-fips`: every county with records has a Census FIPS code (see Document Layout).
 - `zone-base-points`: every list of cities that zone pay is measured from has exact distances
   in `tools/county_distances.py`. Without them a county can get records for a zone it doesn't
   reach. To clear the flag, add the list it names to `POINT_LISTS` in
   `tools/write-county-distances.py` and rerun that script.
 
 `.github/workflows/refresh.yml` runs the refresh daily and on demand. It restores the data
-set (`tools/restore-dataset.bash`) from the latest release tagged `data-*`, without which it stops, runs
-`refresh.py`, and when `changes.json` shows a change publishes a release tagged
+set (`tools/restore-dataset.bash`) from the latest release tagged `data-*`, without which it
+stops, runs `refresh.py`, and when `changes.json` shows a change publishes a release tagged
 `data-YYYY-MM-DD` (with `-2`, `-3` and so on for further runs that day) holding the record
 files, the manifest, `index.json`, `changes.json`, `failures.json` and the documents archive, with
 `changes.md` as the notes. It then runs `file_issues.py`, which files or updates one issue
 labelled `parse-failure` per decision and error, matched to open issues by a hidden marker
-so none is duplicated. A legacy document whose committed review no longer applies
-(`ReviewError`) is labelled `review-failure` instead, which the fix agent doesn't take, since
-the fix is a redone review. More than 25 newly failing documents in one run get a single "format
+so none is duplicated. More than 25 newly failing documents in one run get a single "format
 changed" issue instead. Flagged documents get no issues. Preview what it would do with:
 
 ```bash
@@ -257,300 +254,20 @@ One-time setup:
 1. Create the repository's `website` environment, limited to the main branch (Settings,
    Environments). The workflow names the bucket and role itself, since neither is secret.
 
-## Legacy Review
+## Legacy Documents
 
-The 4,855 legacy-layout documents are all superseded, so their text never changes. Rather
-than add more parser rules for forms that turn up in a few of them, each one is reviewed
-against its source, and the corrections are kept in the repository and applied by the
-pipeline. Misreads of legacy text are corrected this way, not with new legacy-only parser
-rules; a misread shared with the flat layout still gets a general fix in the parser.
+SAM.gov published in an earlier layout until early 2026. The data set's 4,855 documents in
+it, all dated January 2026 and all superseded, are final: `refresh.py` carries their records
+forward like any others but never parses them again, and a new document in that layout fails
+to parse. Between 2026-12-13 and 2026-12-18 two independent model readers checked each one
+against its source, and the records carry their corrections.
 
-Every legacy document was reviewed between 2026-12-13 and 2026-12-18.
-[`legacy-reviews/history/`](legacy-reviews/history/README.md) records how, with the per-state
-results, the grading, the owner's decisions and how to redo a review that a parser change
-breaks.
-
-Each document is read by two independent model readers. The first checks every rate block
-against the parsed records and writes a list of edits
-([`legacy-reviews/BRIEF.md`](legacy-reviews/BRIEF.md)). The second judges each proposed
-edit against the source, confirming or rejecting it, and adds any it finds missing
-([`legacy-reviews/CONFIRM.md`](legacy-reviews/CONFIRM.md)). The document's edits are the
-confirmed ones in order, then the missed ones. An edit sets fields on the records it
-matches, drops them, or adds copies of them with some fields changed, matching records by
-field values (`rate_identifier`, `location.county` and so on) rather than by position.
-
-The readers work in `data/legacy-review/<STATE>/` (gitignored), over a data set
-`refresh.py` has run on:
-
-```bash
-uv run tools/build-review-files.py CT20260001.1   # NAME.source.txt, NAME.records.json, NAME.summary.txt
-uv run tools/apply-review.py CT20260001.1 --check # applies NAME.edits.json (and NAME.confirm.json) and validates
-uv run tools/carry-review.py CT20260001.1 CT20260001.0   # reuses a review for another modification
-uv run tools/write-review.py CT20260001.1 CT20260001.0   # promotes the agreed edits into legacy-reviews/
-```
-
-`carry-review.py` reuses one modification's review for another of the same decision when
-the two parse the same: outside the rate blocks whose text differs, the records must match
-apart from modification number, dates and `active` (and the welder record's survey date),
-and inside them apart from wage, survey date and notes. It writes the other modification's
-`edits.json` and appends the differing blocks, with the rates parsed from them, to
-`carried-rates.txt` for a reader to check. If a check fails it writes nothing.
-
-`write-review.py` writes `legacy-reviews/<STATE>/<decision>.<mod>.json`, holding the
-source document's SHA-256 and the agreed edits, each with its `source_lines`, `reason` and,
-for an edit resting on knowledge of where towns lie, `basis`. A document reviewed with
-nothing to correct gets a file with no edits, as the record that it was reviewed.
-
-`refresh.py` applies a document's review after parsing it and before checking and hashing
-its records, so `records_sha256` and `changes.md` reflect the corrected records. Each
-changed or added record is validated with the model; an added copy keeps the provenance
-lines of the record it was copied from. A review whose digest doesn't match the document,
-whose edit matches no record, or whose edits leave a duplicate record or one the model
-rejects fails the document like a parse error (`ReviewError` in the manifest and
-`failures.json`), so its records are never published half corrected or silently
-unreviewed. A parser change that moves a reviewed document's records shows up this way.
-A reviewed document with no flags is `reviewed` (`REVIEWED_VERIFICATION` in `refresh.py`), the
-model's level for records whose document two independent readers checked against the source.
-
-Connecticut's 45 legacy documents were reviewed first, as a pilot: 17 of them have
-corrections, which take their records from 2,952 to 2,960. Massachusetts (8 of 25
-documents corrected, 2,839 records to 2,834), New Jersey (29 of 76, 4,176 to 4,172) and
-Colorado (11 of 30, 7,284 to 7,273) followed. Rhode Island's 9 and Delaware's 12 needed
-no corrections, and New Hampshire's two of 33 fix labels only, leaving its record count as it was.
-Indiana has corrections in 27 of 54 (26,581 records to 26,058), mostly remainder blocks
-narrowed to the counties the other blocks of their craft leave. Kentucky's 122 and Maine's 50
-needed no corrections, and Nevada's eight of 12 fix doubled parentheses in labels only.
-Vermont's 14 of 48 drop the underscore the source prints at the start of some indented labels,
-a print artifact the brief now names, leaving the records as many as they were.
-Wisconsin's 11 of 45 mostly fix doubled parentheses in labels; WI20260011.0 also reads a
-truck driver list's `WASHINGTON` (not a decision county) as Washburn and leaves Adams to its
-own laborer rate, and WI20260013.0 restores St. Croix, misspelled `CROX`, to a carpenter block,
-leaving 9,670 records.
-The 31 documents of American Samoa, the Northern Mariana Islands, Guam, Hawaii, the Virgin
-Islands, the District of Columbia and Wyoming needed corrections only in four of the
-District's, which fix a broken heading and a doubled parenthesis in two labels, leaving the
-record counts as they were.
-Alaska's five need corrections in three: two fix labels, and AK20260001.0 and AK20260005.0
-map blocks priced north or south of the 63rd parallel or east of a meridian to boroughs,
-dropping boroughs wholly outside the zone and giving those the line crosses the zone as their
-area, which takes those two from 5,302 records to 4,444.
-Of Puerto Rico's 40, only PR20260001.0 needs a correction, a doubled parenthesis in the sheet
-metal worker's label, leaving the record counts as they were.
-Of South Dakota's 46, 32 need the same correction: the parser doubles the parenthesis in two
-operating engineer labels, `((1) Tower Crane)` and `((3) Hydro Crane; ...)`, and the record
-counts stay as they were.
-Of New Mexico's 54, 25 need corrections: 24 have the same doubled parenthesis in operating
-engineer labels, and NM20260033.0's survey block had five rows written for Bernalillo alone
-priced in Sandoval, Torrance and Valencia too, which have rows of their own, taking it from 79
-records to 64.
-
-Of Louisiana's 67, only LA20260008.0 and LA20260008.1 need corrections: three crane rows
-written for East and West Baton Rouge were priced in all 23 parishes, and West Baton Rouge isn't
-in the decision, so each keeps them for East Baton Rouge alone, going from 404 records to 338.
-
-Of South Carolina's 67, 22 need corrections, all but one in classification text the source
-garbles: 15 survey blocks wrap `Cement/Stone` mid-word in the mason tender row, and six
-`SUSC2017` blocks print an underscore before their indented labels (`_Backhoe`). The other,
-SC20260002.0, adds heavy and highway records for `Laborers: (Concrete & Building)`, where
-`Building` is the job, not a type, and gives the truck driver rows their weekly health and
-welfare footnote, going from 363 records to 369.
-
-Of Maryland's 67, only MD20260043.0 needs a correction: its survey block wraps `SCREED` onto
-a line of its own, so the parser read that row with no classification and the
-`SKID STEER (Bobcat)` row after it without its `POWER EQUIPMENT OPERATOR` heading.
-
-Of California's 65, 54 need corrections, which take them from 115,393 records to 119,872.
-Most price operating engineer premiums the source gives in prose: `ENGI0003` prints only
-Area 1 rates and gives Area 2 \$2.00 more, and `ENGI0012`'s `ENGINEERS ZONES` add \$1.00 or
-\$2.00 in named counties, so each Area 2 or zone county, or county part, gets its own records
-at the printed rate plus the premium (two rules the brief now states). Dredging rows, which
-the header puts under heavy construction, are kept for heavy only, and the rest are areas,
-labels and holidays.
-
-Of New York's 138, 40 need corrections, mostly `Remainder of county` and town-list areas;
-NY20260002's two modifications drop zone and county rows written for other counties, taking
-each from 2,018 records to 1,950.
-
-Of Arizona's 53, 15 need corrections, taking them from 2,405 records to 2,455. The bricklayer
-and drywall finisher rows priced by radius zone from central Phoenix keep only the zones a
-county reaches (measured on the Census county boundaries) and give a county a zone crosses
-that zone as its area. The ironworker and electrician rows that give their zones as premiums
-in their notes get a record for each zone a county reaches, as the flat modifications do. The
-rest are Navajo Indian Reservation areas, crane rows' doubled parentheses and `Central Ave,`
-read for `Central Ave.`.
-
-Of Missouri's 80, only MO20260001's two modifications need corrections, taking each from 5,874
-records to 5,884: the painter block covering the City of Booneville gets Cooper County records
-with Booneville as their area, and the ironworker row naming `RANDLOPH` takes Randolph County
-whole.
-
-Of Iowa's 81, four need corrections. IA20260003.0, the sewer and water treatment plant
-decision, goes from 6,016 records to 995: its city rows (`Carpenters (COUNCIL BLUFFS)`) leave
-the counties they don't name, and each `ALL OF THE STATE ... except` row drops the counties
-another row of its job prices whole, keeping the rest as `Remainder of county`. IA20260028.0,
-the state-adopted heavy and highway zone schedule, goes from 4,722 to 3,080, as each county
-keeps only the zones its definitions give it. IA20260038.0 gives two sheet metal rows their
-Route 30 areas in Clinton County, and IA20260061.0 makes `Remainder of county` the area of a
-Louisa County carpenter row whose northern part another block prices. The flat layout reads
-the city rows itself (`set_place_scopes` in the parser).
-
-Of Nebraska's 82, 38 have corrections, taking them from 7,972 records to 7,575. In 36 of them the
-electrician rows priced by miles from the Lincoln post office keep only the zones a county
-reaches, with a zone the county only partly lies in as its area. In the other two the source
-misspells a county: NE20260028.0's mechanic rate (`Cass Couty`) leaves the three counties it
-wasn't written for, and NE20260033.0's grader rate (`Wagne Coutneis`) gets Wayne County.
-
-Of Utah's 83, 15 have corrections, all to classification text and none moving a record count:
-parentheses the parser doubled in operator and laborer rows, and a `Trackhoe` the source
-breaks across two lines.
-
-Of Oklahoma's 84, seven have corrections, each a doubled parenthesis in a truck driver row.
-
-North Dakota's 89 need none.
-
-Of Oregon's 87, six have corrections, taking them from 7,427 records to 8,970. OR20260001.0 and
-.1, the statewide highway decision, get records for the zone premiums of their electricians,
-laborers and truck drivers, with the distances the flat parser uses (its operating engineer
-and cement mason zones stay in the notes). In OR20260081.0 the dredging zones are in road
-miles from Portland; a road is never shorter than a straight line, so a county leaves the
-zones it is too far away for. The others give part-county electrician rows their area.
-
-Of Montana's 91, 62 have corrections, taking them from 7,127 records to 7,182. Most are the
-parser's doubled parentheses in operator, laborer, electrician and truck driver rows. The
-truck driver rows paid by distance from the center of seven cities get a record for each zone
-their county reaches, as the flat modifications do; zones measured in road miles stay in the
-notes. MT20260007.0 and MT20260008.0 split Roosevelt County by the Fort Peck Indian
-Reservation, and an MT20260075.0 electrician block headed `Lewis, Clark` covers Lewis and
-Clark County.
-
-None of North Carolina's 98 needs a correction; they hold 13,768 records.
-
-Of Ohio's 105, three have corrections, leaving the 10,637 records the same in number. The
-electrician rate for buildings over four units in OH20260024.0 and OH20260025.0 gets the
-townships it is limited to as its area, and an internal USDOL remark comes out of
-OH20260064.0's pipefitter classification.
-
-Of Illinois's 110, 18 have corrections, taking them from 28,970 records to 28,626. Most drops are
-blocks that name no counties beside blocks of the same job that do: CARP0237-020 in
-IL20260001, ASBE0017-001 in IL20260002 and CARP0270-015 in IL20260017.0 and .1 keep only the
-remaining counties. IL20260017's ironworker rate for bridges, locks and dams on the
-Mississippi River keeps the five counties on the river. The others give a county's part as its
-area.
-
-Of Minnesota's 124, 11 have corrections, taking them from 13,748 records to 13,751. Four
-residential decisions that cover or exclude an Indian reservation give that limit as the area
-of the counties that hold it. MN20260007.0's sheet metal rate, which excepts only the eastern
-part of Meeker County, gets the decision's other five counties, and MN20260021.0 splits Benton
-County's electricians at Highway 25. The rest are the parser's doubled parentheses.
-
-None of West Virginia's 112 needs a correction; they hold 5,644 records.
-
-None of Tennessee's 135 needs a correction either.
-
-Nor do any of Alabama's 167, which hold 7,471 records.
-
-Of Kansas's 150, only KS20260001.0 has corrections, and they leave its 9,708 records as many:
-its two carpenter rates split Morris County at Highways 56 and 177, so each gives the county its
-part as the area.
-
-Of Washington's 125, 30 have corrections, taking them from 8,372 records to 9,491. Most are zone
-pay measured in radius miles from city halls, priced as Idaho's is; the laborers' blocks of
-WA20260001, which print their western base points above the zones and an eastern schedule after
-them, are measured from every base point at the western premiums, as the flat layout reads them
-(#56). WA20260001's hod carriers east of the 120th meridian give Chelan, Douglas and Okanogan
-that line as their area, and the rest are the parser's doubled parentheses and parts of Benton
-and Okanogan counties.
-
-Of Idaho's 146, 74 have corrections, taking them from 5,349 records to 5,466. Nearly all are zone
-pay measured in radius miles from Spokane, Pasco, Lewiston or other base points, which now gives
-each county a record for each zone it reaches, priced with the parser's own zone functions and
-the Census county distances. ID20260024.0 and ID20260051.0 give Idaho County's part north or
-south of the 46th parallel as its area.
-
-Of Arkansas's 172, only AR20260130.0 has a correction, the parser's doubled parenthesis on a
-grader operator, which leaves the state's 6,211 records as many.
-
-Of Mississippi's 178, only MS20260002.0 has corrections, and they leave its 1,066 records as
-many: its survey rate for Washington, Adams and Warren counties excludes the metropolitan areas of
-Greenville, Natchez and Vicksburg, which now give each county its area.
-
-Of Michigan's 174, 67 have corrections, taking them from 23,830 records to 22,586. Nearly all the
-drop is in the statewide MI20260001, whose truck driver block `TEAM0247-010` prices only its two
-areas' nine counties and whose operator block `ENGI0324-004` prices none in the Upper Peninsula,
-where `ENGI0324-007` does. Many decisions give a county its part as the area (Fort Custer, the
-townships an electrician rate covers in Iosco, Ogemaw and Roscommon, Menominee south of County Road
-K, the University of Michigan in Washtenaw), and the rest are the parser's doubled parentheses
-around laborer group numbers.
-
-Of Florida's 236, five have corrections, taking them from 13,422 records to 10,314. Two dredging
-decisions divide the state at the Aucilla River: FL20260002 covers Florida excluding the land west
-of it, so it drops the 15 counties wholly west, and FL20260140 covers only that land, so it drops
-every county wholly east. Jefferson, which the river bounds, stays in both with the source's
-wording as its area. FL20260015.0 gives Hendry County its part of an electrician rate, west of a
-line from Highlands County to Collier County.
-
-Georgia's 189 needed no corrections; most are single-county highway or building surveys, and its
-12,630 records stand as parsed.
-
-Pennsylvania's 241 have seven latest modifications with corrections, taking them from 4,990 records
-to 4,992, and their reviews carry to twelve earlier modifications. Most give a county the part a
-block prices as its area: Bucks County towns on ironworker rates, Tobyhanna Army Depot in Monroe,
-Rostraver Township in Westmoreland, Warren's Columbus and Freehold townships, and Red Rock Air Base
-in Sullivan. PA20260018.3 also drops Lehigh County from a carpenter block that doesn't name it and
-adds the counties an electrician block names that the parser missed.
-
-Texas's 290 have 44 with corrections, taking them from 2,851 records to 2,848. Most are the parser's
-doubled parentheses on the numbered crane operator rows of `ENGI0178-005`. TX20260201.0 and
-TX20260213.0 drop an asbestos worker rate from counties its block doesn't name, the single-county
-Chambers and Liberty decisions give the plumber rows priced east and west of the Trinity River that
-side as the area, and TX20260194.0 adds the crane operator row for Borden and Dawson counties that the
-parser read as Crane County (#61).
-
-Virginia's 232 have one correction, in the statewide VA20260001.0 and .1: the parser left the rows
-of its `SUVA1994-008` survey block without the seven paid holidays its footnote a lists. The
-14,144 records of the two stand as many, with the holidays added.
-
-### Reviewing a state
-
-`tools/review-status.py ST` reads the manifest, `data/legacy-review/ST/` and
-`legacy-reviews/ST/`, and prints each document's stage, the next batch of names for each
-stage and two cross-checks over every document with agreed edits. It keeps no state of its
-own, so a state can be worked over several sessions. Each decision's latest legacy
-modification (its lead) is read in full; its other legacy modifications are carried from
-it. A session repeats these steps until every document is done:
-
-1. Run `review-status.py ST`.
-1. `build`: `build-review-files.py` on the names listed.
-1. `first read` and `second read`: one Sonnet agent per document with the prompts below,
-   as background agents, about 10 at a time. Readers get no git or network and write only
-   their own files.
-1. `carry`: `carry-review.py LEAD SIBLING` for each pair listed. When it refuses, run
-   `build-review-files.py SIBLING`, which puts the sibling under `first read`.
-1. `build carried`: `build-review-files.py` on them, then `apply-review.py NAME --check`.
-1. One Sonnet agent checks the rows in `carried-rates.txt` against the blocks printed
-   beside them and writes `carried-rates.checked.md`; the status says when the listing is
-   newer than the check.
-1. Look at each cross-check line in the source. A block whose paragraph over its rates
-   names part of a place (a parenthetical, an exception, towns, a zone) but with no record
-   carrying an area and no edit, or a block of a job leaving a county whole beside blocks
-   of the same job (headings compared in the singular) giving it an area, is usually a
-   missed area (a block naming no towns beside town lists covers the towns they leave). Write a real one into the second reader's
-   `missed` list, or the carried `edits.json`.
-1. When the status shows nothing but `promote` and `done`, run `write-review.py` on every
-   `promote` name, `refresh.py --offline-index data/dataset/index.json --states ST` (only
-   the state's edited documents should move, nothing should fail), `pytest` and
-   `ruff check`, and commit the state at once, so a half reviewed state is never published.
-
-```text
-Work in the repository at <repo>. Read legacy-reviews/BRIEF.md and follow it exactly for document NAME = XX20260001.1 (files in data/legacy-review/XX/). Write only XX20260001.1.edits.json and XX20260001.1.review.md there. Do not touch git or any other file.
-```
-
-```text
-Work in the repository at <repo>. Read legacy-reviews/CONFIRM.md and follow it exactly for document NAME = XX20260001.1 (files in data/legacy-review/XX/). Write only XX20260001.1.confirm.json there. Do not touch git or any other file.
-```
-
-Split a very large document (over about 100 rate blocks) among several first readers by
-block range and concatenate their edit lists.
+The parser that read the layout, the corrections and an account of the reviews are in the
+repository's history at the tag
+[`legacy-parser`](https://github.com/grey-flannel/usdol-wage-determination-data/tree/legacy-parser/legacy-reviews/history).
+To correct a record, or to make the records over for a new major version of the model, work
+from there. Published records are checked against the manifest's hashes, so a correction has
+to update `records_sha256` and `published_sha256` for its document as well.
 
 ## Automatic Fixes
 
@@ -587,15 +304,16 @@ The workflow has four jobs:
 A fix may change only `tools/parse_document.py`, `tools/build_records.py`, `README.md`,
 `CLAUDE.md` and `.py` or `.txt` files under `tests/`, other than `tests/documents/` and
 any `conftest.py`. It may not delete files or change
-file modes. Anything else, `legacy-reviews/` included, rejects the patch.
+file modes. Anything else rejects the patch.
 
 The fix lands on the default branch without review, as a commit by `github-actions[bot]`,
 and the issue is closed, when all of these hold:
 
 - `ruff check tools/ tests/` and `pytest` pass, with no test skipped or lost.
 - Every document the issue names now parses.
-- No other document newly fails to parse, is newly flagged or has records that change, in a
-  rerun of the whole data set from the latest release before and after the patch.
+- No other document newly fails to parse, is newly flagged or has records that change, when
+  every flat-layout document of the latest release is parsed before and after the patch
+  (`--reparse all`). The fix itself changes no published record.
 - `CLAUDE.md` is unchanged.
 - The changed Python uses no import, attribute name, dunder name or builtin such as `open`
   or `getattr` that its file didn't already use. A new test file may use what the existing
@@ -637,8 +355,7 @@ Before turning it on:
 
 `tools/parse_document.py` reads the publication date, counties and construction types
 from a document's header, then splits the rate blocks into job classifications and
-wages. SAM.gov has published two layouts, and the parser handles both (see Document
-Layouts). `tools/build_records.py` expands each document into one record per
+wages (see Document Layout). `tools/build_records.py` expands each document into one record per
 construction type, county and job that the job's rate applies to, validated against the
 model. Neither does any I/O; `refresh.py` fetches, writes and publishes.
 
@@ -657,9 +374,9 @@ uv run pytest
 ```
 
 The tests cover a few dozen documents. Regressions across the rest show up in a rerun of
-the whole data set from the latest release (`refresh.py --offline-index`, see Refresh
-Pipeline), whose `changes.md` lists every document whose records moved. Run it before
-committing any parser change.
+the whole data set from the latest release (`refresh.py --offline-index ... --reparse all`,
+see Refresh Pipeline), whose `changes.md` lists every document whose records moved. Run it
+before committing any parser change.
 
 Validate a record, one JSON object in a file, against the model, which prints `Validated`
 or the error:
@@ -688,145 +405,8 @@ Check the code with:
 uv run ruff check tools/ tests/
 ```
 
-Check a legacy parser change against the flat-layout successors of the same decisions.
-A legacy modification's rate blocks mostly reappear unchanged (same identifier and survey
-date) in the next flat modification, so the counties and construction types each block
-and row covers should agree. The script reads the documents of a data set (by default
-`data/dataset/documents`), prints counts of agreeing blocks and rows and of each kind of
-disagreement, and with `--details` writes every disagreement to a JSON file. SAM.gov's
-flat conversion has defects of its own (cut-off rows, dropped header paragraphs), so read
-the source before blaming either side:
+## Document Layout
 
-```bash
-uv run tools/compare-flat-successors.py --details disagreements.json
-```
-
-## Document Layouts
-
-- Legacy layout, through early 2026: footnotes, zone differentials and group definitions
-  sit in their own paragraphs under each rate block.
-  - A row's scope is read from its own text and the paragraph between the block's
-    identifier and its rates, as if the paragraph were folded into the row the way the flat
-    layout folds it, with the same county and construction type rules (below). Indented
-    lines over a group of rows (`BUILDING CONSTRUCTION:` over `GROUP 1`) count for each
-    row under them, as does a construction type heading ending in a colon at the rows' own
-    depth (`(BUILDING CONSTRUCTION:)` over `GROUP 1`, `GROUP 2`). A heading naming only
-    construction types limits the rows under it to those the decision has, even as a list
-    without `CONSTRUCTION` (`BUILDING & RESIDENTIAL`), and a row back at the margin
-    starts a new classification. An indented
-    line between two lines at the margin, ahead of the row they make up, is the middle of its
-    classification (`HIGHWAY/PARKING LOT STRIPING:` over `Truck Driver (Line Striping`, indented, over
-    `Truck)`). Depth is counted from the block's first line under `Rates Fringes`, so rows
-    printed at the same depth as the first (`Tile finisher` over `Tile setter`, both
-    indented two spaces) are rows of their own. Indented rows
-    right under a row at the margin share its classification. An indented row's text goes
-    in parentheses after the classification with its own parentheses kept (`POWER
-    EQUIPMENT OPERATOR (Hoist (Single Drum), Forklift (under 20 ft, ...))`). Indented text
-    printed right under a row at the margin, up to a blank line, a footnote or the end of the
-    block, belongs to that row and goes in parentheses after its classification, as the flat
-    layout keeps it: a group's jobs (`Laborers (Group 1)` over `Erector & Installer (fences,
-    guardrail & barrier); Flag persons ...`) or a limit on its work (`PLUMBER` over `Excludes
-    HVAC Pipe Installation`). It is read for scope like the rest of the row, so county
-    headings over town lists (`LITCHFIELD COUNTY Plymouth Township; MIIDDLESEX COUNTY Chester,
-    ...`) limit the row to those counties. Text that runs straight into a rate row or a line
-    at the margin is a heading over that row or the start of its classification instead. A row that names counties of
-    its own (`LABORER (Jefferson County)` under `Jefferson and Washington Counties`) covers
-    those counties rather than every county the paragraph names, even counties the
-    paragraph leaves out, since a paragraph is sometimes written for the block's other rows
-    only. A row that only excludes counties narrows the paragraph's list, and a row for the
-    `REMAINING COUNTIES` takes the paragraph's counties that the block's other rows of the
-    same classification don't name. In a block that prices more than one area, a row that
-    names one area (`AREA 2`, or `(A-1)` for an area defined as `A-1 AREA:`) takes that
-    area's definition (`AREA 2:`, `Zone 2 - Monroe and Washtenaw`, a bare `ZONE A` over a
-    county list) from the paragraph, the classification over the rows or the footnotes, when
-    it names a county of the document or the remaining counties (`Zone 5 - Remaining
-    Counties in Michigan`, which are those the other zones of the classification don't
-    name). A row for a list of areas (`Area 1, 2, and 3`, `ZONES 1, 2, & 3`) takes every
-    listed area defined by county, and a county split between them is covered whole. An area
-    defined in several places is the sum of them, and a definition under a
-    county's own heading (`ELDORADO COUNTY: Area 1: North Central part Area 2: Remainder`)
-    is that county's part, which becomes its `location.area`. A county none of the
-    definitions places keeps every area's rows, with no area, when the paragraph names it
-    outside them, or when the block names no counties outside them and no other block gives
-    the county a row of the same classification (compared without the area name): SAM.gov
-    cuts some definition lists short, as in California's landscape operators, while a block
-    for one region (`SHEE0104-001` beside `SHEE0104-007` for Fresno) doesn't spread over the
-    counties other blocks cover. `THE REMAINING COUNTIES ARE SPLIT BETWEEN AREA 1 AND AREA 2`
-    heads the split counties' own definitions and makes no area the remaining counties. A
-    block that prices one area (`"AREA 1" WAGE RATES ARE LISTED BELOW`,
-    with area 2 paid more) covers every county it names, and a county split between areas
-    gets its part in that area (`ELDORADO COUNTY: Area 1: North Central part`) as its
-    `location.area`. Construction
-    types given county by county (`BROOME (Building, Heavy, and Highway) and CHENANGO
-    (Heavy and Highway)`) are left to the header, whose `BUILDING CONSTRUCTION PROJECTS FOR
-    BROOME COUNTY ONLY` takes building out of the other counties; types after the plural that
-    ends a list (`ORANGE, ULSTER, AND SULLIVAN COUNTIES (HEAVY & HIGHWAY)`) are the whole
-    list's and limit the row. Counties the paragraph
-    places in another state (`Brooke and Hancock Counties in West Virginia` in an Ohio
-    decision) are left out. A county named only as the home of some places (`the Townships
-    of Warren & Mt. Pleasant and the Village of Dillonvale in JEFFERSON COUNTY`) gets those
-    places as its `location.area`, and a county whose part the paragraph names after the
-    list (`*PORTION OF PACIFIC COUNTY NORTH OF A STRAIGHT LINE ...`) gets that part. A list of counties stands even when the paragraph goes
-    on to counties placed only by where they lie (`COUNTIES OR PARTS OF COUNTIES EAST OF
-    THE 120TH MERIDIAN`). A row whose text and paragraph name only other counties of the
-    state (`DAVIESS & MARTIN COUNTIES` in a decision for Crawford and Perry) is dropped, on
-    the same terms as a flat-layout row (below). Anything else unclear leaves the row in every county and
-    construction type of the document.
-  - A heading over a block's rates that names no county of the decision (`NORTH OF THE 63RD
-    PARALLEL`, `Line Construction`, `Natural Gas Pipeline Construction Only`, `Township of
-    Brighton`), and a name written ahead of a county list (`NEW ORLEANS AREA - ASCENSION, ...
-    PARISHES`, `LOWELL CHAPTER`), goes in parentheses after each row's classification, as
-    the flat layout keeps it, so rows that differ only by their heading can be told apart.
-    A heading naming only construction types the decision doesn't have (`BUILDING` over an
-    electrician rate in a heavy and highway decision) is kept the same way, and the rows keep
-    every construction type of the document. Where a block, in either layout, also has rows
-    naming the decision's own types, its rows naming only types the decision lacks (`Painters:
-    (BUILDING CONSTRUCTION)` beside `Painters: (HEAVY & HIGHWAY CONSTRUCTION)` in a heavy and
-    highway decision) are dropped instead. A row naming no type counts as the decision's own
-    only when it prices the job the other row is a kind of in that row's counties (`PAINTERS:
-    CATTARAUGUS, CHAUTAUQUA & ERIE COUNTIES` beside `PAINTERS:, BUILDING CONSTRUCTION: BRUSH
-    AND ROLLER (ERIE COUNTY)`). Headings that only name the decision's
-    construction types, area definitions, paragraphs stating an
-    amount (which go to `notes`), pointers like `SEE AREA DESCRIPTIONS BELOW`, `STATEWIDE` and
-    the survey revision notice are left out. Where the heading names part of a place and no
-    kind of work, and the row covers one county, it is also that county's `location.area`; a
-    pay zone measured in miles (`Zone 1 (0-25 radius miles)`) isn't part of a county and
-    stays in the classification only. Group numbers in a classification (`(1) Tower Crane`)
-    are kept, as the flat layout keeps them, and a colon ending an indented row (`GROUP 1:`)
-    is dropped.
-  - A fringe is a `+` list of amounts and percentages of the rate, in either order and
-    with or without a dollar sign (`9.75+13.25%`, `21.25%+$8.50`, `.80+8 1/2%`). Amounts
-    are added up, as are percentages. A weekly fringe (`838.45/WK`) goes to
-    `wage.fringe.periodic`. Rates and fringes mistyped in the source (`30..93`, `1148`)
-    are corrected from a table shared with the flat layout (see Data Issues).
-  - Every row carries the block's text below its rates (footnotes, group and zone
-    definitions, premiums) in `notes`, as the flat layout folds it into each row. The paid
-    holidays and any vacation contribution on every hour worked are read from it, as for
-    the flat layout, for a row whose fringe refers to a footnote (`32.23+A`, `13.40+a`, or
-    just `A`) and for every row of a block where no fringe names a letter, since the text
-    then governs the whole block. A row without a letter in a block where other fringes
-    have one (`19.16` beside `19.58+a`) may not be governed by the footnote, so it carries
-    it as notes only. Amounts the footnote pays by the day, week or month (`A: $36.40 PER
-    DAY & 450.00 PER WEEK`) go to `wage.fringe.periodic`, but only under a letter the
-    fringe names. A footnote that adds money to every hour, like Nevada's savings account,
-    applies to every row of its block even without a letter. A block ends only at the
-    full-width line of dashes between blocks, so text set off by a shorter one (California's
-    crane groups and area descriptions) stays in it.
-  - A paragraph over the rates that states an amount or a percentage (`"AREA 2" RECEIVES
-    AN ADDITIONAL $2.00 PER HOUR ABOVE AREA 1 RATES`, `THE RATE FOR EACH GROUP SHALL BE 90%
-    OF THE BASE RATE`), and a footnote or the group definitions printed on the lines right
-    after the last rate with no blank line between (`a. Employees will be paid $.50 per hour
-    more while working in tunnels`, `LABORERS CLASSIFICATIONS: GROUP 1: Brakeman, ...`), go in
-    every row's `notes` too. Both are conditional, so nothing is read
-    from them.
-  - The footnotes in the published decisions (elevator vacation splits and holidays,
-    zone pay, Virginia and Missouri holidays) are hard-coded by state in
-    `parse_document.py`. Those rows keep that reading of the holidays and vacation split,
-    and carry the footnote text in `notes` like any other row. The Virginia and Missouri
-    holidays apply only to a block with a holiday footnote, since survey blocks for the
-    same crafts have none. The elevator split applies to the classification in any case
-    (`Elevator mechanic`); the holiday tables only to the upper-case rows they were checked
-    against, so a mixed-case row (`Truck drivers`) keeps the reading of its own footnote.
 - Flat layout, from the 2026-05-18 modifications on: everything about a rate is folded
   into the classification text ahead of it, in upper case. The parser takes it apart:
   - Footnote text moves to the record's `notes`, from the first footnote, holiday,
@@ -856,7 +436,7 @@ uv run tools/compare-flat-successors.py --details disagreements.json
     (UNPAID)`) is left out. Premium
     schedules without a heading stay in the classification.
   - A footnote giving a 6%/8% vacation credit split at 5 years of service produces two
-    records, as it does for the legacy elevator mechanics, labelled with the footnote's
+    records, labelled with the footnote's
     own wording (`6 months to 5 years`, `Less than 5 years`). A credit with a third tier
     (4%/6%/8%) stays in `notes`. A single vacation contribution on every hour worked
     (`VACATION: EIGHT PERCENT (8%) OF THE STRAIGHT TIME RATE`) goes to
@@ -873,8 +453,7 @@ uv run tools/compare-flat-successors.py --details disagreements.json
     the premium, `AREA 1` changed to `AREA 2`, with its Area 2 part. A county named in
     neither area gets the copy too, and one wholly in Area 2 gets only the copy. SAM.gov
     cuts some descriptions off (`ELDORADO Area 1: North Central Area 2:`); a missing part
-    is written `Area 2 portion` (or `Area 1 portion`). The legacy modifications get the
-    same records from their reviews.
+    is written `Area 2 portion` (or `Area 1 portion`).
   - Zone pay measured in straight-line miles from named base points (`ZONE B: 61-75
     MILES- BASE RATE PLUS \$2.00 PER HOUR` from central Phoenix, `ZONE 2 - \$1.00` from
     the nearest of a list of Washington city halls, `ADD 9%` from Gallup) is priced county
@@ -886,8 +465,7 @@ uv run tools/compare-flat-successors.py --details disagreements.json
     HALL`), each row keeps only the counties its zone reaches. A county counts as reaching
     a zone within 2 miles of it. The distances come from `tools/county_distances.py` (see
     Data Issues). Zones in road miles, measured to the worker's home, paid by the day, or
-    from a base point the table doesn't have stay in `notes` only. The legacy modifications
-    get the same records from their reviews.
+    from a base point the table doesn't have stay in `notes` only.
   - A footnote amount paid by the day, week or month with no condition (`A. $456.70 PER
     WEEK, PLUS $67.10 PER DAY`, `PENSION: $182.20 PER WEEK`) goes to
     `wage.fringe.periodic`, and the footnote stays in `notes`. The amount has to open a
@@ -895,11 +473,9 @@ uv run tools/compare-flat-successors.py --details disagreements.json
     CLEANERS SHALL RECEIVE $4.00 PER DAY`, `$30.00/PER DAY` zone pay, `NOT TO EXCEED
     $14.00 PER DAY`) stays in `notes` only.
   - Rates the block says are per day (`AMOUNTS IN "RATES' COLUMN ARE PER DAY`, California's
-    divers) get `wage.unit` `day`, in either layout. Massachusetts' `GROUP 8 AND GROUP 9
+    divers) get `wage.unit` `day`. Massachusetts' `GROUP 8 AND GROUP 9
     ARE PER DAY WAGES`, over rates that look hourly, and Washington's sandhog rate per
-    shift are left as they are. A legacy rate written under the block's rows without a
-    dotted leader or fringe (`DIVERS - $250.00 per day`) is a row of its own, per day, with
-    no fringe.
+    shift are left as they are.
   - Counties (or Louisiana parishes) named in the classification limit the records to
     those counties, as do `EXCLUDING ... COUNTY`, `REMAINING COUNTIES`, `REMAINDER OF STATE` and `ALL
     AREAS OF THE STATE NOT LISTED`. Misspelled county names, including swapped letters (`TOULMNE`)
@@ -954,16 +530,14 @@ uv run tools/compare-flat-successors.py --details disagreements.json
     COLUMBIA, FULTON, GREENE & MONTGOMERY Counties`, `Building Construction Projects
     (excluding Amador County only)` and `Except Scott County` take construction types
     or whole counties out.
-  - An independent city marked `*` in the header county list (in either layout) loses the asterisk, or is
+  - An independent city marked `*` in the header county list loses the asterisk, or is
     named `Roanoke City` when a county of the same name is also listed. The record's
     `location.county_fips` tells the two apart either way: a name with the asterisk gets the
     Census code of the independent city (`Henrico and Richmond*` gives Richmond city, 51760,
-    not Richmond County, 51159). The cities a legacy header names under its county list
-    (`Including the independent city of Alexandria*.`) are read as listed with the asterisk,
-    as the decision's flat-layout header lists them. A county list
+    not Richmond County, 51159). A county list
     with something that can't be a county name, or the same county twice, fails the
     document.
-- In either layout, a parenthetical right after a county in a row's scope
+- A parenthetical right after a county in a row's scope
   (`AMADOR (SOUTH OF SAN JOAQUIN RIVER)`, `ORANGE (Excluding the town of Tuxedo)`) goes to
   that county's `location.area`, as written. A parenthetical after the plural that ends a
   list (`EL DORADO AND PLACER COUNTIES (LAKE TAHOE BASIN ONLY)`) goes to every county of
@@ -1029,18 +603,14 @@ uv run tools/compare-flat-successors.py --details disagreements.json
   first of records identical in every field and counts the rest in the manifest entry's
   `duplicate_records`. The 2026-12-19 data set had 9,205 such records in 260 documents,
   most of them in Kentucky, Michigan and Kansas.
-- Legacy-layout statewide decisions (`Counties: New York Statewide.`) list no counties.
-  `refresh.py` gives such a modification the header counties of the decision's latest
-  flat-layout modification that parsed, or failing that the SAM.gov index's counties for
-  the decision, each once (the index names some twice, like St Joseph for MI20260158).
 - A fringe percentage keeps three places, or four when the source gives that many, so
-  a legacy `9.25%` is written as 0.0925.
+  `9.25%` is written as 0.0925.
 - Paid holidays recorded include Inauguration Day (`INAUGURAL DAY`), Patriots' Day,
   Victory Day (`V-J DAY`), a floating day, personal days and the employee's birthday.
   The model holds a set of holidays, so `2 PERSONAL DAYS` is one Personal Day, with the
   count in `notes`, as are personal holidays earned over the year.
 - Rates and fringes mistyped in the source are corrected from `SOURCE_CORRECTIONS` in
-  `tools/parse_document.py`, in either layout. Each corrected record's `notes` end with
+  `tools/parse_document.py`. Each corrected record's `notes` end with
   `Corrected source typo: fringe written '1315' read as '13.15'.` (or `rate`), and the
   manifest entry of each document lists its corrections under `corrections`. Where
   nothing else in the data set backs the reading, the table says unconfirmed.

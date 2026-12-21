@@ -1,8 +1,0 @@
-{"verdicts": [],
-"missed": [
- {"op": "drop", "match": {"rate_identifier": "TEAM0786-001", "construction_type": "heavy"},
-  "source_lines": "639-667", "reason": "Block is headed COOK COUNTY - BUILDING AND RESIDENTIAL, so it prices only those types"},
- {"op": "drop", "match": {"rate_identifier": "TEAM0786-001", "construction_type": "highway"},
-  "source_lines": "639-667", "reason": "Block is headed COOK COUNTY - BUILDING AND RESIDENTIAL, so it prices only those types; TEAM0731-001 prices heavy and highway"}
-],
-"unsure": [{"item": "TEAM0731-001 footnote C weekly Health and Welfare $448.80 and Pension $562.80 (lines 609-614)", "resolution": "fringe 30.27 names no footnote letter and the weekly sums (about 25.29 an hour at 40 hours) fit inside it, unlike TEAM0786-001 whose 0.30+a fringe leaves them out; records stand without periodic amounts"}]}

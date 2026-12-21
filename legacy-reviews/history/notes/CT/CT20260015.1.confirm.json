@@ -1,8 +1,0 @@
-{"verdicts": [
-{"edit": 1, "verdict": "confirm", "reason": "lines 32-35: Middlesex whole, Tolland only the listed towns, all Tolland County towns"},
-{"edit": 2, "verdict": "confirm", "reason": "lines 47-48: Tolland limited to these towns, all in Tolland County"},
-{"edit": 3, "verdict": "confirm", "reason": "lines 65: Cromwell, Middlefield, Middletown, Portland are all certainly Middlesex County towns"},
-{"edit": 4, "verdict": "confirm", "reason": "area text matches the source line 65 as printed (Middleton typo kept)"},
-{"edit": 5, "verdict": "confirm", "reason": "lines 73-74: all eleven towns are certainly in Middlesex County"},
-{"edit": 6, "verdict": "confirm", "reason": "area text matches lines 73-74 as printed (Killingsworth kept)"}
-], "missed": []}

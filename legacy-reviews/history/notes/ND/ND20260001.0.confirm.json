@@ -1,5 +1,0 @@
-{"verdicts": [], "missed": [], "unsure": [
-{"item": "ELEC0714-018 county list prints ROLLETTE, SOIUX", "resolution": "plainly Rolette and Sioux; records carry them"},
-{"item": "ELEC0714-019 line construction names no counties", "resolution": "no other block prices line construction, so it stays statewide"},
-{"item": "TEAM0638-004 two Tandem Tri/Axle rows (lines 78-79, 33.00 fringe 17.99 and 33.96 fringe 19.28)", "resolution": "source prints both at different rates; records hold two separate rows with matching rates and fringes, classification spacing as printed (Tri/ Axle vs Tri/Axle), so both stay"},
-{"item": "Cass electrician coverage", "resolution": "018, 020 and 1426-002 name 52 counties; only SAND2025-001 prices Cass, as the source prints"}]}

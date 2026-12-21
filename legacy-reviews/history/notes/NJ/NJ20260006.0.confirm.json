@@ -1,3 +1,0 @@
-{"verdicts": [],
- "missed": [],
- "unsure": [{"item": "ENGI0825-006 doubled parentheses ((1) ...) in classification, lines 47-61", "resolution": "source prints the group numbers as (1)-(4) under the Power equipment operators heading; the parser's standard wrapping is left as is, no restyling. Rates, fringes, Bergen-only residential scope and the nine paid holidays (lines 63-71) all match the source."}]}

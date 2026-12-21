@@ -187,9 +187,9 @@ jobs:
                naming the documents and the evidence, and go on from step 5; quote the evidence in your summary.
                When nothing in the data set backs a reading, or the source error is anything other than such a
                typo, change no files and report outcome source-error.
-            4. Otherwise fix tools/parse_document.py (or tools/build_records.py if the problem is there). For the
-               flat layout, fix the pattern rather than adding a per-decision exception. Legacy-layout quirks go
-               in the special-case tables CLAUDE.md describes.
+            4. If the failing document is not in the flat layout (its error says so), change no files and report
+               outcome not-fixed. Otherwise fix tools/parse_document.py (or tools/build_records.py if the problem is
+               there), and fix the pattern rather than adding a per-decision exception.
             5. Add a test built from the real source text of a failing document, in the existing test files or a
                new tests/test_*.py, with any excerpt under tests/scope/.
             6. Keep `uv run pytest` and `uv run ruff check tools/ tests/` passing.

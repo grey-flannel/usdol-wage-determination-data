@@ -1,5 +1,0 @@
-{"verdicts": [
- {"edit": 1, "verdict": "confirm", "reason": "lines 69-71: source prints (CRANE) then (2) under 15 tons; the doubled parenthesis is parser wrapping"},
- {"edit": 2, "verdict": "confirm", "reason": "lines 69-73: same wrapping of (3) 15 tons to 100 tons, Tower Crane"},
- {"edit": 3, "verdict": "confirm", "reason": "lines 69-74: same wrapping of (4) 100 tons and over"}],
- "missed": [], "unsure": []}

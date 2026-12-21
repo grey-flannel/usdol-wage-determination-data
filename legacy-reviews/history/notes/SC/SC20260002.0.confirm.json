@@ -1,5 +1,0 @@
-{"verdicts": [
- {"edit": 1, "verdict": "confirm", "reason": "lines 68-69: 'Concrete & Building' is a laborer job like its siblings; the header gives building, heavy and highway"},
- {"edit": 2, "verdict": "confirm", "reason": "lines 132-134 print one parenthesis"}],
- "missed": [],
- "unsure": [{"item": "SAVANNAH RIVER SITE ONLY (lines 13-21)", "resolution": "header limit kept in restrictions; the three counties stay whole, no area is printed"}]}

@@ -1,6 +1,0 @@
-{"verdicts": [
- {"edit": 1, "verdict": "confirm", "reason": "lines 62-64: source opens (2) itself under the heading; parser added a second parenthesis"},
- {"edit": 2, "verdict": "confirm", "reason": "lines 62, 65-66: same doubled opening parenthesis"},
- {"edit": 3, "verdict": "confirm", "reason": "lines 62, 67: same doubled opening parenthesis"}],
- "missed": [],
- "unsure": []}

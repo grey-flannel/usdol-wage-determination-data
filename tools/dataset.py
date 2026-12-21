@@ -10,8 +10,7 @@ import orjson
 
 from county_fips import CENSUS_COUNTIES
 from parse_document import get_boundary_scope, get_construction_types, get_counties, get_excluded_scopes
-from parse_document import name_independent_cities
-from parse_document import get_unmeasured_point_lists, is_flat_layout, unquote_document
+from parse_document import get_unmeasured_point_lists, name_independent_cities, unquote_document
 
 
 # Classifications in the active corpus run to 1,028 characters at the 99th percentile, 2,059 at the 99.9th and 4,117
@@ -183,16 +182,15 @@ def get_index_construction_types(index_entry):
     return {construction_type.lower() for construction_type in index_entry.get('constructionTypes', [])}
 
 
-def check_document(state, document, records, index_entry=None, fallback_counties=None):
+def check_document(state, document, records, index_entry=None):
     """Structural checks on one parsed document, as a list of flags. No flags means the document passed.
 
     index_entry is the document's entry in the active index, given only for the latest modification of an active
-    decision, since the index describes only that one. fallback_counties are the counties the document was parsed
-    with when its header names none.
+    decision, since the index describes only that one.
     """
     flags = []
     document = unquote_document(document)
-    counties = get_counties(state, document) or name_independent_cities(list(fallback_counties or []))
+    counties = get_counties(state, document)
     construction_types = get_construction_types(document)
     if index_entry is not None:
         header_counties = {normalize_county(county) for county in counties}
@@ -226,9 +224,8 @@ def check_document(state, document, records, index_entry=None, fallback_counties
     without_fips = {record['location']['county'] for record in records if 'county_fips' not in record['location']}
     if without_fips:
         flags.append({'check': 'county-fips', 'counties': [c for c in counties if c in without_fips]})
-    # A list of base points with no exact farthest distances can give a county a pay zone it doesn't reach. Only the
-    # flat layout's zones are measured by the parser.
-    point_lists = get_unmeasured_point_lists(records) if is_flat_layout(document) else []
+    # A list of base points with no exact farthest distances can give a county a pay zone it doesn't reach.
+    point_lists = get_unmeasured_point_lists(records)
     if point_lists:
         flags.append({'check': 'zone-base-points', 'point_lists': point_lists})
     covered_construction_types = {record['construction_type'] for record in records}

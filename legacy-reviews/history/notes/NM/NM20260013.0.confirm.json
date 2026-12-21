@@ -1,6 +1,0 @@
-{"verdicts": [
- {"edit": 1, "verdict": "confirm", "reason": "lines 58-60: source prints (2) Roller(...) with no outer parenthesis; parser doubled it"},
- {"edit": 2, "verdict": "confirm", "reason": "lines 61-62: same garble for (4) Bobcat/Skid Loader, Loader (Front End)"},
- {"edit": 3, "verdict": "confirm", "reason": "line 63: same garble for (8) Crane"}],
- "missed": [],
- "unsure": []}

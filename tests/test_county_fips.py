@@ -80,16 +80,6 @@ def test_a_city_and_a_county_of_the_same_name_get_their_own_codes():
         ('Roanoke City', '51770'), ('Salem', '51775')}
 
 
-def test_fallback_counties_get_codes_and_lose_their_asterisks():
-    # A statewide legacy document parsed with a county list as a header or the index writes it. Alabama has no
-    # independent cities, so the asterisk finds no code.
-    document = (tests_path / 'statewide' / 'AL20260001.0.txt').read_text()
-    records = create_wage_determinations('AL20260001', 0, False, document,
-                                         fallback_counties=['Autauga', 'Mobile', 'Mobile*'])
-    assert {(r.location.county, r.location.county_fips) for r in records} == {
-        ('Autauga', '01001'), ('Mobile', '01097'), ('Mobile City', None)}
-
-
 def test_a_county_without_a_code_is_left_without_one_and_flagged():
     document = (tests_path / 'counties' / 'VA20260126.1.txt').read_text().replace('Henrico and', 'Bedford and')
     document = document.replace('Richmond*', 'Bedford*')

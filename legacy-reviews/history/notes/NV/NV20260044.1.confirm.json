@@ -1,9 +1,0 @@
-{"verdicts": [
- {"edit": 1, "verdict": "confirm", "reason": "lines 28-29 print (6) Loader with one parenthesis; the outer pair is parser garble"},
- {"edit": 2, "verdict": "confirm", "reason": "lines 30-31 print (8) Paver (Asphalt, Aggregate, and Concrete) wrapped over two lines"},
- {"edit": 3, "verdict": "confirm", "reason": "line 37-38 print (1) Common or General with one parenthesis"},
- {"edit": 4, "verdict": "confirm", "reason": "lines 39-40 print (3) Mason Tender- Cement/Concrete wrapped"},
- {"edit": 5, "verdict": "confirm", "reason": "line 41 prints (4) Pipelayer with one parenthesis"}
-],
-"missed": [],
-"unsure": []}

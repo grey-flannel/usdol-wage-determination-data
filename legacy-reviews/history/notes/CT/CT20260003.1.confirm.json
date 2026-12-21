@@ -1,6 +1,0 @@
-{"verdicts":[
-{"edit":1,"verdict":"confirm","reason":"lines 30-34 list exactly these towns (source prints 'Burlington,Canton' without a space)"},
-{"edit":2,"verdict":"confirm","reason":"lines 43-52 list exactly these towns, typos and lowercase hartland as printed"},
-{"edit":3,"verdict":"confirm","reason":"lines 67-71 read 'Entire County, excluding ...' with these towns"},
-{"edit":4,"verdict":"confirm","reason":"lines 77-80 list exactly these towns"}],
-"missed":[]}

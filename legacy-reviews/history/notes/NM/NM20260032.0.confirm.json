@@ -1,5 +1,0 @@
-{"verdicts": [
- {"edit": 1, "verdict": "confirm", "reason": "lines 70-72: parser wrapped the already parenthesized label"},
- {"edit": 2, "verdict": "confirm", "reason": "lines 70, 73-74: same doubled parenthesis"},
- {"edit": 3, "verdict": "confirm", "reason": "lines 70, 75: same doubled parenthesis"}],
- "missed": [], "unsure": []}

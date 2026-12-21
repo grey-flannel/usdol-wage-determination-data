@@ -1,3 +1,0 @@
-{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "lines 261-283 name no towns; ELEV0138-003 (286-294) prices the elevator mechanic job for eight named Westchester towns, so the block covers the rest"}],
- "missed": [],
- "unsure": [{"item": "ELEV0001-002 kinds under the job heading vs the bare ELEV0138-003 row", "resolution": "same job priced for the county in two blocks; the named-town block is a local carve-out, so the unnamed block takes the remainder label"}]}

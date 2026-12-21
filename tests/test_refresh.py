@@ -2,7 +2,6 @@
 
 import datetime
 import gzip
-import hashlib
 import re
 from pathlib import Path
 
@@ -29,21 +28,16 @@ def read_document(key, path=documents_path):
     return (path / f'{key}.txt').read_text()
 
 
-@pytest.fixture(autouse=True)
-def no_committed_reviews(tmp_path_factory, monkeypatch):
-    # The fake documents aren't the reviewed ones, so a committed review of the same key would fail them
-    monkeypatch.setattr(refresh_module, 'DEFAULT_REVIEWS', tmp_path_factory.mktemp('no-reviews'))
-
-
 NM_MOD_1 = read_document('NM20260044.1')
 # An earlier modification of the same decision: the real document with an earlier publication date
 NM_MOD_0 = NM_MOD_1.replace('NM20260044 05/18/2026', 'NM20260044 01/05/2026')
 NY_MOD_2 = read_document('NY20260002.2')
-TX_2022_MOD_1 = read_document('TX20220249.1')
-TX_2023_MOD_0 = read_document('TX20230249.0')
-# A legacy statewide decision, whose header names no counties, and its flat successor, which names them
-AL_MOD_0 = read_document('AL20260001.0', statewide_path)
+# The decision that replaces it the next year: the same document under next year's number and date
+NM_2027_MOD_0 = NM_MOD_1.replace('NM20260044 05/18/2026', 'NM20270044 01/08/2027')
 AL_MOD_1 = read_document('AL20260001.1', statewide_path)
+AL_MOD_0 = AL_MOD_1.replace('AL20260001 05/18/2026', 'AL20260001 01/05/2026')
+# The same decision's modification 0 as SAM.gov published it, in the legacy layout
+AL_LEGACY_MOD_0 = read_document('AL20260001.0', statewide_path)
 
 
 def index_entry(decision_number, revision_number, document, drop_county=None):
@@ -173,7 +167,7 @@ def outputs(dataset_path):
 
 
 def three_states():
-    """NM and NY, and AL's statewide legacy modification, which takes its counties from its flat successor."""
+    """Three states, with one modification of a decision or two in each."""
     return FakeSam([index_entry('NM20260044', 1, NM_MOD_1), index_entry('NY20260002', 2, NY_MOD_2),
                     index_entry('AL20260001', 1, AL_MOD_1)],
                    {'NM20260044.0': NM_MOD_0, 'NM20260044.1': NM_MOD_1, 'NY20260002.2': NY_MOD_2,
@@ -223,7 +217,7 @@ def test_published_records_that_do_not_match_the_manifest_stop_the_run(tmp_path,
     path = tmp_path / 'records' / 'NM.jsonl.gz'
     path.write_bytes(gzip.compress(gzip.decompress(path.read_bytes()).replace(b'"36.66"', b'"36.67"')))
     before = outputs(tmp_path)
-    with pytest.raises(DatasetError, match='NM20260044.1: the published records are not the ones'):
+    with pytest.raises(DatasetError, match='NM20260044.0: the published records are not the ones'):
         run(tmp_path, fake)
     assert outputs(tmp_path) == before
 
@@ -313,68 +307,45 @@ def test_a_document_that_fails_to_parse_is_recorded_and_the_run_completes(tmp_pa
     assert failures['newly_failed'] == ['NM20260044.1']
 
 
-def test_a_statewide_legacy_modification_takes_the_counties_of_its_flat_successor(tmp_path):
-    flat_counties = get_counties('AL', AL_MOD_1)
-    fake = FakeSam([index_entry('AL20260001', 1, AL_MOD_1, drop_county=flat_counties[0])],
-                   {'AL20260001.0': AL_MOD_0, 'AL20260001.1': AL_MOD_1})
-    manifest = run(tmp_path, fake)
-    assert get_counties('AL', AL_MOD_0) == []
-    assert manifest['documents']['AL20260001.0']['outcome'] == 'parsed'
-    records = read_records(tmp_path, 'AL')
-    # The flat successor's counties, not the index's, which here leaves one out
-    assert {r['location']['county'] for r in records if r['modification_number'] == 0} == set(flat_counties)
-    assert [r['decision_number'] for r in records] == sorted(r['decision_number'] for r in records)
-    assert [r['modification_number'] for r in records] == sorted(r['modification_number'] for r in records)
-
-
-def test_a_legacy_document_stays_parsed_with_no_flags(tmp_path):
-    fake = FakeSam([index_entry('AL20260001', 1, AL_MOD_1)], {'AL20260001.0': AL_MOD_0, 'AL20260001.1': AL_MOD_1})
-    documents = run(tmp_path, fake)['documents']
-    legacy, flat = documents['AL20260001.0'], documents['AL20260001.1']
-    assert (legacy['layout'], legacy['flags'], legacy['verification']) == ('legacy', [], 'parsed')
-    assert (flat['layout'], flat['flags'], flat['verification']) == ('flat', [], 'validated')
-    levels = {(r['modification_number'], r['verification']) for r in read_records(tmp_path, 'AL')}
-    assert levels == {(0, 'parsed'), (1, 'validated')}
-
-
-def test_a_statewide_legacy_modification_without_a_flat_successor_takes_the_index_counties(tmp_path):
-    flat_counties = get_counties('AL', AL_MOD_1)
-    fake = FakeSam([index_entry('AL20260001', 0, AL_MOD_1, drop_county=flat_counties[0])],
-                   {'AL20260001.0': AL_MOD_0})
-    manifest = run(tmp_path, fake)
-    entry = manifest['documents']['AL20260001.0']
-    assert entry['outcome'] == 'parsed'
-    assert not [flag for flag in entry['flags'] if flag['check'] == 'index-counties']
-    assert {r['location']['county'] for r in read_records(tmp_path, 'AL')} == set(flat_counties[1:])
-
-
-def test_a_county_the_index_names_twice_is_one_county(tmp_path):
-    # The index names St Joseph twice for MI20260158; here the statewide legacy modification has no flat successor
-    entry = index_entry('AL20260001', 0, AL_MOD_1)
-    counties = entry['location']['state']['counties']
-    entry['location']['state']['counties'] = counties + counties[:1]
-    manifest = run(tmp_path, FakeSam([entry], {'AL20260001.0': AL_MOD_0}))
-    assert manifest['decisions']['AL20260001']['counties'] == [county['value'] for county in counties]
-    records = read_records(tmp_path, 'AL')
-    keys = [(r['location']['county'], r['construction_type'], r['rate_identifier'], r['job']['classification'])
-            for r in records]
-    assert len(keys) == len(set(keys))
-
-
 def test_a_decision_that_leaves_the_index_stays_as_inactive(tmp_path):
-    fake = FakeSam([index_entry('TX20220249', 1, TX_2022_MOD_1), index_entry('TX20230249', 0, TX_2023_MOD_0)],
-                   {'TX20220249.1': TX_2022_MOD_1, 'TX20230249.0': TX_2023_MOD_0})
+    fake = FakeSam([index_entry('NM20260044', 1, NM_MOD_1)], {'NM20260044.0': NM_MOD_0, 'NM20260044.1': NM_MOD_1})
     run(tmp_path, fake)
-    fake.index = [index_entry('TX20230249', 0, TX_2023_MOD_0)]
+    fake.index = [index_entry('NM20270044', 0, NM_2027_MOD_0)]
+    fake.documents['NM20270044.0'] = NM_2027_MOD_0
     manifest = run(tmp_path, fake)
-    assert manifest['decisions']['TX20220249']['active'] is False
-    entry = manifest['documents']['TX20220249.1']
+    assert manifest['decisions']['NM20260044']['active'] is False
+    entry = manifest['documents']['NM20260044.1']
     assert (entry['outcome'], entry['active']) == ('parsed', False)
     # The last modification of a decision that left the index ends when next year's decision is published
-    assert entry['end_date'] == '2023-01-06'
-    records = [r for r in read_records(tmp_path, 'TX') if r['decision_number'] == 'TX20220249']
-    assert records and {(r['active'], r['effective']['end_date']) for r in records} == {(False, '2023-01-06')}
-    assert read_json(tmp_path / 'changes.json')['decisions_deactivated'] == ['TX20220249']
+    assert entry['end_date'] == '2027-01-08'
+    records = [r for r in read_records(tmp_path, 'NM') if r['decision_number'] == 'NM20260044']
+    assert {(r['modification_number'], r['active'], r['effective']['end_date']) for r in records} == \
+        {(0, False, '2026-05-18'), (1, False, '2027-01-08')}
+    assert read_json(tmp_path / 'changes.json')['decisions_deactivated'] == ['NM20260044']
+
+
+def test_a_legacy_layout_document_fails(tmp_path):
+    fake = FakeSam([index_entry('AL20260001', 1, AL_MOD_1)],
+                   {'AL20260001.0': AL_LEGACY_MOD_0, 'AL20260001.1': AL_MOD_1})
+    documents = run(tmp_path, fake)['documents']
+    assert (documents['AL20260001.0']['outcome'], documents['AL20260001.1']['outcome']) == ('failed', 'parsed')
+    assert documents['AL20260001.0']['error']['message'].startswith('Not in the flat layout')
+    assert read_json(tmp_path / 'changes.json')['newly_failed'] == ['AL20260001.0']
+
+
+def test_published_legacy_records_are_never_parsed_again(tmp_path):
+    fake = FakeSam([index_entry('NM20260044', 1, NM_MOD_1)], {'NM20260044.0': NM_MOD_0, 'NM20260044.1': NM_MOD_1})
+    run(tmp_path, fake)
+    # Stands in for a document published from the legacy layout, whose text this parser can't read
+    manifest = read_json(tmp_path / 'manifest.json')
+    manifest['documents']['NM20260044.0']['layout'] = 'legacy'
+    (tmp_path / 'manifest.json').write_bytes(orjson.dumps(manifest))
+    before = record_files(tmp_path)
+    edit_document(tmp_path, 'NM20260044.0', '$ 36.66', '$ 36.67')
+    refresh(tmp_path, index=fake.index, log=lambda _: None, reparse=['NM'])
+    assert record_files(tmp_path) == before
+    with pytest.raises(ValueError, match='NM20260044.0 names no published document'):
+        refresh(tmp_path, index=fake.index, log=lambda _: None, reparse=['NM20260044.0'])
 
 
 def test_header_counties_that_differ_from_the_index_flag_the_document(tmp_path, fake):
@@ -441,21 +412,6 @@ def test_records_carry_the_lines_of_their_rate_block(tmp_path, fake):
     survey = next(r for r in records if r['rate_identifier'] == 'SUNM2016-001')
     assert survey['provenance']['source_lines'] == [85, 93]
     assert len(lines[85]) == 7
-
-
-def test_legacy_records_carry_the_lines_of_their_rate_block():
-    _, records = parse_document_entry('TX20220249.1', TX_2022_MOD_1, False, None, None)
-    by_identifier = {}
-    for record in records:
-        by_identifier.setdefault(record['rate_identifier'], set()).add(tuple(record['provenance']['source_lines']))
-    assert by_identifier['ENGI0178-005'] == {(80, 91)}
-    assert by_identifier['PLUM0100-009'] == {(99, 106)}
-    # A survey block whose identifier is marked with an asterisk, up to its last row
-    assert by_identifier['SUTX2014-025'] == {(108, 183)}
-    assert by_identifier[''] == {(186, 187)}
-    tower_crane = next(r for r in records if r['rate_identifier'] == 'ENGI0178-005' and r['wage']['rate'] == '32.85')
-    assert get_source_text(TX_2022_MOD_1, tower_crane).split('\n')[5] == \
-        '     (1) Tower Crane.............$ 32.85            13.10'
 
 
 def test_the_records_hash_does_not_change_with_the_parser_version():
@@ -525,69 +481,6 @@ def test_manifest_entry_lists_the_source_typos_corrected():
     assert parse_document_entry('NM20260044.1', NM_MOD_1, True, None, None)[0]['corrections'] == []
 
 
-TX_2022_REVIEW = {
-    'source_sha256': hashlib.sha256(TX_2022_MOD_1.encode()).hexdigest(),
-    'edits': [
-        {'op': 'set', 'match': {'rate_identifier': 'IRON0263-004'}, 'set': {'location.area': 'Sherman'},
-         'source_lines': '93-97', 'reason': 'A made-up area, to see it applied'},
-        {'op': 'add', 'match': {'rate_identifier': 'BOIL0074-003'},
-         'each': [{'location.county': 'Collin', 'location.county_fips': '48085'}],
-         'source_lines': '74-78', 'reason': 'A made-up county, to see a copy keep its block'},
-    ],
-}
-
-
-def run_reviewed(dataset_path, review):
-    """Refresh TX20220249.1, a legacy document, with a review of it."""
-    reviews_path = dataset_path / 'reviews'
-    (reviews_path / 'TX').mkdir(parents=True, exist_ok=True)
-    (reviews_path / 'TX' / 'TX20220249.1.json').write_bytes(orjson.dumps(review))
-    fake = FakeSam([index_entry('TX20220249', 1, TX_2022_MOD_1)], {'TX20220249.1': TX_2022_MOD_1})
-    return refresh(dataset_path, fake.client(), log=lambda _: None, reviews_path=reviews_path)
-
-
-def test_a_review_corrects_a_legacy_documents_records(tmp_path):
-    fake = FakeSam([index_entry('TX20220249', 1, TX_2022_MOD_1)], {'TX20220249.1': TX_2022_MOD_1})
-    parsed = refresh(tmp_path, fake.client(), log=lambda _: None, reviews_path=tmp_path / 'reviews')
-    before = read_records(tmp_path, 'TX')
-    entry = parsed['documents']['TX20220249.1']
-    assert (entry['reviewed'], entry['review_edits']) == (False, 0)
-    tmp_path = tmp_path / 'reviewed'
-    entry = run_reviewed(tmp_path, TX_2022_REVIEW)['documents']['TX20220249.1']
-    assert (entry['outcome'], entry['reviewed'], entry['review_edits']) == ('parsed', True, 2)
-    assert (entry['layout'], entry['verification'], entry['record_count']) == ('legacy', 'reviewed', len(before) + 1)
-    assert entry['records_sha256'] != parsed['documents']['TX20220249.1']['records_sha256']
-    after = read_records(tmp_path, 'TX')
-    for record in after:
-        assert orjson.loads(WageDetermination(**record).model_dump_json()) == record
-    iron = [r for r in after if r['rate_identifier'] == 'IRON0263-004']
-    assert [r['location'].get('area') for r in iron] == ['Sherman']
-    # The records no edit touched differ only in the level
-    assert [r for r in after if r['rate_identifier'] != 'IRON0263-004' and r['location']['county'] == 'Grayson'] == \
-        [{**r, 'verification': 'reviewed'} for r in before if r['rate_identifier'] != 'IRON0263-004']
-    # The copy reads from the block of the record it was copied from
-    boilermakers = [r for r in after if r['rate_identifier'] == 'BOIL0074-003']
-    assert [r['location']['county'] for r in boilermakers] == ['Grayson', 'Collin']
-    assert boilermakers[0]['provenance'] == boilermakers[1]['provenance']
-    assert get_source_text(TX_2022_MOD_1, boilermakers[1]).split('\n')[0].strip().startswith('BOIL0074-003')
-
-
-@pytest.mark.parametrize('review, message', [
-    ({**TX_2022_REVIEW, 'source_sha256': '0' * 64}, f'the review is of source {"0" * 64}, not this one'),
-    ({**TX_2022_REVIEW, 'edits': [{**TX_2022_REVIEW['edits'][0], 'match': {'rate_identifier': 'IRON0263-005'}}]},
-     "edit 1 matches no record: {'rate_identifier': 'IRON0263-005'}"),
-])
-def test_a_review_that_does_not_apply_fails_the_document(tmp_path, review, message):
-    entry = run_reviewed(tmp_path, review)['documents']['TX20220249.1']
-    assert (entry['outcome'], entry['reviewed'], entry['record_count']) == ('failed', True, 0)
-    assert entry['error'] == {'type': 'ReviewError', 'message': message}
-    assert not (tmp_path / 'records' / 'TX.jsonl.gz').exists()
-    failures = read_json(tmp_path / 'failures.json')
-    assert [(f['key'], f['outcome'], f['error']) for f in failures['documents']] == \
-        [('TX20220249.1', 'failed', entry['error'])]
-    assert failures['newly_failed'] == ['TX20220249.1']
-
-
 def failure(key, message='Unrecognized rate: X'):
     decision_number, modification_number = key.split('.')
     return {'key': key, 'decision_number': decision_number, 'modification_number': int(modification_number),
@@ -613,17 +506,6 @@ def test_issues_group_by_decision_and_error_and_do_not_duplicate_open_ones():
     failures['documents'].append(failure('IN20260003.4'))
     assert [(action, number) for action, number, _ in plan_actions(get_issues(failures, 25), open_issues)] == \
         [('update', 7), ('create', None)]
-
-
-def test_a_review_that_no_longer_applies_is_not_filed_for_the_fix_agent():
-    review_failure = failure('TX20220249.1', 'the edits match no record')
-    review_failure['error']['type'] = 'ReviewError'
-    issues = get_issues({'newly_failed': ['TX20220249.1', 'WY20260003.1'],
-                         'documents': [review_failure, failure('WY20260003.1')]}, threshold=25)
-    assert [(issue['title'], issue['label']) for issue in issues] == [
-        ('TX20220249 review no longer applies: ReviewError: the edits match no record', 'review-failure'),
-        ('WY20260003 fails to parse: ValueError: Unrecognized rate: X', 'parse-failure')]
-    assert 'Redo the review' in issues[0]['body']
 
 
 def test_many_new_failures_file_one_format_changed_issue():

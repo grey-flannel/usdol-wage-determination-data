@@ -1,5 +1,0 @@
-{"verdicts":[
-{"edit":1,"verdict":"confirm","reason":"line 45 prints _Backhoe, a print artifact"},
-{"edit":2,"verdict":"confirm","reason":"line 46 prints _Bulldozer, a print artifact"},
-{"edit":3,"verdict":"confirm","reason":"line 47 prints _Front end loader, a print artifact"}],
-"missed":[],"unsure":[]}

@@ -1,4 +1,6 @@
-"""Write tools/state_counties.py, every county named in a header county list of a document in the data set, by state.
+"""Add to tools/state_counties.py every county named in a header county list of a document in the data set, by state.
+
+The counties already there stay, since some come from the headers of legacy-layout documents, which are no longer read.
 
 Usage: uv run tools/write-state-counties.py [DATA_SET_DIRECTORY]
 """
@@ -7,7 +9,8 @@ import collections
 import sys
 from pathlib import Path
 
-from parse_document import get_counties
+from parse_document import get_counties, is_flat_layout
+from state_counties import STATE_COUNTIES
 
 
 def main():
@@ -15,12 +18,19 @@ def main():
     spellings = collections.defaultdict(collections.Counter)
     for path in sorted(documents_path.glob('*/*.txt')):
         state = path.name[:2]
+        document = path.read_text(errors='replace')
+        if not is_flat_layout(document):
+            continue
         try:
-            counties = get_counties(state, path.read_text(errors='replace'))
+            counties = get_counties(state, document)
         except ValueError:
             continue
         for county in counties:
             spellings[(state, county.upper())][county] += 1
+    for state, counties in STATE_COUNTIES.items():
+        for county in counties:
+            if (state, county.upper()) not in spellings:
+                spellings[(state, county.upper())][county] += 1
     state_counties = collections.defaultdict(list)
     for (state, _), counter in sorted(spellings.items()):
         state_counties[state].append(counter.most_common(1)[0][0])  # 'Lewis and Clark' over 'Lewis And Clark'

@@ -1,4 +1,0 @@
-{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "lines 639-658: remaining-counties block; PLUM0157-001 prices Putnam (Part) and PLUM0440-001 Putnam east of Road 43, so the remainder rule applies"}],
- "missed": [],
- "unsure": [{"item": "PLUM0157-001 Putnam area 'Part' undefined", "resolution": "source prints Part (line 649) with no definition; remainder stays 'Remainder of county'"},
-            {"item": "BRIN0005-001 TERRAZZO FINISHER fringe printed as 1315", "resolution": "existing source correction to 13.15 stands; records keep it"}]}

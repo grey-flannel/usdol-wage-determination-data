@@ -1,3 +1,0 @@
-{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "lines 61-62 print one parenthesis before (1) Tower Crane"},
-{"edit": 2, "verdict": "confirm", "reason": "lines 61-64 print one parenthesis before (3) Hydro Crane; the wrapped (All Other Types) is balanced"}],
-"missed": [], "unsure": []}

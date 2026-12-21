@@ -1,5 +1,0 @@
-{"verdicts": [],
- "missed": [{"op": "set", "match": {"rate_identifier": "SUSC2011-020", "job.classification": "LABORER: Mason Tender-Brick/Concrete/Cement/S tone"},
-  "set": {"job.classification": "LABORER: Mason Tender-Brick/Concrete/Cement/Stone"},
-  "source_lines": "64-66", "reason": "Source wraps Stone mid-word across lines; the parser's space is removed"}],
- "unsure": [{"item": "Cement/S tone, lines 64-66", "resolution": "written as a missed edit: the word is wrapped mid-word, so the record reads Stone whole"}]}

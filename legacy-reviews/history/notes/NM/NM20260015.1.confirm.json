@@ -1,4 +1,0 @@
-{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "lines 30-32 print the label with one parenthesis; the parser doubled it"},
-              {"edit": 2, "verdict": "confirm", "reason": "lines 30 and 33 print (4) Bobcat/Skid Loader with one parenthesis"}],
- "missed": [],
- "unsure": []}

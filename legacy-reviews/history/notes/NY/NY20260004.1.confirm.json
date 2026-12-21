@@ -1,6 +1,0 @@
-{"verdicts": [
- {"edit": 1, "verdict": "confirm", "reason": "lines 667-672 list exactly these Broome townships, text as printed"},
- {"edit": 2, "verdict": "confirm", "reason": "lines 674-678 list exactly these Chenango townships, all in Chenango"},
- {"edit": 3, "verdict": "confirm", "reason": "line 578 says Remainder of Counties; LABO0017-003 (lines 488-500) prices Columbus, Sherburne and New Berlin for the same laborer groups"}],
- "missed": [],
- "unsure": [{"item": "LABO0785-013 Broome building Remainder of County", "resolution": "no other building laborer block names towns or excludes any, so the source prints Remainder of County and the records keep it"}]}

@@ -1,3 +1,0 @@
-{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "line 47 prints exactly this heading over ELEC0043-007, and ELEC0840-004 (lines 53-55) prices the remainder, Elbridge and Skaneateles"}],
- "missed": [],
- "unsure": [{"item": "LABO0633-003 BUILDING CONSTRUCTION heading in a heavy and highway decision", "resolution": "heading names only a type the decision lacks, which leaves the row's types alone; records keep heavy and highway"}]}

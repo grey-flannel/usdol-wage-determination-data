@@ -1,9 +1,0 @@
-{"verdicts": [],
- "missed": [
-  {"op": "set", "match": {"rate_identifier": "SUVT1990-014", "job.classification": "Power equipment operators: (_Backhoe)"},
-   "set": {"job.classification": "Power equipment operators: (Backhoe)"},
-   "source_lines": "41", "reason": "Leading underscore is a print artifact"},
-  {"op": "set", "match": {"rate_identifier": "SUVT1990-014", "job.classification": "Power equipment operators: (_Bulldozer)"},
-   "set": {"job.classification": "Power equipment operators: (Bulldozer)"},
-   "source_lines": "42", "reason": "Leading underscore is a print artifact"}],
- "unsure": [{"item": "Lines 41-42 leading underscores", "resolution": "settled as missed edits dropping the print-artifact underscore per BRIEF"}]}

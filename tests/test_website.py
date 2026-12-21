@@ -14,7 +14,7 @@ from usdol_wage_determination_model import TUPLE_COLUMNS, WageDetermination
 
 from build_website import DOCUMENT_FIELDS, WEB_PATH, build_website
 from refresh import refresh
-from test_refresh import NOW, no_committed_reviews, read_records, three_states  # noqa: F401 - the fixture applies here
+from test_refresh import NOW, read_records, three_states
 
 
 @pytest.fixture

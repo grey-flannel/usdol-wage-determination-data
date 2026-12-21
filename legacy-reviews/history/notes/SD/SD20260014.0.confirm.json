@@ -1,4 +1,0 @@
-{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "lines 54-55 print the heading and (1) Tower Crane on separate lines; the parser wrapped it in a second parenthesis"},
-              {"edit": 2, "verdict": "confirm", "reason": "lines 54-57 print the heading and (3) Hydro Crane; Crane (All Other Types) the same way"}],
- "missed": [],
- "unsure": []}

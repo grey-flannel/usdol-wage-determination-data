@@ -7,10 +7,9 @@ import orjson
 from usdol_wage_determination_model import WageDetermination
 
 from dataset import get_county_fips
-from parse_document import get_boundary_scope, get_construction_types, get_excluded_scopes, get_header_counties
-from parse_document import get_independent_cities
-from parse_document import get_job_wages, get_minimum_wages, get_publication_date, get_restrictions
-from parse_document import name_independent_cities, unquote_document
+from parse_document import check_layout, get_boundary_scope, get_construction_types, get_excluded_scopes
+from parse_document import get_header_counties, get_job_wages, get_minimum_wages, get_publication_date, get_restrictions
+from parse_document import unquote_document
 
 
 # Decision number prefixes that aren't the USPS code of their state or territory
@@ -26,25 +25,20 @@ def covers_scope(job_wage, construction_type, county, excluded_scopes):
     return (construction_type, county) not in excluded_scopes
 
 
-def create_wage_determinations(decision_number, modification_number, active, document, end_date=None,
-                               fallback_counties=None):
-    """The document's records. fallback_counties stands in for the header's county list when it names none, as a
-    legacy statewide decision's doesn't, written as a header writes it, with an asterisk on each independent city."""
+def create_wage_determinations(decision_number, modification_number, active, document, end_date=None):
+    """The document's records."""
     return [wage_determination for wage_determination, _ in create_located_wage_determinations(
-        decision_number, modification_number, active, document, end_date, fallback_counties)]
+        decision_number, modification_number, active, document, end_date)]
 
 
-def create_located_wage_determinations(decision_number, modification_number, active, document, end_date=None,
-                                       fallback_counties=None):
+def create_located_wage_determinations(decision_number, modification_number, active, document, end_date=None):
     """The document's records, as create_wage_determinations makes them, each paired with the first and last line of
     the document it was read from, for its provenance."""
     state = decision_number[0:2]
     document = unquote_document(document)
+    check_layout(document)
     publication_date = get_publication_date(document)
     counties, independent_cities = get_header_counties(state, document)
-    if not counties and fallback_counties:
-        counties = name_independent_cities(list(fallback_counties))
-        independent_cities = get_independent_cities(list(fallback_counties), counties)
     counties, boundary_areas = get_boundary_scope(state, document, counties)
     usps_state = USPS_STATE_CODES.get(state, state)
     locations = {}
@@ -55,7 +49,7 @@ def create_located_wage_determinations(decision_number, modification_number, act
             locations[county]['county_fips'] = county_fips
     construction_types = get_construction_types(document)
     excluded_scopes = get_excluded_scopes(document, counties)
-    job_wages = get_job_wages(state, document, counties)
+    job_wages = get_job_wages(state, document)
     minimum_wages = get_minimum_wages(document)
     restrictions = get_restrictions(document, counties)
     effective = {'start_date': publication_date}

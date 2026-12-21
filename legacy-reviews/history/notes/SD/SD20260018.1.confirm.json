@@ -1,3 +1,0 @@
-{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "lines 43-44: source has (1) Tower Crane under the job line; parser wrapped text that already opens with a parenthesis"},
- {"edit": 2, "verdict": "confirm", "reason": "lines 43,45-46: same doubled parenthesis around (3) Hydro Crane; Crane (All Other Types)"}],
- "missed": [], "unsure": []}

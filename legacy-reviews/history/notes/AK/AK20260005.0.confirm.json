@@ -1,3 +1,0 @@
-{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "source prints TRUCK DRIVER over '(1A) Dump, Over 8 yards'; the second opening parenthesis is parser garble"}],
- "missed": [],
- "unsure": [{"item": "LABO0341-001 and LABO0942-001 name no counties and cover all 18", "resolution": "source gives latitude/longitude areas with no county mapping, so nothing can be dropped with certainty; favor the worker and keep every county whole"}]}

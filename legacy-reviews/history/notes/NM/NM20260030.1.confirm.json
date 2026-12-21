@@ -1,1 +1,0 @@
-{"verdicts":[{"edit":1,"verdict":"confirm","reason":"lines 56-58: source opens one parenthesis at (2); parser doubled it"},{"edit":2,"verdict":"confirm","reason":"lines 56-59: source opens one parenthesis at (4); parser doubled it"}],"missed":[],"unsure":[]}

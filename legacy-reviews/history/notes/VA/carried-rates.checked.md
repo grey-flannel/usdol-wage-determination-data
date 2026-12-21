@@ -1,3 +1,0 @@
-PROBLEMS: 0
-
-Checked all 44 sections of carried-rates.txt. A script compared each source block's rate set and row count against its records (all 44 match: 1 to 3 rows each, identical rates). I then read every source line against its record for rate, fringe and classification text. Every fringe in these blocks is a plain dollar amount (no percentages, footnote letters, holidays or vacation), and each record's fixed fringe equals the printed one; wrapped classification names are joined correctly. No record carries a rate or fringe the source doesn't print, and no source rate line lacks a record.

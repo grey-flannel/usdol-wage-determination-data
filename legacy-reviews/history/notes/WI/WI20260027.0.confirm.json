@@ -1,4 +1,0 @@
-{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "lines 63-67: source prints '(1) Three stories & under' once; the second parenthesis is parser wrapping"},
-              {"edit": 2, "verdict": "confirm", "reason": "lines 63-68: source prints '(2) Four stories' once; the doubled parenthesis is parser wrapping"}],
- "missed": [],
- "unsure": []}

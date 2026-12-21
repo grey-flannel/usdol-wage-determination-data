@@ -1,2 +1,0 @@
-{"verdicts": [{"edit": 1, "verdict": "reject", "reason": "line 165 itself prints 'capacity))'; source typos are kept as printed"}],
- "missed": []}

@@ -1,4 +1,0 @@
-{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "line 28-29: source prints _Backhoe, an indent artifact"},
-              {"edit": 2, "verdict": "confirm", "reason": "line 28,30: source prints _Bulldozer, an indent artifact"}],
- "missed": [],
- "unsure": []}

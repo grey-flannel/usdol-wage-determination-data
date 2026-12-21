@@ -1,9 +1,0 @@
-{"verdicts": [
- {"edit": 1, "verdict": "confirm", "reason": "lines 693-699: building footnote a lists no Washington's Birthday; Election Day and Veterans Day are listed"},
- {"edit": 2, "verdict": "confirm", "reason": "same footnote a covers residential rows (lines 693-699)"},
- {"edit": 3, "verdict": "confirm", "reason": "lines 704-708: heavy & highway footnote a (President's Birthday, Presidential Election Day, Veterans Day) gives these nine holidays"},
- {"edit": 4, "verdict": "confirm", "reason": "same heavy & highway footnote applies to highway rows"},
- {"edit": 5, "verdict": "confirm", "reason": "lines 277-293: ELEV0138-002 prices the Town of Stony Point for the same job, so ELEV0001-002 covers the rest of Rockland"}
-],
- "missed": [],
- "unsure": [{"item": "ELEV0001-002 vacation credit 4%/6%/8% by years of service (lines 252-276)", "resolution": "tiered by tenure, no single percentage; source text stays in notes and records stand"}]}

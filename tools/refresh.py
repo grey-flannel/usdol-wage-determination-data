@@ -39,15 +39,11 @@ from usdol_wage_determination_model import TUPLE_COLUMNS, Provenance, WageDeterm
 from build_records import create_located_wage_determinations, serialize_wage_determinations
 from dataset import check_document, compare_manifests, describe_changes, document_key, get_end_dates
 from dataset import drop_duplicate_records, get_record_ids, split_document_key
-from parse_document import CORRECTION_NOTE_PATTERN, get_counties, get_publication_date, is_flat_layout
-from parse_document import read_header_county_list
-from review_edits import ReviewError, apply_edits
+from parse_document import CORRECTION_NOTE_PATTERN, get_publication_date
 from sam_client import DOCUMENT_URL, SamClient, SamError
 
 
 DEFAULT_DATASET = pathlib.Path('data', 'dataset')
-# Reviews of legacy documents against their sources, whose corrections apply to the parsed records (README.md)
-DEFAULT_REVIEWS = pathlib.Path(__file__).parent.parent / 'legacy-reviews'
 # Give up fetching for this run after this many documents in a row fail every retry: SAM.gov is down
 MAX_CONSECUTIVE_FETCH_ERRORS = 5
 
@@ -125,8 +121,7 @@ def get_decisions(previous_decisions, index, document_keys):
             'revision_number': index_entry['revisionNumber'],
             'modified_date': index_entry.get('modifiedDate'),
             'construction_types': index_entry.get('constructionTypes', []),
-            # The index can name a county twice (St Joseph in MI20260158), which would double a statewide document's
-            # records where its counties stand in for the header's
+            # The index can name a county twice (St Joseph in MI20260158)
             'counties': list(dict.fromkeys(county['value']
                                            for county in index_entry['location']['state'].get('counties', []))),
         }
@@ -233,73 +228,45 @@ def hash_records(records):
     return sha256(b''.join(orjson.dumps(record) + b'\n' for record in records))
 
 
-# A legacy document whose records two readers checked against the source and corrected
-REVIEWED_VERIFICATION = 'reviewed'
-
-
 def get_corrections(records):
     """The source typo corrections the parser applied to a document, as its records' notes word them."""
     notes = (record.get('notes') or '' for record in records)
     return sorted({match for text in notes for match in re.findall(CORRECTION_NOTE_PATTERN, text)})
 
 
-def parse_document_entry(key, text, active, end_date, index_entry, fallback_counties=None, parser_version=None,
-                         review=None):
-    """Parse one document into its records and manifest entry.
-
-    Every record gets the document's verification level and its provenance. A flat-layout document is validated
-    when it passes the structural checks and parsed when they flag it. A legacy-layout document stays parsed either
-    way until it is reviewed against its source (REVIEWED_VERIFICATION).
-
-    The entry's records hash leaves out both, so it changes only when what the parser read from the document does,
-    not with the parser's commit or the checks' verdict, which the flags record.
-
-    A review ({"source_sha256": ..., "edits": [...]}, as legacy-reviews/ holds them) corrects the parsed records
-    before they are checked and hashed; a copy an edit adds keeps the lines of the record it was copied from. A
-    review made for another text of the document, or whose edits don't apply, fails the document as a parse error
-    does, so no record is published uncorrected or half corrected.
-    """
-    return stamp_document_entry(*parse_document(key, text, active, end_date, index_entry, fallback_counties, review),
-                                parser_version)
+def parse_document_entry(key, text, active, end_date, index_entry, parser_version=None):
+    """Parse one document into its manifest entry and records, each with the document's verification level (validated
+    when it passes the structural checks, parsed when they flag it), its id and its provenance."""
+    return stamp_document_entry(*parse_document(key, text, active, end_date, index_entry), parser_version)
 
 
-def parse_document(key, text, active, end_date, index_entry, fallback_counties=None, review=None):
-    """What parse_document_entry makes before it stamps the records with their provenance: the manifest entry, the
-    records without verification or provenance, and each record's source lines. Nothing in it depends on the
-    parser's commit."""
+def parse_document(key, text, active, end_date, index_entry):
+    """What parse_document_entry makes before it stamps the records: the manifest entry, the records without id,
+    verification or provenance, and each record's source lines. The entry's records hash is of these, so it changes
+    only when what the parser read from the document does, not with the parser's commit or the checks' verdict."""
     decision_number, modification_number = split_document_key(key)
+    # Only the legacy layout's documents were reviewed; the entries say so for every document
     entry = {'decision_number': decision_number, 'modification_number': modification_number, 'state': key[:2],
              'source_sha256': sha256(text.encode()), 'active': active, 'end_date': end_date,
-             'reviewed': review is not None, 'review_edits': len(review['edits']) if review else 0}
+             'reviewed': False, 'review_edits': 0}
     try:
         entry['publication_date'] = get_publication_date(text)
     except (TypeError, ValueError):
         entry['publication_date'] = None
     try:
         wage_determinations, source_lines = zip(*create_located_wage_determinations(
-            decision_number, modification_number, active, text, end_date, fallback_counties), strict=True)
-        records = serialize_wage_determinations(wage_determinations)
-        if review is not None:
-            if review['source_sha256'] != entry['source_sha256']:
-                raise ReviewError(f'the review is of source {review["source_sha256"]}, not this one')
-            corrected = apply_edits(records, review['edits'])
-            if not corrected:
-                raise ReviewError('the edits leave no records')
-            source_lines = [source_lines[origin] for origin, _ in corrected]
-            records = [record for _, record in corrected]
-        records, source_lines, duplicates = drop_duplicate_records(records, source_lines)
+            decision_number, modification_number, active, text, end_date), strict=True)
+        records, source_lines, duplicates = drop_duplicate_records(serialize_wage_determinations(wage_determinations),
+                                                                   source_lines)
     except Exception as error:  # noqa: BLE001 - any parse error is an outcome to record, not a crash
         entry.update(outcome='failed', error={'type': type(error).__name__, 'message': str(error)[:1000]},
                      record_count=0, duplicate_records=0, records_sha256=None, flags=[], layout=None, verification=None,
                      corrections=[])
         return entry, [], []
-    flags = check_document(key[:2], text, records, index_entry, fallback_counties)
-    layout = 'flat' if is_flat_layout(text) else 'legacy'
-    verification = 'parsed' if flags else 'validated' if layout == 'flat' else \
-        REVIEWED_VERIFICATION if review is not None else 'parsed'
+    flags = check_document(key[:2], text, records, index_entry)
     entry.update(outcome='parsed', error=None, record_count=len(records), duplicate_records=duplicates,
-                 records_sha256=hash_records(records), flags=flags, layout=layout, verification=verification,
-                 corrections=get_corrections(records))
+                 records_sha256=hash_records(records), flags=flags, layout='flat',
+                 verification='parsed' if flags else 'validated', corrections=get_corrections(records))
     return entry, records, list(source_lines)
 
 
@@ -400,24 +367,6 @@ def get_provenance(source_sha256, decision_number, modification_number, source_l
     return provenance
 
 
-def get_fallback_counties(dataset_path, key, text, documents, decision_entry):
-    """Counties for a legacy document whose header names none, as a statewide decision's doesn't: the header
-    county list of the decision's latest flat-layout modification that parsed, or else the SAM.gov index's, as written,
-    with an asterisk on each independent city. None for any other document."""
-    if is_flat_layout(text) or get_counties(key[:2], text):
-        return None
-    decision_number, modification_number = split_document_key(key)
-    later = sorted((k for k, entry in documents.items() if entry['decision_number'] == decision_number and
-                    entry['modification_number'] > modification_number and entry['outcome'] == 'parsed'),
-                   key=split_document_key, reverse=True)
-    for later_key in later:
-        later_text = read_document(dataset_path, later_key)
-        counties = is_flat_layout(later_text) and read_header_county_list(later_text)
-        if counties:
-            return counties
-    return list(dict.fromkeys(decision_entry.get('counties') or [])) or None
-
-
 def read_document(dataset_path, key):
     # Universal newlines, as the other tools read documents, so records match theirs
     with open(document_path(dataset_path, key)) as document_file:
@@ -451,17 +400,16 @@ NEW_RECORDS = 'records.new'
 
 
 def update_state(dataset_path, state, keys, to_parse, previous_documents, decisions, end_dates, index, parser_commit,
-                 reviews_path, validate):
+                 validate):
     """Parse the state's documents in to_parse, carry the others forward, write its record files to
     NEW_RECORDS, and return its documents' manifest entries.
 
     States are independent of each other, so each can run in its own worker process: the other arguments need only hold
-    the state's own. Within a state the documents go latest first, so a legacy statewide modification can take its
-    counties from a later flat one.
+    the state's own.
     """
     documents, state_records = {}, {}
     published = read_published_records(dataset_path / 'records', state)
-    for key in sorted(keys, key=split_document_key, reverse=True):
+    for key in sorted(keys, key=split_document_key):
         decision_number, modification_number = split_document_key(key)
         latest = decisions[decision_number]['active'] and \
             modification_number == decisions[decision_number]['revision_number']
@@ -470,19 +418,17 @@ def update_state(dataset_path, state, keys, to_parse, previous_documents, decisi
             documents[key], state_records[key] = carry_document(key, previous_documents[key], published.get(key, []),
                                                                 latest, end_date, validate)
             continue
-        text = read_document(dataset_path, key)
         documents[key], state_records[key] = parse_document_entry(
-            key, text, latest, end_date, index.get(decision_number) if latest else None,
-            get_fallback_counties(dataset_path, key, text, documents, decisions[decision_number]), parser_commit,
-            read_json(pathlib.Path(reviews_path, state, f'{key}.json'), None))
-    records = [record for key in sorted(keys, key=split_document_key) for record in state_records[key]]
+            key, read_document(dataset_path, key), latest, end_date, index.get(decision_number) if latest else None,
+            parser_commit)
+    records = [record for document_records in state_records.values() for record in document_records]
     if records:
         write_records(dataset_path / NEW_RECORDS, state, records)
     return documents
 
 
 def update_states(dataset_path, keys_by_state, to_parse, previous_documents, decisions, end_dates, index,
-                  parser_commit, reviews_path, validate, workers):
+                  parser_commit, validate, workers):
     """Update every state, in worker processes when workers is more than 1, and return the manifest entries of all of
     them in state order, as one process taking the states in turn would."""
     def arguments(state):
@@ -493,7 +439,7 @@ def update_states(dataset_path, keys_by_state, to_parse, previous_documents, dec
                 {number: entry for number, entry in decisions.items() if in_state(number)},
                 {document: date for document, date in end_dates.items() if in_state(document[0])},
                 {number: entry for number, entry in index.items() if in_state(number)},
-                parser_commit, reviews_path, validate)
+                parser_commit, validate)
 
     states = sorted(keys_by_state)
     if workers <= 1:
@@ -509,19 +455,17 @@ def update_states(dataset_path, keys_by_state, to_parse, previous_documents, dec
     return {key: entry for state in states for key, entry in results[state].items()}
 
 
-def refresh(dataset_path, sam_client=None, index=None, max_fetch=None, now=None, log=print, reviews_path=None,
-            workers=1, reparse=()):
+def refresh(dataset_path, sam_client=None, index=None, max_fetch=None, now=None, log=print, workers=1,
+            reparse=()):
     """Run the pipeline over a data set directory and return the new manifest.
 
     Pass a SamClient to fetch the index and documents, or an index (list of search results) to work offline.
-    reviews_path holds the document reviews, as {state}/{key}.json, DEFAULT_REVIEWS when None. workers is how many
-    states are handled at once, each in a worker process; fetching stays in this process. With 1, the default, no
-    worker process is started. reparse names published documents to parse again (select_reparse).
+    workers is how many states are handled at once, each in a worker process; fetching stays in this process. With 1,
+    the default, no worker process is started. reparse names published documents to parse again (select_reparse).
 
     An online run can become a release, so it refuses to reparse everything, and stops if a published document it
     reparses fails, rather than drop the document's records. Offline, that is a result to read in changes.json.
     """
-    reviews_path = DEFAULT_REVIEWS if reviews_path is None else reviews_path
     reparse = {name.upper() for name in reparse}
     if 'ALL' in reparse and sam_client is not None:
         raise ValueError('reparsing everything is a test of the parser, so it must be offline')
@@ -574,7 +518,7 @@ def refresh(dataset_path, sam_client=None, index=None, max_fetch=None, now=None,
         keys_by_state.setdefault(key[:2], []).append(key)
     validate = previous.get('model_version') not in (None, model_version)
     documents = update_states(dataset_path, keys_by_state, to_parse, previous_documents, decisions, end_dates, index,
-                              parser_commit, reviews_path, validate, workers)
+                              parser_commit, validate, workers)
     lost = sorted(key for key in reparse_keys if documents[key]['outcome'] != 'parsed')
     if lost and sam_client is not None:
         raise DatasetError(f'published documents no longer parse: {", ".join(lost[:20])}')

@@ -1,7 +1,0 @@
-{"verdicts": [
-{"edit":1,"verdict":"confirm","reason":"line 23 prints (6) Loader under the heading with a single parenthesis"},
-{"edit":2,"verdict":"confirm","reason":"lines 24-25 print (8) Paver (Asphalt, Aggregate, and Concrete) with single outer parenthesis"},
-{"edit":3,"verdict":"confirm","reason":"line 32 prints (1) Common or General"},
-{"edit":4,"verdict":"confirm","reason":"lines 33-34 print (3) Mason Tender- Cement/Concrete"},
-{"edit":5,"verdict":"confirm","reason":"line 35 prints (4) Pipelayer"}],
-"missed": [], "unsure": []}

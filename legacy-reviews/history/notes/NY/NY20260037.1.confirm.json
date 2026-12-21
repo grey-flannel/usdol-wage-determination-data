@@ -1,6 +1,0 @@
-{"verdicts": [
- {"edit": 1, "verdict": "confirm", "reason": "lines 485-492 list exactly these townships for the northern zone"},
- {"edit": 2, "verdict": "confirm", "reason": "lines 493-494 southern zone is the remaining townships; area text follows source"},
- {"edit": 3, "verdict": "confirm", "reason": "line 366 prints the remainder of the county beside IRON0012-008's named townships"}],
- "missed": [],
- "unsure": [{"item": "ELEC0043-004 remainder area (lines 75-82)", "resolution": "records already carry the remainder area in the source's words; towns not listable, records stand"}]}

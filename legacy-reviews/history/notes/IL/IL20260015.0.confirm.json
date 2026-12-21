@@ -1,6 +1,0 @@
-{"verdicts": [
- {"edit": 1, "verdict": "confirm", "reason": "line 245 block names no counties; the other electrician blocks (ELEC0034-012, 0034-015, 0146-003, 0193-004, 0538-008) price Mason whole, Adams, Vermilion, Cass, Logan etc., and only townships of De Witt (lines 166-168), leaving the rest"},
- {"edit": 2, "verdict": "confirm", "reason": "ELEC0146-003 prices only Arcola, Burbon, Garrett and part of Tuscola in Douglas"},
- {"edit": 3, "verdict": "confirm", "reason": "ELEC0146-003 prices only five townships of Piatt"}],
- "missed": [],
- "unsure": []}

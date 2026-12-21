@@ -1,6 +1,0 @@
-{"verdicts": [
-{"edit":1,"verdict":"confirm","reason":"source prints _Backhoe as an indented label; underscore is a print artifact"},
-{"edit":2,"verdict":"confirm","reason":"same for _Bulldozer"},
-{"edit":3,"verdict":"confirm","reason":"same for _Forklift"},
-{"edit":4,"verdict":"confirm","reason":"same for _Loader"}],
-"missed": [], "unsure": []}

@@ -1,4 +1,0 @@
-{"verdicts": [{"edit": 1, "verdict": "confirm", "reason": "lines 54-55 print POWER EQUIPMENT OPERATOR then (1) Tower Crane; the doubled parenthesis is parser wrapping"},
- {"edit": 2, "verdict": "confirm", "reason": "lines 56-57 print (3) Hydro Crane; Crane (All Other Types); the doubled opening parenthesis is parser wrapping"}],
- "missed": [],
- "unsure": []}

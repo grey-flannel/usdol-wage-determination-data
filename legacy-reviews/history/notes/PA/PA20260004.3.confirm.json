@@ -1,7 +1,0 @@
-{"verdicts":[
-{"edit":1,"verdict":"confirm","reason":"lines 389-393 list the towns Bucks includes, as Chester's list does; no other ironworker block prices Bucks; text matches source spelling"},
-{"edit":2,"verdict":"confirm","reason":"lines 427-431 list the Bucks towns; text matches source spelling"},
-{"edit":3,"verdict":"confirm","reason":"lines 466-470 list the Bucks towns; text matches source spelling"}],
-"missed":[],
-"unsure":[{"item":"Bucks has no remainder ironworker block","resolution":"records keep the towns as area per brief; nothing dropped"},
-{"item":"ELEC0126-002 Bucks REMAINDER OF BUCKS COUNTY","resolution":"source prints it (lines 108-109); records stand"}]}
