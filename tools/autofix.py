@@ -263,7 +263,8 @@ def get_verdict(gate, lint_status, test_status, tests, base_count, golden_count,
     """land, review or reject, with the reasons, from checks the workflow ran itself.
 
     reject: the patch is outside the allowlist, or lint, tests or the issue's documents fail.
-    review: it works, but a published record changes, another document newly fails, or the gate wants a person.
+    review: it works, but a published record changes, another document's records change, newly fail or are newly
+    flagged, or the gate wants a person.
     land: none of the above.
     """
     rejections = list(gate['path_problems'])
@@ -295,6 +296,11 @@ def get_verdict(gate, lint_status, test_status, tests, base_count, golden_count,
     newly_failed = (changes or {}).get('newly_failed', [])
     if newly_failed:
         reviews.append(f'{len(newly_failed)} other documents newly fail to parse')
+    # The verify job reran the whole data set before and after the patch, so these are the records the fix moves
+    for kind, what in (('records_changed', 'have records that change'), ('newly_flagged', 'are newly flagged')):
+        others = [key for key in (changes or {}).get(kind, []) if key not in keys]
+        if others:
+            reviews.append(f'{len(others)} other documents {what}: {", ".join(f"`{key}`" for key in others[:20])}')
     decision = 'reject' if rejections else 'review' if reviews else 'land'
     return {'decision': decision, 'rejections': rejections, 'reviews': reviews, 'changed': gate['changed'],
             'keys': keys, 'changes': {kind: (changes or {}).get(kind, []) for kind in

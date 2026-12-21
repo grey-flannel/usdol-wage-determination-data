@@ -244,7 +244,7 @@ def verdict(gate=CLEAN_GATE, lint_status=0, test_status=0, junit_text=PASSING, b
             changes=None, manifest=FIXED_MANIFEST):
     tests = read_junit(junit_text) if junit_text else None
     return get_verdict(gate, lint_status, test_status, tests, base_count, golden_count,
-                       changes or {'newly_parsed': KEYS, 'newly_failed': [], 'records_changed': ['TX20240271.5']},
+                       changes or {'newly_parsed': KEYS, 'newly_failed': [], 'records_changed': []},
                        manifest, KEYS)
 
 
@@ -265,7 +265,7 @@ def test_collected_count_is_read_from_pytest_output():
 def test_a_clean_fix_lands():
     result = verdict()
     assert (result['decision'], result['rejections'], result['reviews']) == ('land', [], [])
-    assert result['changes']['records_changed'] == ['TX20240271.5']
+    assert result['changes']['newly_parsed'] == KEYS
 
 
 def test_a_changed_published_record_needs_review():
@@ -281,6 +281,16 @@ def test_the_gate_and_new_failures_elsewhere_need_review():
     result = verdict(gate=gate, changes=changes)
     assert result['decision'] == 'review'
     assert result['reviews'] == ['`tools/parse_document.py` uses words ...', '1 other documents newly fail to parse']
+
+
+def test_a_fix_that_moves_other_documents_needs_review():
+    changes = {'newly_parsed': KEYS, 'newly_failed': [], 'records_changed': ['TX20240271.5', 'TX20240271.7'],
+               'newly_flagged': ['NM20260044.1']}
+    result = verdict(changes=changes)
+    assert result['decision'] == 'review'
+    assert result['reviews'] == ['1 other documents have records that change: `TX20240271.5`',
+                                 '1 other documents are newly flagged: `NM20260044.1`']
+    assert result['changes']['records_changed'] == ['TX20240271.5', 'TX20240271.7']
 
 
 @pytest.mark.parametrize('arguments, rejection', [
@@ -312,7 +322,8 @@ def test_agent_text_cannot_break_out_of_its_block():
 
 def test_comments_carry_the_reasons_and_the_agent_report():
     review = verdict(test_status=1, junit_text=PASSING.replace(
-        '</testcase></testsuite>', '<failure /></testcase></testsuite>'))
+        '</testcase></testsuite>', '<failure /></testcase></testsuite>'),
+        changes={'newly_parsed': KEYS, 'newly_failed': [], 'records_changed': ['TX20240271.5']})
     agent = {'outcome': 'fixed', 'summary': 'Split the notes marker.', 'moved_documents': '1 record changed'}
     comment = make_comment('review', review, agent, 'https://github.com/o/r/pull/5', 'https://github.com/o/r/runs/1')
     assert comment.startswith('The automatic fix works but needs review before it merges: '

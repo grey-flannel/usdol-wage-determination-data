@@ -596,7 +596,8 @@ and the issue is closed, when all of these hold:
 - `ruff check tools/ tests/` and `pytest` pass, with no test skipped or lost.
 - Every document the issue names now parses.
 - No published record in `wage-determinations/` changes (`test_published_records.py` passes).
-- No other document newly fails to parse.
+- No other document newly fails to parse, is newly flagged or has records that change, in a
+  rerun of the whole data set from the latest release before and after the patch.
 - `CLAUDE.md` is unchanged.
 - The changed Python uses no import, attribute name, dunder name or builtin such as `open`
   or `getattr` that its file didn't already use. A new test file may use what the existing
