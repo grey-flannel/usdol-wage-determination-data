@@ -279,10 +279,11 @@ strings for missing values and every value as text.
 Each release's `changes.json` compares its manifest with the previous release's. `changed`
 is true in every published release. `generated` is the run time, and `fetch_errors` lists
 documents SAM.gov could not be asked for in that run. The other keys are lists of
-decision numbers or document keys:
+decision numbers or document keys, apart from `model_version_changed`:
 
 | Key | Meaning |
 | --- | --- |
+| `model_version_changed` | The model version change, such as `0.9.1 to 1.0.0`, when the release uses a new one. Every record is rewritten then, even where no document's `records_sha256` moves. |
 | `decisions_added` | Decisions new to the data set. |
 | `decisions_deactivated` | Decisions that left the active index. |
 | `modifications_added` | Modifications new to the data set. |

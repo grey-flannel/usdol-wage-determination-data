@@ -115,7 +115,7 @@ The data set directory holds:
   periodic fringe totals, the holiday list and the two source line numbers typed.
   `minimum_wages` is a JSON array.
 - `changes.json` and `changes.md`: what this run changed against the previous manifest:
-  decisions added or gone from the index, modifications added or missing, documents whose
+  a new model version, decisions added or gone from the index, modifications added or missing, documents whose
   records changed with the parser or model, documents whose `active` flag or end date
   changed, and documents that newly fail, parse, or are flagged or cleared.
 - `failures.json`: every document that fails or is flagged, with the error or flags and its

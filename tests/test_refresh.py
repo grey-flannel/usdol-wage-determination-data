@@ -151,7 +151,19 @@ def test_second_run_with_nothing_new_changes_nothing(tmp_path, fake):
     assert (tmp_path / 'changes.md').read_text().endswith(RELEASE_FOOTER)
 
 
-NOW = datetime.datetime(2026, 6, 1, tzinfo=datetime.UTC)
+def test_a_new_model_version_is_a_change_even_when_no_records_hash_moves(tmp_path, fake):
+    run(tmp_path, fake)
+    manifest = read_json(tmp_path / 'manifest.json')
+    (tmp_path / 'manifest.json').write_bytes(orjson.dumps({**manifest, 'model_version': '0.0.1'}))
+    run(tmp_path, fake)
+    changes = read_json(tmp_path / 'changes.json')
+    assert changes['changed']
+    assert changes['model_version_changed'] == [f'0.0.1 to {manifest["model_version"]}']
+    assert changes['records_changed'] == []
+    assert '## Model version (1)' in (tmp_path / 'changes.md').read_text()
+
+
+NOW =datetime.datetime(2026, 6, 1, tzinfo=datetime.UTC)
 
 
 def outputs(dataset_path):

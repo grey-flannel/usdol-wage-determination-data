@@ -249,6 +249,7 @@ See the [data dictionary](https://github.com/grey-flannel/usdol-wage-determinati
 """
 
 CHANGE_KINDS = {
+    'model_version_changed': 'Model version',
     'decisions_added': 'Decisions added',
     'decisions_deactivated': 'Decisions that left the active index',
     'modifications_added': 'Modifications added',
@@ -269,6 +270,9 @@ def compare_manifests(previous, current):
     previous_documents = previous.get('documents', {})
     current_documents = current['documents']
     changes = {kind: [] for kind in CHANGE_KINDS}
+    # Every record is rewritten by the new model, even where no records hash moves, so it is a release of its own
+    if previous.get('model_version') and previous['model_version'] != current['model_version']:
+        changes['model_version_changed'] = [f'{previous["model_version"]} to {current["model_version"]}']
     changes['decisions_added'] = sorted(d for d in current_decisions if d not in previous_decisions)
     changes['decisions_deactivated'] = sorted(d for d, entry in current_decisions.items() if not entry['active']
                                               and previous_decisions.get(d, {}).get('active'))
