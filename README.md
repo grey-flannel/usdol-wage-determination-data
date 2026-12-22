@@ -173,11 +173,19 @@ files, the manifest, `index.json`, `changes.json`, `failures.json` and the docum
 `changes.md` as the notes. It then runs `file_issues.py`, which files or updates one issue
 labelled `parse-failure` per decision and error, matched to open issues by a hidden marker
 so none is duplicated. More than 25 newly failing documents in one run get a single "format
-changed" issue instead. Flagged documents get no issues. Preview what it would do with:
+changed" issue instead. Preview what it would do with:
 
 ```bash
 uv run tools/file_issues.py data/dataset/failures.json --dry-run
 ```
+
+The flags on active documents share one issue, labelled `flagged-documents`, whose text
+always lists the current ones. A flag it hasn't reported gets a comment, which GitHub sends
+to anyone watching the repository's issues. The next modification of a decision with the same
+flags does not. Close the issue once its flags are seen; a new one reopens it.
+
+To be told about new releases and problems, watch the repository on GitHub: Watch, Custom,
+then Releases, Issues and Pull requests.
 
 The workflow uses only the built-in `GITHUB_TOKEN`. GitHub disables scheduled workflows in
 a repository with no activity for 60 days; re-enable it from the Actions tab if that

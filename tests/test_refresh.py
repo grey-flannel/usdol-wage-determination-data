@@ -2,6 +2,7 @@
 
 import datetime
 import gzip
+import json
 import re
 from pathlib import Path
 
@@ -12,6 +13,7 @@ import pytest
 
 from usdol_wage_determination_model import WageDetermination
 
+import file_issues
 import refresh as refresh_module
 from dataset import RELEASE_FOOTER
 from file_issues import get_issues, plan_actions
@@ -552,6 +554,52 @@ def test_issues_group_by_decision_and_error_and_do_not_duplicate_open_ones():
     failures['documents'].append(failure('IN20260003.4'))
     assert [(action, number) for action, number, _ in plan_actions(get_issues(failures, 25), open_issues)] == \
         [('update', 7), ('create', None)]
+
+
+def test_flagged_documents_share_one_issue_that_comments_only_on_new_flags(monkeypatch):
+    issues, calls = [], []
+
+    def fake_gh(*arguments, stdin=None):
+        calls.append(arguments[1])
+        if arguments[1] == 'list':
+            return json.dumps(issues)
+        if arguments[:2] == ('issue', 'create'):
+            issues.append({'number': 9, 'state': 'OPEN', 'body': stdin})
+        elif arguments[1] == 'edit':
+            issues[0]['body'] = stdin
+        elif arguments[1] == 'reopen':
+            issues[0]['state'] = 'OPEN'
+        elif arguments[1] == 'comment':
+            comments.append(stdin)
+        return ''
+
+    def report(*documents):
+        calls.clear()
+        file_issues.report_flags({'documents': documents}, dry_run=False)
+        return calls[1:]
+
+    def flagged(key, active=True, **flag):
+        return {**failure(key), 'outcome': 'flagged', 'active': active, 'flags': [flag]}
+
+    comments = []
+    monkeypatch.setattr(file_issues, 'gh', fake_gh)
+    alaska = {'check': 'county-fips', 'counties': ['Valdez-Cordova']}
+    long = {'check': 'classification-length', 'lengths': [3023]}
+    assert report(failure('CA20260001.1'), flagged('AK20260001.7', active=False, **alaska)) == []
+    assert report(flagged('AK20260001.8', **alaska), flagged('IL20260001.1', **long)) == ['create', 'create']
+    assert report(flagged('AK20260001.8', **alaska), flagged('IL20260001.1', **long)) == []
+    # The same flags on the next modifications only change the text, even of a closed issue
+    issues[0]['state'] = 'CLOSED'
+    assert report(flagged('AK20260001.9', **alaska),
+                  flagged('IL20260001.2', **{**long, 'lengths': [3040]})) == ['edit']
+    assert '`AK20260001.9`' in issues[0]['body'] and not comments
+    # A new one is commented on by itself, and reopens the issue
+    new = flagged('NM20260044.2', check='index-counties', only_in_index=['TAOS'])
+    assert report(flagged('AK20260001.9', **alaska), new) == ['reopen', 'comment', 'edit']
+    assert 'NM20260044.2' in comments[0] and 'AK20260001' not in comments[0]
+    # Flags that clear leave the text, and one that comes back is new again
+    assert report(new) == ['edit']
+    assert report(flagged('AK20260001.10', **alaska), new) == ['comment', 'edit']
 
 
 def test_many_new_failures_file_one_format_changed_issue():
