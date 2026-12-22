@@ -75,7 +75,7 @@
       "type": "object"
     },
     "Fringe": {
-      "description": "Fringe benefits: a fixed hourly amount, a percentage of the base rate, periodic amounts, plus paid holidays.",
+      "description": "Fringe benefits: a fixed hourly amount, percentage of the base rate, periodic amounts, holidays and vacation.",
       "properties": {
         "fixed": {
           "anyOf": [
@@ -126,6 +126,16 @@
           "title": "Holidays",
           "type": "array",
           "uniqueItems": true
+        },
+        "vacation": {
+          "default": null,
+          "description": "Vacation that depends on length of service, in order of service, in addition to the other amounts; at most one tier applies to an employee, and service outside every tier has no vacation listed",
+          "items": {
+            "$ref": "#/$defs/VacationTier"
+          },
+          "minItems": 1,
+          "title": "Vacation",
+          "type": "array"
         }
       },
       "title": "Fringe",
@@ -341,6 +351,73 @@
         "source_sha256"
       ],
       "title": "Provenance",
+      "type": "object"
+    },
+    "VacationTier": {
+      "description": "Vacation earned by employees within a range of service: a percentage, an hourly amount, or paid time off.",
+      "properties": {
+        "service_months_min": {
+          "description": "Months of service at which the tier starts, inclusive; 0 when it applies from hire",
+          "minimum": 0,
+          "title": "Service Months Min",
+          "type": "integer"
+        },
+        "service_months_max": {
+          "default": null,
+          "description": "Months of service at which the tier ends, exclusive; omitted when it has no upper limit",
+          "exclusiveMinimum": 0,
+          "title": "Service Months Max",
+          "type": "integer"
+        },
+        "percentage": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,1}|(?=[\\d.]{1,6}0*$)\\d{0,1}\\.\\d{0,4}0*$)",
+              "type": "string"
+            }
+          ],
+          "default": null,
+          "description": "Vacation credit as a fraction of the base rate, e.g. 0.08 for 8%",
+          "title": "Percentage"
+        },
+        "fixed": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,3}|(?=[\\d.]{1,8}0*$)\\d{0,3}\\.\\d{0,4}0*$)",
+              "type": "string"
+            }
+          ],
+          "default": null,
+          "description": "Vacation credit in currency per hour",
+          "title": "Fixed"
+        },
+        "weeks": {
+          "default": null,
+          "description": "Weeks of paid vacation per year, added to any days",
+          "exclusiveMinimum": 0,
+          "title": "Weeks",
+          "type": "integer"
+        },
+        "days": {
+          "default": null,
+          "description": "Days of paid vacation per year, added to any weeks",
+          "exclusiveMinimum": 0,
+          "title": "Days",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "service_months_min"
+      ],
+      "title": "VacationTier",
       "type": "object"
     },
     "Verification": {

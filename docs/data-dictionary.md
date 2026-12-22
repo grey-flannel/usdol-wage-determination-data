@@ -145,7 +145,7 @@ rate covers the county, though the classification text may still name smaller pl
 exist, but the parser does not set it, so these columns are empty. The same goes for
 `job.subclassification`, since the parser keeps a subclassification in the classification text.
 
-### Rates, fringes and holidays
+### Rates, fringes, vacation and holidays
 
 `wage.rate` is the base rate and `wage.unit` says per what, `hour` unless the document
 says its rates are per day. `wage.fringe.fixed` is dollars per hour. `wage.fringe.percentage`
@@ -156,6 +156,47 @@ amounts, they are added, so the figures are totals and not itemized.
 source order. The Parquet file sums them by period into three columns. The parser takes
 such an amount only where a footnote states it flatly, with no condition, so amounts
 that apply to some work or some days stay in `notes`.
+
+`wage.fringe.vacation` is vacation that depends on length of service, as a list of tiers in
+order of service. It comes on top of the other fringe amounts. An employee gets the one
+tier their service falls in, and its benefit is one of:
+
+- `percentage`: a fraction of the base rate, so 0.08 means 8%
+- `fixed`: dollars per hour
+- `weeks` or `days`: paid time off per year
+
+`service_months_min` is where a tier starts, inclusive, and `service_months_max` where it
+ends, exclusive. A last tier with no upper limit has no `service_months_max`. An elevator
+mechanic's 6% for 6 months to 5 years and 8% after that is:
+
+```json
+[{"service_months_min": 6, "service_months_max": 60, "percentage": "0.06"},
+ {"service_months_min": 60, "percentage": "0.08"}]
+```
+
+How the wording is read:
+
+- `Over 5 years`, `more than 5 years` and `5 years or more` all start at 60 months.
+- `Under 5 years` starts at 0, and `6 months to 5 years` at 6.
+- `1 to 4 years` followed by `5 to 11 years` (Minnesota's and Wisconsin's `PAIN0106`) ends
+  at 60 months, since an employee in the fifth year has completed 4 years and not yet 5.
+- Service the document gives no vacation for is left as a gap. New Jersey's `ELEV0001`
+  gives 6% for `5 to 10 years` and 8% for `15 or more years`, and nothing in between.
+  Massachusetts' `TEAM0379` and `TEAM0059` give half a day a month from 4 months to 1 year,
+  which a tier can't hold, so their first tier starts at 12 months.
+
+Vacation that also depends on hours or days worked (`900 straight time hours or more in 1
+calendar year`) has no tiers, even where part of it goes by years. `notes` keeps the whole
+footnote in every case, so an empty `wage.fringe.vacation` beside a vacation footnote
+means the terms are there. (In NJ20260042.1 and NJ20260043.1 SAM.gov dropped the
+footnote's headings, so `job.classification` holds it instead.) A vacation contribution paid on every hour whatever the length
+of service is in `wage.fringe.percentage`, not here.
+
+Legacy-layout documents (`layout` is `legacy` in the manifest) are final and have no tiers.
+In 838 of them, 5,938 records keep an earlier form: two records per elevator rate, 6% and 8%
+in `wage.fringe.percentage`, with the service in the classification (`ELEVATOR MECHANIC
+(Under 5 years)` and `(Over 5 years)`). All of them are superseded, so no active record has
+that form. Other length-of-service vacation in legacy documents is in `notes` only.
 
 `wage.fringe.holidays` lists the holidays the document names for the row, by the names in
 the model. Where the text can be read more than one way, the reading that favors the worker
@@ -203,7 +244,7 @@ is lower than the wage.
 It is the document key (`<decision>.<modification>`), a dash, and the first 16 hex digits
 of a SHA-256 over the record's identity: its construction type, its location other than
 `county_fips` (state, county, area and zone), `rate_identifier`, `survey_date` and `job`.
-The wage, fringe, holidays and notes are left out, so the id holds through a correction to
+The wage, fringe, vacation, holidays and notes are left out, so the id holds through a correction to
 them. Each modification's records have their own ids; the same row in the next
 modification has a different one.
 
@@ -255,6 +296,7 @@ JSON and the two `first` and `last` columns in Parquet.
 | `wage.fringe.periodic.week` | decimal(12,4) | Fringe paid per week, summed. Parquet only. | No such amount. |
 | `wage.fringe.periodic.month` | decimal(12,4) | Fringe paid per month, summed. Parquet only. | No such amount. |
 | `wage.fringe.holidays` | list of string | Holidays the document names for the row, read in the worker's favor, in calendar order. | None recorded. |
+| `wage.fringe.vacation` | string (JSON array) | Vacation tiers by length of service. A list of objects in JSON, where the field is left out when there are none. | No tiers: see `notes` for vacation with other conditions. |
 | `minimum_wages` | string (JSON array) | Executive Order minimum wages the document states. A list of objects in JSON. | The document has no notice. |
 | `notes` | string | Document text the other fields do not hold. | The row has no such text. |
 | `verification` | string | `parsed`, `validated` or `reviewed`. | Never in a release. |
@@ -364,8 +406,8 @@ print(duckdb.sql("""
 print(duckdb.sql("select count(*) from read_json('NM.jsonl.gz')"))
 ```
 
-The total counts only the hourly fringe. It leaves out periodic amounts and anything in
-`notes`.
+The total counts only the hourly fringe. It leaves out periodic amounts, vacation tiers and
+anything in `notes`.
 
 ## License and disclaimer
 

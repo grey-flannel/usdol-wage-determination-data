@@ -70,6 +70,8 @@ def test_parquet_columns_follow_the_model_and_agree_with_it(tmp_path):
             for (name, parquet_value), tuple_value in zip(row.items(), record.model_dump_tuple(), strict=True):
                 assert same_value(parquet_value, tuple_value), (name, parquet_value, tuple_value)
         assert all(row['minimum_wages'] for row in rows)
+        # New York's elevator mechanics have vacation by length of service
+        assert any(row['wage_fringe_vacation'] for row in rows) == (state == 'NY')
         # Every record has the lines of its rate block
         assert all(0 < row['provenance_source_lines_first'] <= row['provenance_source_lines_last'] for row in rows)
     rows = pyarrow.parquet.read_table(tmp_path / 'records' / 'MI.parquet').to_pylist()

@@ -73,7 +73,8 @@ PARQUET_TYPES = {
     'provenance.source_lines.first': pyarrow.int32(),
     'provenance.source_lines.last': pyarrow.int32(),
 }
-# Every other column, including minimum_wages as a JSON array, is a string, as in the model's model_dump_tuple
+# Every other column, including minimum_wages and wage.fringe.vacation as JSON arrays, is a string, as in the model's
+# model_dump_tuple
 PARQUET_SCHEMA = pyarrow.schema([(name.replace('.', '_'), PARQUET_TYPES.get(name, pyarrow.string()))
                                  for name in TUPLE_COLUMNS])
 
@@ -196,7 +197,7 @@ def get_field(record, name):
         if value is None:
             return None
         value = value.get(part)
-    if name == 'minimum_wages' and value is not None:
+    if name in ('minimum_wages', 'wage.fringe.vacation') and value is not None:
         return orjson.dumps(value).decode()
     if name == 'wage.unit' and value is None and record.get('wage'):
         return 'hour'  # Left out of the JSON when it is the default

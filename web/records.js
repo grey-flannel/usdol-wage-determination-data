@@ -114,6 +114,7 @@ const COLUMNS = [
   ['wage.fringe.periodic.week', periodic('week')],
   ['wage.fringe.periodic.month', periodic('month')],
   ['wage.fringe.holidays', holidays],
+  ['wage.fringe.vacation', wage((w) => (w.fringe?.vacation ? JSON.stringify(w.fringe.vacation) : ''))],
   ['minimum_wages', (r) => (r.minimum_wages?.length ? JSON.stringify(r.minimum_wages) : '')],
   ['notes', (r) => text(r.notes)],
   ['verification', (r) => text(r.verification)],

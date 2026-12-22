@@ -525,12 +525,88 @@ def get_bare_holiday_list(notes):
     return [h for h in HOLIDAY_PATTERNS if h in holidays] or None
 
 
-def has_vacation_footnote(text):
-    # Elevator rate blocks may footnote a 6%/8% vacation credit split at 5 years of service. The rate line
-    # doesn't reliably carry a +a+b marker for it, so look for the footnote text itself. A credit with a third tier,
-    # like NY and NJ's 4%/6%/8%, doesn't fit the two rows and stays in the notes.
-    text = collapse_whitespace(text).upper()
-    return set(re.findall(r'([0-9.]+) ?%', text)) == {'6', '8'} and '5 YEARS' in text
+# Vacation that depends on length of service. The rate line doesn't reliably carry a +a+b marker for the footnote, so
+# the row's text is read for ranges of service, each beside its benefit in either order: '8% ... FOR MORE THAN 5 YEARS
+# OF SERVICE, AND 6% FOR 6 MONTHS TO 5 YEARS', 'AFTER 2, BUT LESS THAN 10 YEARS SERVICE - 10 DAYS PAID VACATION',
+# '1 WEEK VACATION FOR 1 - 5 YEARS OF SERVICE', '5 YEARS BUT LESS THAN 10 YEARS, 1.48 PER HOUR TO VACATION FUND'.
+# Apostrophes are dropped before matching.
+SMALL_NUMBERS = {'ONE': 1, 'TWO': 2, 'THREE': 3, 'FOUR': 4, 'FIVE': 5, 'SIX': 6}
+SMALL_NUMBER = r'(?<![A-Z0-9.$])(?:(?:' + '|'.join(SMALL_NUMBERS) + r')(?:\s*\([0-9]+\))?|[0-9]+)'
+VACATION_BENEFIT = (r'(?P<percentage>[0-9]+(?:\.[0-9]+)?)\s*%|'
+                    r'(?P<fixed>[0-9]*\.[0-9]+) PER HOUR TO VACATION FUND|'
+                    r'(?P<time_off>' + SMALL_NUMBER + r') (?P<time_unit>WEEK|DAY)S?(?: OF)?(?: PAID)? VACATION')
+SERVICE_RANGE = (r'(?P<low>' + SMALL_NUMBER + r')(?: (?P<low_unit>MONTH|YEAR)S?)?'
+                 r'(?P<joint> TO | ?- ?|,? BUT LESS THAN )(?P<high>' + SMALL_NUMBER + r') YEARS?(?![A-Z])|'
+                 r'(?:LESS THAN|UNDER) (?P<under>' + SMALL_NUMBER + r') YEARS?(?![A-Z])|'
+                 r'(?P<first>FIRST YEAR)(?![A-Z])|'
+                 # 'MORE THAN 5 YEARS', '5 YEARS OR MORE', '5 OR MORE YEARS', 'AFTER 1 YEAR' and '5 YEARS SERVICE'
+                 r'(?P<start>' + SMALL_NUMBER + r')(?: OR MORE)? YEARS?(?![A-Z])')
+VACATION_TOKEN = re.compile(VACATION_BENEFIT + '|' + SERVICE_RANGE)
+# Vacation that takes a number of hours or days worked as well: '900 STRAIGHT TIME HOURS OR MORE IN 1 CALENDAR YEAR',
+# 'HAS WORKED 150 DAYS', 'AFTER 130 WORK DAYS', '30 DAYS OF EMPLOYMENT', '125 DAYS RECEIVE TWO WEEKS'. No tier can say
+# that, so the whole schedule stays in the notes. Working '5 CONSECUTIVE DAYS BEFORE' is about holidays.
+VACATION_WORK_CONDITION = (r'(?<![0-9.])[0-9]+ (?:(?:STRAIGHT TIME )?(?:HOURS|HRS)|WORK ?DAYS|'
+                           r'DAYS (?:OF EMPLOYMENT|RECEIVE|WITHIN A YEAR))(?![A-Z])|(?<![A-Z])WORKED [0-9]+ DAYS')
+# Massachusetts' teamsters earn part of a day a month in the first year, which no tier can say, before their weeks
+MONTHLY_VACATION = r'[0-9]+ MONTHS TO 1 YEAR OF SERVICE RECEIVE 1/2 DAYS PAY PER MONTH'
+
+
+def read_small_number(text):
+    return int(text) if text.isdigit() else SMALL_NUMBERS[re.match('[A-Z]+', text)[0]]
+
+
+def read_service_range(match):
+    """The months of service a VACATION_TOKEN names, from the first to the one it ends before (None when it has no
+    end), and whether it ends with a year ('1 TO 4 YEARS') that the next range may show to be included."""
+    if match['under']:
+        return 0, 12 * read_small_number(match['under']), False
+    if match['first']:
+        return 0, 12, False
+    if match['start']:
+        return 12 * read_small_number(match['start']), None, False
+    in_years = match['low_unit'] != 'MONTH'
+    return (read_small_number(match['low']) * (12 if in_years else 1), 12 * read_small_number(match['high']),
+            in_years and 'LESS' not in match['joint'])
+
+
+def read_vacation_benefit(match):
+    if match['percentage']:
+        return {'percentage': str(decimal.Decimal(match['percentage']) / 100)}
+    if match['fixed']:
+        return {'fixed': str(decimal.Decimal(match['fixed']))}
+    return {f'{match["time_unit"].lower()}s': read_small_number(match['time_off'])}
+
+
+def get_vacation_tiers(text):
+    """The vacation a row's footnote gives by length of service, as model VacationTier dicts in order of service, or
+    None when it gives none or says anything the tiers can't hold: a condition on hours or days worked, a range or a
+    benefit without the other, or ranges that overlap. 'MORE THAN 5 YEARS' and '5 YEARS OR MORE' both start at 60
+    months. A range with no end stops where the next starts, and so does one that ends the year before ('1 TO 4 YEARS'
+    before '5 TO 11 YEARS' is under 5 years); any other gap in the source is left as a gap."""
+    text = re.sub("['\u2019]", '', collapse_whitespace(text).upper())
+    if re.search(VACATION_WORK_CONDITION, text):
+        return None
+    tokens = list(VACATION_TOKEN.finditer(re.sub(MONTHLY_VACATION, '', text)))
+    if not tokens or len(tokens) % 2:
+        return None
+    ranges = []
+    for pair in zip(tokens[::2], tokens[1::2]):
+        benefits = [token for token in pair if token['percentage'] or token['fixed'] or token['time_off']]
+        if len(benefits) != 1:
+            return None
+        service = pair[0] if benefits[0] is pair[1] else pair[1]
+        ranges.append((*read_service_range(service), read_vacation_benefit(benefits[0])))
+    ranges.sort(key=lambda service: service[0])
+    if len({tuple(benefit) for *_, benefit in ranges}) != 1:
+        return None
+    tiers = []
+    for (low, high, ends_with_year, benefit), following in itertools.zip_longest(ranges, ranges[1:]):
+        if following and (high is None or (ends_with_year and following[0] == high + 12)):
+            high = following[0]
+        if following and high > following[0] or high is not None and high <= low:
+            return None
+        tiers.append({'service_months_min': low, **({} if high is None else {'service_months_max': high}), **benefit})
+    return tiers
 
 
 # A vacation contribution paid on every hour worked, whatever the length of service, like 'VACATION: EIGHT PERCENT (8%)
@@ -1627,15 +1703,10 @@ def get_group_definition(classification, notes):
 def get_block_classifications(job_wage, counties):
     """A row's classification compared across rate blocks, as get_unscoped_classification compares it, and also with
     its words made singular and a word said twice running said once, since union blocks of one job word it as
-    'ROOFER' or as 'Roofers:' over 'Roofer'. The suffix of a vacation credit split ('(More than 5 years)') doesn't
-    count, since a row with counties carries it after them. A row naming a group its block's footnotes define
+    'ROOFER' or as 'Roofers:' over 'Roofer'. A row naming a group its block's footnotes define
     ('Laborers: (Group 1)' over 'Group 1: Adzeman, Wrecking Laborer') is compared with the group's jobs as well, since
     blocks of one craft number different jobs alike."""
     classification = job_wage.job['classification']
-    suffixes = {*VACATION_SUFFIXES.values(), DEFAULT_VACATION_SUFFIXES,
-                tuple(suffix for _, suffix in VACATION_LOW_WORDINGS + VACATION_HIGH_WORDINGS)}
-    for suffix in itertools.chain.from_iterable(suffixes):
-        classification = classification.removesuffix(suffix)
     words = [re.sub(r'(?<=[A-Z]{2})S$', '', word)
              for word in re.findall(r'[A-Z]+', get_unscoped_text(classification, counties))]
     singular = ''.join(word for i, word in enumerate(words) if not i or word != words[i - 1])
@@ -1774,27 +1845,6 @@ FLAT_RATE_LINE = re.compile(r'^(.*?)\.*\s*\$\s*([0-9][0-9,]*\.[0-9]+)\s+'
 # text can end a line with a dollar amount.
 FLAT_RATE_ONLY_LINE = re.compile(r'^(.*?)\.{3,}\s*\$\s*([0-9][0-9,]*\.[0-9]+)()()\s*$')
 
-# Suffixes for the two rows an elevator vacation footnote produces, matching each state's footnote wording
-VACATION_SUFFIXES = {
-    'CA': (' (6 months to 5 years)', ' (More than 5 years)'),
-    'CO': (' (Under 5 years)', ' (Over 5 years)'),
-    'MO': (' (6 months to 5 years)', ' (5 years or more)'),
-    'NH': (' (6 months to 5 years)', ' (5 years or more)'),
-    'NJ': (' (6 months to 5 years)', ' (5 years or more)'),
-    'NM': (' (Less than 5 years)', ' (More than 5 years)'),
-    'OH': (' (Less than 5 years)', ' (More than 5 years)'),
-    'PA': (' (6 months to 5 years)', ' (5 years or more)'),
-    'TX': (' (Under 5 years)', ' (Over 5 years)'),
-    'UT': (' (Under 5 years)', ' (5 or more years)'),
-}
-DEFAULT_VACATION_SUFFIXES = (' (Under 5 years)', ' (Over 5 years)')
-
-# A flat-layout row carries its own footnote, so the suffixes follow its wording, in order of preference
-VACATION_LOW_WORDINGS = ((r'6 MONTHS (?:TO|BUT LESS THAN) 5 YEARS', ' (6 months to 5 years)'),
-                         (r'LESS THAN 5 YEARS', ' (Less than 5 years)'), (r'UNDER 5 YEARS', ' (Under 5 years)'))
-VACATION_HIGH_WORDINGS = ((r'MORE THAN 5 YEARS', ' (More than 5 years)'), (r'OVER 5 YEARS', ' (Over 5 years)'),
-                          (r'5 YEARS OR MORE', ' (5 years or more)'), (r'5 OR MORE YEARS', ' (5 or more years)'))
-
 
 def clean_flat_text(lines):
     text = ''.join(line if line.endswith(' ') else f'{line} ' for line in lines)
@@ -1907,25 +1957,6 @@ def get_trailing_parenthetical(text):
     return None
 
 
-def get_vacation_suffix(text, wordings, default):
-    text = collapse_whitespace(text).upper().replace("'", '')
-    return next((suffix for pattern, suffix in wordings if re.search(pattern, text)), default)
-
-
-def split_vacation_credit(state, job_wage, text=None):
-    low_suffix, high_suffix = VACATION_SUFFIXES.get(state, DEFAULT_VACATION_SUFFIXES)
-    if text is not None:
-        low_suffix = get_vacation_suffix(text, VACATION_LOW_WORDINGS, low_suffix)
-        high_suffix = get_vacation_suffix(text, VACATION_HIGH_WORDINGS, high_suffix)
-    job_wages = []
-    for suffix, percentage in ((low_suffix, '0.06'), (high_suffix, '0.08')):
-        split_job_wage = copy.deepcopy(job_wage)
-        split_job_wage.job['classification'] += suffix
-        split_job_wage.wage['fringe']['percentage'] = percentage
-        job_wages.append(split_job_wage)
-    return job_wages
-
-
 def get_flat_row_job_wages(state, counties, construction_types, rate_identifier, survey_date, text, rate, fringe,
                            fringe_note=None):
     classification, notes = split_notes(text, counties)
@@ -1941,6 +1972,9 @@ def get_flat_row_job_wages(state, counties, construction_types, rate_identifier,
     percentage = get_vacation_percentage(notes) if notes else None
     if percentage:
         wage['fringe']['percentage'] = percentage
+    vacation = get_vacation_tiers(text)
+    if vacation:
+        wage['fringe']['vacation'] = vacation
     addition = get_fringe_addition(notes) if notes else None
     if addition:
         wage['fringe']['fixed'] = str(decimal.Decimal(fringe) + decimal.Decimal(addition))
@@ -1966,8 +2000,6 @@ def get_flat_row_job_wages(state, counties, construction_types, rate_identifier,
                        get_county_areas(scope_text, counties, row_counties),
                        inclusions=get_county_inclusions(classification, counties, row_counties),
                        named_types=frozenset() if by_county else get_named_types(classification))
-    if has_vacation_footnote(text):
-        return split_vacation_credit(state, job_wage, text)
     return [job_wage]
 
 

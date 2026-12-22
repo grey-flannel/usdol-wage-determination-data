@@ -8,8 +8,8 @@ import pytest
 
 from build_records import create_wage_determinations, serialize_wage_determinations
 from dataset import check_document
-from parse_document import (find_base_points, get_county_areas, get_holidays, get_job_wages, get_zone_distances,
-                            read_zones, unquote_document)
+from parse_document import (find_base_points, get_county_areas, get_holidays, get_job_wages, get_vacation_tiers,
+                            get_zone_distances, read_zones, unquote_document)
 
 
 def flat_document(state, counties, block):
@@ -82,9 +82,7 @@ LESS THAN 5 YEARS' SERVICE..........................$ 60.17                  38.
 ----------------------------------------------------------------
 ''')
     assert [row.job['classification'] for row in rows] == [
-        'ELEVATOR MECHANIC (BOONE, HAMILTON AND WHITE COUNTIES) (Less than 5 years)',
-        'ELEVATOR MECHANIC (BOONE, HAMILTON AND WHITE COUNTIES) (More than 5 years)',
-    ]
+        'ELEVATOR MECHANIC (BOONE, HAMILTON AND WHITE COUNTIES)']
     assert rows[0].notes.startswith('A) PAID HOLIDAYS:')
     # VETERN'S DAY is Veterans Day
     assert rows[0].wage['fringe']['holidays'] == ["New Year's Day", 'Memorial Day', 'Independence Day', 'Labor Day',
@@ -507,8 +505,7 @@ BASIC HOURLY RATE FOR 5 YEARS OR MORE OF SERVICE OF
 SERVICE AS VACATION PAY CREDIT.)....................$ 64.52                  38.44
 ----------------------------------------------------------------
 ''')
-    assert [row.job['classification'] for row in rows] == ['ELEVATOR MECHANIC (6 months to 5 years)',
-                                                            'ELEVATOR MECHANIC (5 years or more)']
+    assert [row.job['classification'] for row in rows] == ['ELEVATOR MECHANIC']
     assert rows[0].notes.startswith('(ADDTIONAL FRINGE TO BE PAID A. PAID HOLIDAYS')
 
 
@@ -644,6 +641,9 @@ EMPLOYEE ATTENDS FUNERAL............................$ 20.61                  3.5
 ''')
     assert rows[0].wage['fringe']['holidays'] == ["New Year's Day", 'Memorial Day', 'Independence Day', 'Labor Day',
                                                   'Thanksgiving Day', 'Christmas Day', 'Floating Holiday']
+    # The three days of funeral leave are not vacation
+    assert rows[0].wage['fringe']['vacation'] == [tier(12, 24, days=5), tier(24, 120, days=10),
+                                                  tier(120, 240, days=15), tier(240, days=20)]
 
 
 def test_employees_birthday_and_personal_days_are_holidays():
@@ -851,10 +851,14 @@ FOOTNOTE; PAID HOLIDAY; ELECTION DAY................$ 45.02                  44.
     assert rows[0].wage['fringe']['holidays'] == ['Election Day']
 
 
-# Vacation credit
+# Vacation
 
 
-def test_vacation_credit_without_a_heading_is_split():
+def tier(low, high=None, **benefit):
+    return {'service_months_min': low, **({} if high is None else {'service_months_max': high}), **benefit}
+
+
+def test_vacation_credit_without_a_heading_becomes_tiers():
     # AK20260001.6
     rows = parse_rows('AK', 'Anchorage', '''
  ELEV0019-002 01/01/2025
@@ -869,15 +873,14 @@ THANKSGIVING DAY; FRIDAY AFTER THANKSGIVING, AND
 CHRISTMAS DAY.......................................$ 71.44                  38.44
 ----------------------------------------------------------------
 ''')
-    assert [(row.job['classification'], row.wage['fringe']['percentage']) for row in rows] == [
-        ('ELEVATOR MECHANIC (6 months to 5 years)', '0.06'),
-        ('ELEVATOR MECHANIC (Over 5 years)', '0.08'),
-    ]
+    assert [row.job['classification'] for row in rows] == ['ELEVATOR MECHANIC']
+    assert 'percentage' not in rows[0].wage['fringe']
+    assert rows[0].wage['fringe']['vacation'] == [tier(6, 60, percentage='0.06'), tier(60, percentage='0.08')]
     assert rows[0].notes.startswith('(EMPLOYER CONTRIBUTES a. 8%')
     assert len(rows[0].wage['fringe']['holidays']) == 8
 
 
-def test_vacation_credit_after_an_elevator_footnote_heading():
+def test_vacation_credit_after_an_elevator_footnote_heading_becomes_tiers():
     # MA20260012.2
     rows = parse_rows('MA', 'Suffolk', '''
  ELEV0004-005 01/01/2025
@@ -892,10 +895,9 @@ VETERANS' DAY; THANKSGIVING DAY; THE FRIDAY AFTER
 THANKSGIVING DAY; AND CHRISTMAS DAY.................$ 74.17                  38.44
 ----------------------------------------------------------------
 ''')
-    assert [(row.job['classification'], row.wage['fringe']['percentage']) for row in rows] == [
-        ('ELEVATOR MECHANIC (Under 5 years)', '0.06'),
-        ('ELEVATOR MECHANIC (Over 5 years)', '0.08'),
-    ]
+    assert [row.job['classification'] for row in rows] == ['ELEVATOR MECHANIC']
+    assert 'percentage' not in rows[0].wage['fringe']
+    assert rows[0].wage['fringe']['vacation'] == [tier(0, 60, percentage='0.06'), tier(60, percentage='0.08')]
     assert rows[0].notes.startswith('FOOTNOTE FOR ELEVATOR MECHANICS: A.VACATION:')
 
 
@@ -919,6 +921,7 @@ TIME RATE, MULTIPLIED BY THE TOTAL HOURS WORKED.....$ 30.86                  14.
     assert rows[0].job['classification'] == ('DREDGING: CLASS D: OILER, DECKHAND, SHOREMAN, RODMAN, SCOWMAN, COOK, '
                                              'MESSMAN, PORTER/JANITOR')
     assert rows[0].wage['fringe']['percentage'] == '0.08'
+    assert 'vacation' not in rows[0].wage['fringe']
     assert len(rows[0].wage['fringe']['holidays']) == 9
 
 
@@ -1042,8 +1045,8 @@ ADDED TO BASE RATE FOR ALL HAZARDOUS WASTE WORK.....$ 34.66                  28.
     assert rows[0].wage['fringe'] == {'fixed': '28.65'}
 
 
-def test_three_tier_vacation_credit_is_left_in_the_notes():
-    # NY20260003.7: 4%, 6% and 8%, which the two elevator rows can't hold
+def test_three_tier_vacation_credit():
+    # NY20260003.7
     rows = parse_rows('NY', 'Kings', '''
  ELEV0001-002 03/17/2022
                                                      Rates                  Fringes
@@ -1066,8 +1069,80 @@ WORKED..............................................$ 75.14                  47.
 ''')
     assert len(rows) == 1
     assert rows[0].job['classification'] == 'ELEVATOR MECHANIC (ELEVATOR CONSTRUCTOR)'
-    assert 'percentage' not in rows[0].wage['fringe']
+    assert rows[0].wage['fringe']['vacation'] == [tier(0, 60, percentage='0.04'), tier(60, 180, percentage='0.06'),
+                                                  tier(180, percentage='0.08')]
     assert 'ON THE BASIS OF 4%' in rows[0].notes
+
+
+@pytest.mark.parametrize('footnote, tiers', [
+    # NJ20260042.4: the source says nothing of the years from 10 to 15
+    ("(PAID VACATION: A WORKER WHO HAS WORKED LESS THAN 5 YEARS: 4% OF HIS OR HER HOURLY RATE FOR ALL HOURS WORKED. A "
+     "WORKER WHO HAS WORKED 5 TO 10 YEARS: 6% OF HIS OR HER HOURLY RATE FOR ALL HOURS WORKED. A WORKER WHO HAS WORKED "
+     "15 OR MORE YEARS: 8% OF HIS OR HER HOURLY RATE FOR ALL HOURS WORKED.)",
+     [tier(0, 60, percentage='0.04'), tier(60, 120, percentage='0.06'), tier(180, percentage='0.08')]),
+    # NV20260002.6
+    ('FOOTNOTE: A: PAID VACATION: EMPLOYER CONTRIBUTES 8% OF REGULAR HOURLY RATE AS VACATION PAY CREDIT FOR EMPLOYEES '
+     'WITH MORE THAN 5 YEARS OF SERVICE, AND 6% FOR 0 MONTHS TO 5 YEARS OF SERVICE.',
+     [tier(0, 60, percentage='0.06'), tier(60, percentage='0.08')]),
+    # OH20260102.4
+    ("FOOTNOTES; B. 1 WEEK'S PAID VACATION FOR 1 YEAR'S SERVICE; 2 WEEKS' PAID VACATION FOR 2 OR MORE YEARS' SERVICE",
+     [tier(12, 24, weeks=1), tier(24, weeks=2)]),
+    # MA20260015.2: part of a day a month from 4 months to 1 year has no tier
+    ("FOOTNOTES: B. PAID VACATION: EMPLOYEES WITH 4 MONTHS TO 1 YEAR OF SERVICE RECEIVE 1/2 DAY'S PAY PER MONTH; 1 "
+     'WEEK VACATION FOR 1 - 5 YEARS OF SERVICE; 2 WEEKS VACATION FOR 5 - 10 YEARS OF SERVICE; AND 3 WEEKS VACATION FOR '
+     'MORE THAN 10 YEARS OF SERVICE', [tier(12, 60, weeks=1), tier(60, 120, weeks=2), tier(120, weeks=3)]),
+    # NY20260002.5
+    ('FOOTNOTES: A. ONE WEEK VACATION AFTER 1 YEAR; 2 WEEKS VACATION AFTER 5 YEARS',
+     [tier(12, 60, weeks=1), tier(60, weeks=2)]),
+    # MN20260026.4: '1 TO 4 YEARS' lasts until the 5 years the next range starts at
+    ("FOOTNOTE: 1 TO 4 YEARS' SERVICE - 1 WEEK'S PAID VACATION; 5 TO 11 YEARS SERVICE - 2 WEEKS PAID VACATION; 11 OR "
+     'MORE YEARS SERVICE - 3 WEEKS PAID VACATION', [tier(12, 60, weeks=1), tier(60, 132, weeks=2), tier(132, weeks=3)]),
+    # KS20260006.4
+    ('A. PAID VACATION: EMPLOYED FOR 1 YEAR BUT LESS THAN 2 YEARS SHALL RECEIVE 1 WEEK VACATION WITH PAY; 2 YEARS OR '
+     'MORE SHALL RECEIVE 2 WEEKS VACATION WITH PAY; 10 YEARS OF MORE SHALL RECEIVE 3 WEEKS OF VACATION WITH PAY',
+     [tier(12, 24, weeks=1), tier(24, 120, weeks=2), tier(120, weeks=3)]),
+    # DC20260001.9
+    ("(VACATION: EMPLOYEES WILL RECEIVE ONE (1) WEEK'S PAID VACATION AFTER ONE (1) YEAR OF SERVICE.)",
+     [tier(12, weeks=1)]),
+    # NJ20260045.4
+    ('(VACATION PAY CREDIT: A WORKER WITH 6 MONTHS BUT LESS THAN 5 YEARS OF SERVICE RECEIVES TWO WEEKS VACATION; A '
+     'WORKER WITH 5 YEARS OR MORE OF SERVICE RECEIVES THREE WEEKS VACATION.)',
+     [tier(6, 60, weeks=2), tier(60, weeks=3)]),
+    # MN20260026.4
+    ('FOOTNOTES: A. 1 YEAR SERVICE - 5 DAYS PAID VACATION; 2 YEARS SERVICE - 10 DAYS PAID VACATION; 5 YEARS SERVICE - '
+     '12 DAYS PAID VACATION', [tier(12, 24, days=5), tier(24, 60, days=10), tier(60, days=12)]),
+    # CA20260023.1: paid on top of the listed fringe, which the legacy modification prints as '2.00 + b'
+    ('b. Employer contributes $ .80 per hour to vacation fund for the first year of employment; 1 year but less than 5 '
+     'years, 1.13 per hour to vacation fund; 5 years but less than 10 years, 1.48 per hour to vacation fund; over 10 '
+     'years 1.83 per hour to vacation fund',
+     [tier(0, 12, fixed='0.80'), tier(12, 60, fixed='1.13'), tier(60, 120, fixed='1.48'), tier(120, fixed='1.83')]),
+])
+def test_vacation_by_length_of_service(footnote, tiers):
+    assert get_vacation_tiers(footnote) == tiers
+
+
+@pytest.mark.parametrize('footnote', [
+    # IL20260065.4
+    '900 STRAIGHT TIME HOURS OR MORE IN 1 CALENDAR YEAR FOR THE SAME EMPLOYER SHALL RECEIVE 1 WEEK PAID VACATION; 3 '
+    'YEARS - 2 WEEKS PAID VACATION; 10 YEARS - 3 WEEKS PAID VACATION; 20 YEARS - 4 WEEKS PAID VACATION',
+    # RI20260001.3
+    'B. EMPLOYEE WHO HAS BEEN ON THE PAYROLL FOR 1 YEAR OR MORE BUT LESS THAN 5 YEARS AND HAS WORKED 150 DAYS DURING '
+    "THE LAST YEAR OF EMPLOYMENT SHALL RECEIVE 1 WEEK'S PAID VACATION; 5 TO 10 YEARS - 2 WEEKS' PAID VACATION; 10 OR "
+    "MORE YEARS - 3 WEEK'S PAID VACATION.",
+    # NY20260025.5, shortened
+    'PAID VACATION: 4 WEEKS PAID VACATION AFTER 20 YEARS OF SERVICE AND 30 DAYS OF EMPLOYMENT IN CURRENT CONTRACT YEAR',
+    # NJ20260058.4
+    'VACATION PAY CREDIT: WORKERS WORKING OR RECEIVING PAY FOR 80 DAYS WITHIN A YEAR RECEIVE ONE WEEK PAID VACATION '
+    '(48 HOURS); 15 YEARS SENIORITY AND 145 DAYS RECEIVE 4 WEEKS PAID VACATION (160 HOURS)',
+    # KS20260006.4
+    'A. PAID VACATION: AN EMPLOYEE WHO HAS WORKED 1300 HRS. OR MORE FOR AN EMPLOYER DURING THE LAST FULL YEAR SHALL '
+    'RECEIVE 1 WEEK VACATION WITH PAY FOR THAT YEAR',
+    # VI20260001.0
+    'b. 6-2/3 (six and two-thirds) hours vacation pay per month when a minimum of 120 hours is worked in the month. '
+    'e. 40 hours paid vacation after 2 years with employer.',
+])
+def test_vacation_that_also_depends_on_time_worked_stays_in_the_notes(footnote):
+    assert get_vacation_tiers(footnote) is None
 
 
 # Rate lines

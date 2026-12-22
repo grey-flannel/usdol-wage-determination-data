@@ -106,14 +106,14 @@ The data set directory holds:
   it was read from as `source_lines` and the commit that parsed it as `parser_version`.
   `source_lines` is the first and last line, counted from 1, of the record's rate block:
   from the identifier line (`ELEC0011-004 06/01/2025`) through the block's last line
-  before the dashed line under it, footnotes included. Records split from one row, like an
-  elevator mechanic's two vacation tiers, share its block. The welder record has the lines
+  before the dashed line under it, footnotes included. Records split from one row, like a
+  record for each pay zone a county reaches, share its block. The welder record has the lines
   of the `WELDERS - Receive rate prescribed for craft` note, and the note's sentence, on one
   line without its `WELDERS -` lead-in, in `notes`.
 - `records/<STATE>.parquet`: the same rows flattened into the model's `TUPLE_COLUMNS`, as
   `write-to-csv.py` writes them (dots become underscores), with dates, decimals, the
   periodic fringe totals, the holiday list and the two source line numbers typed.
-  `minimum_wages` is a JSON array.
+  `minimum_wages` and `wage_fringe_vacation` are JSON arrays.
 - `changes.json` and `changes.md`: what this run changed against the previous manifest:
   a new model version, decisions added or gone from the index, modifications added or missing, reparsed documents whose
   records changed, documents whose `active` flag or end date
@@ -464,10 +464,15 @@ uv run ruff check tools/ tests/
     Year's Day as the two eves. A holiday the list marks unpaid (`DAY AFTER THANKSGIVING
     (UNPAID)`) is left out. Premium
     schedules without a heading stay in the classification.
-  - A footnote giving a 6%/8% vacation credit split at 5 years of service produces two
-    records, labelled with the footnote's
-    own wording (`6 months to 5 years`, `Less than 5 years`). A credit with a third tier
-    (4%/6%/8%) stays in `notes`. A single vacation contribution on every hour worked
+  - Vacation by length of service goes to `wage.fringe.vacation` as tiers: percentages of
+    the rate (`8% ... FOR MORE THAN 5 YEARS OF SERVICE, AND 6% FOR 6 MONTHS TO 5 YEARS`),
+    weeks or days off (`ONE WEEK VACATION AFTER 1 YEAR; 2 WEEKS VACATION AFTER 5 YEARS`) and
+    dollars per hour (`SUCA1985`, whose legacy modification prints the rates as `2.00 + b`,
+    so footnote b is on top of the listed fringe). The footnote stays in `notes`. A schedule
+    that also depends on hours or days worked (`900 STRAIGHT TIME HOURS OR MORE IN 1
+    CALENDAR YEAR`), or that doesn't pair every benefit with a range of service, gets no
+    tiers at all. The [data dictionary](docs/data-dictionary.md) says how each wording is
+    read. A single vacation contribution on every hour worked
     (`VACATION: EIGHT PERCENT (8%) OF THE STRAIGHT TIME RATE`) goes to
     `wage.fringe.percentage`.
   - Nevada's `SAVINGS ACCOUNT OF $5.55 SHOULD BE ADDED TO THE BASE RATE`, paid on every
@@ -533,8 +538,8 @@ uv run ruff check tools/ tests/
     its craft that price the same classification for named counties, covers the remaining
     counties too (`ROOFER` in `ROOF0119-005` beside `ROOF0042-005`'s `Roofers: Roofer` for
     Dearborn, Ohio and Ripley), even where that takes the higher of two rates from a county.
-    Only rows of the same job count, with plurals, a repeated word and a vacation split's
-    suffix set aside, and a group number counts with the jobs the block's footnotes put in
+    Only rows of the same job count, with plurals and a repeated word set aside, and a group
+    number counts with the jobs the block's footnotes put in
     it, so Massachusetts' wrecking laborers (`LABO1421-002`, `Group 1: Adzeman, Wrecking
     Laborer`) aren't the general laborers' `Group 1`. Only rows covering every construction
     type the block's row does count. A block that says it is statewide (`Statewide`,
