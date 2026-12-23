@@ -1,5 +1,5 @@
 locals {
-  aliases = [var.domain, "www.${var.domain}"]
+  aliases = [var.domain, "www.${var.domain}", var.redirect_domain, "www.${var.redirect_domain}"]
 }
 
 resource "aws_s3_bucket" "site" {
@@ -108,12 +108,12 @@ resource "aws_cloudfront_response_headers_policy" "site" {
   }
 }
 
-# www.usdol-wage-determinations.com redirects to the bare domain
+# Every name but the primary domain redirects to it
 resource "aws_cloudfront_function" "redirect_www" {
   name    = "usdol-wage-determinations-redirect-www"
   runtime = "cloudfront-js-2.0"
   publish = true
-  code    = file("${path.module}/redirect-www.js")
+  code    = templatefile("${path.module}/redirect-www.js", { domain = var.domain })
 }
 
 resource "aws_cloudfront_distribution" "site" {

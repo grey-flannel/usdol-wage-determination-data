@@ -6,7 +6,7 @@ documents from [SAM.gov](https://sam.gov), parse the fixed-width text, and write
 JSON record per construction type, county and job, shaped by the
 [usdol-wage-determination-model](https://github.com/grey-flannel/usdol-wage-determination-model)
 package. A daily job publishes every modification of every active decision as a GitHub
-release (see Refresh Pipeline), which <https://usdol-wage-determinations.com> makes
+release (see Refresh Pipeline), which <https://usdolwagedeterminations.com> makes
 searchable (see Website), and a hand-checked set of decisions is kept in the repository as
 a regression baseline.
 
@@ -193,7 +193,7 @@ happens.
 
 ## Website
 
-<https://usdol-wage-determinations.com> searches the latest data release by state, county,
+<https://usdolwagedeterminations.com> searches the latest data release by state, county,
 classification and decision number, showing active modifications by default and every
 modification on request. It is static: `tools/build_website.py` turns a data set into the
 pages in `web/` (plain HTML and JavaScript), two search indexes and one file per document,
@@ -224,9 +224,11 @@ The output holds:
   from the data set and listed in the indexes.
 
 The site is an S3 bucket behind CloudFront, defined in `infra/` with Terraform. It lives in
-its own AWS account (765826401107); the domain's hosted zone stays in the DNS account
+its own AWS account (765826401107); the domains' hosted zones stay in the DNS account
 (435951944217), where Terraform writes the certificate's validation records and the
-site's aliases through a second provider. `www.` redirects to the bare domain.
+site's aliases through a second provider. The site's earlier domain,
+usdol-wage-determinations.com, and the `www.` name of each redirect to
+usdolwagedeterminations.com with the path and query kept.
 
 `.github/workflows/website.yml` deploys after each successful refresh run, on pushes to
 main that change `web/` or the build, and on demand. It builds from the latest data

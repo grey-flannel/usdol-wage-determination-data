@@ -1,6 +1,12 @@
 variable "domain" {
   type    = string
-  default = "usdol-wage-determinations.com"
+  default = "usdolwagedeterminations.com"
+}
+
+variable "redirect_domain" {
+  description = "The site's earlier domain, which redirects to the primary one"
+  type        = string
+  default     = "usdol-wage-determinations.com"
 }
 
 variable "website_account_id" {

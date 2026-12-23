@@ -1,11 +1,12 @@
 data "aws_route53_zone" "site" {
   provider = aws.dns
-  name     = var.domain
+  for_each = toset([var.domain, var.redirect_domain])
+  name     = each.value
 }
 
 resource "aws_acm_certificate" "site" {
   domain_name               = var.domain
-  subject_alternative_names = ["www.${var.domain}"]
+  subject_alternative_names = setsubtract(local.aliases, [var.domain])
   validation_method         = "DNS"
 
   lifecycle {
@@ -18,7 +19,7 @@ resource "aws_route53_record" "certificate_validation" {
   for_each = {
     for option in aws_acm_certificate.site.domain_validation_options : option.domain_name => option
   }
-  zone_id = data.aws_route53_zone.site.zone_id
+  zone_id = data.aws_route53_zone.site[trimprefix(each.key, "www.")].zone_id
   name    = each.value.resource_record_name
   type    = each.value.resource_record_type
   records = [each.value.resource_record_value]
@@ -38,7 +39,7 @@ resource "aws_route53_record" "site" {
       type = pair[1]
     }
   }
-  zone_id = data.aws_route53_zone.site.zone_id
+  zone_id = data.aws_route53_zone.site[trimprefix(each.value.name, "www.")].zone_id
   name    = each.value.name
   type    = each.value.type
 

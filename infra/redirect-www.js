@@ -1,8 +1,8 @@
-// CloudFront viewer-request function: send www.usdol-wage-determinations.com to the bare domain, path and query kept
+// CloudFront viewer-request function: send every other name to the primary domain, path and query kept. Terraform fills
+// in the domain (site.tf).
 function handler(event) {
   var request = event.request;
-  var host = request.headers.host.value;
-  if (host.indexOf('www.') !== 0) {
+  if (request.headers.host.value === '${domain}') {
     return request;
   }
   var query = [];
@@ -13,7 +13,7 @@ function handler(event) {
       query.push(name + '=' + values[i].value);
     }
   }
-  var location = 'https://' + host.substring(4) + request.uri + (query.length ? '?' + query.join('&') : '');
+  var location = 'https://${domain}' + request.uri + (query.length ? '?' + query.join('&') : '');
   return {
     statusCode: 301,
     statusDescription: 'Moved Permanently',
