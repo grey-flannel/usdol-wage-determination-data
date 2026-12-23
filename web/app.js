@@ -11,6 +11,7 @@ const VERIFICATION = {
   reviewed: 'Legacy document checked against its source by review.',
 };
 
+const MODEL_REPO = 'https://github.com/grey-flannel/usdol-wage-determination-model';
 const TITLE = document.title;
 
 const $ = (id) => document.getElementById(id);
@@ -495,7 +496,8 @@ function closeDocument(push) {
 // ---- Footer and startup ----
 
 function renderFooter(raw) {
-  $('index-info').textContent = `Index generated ${raw.generated}. Model version ${raw.model_version}.`;
+  $('index-info').replaceChildren(`Index generated ${raw.generated}. `,
+    link(`Model version ${raw.model_version}`, MODEL_REPO), '.');
 }
 
 async function route() {
