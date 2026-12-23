@@ -49,3 +49,13 @@ resource "aws_route53_record" "site" {
     evaluate_target_health = false
   }
 }
+
+# Proves to Google Search Console that the domain is ours. Google checks again from time to time, so it has to stay.
+resource "aws_route53_record" "google_verification" {
+  provider = aws.dns
+  zone_id  = data.aws_route53_zone.site[var.domain].zone_id
+  name     = var.domain
+  type     = "TXT"
+  records  = ["google-site-verification=gGhEfscXVbdvdcsOKgRhTnlnfRXqXECw1rWiilCvj44"]
+  ttl      = 300
+}
