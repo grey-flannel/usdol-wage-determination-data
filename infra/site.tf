@@ -108,7 +108,7 @@ resource "aws_cloudfront_response_headers_policy" "site" {
   }
 }
 
-# Every name but the primary domain redirects to it
+# Every name but the primary domain redirects to it, and a page address gets its index.html
 resource "aws_cloudfront_function" "redirect_www" {
   name    = "usdol-wage-determinations-redirect-www"
   runtime = "cloudfront-js-2.0"
@@ -143,6 +143,14 @@ resource "aws_cloudfront_distribution" "site" {
       event_type   = "viewer-request"
       function_arn = aws_cloudfront_function.redirect_www.arn
     }
+  }
+
+  # Without permission to list the bucket, S3 answers 403 for an object that isn't there
+  custom_error_response {
+    error_code            = 403
+    response_code         = 404
+    response_page_path    = "/404.html"
+    error_caching_min_ttl = 60
   }
 
   restrictions {

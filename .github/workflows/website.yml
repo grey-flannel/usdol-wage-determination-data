@@ -9,6 +9,7 @@ on:
     paths:
       - web/**
       - tools/build_website.py
+      - tools/website_pages.py
       - .github/workflows/website.yml
   workflow_dispatch:
 

@@ -5,7 +5,9 @@ Usage: build_website.py DATASET OUTPUT [--gzip]
 DATASET is a refreshed data set directory (manifest.json and records/{ST}.jsonl.gz and .parquet, as refresh.py
 writes them and the data releases carry them). OUTPUT is emptied and filled with the site, ready to sync to the bucket:
 
-    index.html, *.js, style.css      copied from web/
+    index.html, *.js, about/ ...     copied from web/, index.html with links to the states filled in
+    {state}/, {state}/{county}/, decisions/{decision}/, sitemap.xml
+                                     static pages for search engines and people (website_pages.py)
     data/active.json                 search index of the active modifications
     data/all.json                    search index of every modification
     data/documents/{ST}/{decision}.{mod}.{hash}.json
@@ -30,6 +32,8 @@ import shutil
 import sys
 
 import orjson
+
+from website_pages import get_state_name, write_pages
 
 
 WEB_PATH = pathlib.Path(__file__).parent.parent / 'web'
@@ -146,6 +150,7 @@ def write_index(path, manifest, summaries, downloads, compress):
         'model_version': manifest['model_version'],
         'parser_commit': manifest['parser_commit'],
         **{name: list(positions) for name, positions in tables.items()},
+        'states': {state: get_state_name(state) for state in sorted({summary['state'] for summary in summaries})},
         'downloads': downloads,
         'documents': documents,
     }
@@ -177,9 +182,14 @@ def build_website(dataset_path, output_path, compress=False, web_path=WEB_PATH):
     shutil.copytree(web_path, output_path)
     documents_path = output_path / 'data' / 'documents'
     summaries = {}
+    latest = {}
     for records_path in sorted((dataset_path / 'records').glob('*.jsonl.gz')):
         for key, records in read_documents(records_path):
-            content = orjson.dumps(fold_records(key, records))
+            document = fold_records(key, records)
+            decision = document['decision_number']
+            if decision not in latest or latest[decision]['modification_number'] < document['modification_number']:
+                latest[decision] = document
+            content = orjson.dumps(document)
             state = entries[key]['state']
             file_name = f'{state}/{key}.{get_digest(content)}.json'
             write_data(documents_path / file_name, content, compress)
@@ -195,6 +205,7 @@ def build_website(dataset_path, output_path, compress=False, web_path=WEB_PATH):
     write_index(output_path / 'data' / 'all.json', manifest, ordered, downloads, compress)
     write_index(output_path / 'data' / 'active.json', manifest, [s for s in ordered if s['active']], downloads,
                 compress)
+    write_pages(output_path, latest.values(), entries, downloads, manifest['generated'])
     return summaries
 
 

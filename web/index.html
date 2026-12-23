@@ -3,8 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Davis-Bacon wage determinations</title>
+<title>Davis-Bacon wage determinations: prevailing wage rates by state and county</title>
+<meta name="description" content="Search current Davis-Bacon prevailing wage and fringe rates by state, county, job classification or decision number. Free, updated daily from SAM.gov, with open data downloads.">
+<link rel="canonical" href="https://usdolwagedeterminations.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Davis-Bacon Wage Determinations">
+<meta property="og:title" content="Davis-Bacon wage determinations">
+<meta property="og:description" content="Search current Davis-Bacon prevailing wage and fringe rates by state, county, job classification or decision number.">
+<meta property="og:url" content="https://usdolwagedeterminations.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<!-- structured data -->
 <script type="module" src="app.js"></script>
 </head>
 <body>
@@ -29,6 +38,10 @@
     </label>
     <label class="check"><input id="history" name="h" type="checkbox"> Include superseded modifications</label>
   </form>
+  <details id="browse">
+    <summary>Browse by state</summary>
+    <!-- states -->
+  </details>
   <p id="status" role="status" aria-live="polite">Loading...</p>
   <section id="results" aria-label="Results" hidden>
     <p id="state-downloads" hidden></p>
@@ -53,6 +66,13 @@
   </section>
   <section id="document" aria-label="Wage determination" hidden></section>
 </main>
-<footer id="footer"></footer>
+<footer>
+  <p>Unofficial copy of USDOL wage determinations published on SAM.gov, where the governing document is.
+  Not a government website. <a href="/about/">About</a> ·
+  <a href="https://github.com/grey-flannel/usdol-wage-determination-data">GitHub repository</a> ·
+  <a href="https://github.com/grey-flannel/usdol-wage-determination-data/blob/main/docs/data-dictionary.md">Data dictionary</a> ·
+  <a href="https://github.com/grey-flannel/usdol-wage-determination-data/releases/latest">Releases</a></p>
+  <p id="index-info"></p>
+</footer>
 </body>
 </html>

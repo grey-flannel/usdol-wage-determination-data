@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | Davis-Bacon wage determinations</title>
+<meta name="description" content="Where this site's Davis-Bacon wage determination data comes from, how it is checked, who publishes it, and how to report an error.">
+<link rel="canonical" href="https://usdolwagedeterminations.com/about/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav aria-label="Breadcrumb"><a href="/">All states</a></nav>
+<main>
+  <h1>About this site</h1>
+  <p>This site publishes the U.S. Department of Labor's Davis-Bacon wage determinations as searchable, downloadable
+  data. It is run by <a href="https://greyflannelconsulting.com">Grey Flannel Consulting, LLC</a>. It is not a
+  government website and is not affiliated with or endorsed by the Department of Labor or SAM.gov.</p>
+  <h2>Which document governs</h2>
+  <p>The wage determination in your contract, as published on <a href="https://sam.gov/wage-determinations">SAM.gov</a>,
+  governs. Every decision here links to its source document. Check it before you bid or run payroll.</p>
+  <h2>Where the data comes from</h2>
+  <p>A daily job checks SAM.gov for new and changed determinations, and software reads each one into a record per
+  job, county and construction type. Only Davis-Bacon (construction) determinations are covered, not Service Contract
+  Act ones or state prevailing wages.</p>
+  <h2>How it is checked</h2>
+  <p>Each decision shows a verification level:</p>
+  <dl>
+    <dt>validated</dt><dd>Read by software, and the automatic checks found nothing to question.</dd>
+    <dt>parsed</dt><dd>Read by software, and at least one automatic check raised a question.</dd>
+    <dt>reviewed</dt><dd>An older document compared with its source in a separate review.</dd>
+  </dl>
+  <h2>Using the data</h2>
+  <p>The data is in the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.
+  Download it from the search page or as
+  <a href="https://github.com/grey-flannel/usdol-wage-determination-data/releases/latest">complete releases</a>, described
+  in the <a href="https://github.com/grey-flannel/usdol-wage-determination-data/blob/main/docs/data-dictionary.md">data
+  dictionary</a>.</p>
+  <h2>Reporting an error</h2>
+  <p><a href="https://github.com/grey-flannel/usdol-wage-determination-data/issues">Open an issue on GitHub</a> with the
+  decision number and the rate in question.</p>
+</main>
+</body>
+</html>

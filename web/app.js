@@ -1,15 +1,17 @@
 // Search front end. All data is text from government documents: it only ever goes in through textContent.
+import { fringeText, money, rateText } from './format.js';
 import { expandRecords, toCsv, toJsonLines } from './records.js';
 
 const RESULT_CAP = 200;
 const ROW_CHUNK = 100;
 const LOCATION_INLINE = 4;
-const REPO = 'https://github.com/grey-flannel/usdol-wage-determination-data';
 const VERIFICATION = {
   validated: 'Flat-layout document parsed with no flags.',
   parsed: 'Parsed but not independently checked.',
   reviewed: 'Legacy document checked against its source by review.',
 };
+
+const TITLE = document.title;
 
 const $ = (id) => document.getElementById(id);
 const fields = { s: $('state'), c: $('county'), k: $('classification'), d: $('decision') };
@@ -83,6 +85,14 @@ function prepare(raw) {
 async function loadIndex(name) {
   if (!indexes[name]) indexes[name] = prepare(await fetchJson(`data/${name}.json`));
   return indexes[name];
+}
+
+function inNameOrder(states) {
+  return [...states].sort((a, b) => stateName(a).localeCompare(stateName(b)));
+}
+
+function stateName(state) {
+  return current.raw.states?.[state] || state;
 }
 
 // ---- Query state and URL ----
@@ -214,7 +224,7 @@ async function runSearch() {
 function fillStates() {
   const selected = fields.s.value || wantedState;
   fields.s.replaceChildren(el('option', { value: '', text: 'Any' }),
-    ...current.states.map((state) => el('option', { value: state, text: state })));
+    ...inNameOrder(current.states).map((state) => el('option', { value: state, text: stateName(state) })));
   fields.s.value = current.states.includes(selected) ? selected : '';
   wantedState = '';
 }
@@ -242,53 +252,6 @@ function onInput() {
 }
 
 // ---- Document view ----
-
-function money(value) {
-  const number = Number(value);
-  return Number.isFinite(number) ? `$${number.toFixed(2)}` : String(value);
-}
-
-function rateText(wage) {
-  if (!wage) return '';
-  return money(wage.rate) + (wage.unit && wage.unit !== 'hour' ? ` / ${wage.unit}` : '');
-}
-
-function percentText(fraction) {
-  return `${+(Number(fraction) * 100).toFixed(4)}%`;
-}
-
-// Months of service as whole years where they are, like '6 months to 5 years', 'under 5 years' and '5 years or more'
-function serviceText(tier) {
-  const min = tier.service_months_min;
-  const max = tier.service_months_max;
-  const count = (months) => (months % 12 ? months : months / 12);
-  const unit = (months) => (months % 12 ? 'month' : 'year');
-  const span = (months) => `${count(months)} ${unit(months)}${count(months) === 1 ? '' : 's'}`;
-  if (max == null) return min ? `${span(min)} or more` : 'any service';
-  if (!min) return `under ${span(max)}`;
-  return unit(min) === unit(max) ? `${count(min)} to ${span(max)}` : `${span(min)} to ${span(max)}`;
-}
-
-function vacationText(tiers) {
-  const benefit = (tier) => {
-    if (tier.percentage != null) return percentText(tier.percentage);
-    if (tier.fixed != null) return money(tier.fixed);
-    return ['weeks', 'days'].filter((unit) => tier[unit] != null)
-      .map((unit) => `${tier[unit]} ${tier[unit] === 1 ? unit.slice(0, -1) : unit}`).join(' ');
-  };
-  return `vacation: ${tiers.map((tier) => `${benefit(tier)} (${serviceText(tier)})`).join(', ')}`;
-}
-
-function fringeText(wage) {
-  const fringe = wage && wage.fringe;
-  if (!fringe) return '';
-  const parts = [];
-  if (fringe.fixed != null) parts.push(money(fringe.fixed));
-  if (fringe.percentage != null) parts.push(percentText(fringe.percentage));
-  for (const periodic of fringe.periodic || []) parts.push(`${money(periodic.amount)} / ${periodic.period}`);
-  if (fringe.vacation) parts.push(vacationText(fringe.vacation));
-  return parts.join(' + ');
-}
 
 function locationLabel(location) {
   let text = location.county;
@@ -360,12 +323,12 @@ function stateDownloads(state) {
 
 function renderDownloads(query) {
   const downloads = (current && current.raw.downloads) || {};
-  const states = Object.keys(downloads).sort();
+  const states = inNameOrder(Object.keys(downloads));
   const chosen = $('state-downloads');
   chosen.replaceChildren();
-  if (query.s && downloads[query.s]) chosen.append(`Every ${query.s} record: `, ...stateDownloads(query.s));
+  if (query.s && downloads[query.s]) chosen.append(`Every ${stateName(query.s)} record: `, ...stateDownloads(query.s));
   chosen.hidden = !chosen.firstChild;
-  $('bulk-list').replaceChildren(...states.map((state) => el('li', {}, `${state}: `, ...stateDownloads(state))));
+  $('bulk-list').replaceChildren(...states.map((state) => el('li', {}, `${stateName(state)}: `, ...stateDownloads(state))));
 }
 
 function saveFile(name, text, type) {
@@ -477,6 +440,7 @@ function renderDocument(doc, summary) {
 
 async function openDocument(key, push) {
   openKey = key;
+  document.title = `${key} | ${TITLE}`;
   showAllRows = push ? false : showAllRows;
   $('results').hidden = true;
   const root = $('document');
@@ -519,6 +483,7 @@ async function openDocument(key, push) {
 function closeDocument(push) {
   if (!openKey) return;
   openKey = null;
+  document.title = TITLE;
   showAllRows = false;
   renderToken++;
   $('document').hidden = true;
@@ -530,12 +495,7 @@ function closeDocument(push) {
 // ---- Footer and startup ----
 
 function renderFooter(raw) {
-  const footer = $('footer');
-  footer.replaceChildren();
-  if (raw) footer.append(`Index generated ${raw.generated}. Model version ${raw.model_version}. `);
-  footer.append(link('GitHub repository', REPO), ' · ', link('Data dictionary', `${REPO}/blob/main/docs/data-dictionary.md`),
-    ' · ', link('Releases', `${REPO}/releases/latest`),
-    '. Data is CC0 1.0; code is MIT.');
+  $('index-info').textContent = `Index generated ${raw.generated}. Model version ${raw.model_version}.`;
 }
 
 async function route() {
@@ -544,7 +504,7 @@ async function route() {
   await runSearch();
   if (current) renderFooter(current.raw);
   if (openKey) await openDocument(openKey, false);
-  else { $('document').hidden = true; $('document').replaceChildren(); }
+  else { document.title = TITLE; $('document').hidden = true; $('document').replaceChildren(); }
 }
 
 function closeTimerReset() { clearTimeout(timer); }
@@ -554,5 +514,4 @@ fields.s.addEventListener('change', onInput);
 historyBox.addEventListener('change', onInput);
 $('search').addEventListener('submit', (event) => event.preventDefault());
 window.addEventListener('popstate', route);
-renderFooter(null);
 route();

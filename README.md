@@ -1,14 +1,14 @@
 # USDOL Wage Determination Data
 
+**Search the data at [usdolwagedeterminations.com](https://usdolwagedeterminations.com).**
+
 This repository contains tools and data files for producing and manipulating USDOL
 Davis-Bacon prevailing wage determination records. The tools scrape determination
 documents from [SAM.gov](https://sam.gov), parse the fixed-width text, and write one
 JSON record per construction type, county and job, shaped by the
 [usdol-wage-determination-model](https://github.com/grey-flannel/usdol-wage-determination-model)
 package. A daily job publishes every modification of every active decision as a GitHub
-release (see Refresh Pipeline), which <https://usdolwagedeterminations.com> makes
-searchable (see Website), and a hand-checked set of decisions is kept in the repository as
-a regression baseline.
+release (see Refresh Pipeline), which the website makes searchable (see Website).
 
 To use the published data, see the [data dictionary](docs/data-dictionary.md), which
 describes the release files and every record field and column.
@@ -211,7 +211,13 @@ and the release would (`tests/test_website.py` runs it under node and compares).
 
 The output holds:
 
-- `index.html`, `app.js`, `records.js` and `style.css`, copied from `web/`.
+- The files of `web/`: the search page and its scripts, the About and 404 pages,
+  `robots.txt` and the icon. The build fills in the search page's links to the states.
+- `{state}/`, `{state}/{county}/` and `decisions/{decision}/`: static pages for search
+  engines and for reading without the search, written by `tools/website_pages.py`. State and
+  county pages show the active decisions. A decision's page shows its latest modification at
+  an address that doesn't change with the next one, and stays, marked as no longer active,
+  after the decision leaves the index. `sitemap.xml` lists them all, dated by publication.
 - `data/active.json` and `data/all.json`: each document's key, dates, verification,
   construction types, counties and classifications, the last two as positions in tables
   the index gives once. Documents with no records are listed with their outcome.
@@ -222,6 +228,9 @@ The output holds:
   carries a digest of its content, so it never changes once written.
 - `downloads/{ST}.{digest}.jsonl.gz` and `.parquet`: each state's record files, copied
   from the data set and listed in the indexes.
+
+A CloudFront function (`infra/redirect-www.js`) serves each page's address from its
+`index.html`, which `http.server` does too, and an address with no file gets `404.html`.
 
 The site is an S3 bucket behind CloudFront, defined in `infra/` with Terraform. It lives in
 its own AWS account (765826401107); the domains' hosted zones stay in the DNS account
