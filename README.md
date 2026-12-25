@@ -156,10 +156,11 @@ checks are:
   leader, or a rate followed by a fringe), which would mean a row swallowed the next. Other
   dollar amounts are expected: premium schedules without a heading stay in the
   classification, and some classifications name contract values.
-- `classification-length`: no classification is longer than 3,000 characters.
+- `classification-length`: no classification is longer than 4,000 characters.
 - `county-without-records` and `construction-type-without-records`: every header county
   (other than one a header line excludes outright) and construction type has a record.
-- `county-fips`: every county with records has a Census FIPS code (see Document Layout).
+- `county-fips`: every county with records has a Census FIPS code (see Document Layout), other
+  than the Northern Mariana Islands' `Mariana`, which is the whole territory.
 - `zone-base-points`: every list of cities that zone pay is measured from has exact distances
   in `tools/county_distances.py`. Without them a county can get records for a zone it doesn't
   reach. To clear the flag, add the list it names to `POINT_LISTS` in
@@ -680,13 +681,20 @@ uv run ruff check tools/ tests/
   (`tools/county_fips.py`, rewritten with `uv run tools/write-county-fips.py`), matched by
   name with case, spacing, punctuation, accents and the Census suffix ignored, plus a few
   renames and misspellings (`Wade Hampton`, `Northwest Artic`, `Peninsula & Lake`,
-  `Luqillo`, `Washington, D.C.`). Names with no single code are left without one and the
-  document is flagged: Alaska's `Valdez-Cordova`, `Wrangell-Petersburg`,
-  `Skagway-Yakutat-Angoon` and `Prince Of Wales-Outer Ketchika`, since split; Virginia's
-  `Bedford City`, `Clifton Forge` and `South Boston`, no longer independent cities;
-  `Yellowstone National Park` in Montana, since merged into its neighbors; the Northern
-  Mariana Islands' statewide `Mariana`; and Virginia's `James*` and `Charles*`, SAM.gov's
-  misreading of James City and Charles City Counties as independent cities.
+  `Luqillo`, `Washington, D.C.`). A name with no single code is left without one and the
+  document is flagged.
+- Areas the documents name that the Census Bureau has since dropped keep the codes they had,
+  which aren't in current Census tables (`RETIRED_COUNTIES` in `tools/dataset.py`, from the
+  Bureau's [county changes](https://www.census.gov/programs-surveys/geography/technical-documentation/county-changes.html)):
+  Alaska's `Prince Of Wales-Outer Ketchika` (02201), `Skagway-Yakutat-Angoon` (02231),
+  `Valdez-Cordova` (02261) and `Wrangell-Petersburg` (02280), since split; `Yellowstone
+  National Park` (30113) in Montana, since divided between its neighbors; and Virginia's
+  `Bedford City` (51515), `Clifton Forge` (51560) and `South Boston` (51780), no longer
+  independent cities.
+- SAM.gov writes Virginia's James City and Charles City Counties as the independent cities
+  `James*` and `Charles*`. The parser gives them their names back (`MISREAD_COUNTIES`).
+  VA20260001 has `James City` in modification 0 and `James*` in modification 2; Charles City
+  is the one county missing from that list of the whole state, which has `Charles*`.
 - County distances from zone pay base points come from the Census Bureau's 2020 county
   boundaries (1:500,000) (`tools/county_distances.py`, rewritten with
   `uv run tools/write-county-distances.py`). The table holds each county's nearest and

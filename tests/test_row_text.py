@@ -490,6 +490,25 @@ CORVALLIS, SALEM, EUGENE.)..........................$ 41.98                  20.
     ]
 
 
+def test_zone_differential_heading_with_no_colon():
+    # WA20260001.7
+    rows = parse_rows('WA', 'Clark, Klickitat and Skamania', '''
+ ENGI0701-002 01/01/2025
+                                                     Rates                  Fringes
+POWER EQUIPMENT OPERATOR: GROUP 6- BROOM; CONCRETE
+SAW. (CLARK, KLICKITAT, AND SKAMANIA COUNTIES). ZONE
+DIFFERENTIALS (ADD TO ZONE 1 RATES). ZONE 1: BASE
+RATE. ZONE 2: $3.00. ZONE 3: $6.00.  FOR THE
+FOLLOWING METROPOLITAN COUNTIES: MULTNOMAH; CLARK;
+AND COWLITZ COUNTY..................................$ 48.09                  17.15
+----------------------------------------------------------------
+''')
+    assert [row.job['classification'] for row in rows] == [
+        'POWER EQUIPMENT OPERATOR: GROUP 6- BROOM; CONCRETE SAW. (CLARK, KLICKITAT, AND SKAMANIA COUNTIES)']
+    assert rows[0].notes.startswith('ZONE DIFFERENTIALS (ADD TO ZONE 1 RATES). ZONE 1: BASE RATE.')
+    assert rows[0].counties == {'Clark', 'Klickitat', 'Skamania'}
+
+
 def test_misspelled_additional_fringe_heading():
     # RI20260001.6
     rows = parse_rows('RI', 'Providence', '''

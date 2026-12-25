@@ -3,6 +3,7 @@ No I/O."""
 
 import decimal
 import hashlib
+import itertools
 import re
 import unicodedata
 
@@ -14,8 +15,8 @@ from parse_document import get_unmeasured_point_lists, name_independent_cities, 
 
 
 # Classifications in the active corpus run to 1,028 characters at the 99th percentile, 2,059 at the 99.9th and 4,117
-# at most; the few past 3,000 are long group lists that carry zone pay text
-MAX_CLASSIFICATION_LENGTH = 3000
+# with zone pay text left in it. The longest that are only a group's list of jobs reach 3,702 (Nevada's SANV2025-001).
+MAX_CLASSIFICATION_LENGTH = 4000
 # Text of a rate line (a dotted leader, or a rate followed by a fringe) inside a classification means a row swallowed
 # the next. Other dollar amounts are expected: premium schedules without a heading stay in the classification, and
 # some classifications name contract values ('ELECTRICAL CONTRACTS OVER $1,500,000').
@@ -118,12 +119,30 @@ def get_end_dates(publication_dates, active_decisions):
 INDEPENDENT_CITY_CLASS = 'C7'
 CENSUS_NAME_SUFFIX = re.compile(r' (?:County|Parish|Borough|Census Area|Municipality|City and Borough|Municipio|'
                                 r'District|Island|city)$')
-# Document county names no normalization turns into the Census name, by state. Areas that have since been split
-# (Alaska's Valdez-Cordova, Wrangell-Petersburg, Skagway-Yakutat-Angoon, Prince of Wales-Outer Ketchikan) have no
-# code of their own in the table and are left without one rather than given a part's.
+# Areas the documents still name that the Census Bureau dropped before its 2020 file, with the codes they had, as
+# CENSUS_COUNTIES entries. Each is given its own old code rather than that of a part or of the county that took it in.
+# Codes and dates: https://www.census.gov/programs-surveys/geography/technical-documentation/county-changes.html
+RETIRED_COUNTIES = {
+    'AK': (
+        ('02201', 'Prince of Wales-Outer Ketchikan Census Area', 'H5'),  # Split in 2008
+        ('02231', 'Skagway-Yakutat-Angoon Census Area', 'H5'),  # Split in 1992
+        ('02261', 'Valdez-Cordova Census Area', 'H5'),  # Split in 2019
+        ('02280', 'Wrangell-Petersburg Census Area', 'H5'),  # Split in 2008
+    ),
+    'MT': (('30113', 'Yellowstone National Park', 'H5'),),  # Divided between Gallatin and Park Counties in 1997
+    'VA': (
+        ('51515', 'Bedford city', INDEPENDENT_CITY_CLASS),  # A town in Bedford County since 2013
+        ('51560', 'Clifton Forge city', INDEPENDENT_CITY_CLASS),  # A town in Alleghany County since 2001
+        ('51780', 'South Boston city', INDEPENDENT_CITY_CLASS),  # A town in Halifax County since 1995
+    ),
+}
+# Names that stand for a whole territory of several county equivalents, which have no code by design, by USPS code
+WHOLE_TERRITORIES = {('MP', 'Mariana')}
+# Document county names no normalization turns into the Census name, by state
 COUNTY_ALIASES = {
     ('AK', 'Northwest Artic'): 'Northwest Arctic Borough',  # Misspelled
     ('AK', 'Peninsula & Lake'): 'Lake and Peninsula Borough',
+    ('AK', 'Prince Of Wales-Outer Ketchika'): 'Prince of Wales-Outer Ketchikan Census Area',  # Cut off
     ('AK', 'Wade Hampton'): 'Kusilvak Census Area',  # Renamed in 2015, same area
     ('DC', 'Washington, D.C.'): 'District of Columbia',
     ('PR', 'Luqillo'): 'Luquillo Municipio',  # Misspelled
@@ -142,11 +161,11 @@ def county_key(name):
     return re.sub(r'[^A-Z]', '', normalize_county(name))
 
 
-def index_census_counties(census_counties):
+def index_census_counties(*tables):
     """Codes by (state, independent city, key), each Census name keyed with and without its suffix. A key that two
     entries of the same kind share would be a guess, so it maps to None."""
     codes = {}
-    for state, entries in census_counties.items():
+    for state, entries in itertools.chain.from_iterable(table.items() for table in tables):
         for code, name, class_code in entries:
             for key in {county_key(name), county_key(CENSUS_NAME_SUFFIX.sub('', name))}:
                 index_key = (state, class_code == INDEPENDENT_CITY_CLASS, key)
@@ -154,7 +173,7 @@ def index_census_counties(census_counties):
     return codes
 
 
-CENSUS_CODES = index_census_counties(CENSUS_COUNTIES)
+CENSUS_CODES = index_census_counties(CENSUS_COUNTIES, RETIRED_COUNTIES)
 
 
 def get_county_fips(state, county, independent_city=False):
@@ -220,8 +239,9 @@ def check_document(state, document, records, index_entry=None):
     uncovered_counties = [c for c in counties if c not in covered_counties and c not in wholly_excluded]
     if uncovered_counties:
         flags.append({'check': 'county-without-records', 'counties': uncovered_counties})
-    # A county name the Census table has no single code for
-    without_fips = {record['location']['county'] for record in records if 'county_fips' not in record['location']}
+    # A county name with no single Census code
+    without_fips = {record['location']['county'] for record in records if 'county_fips' not in record['location']
+                    and (record['location']['state'], record['location']['county']) not in WHOLE_TERRITORIES}
     if without_fips:
         flags.append({'check': 'county-fips', 'counties': [c for c in counties if c in without_fips]})
     # A list of base points with no exact farthest distances can give a county a pay zone it doesn't reach.

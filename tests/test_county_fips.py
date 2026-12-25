@@ -37,6 +37,16 @@ tests_path = Path(__file__).parent
     ('MO', 'St Louis City', False, '29510'),
     ('NV', 'Carson City', False, '32510'),
     ('VA', 'James City', False, '51095'),  # A county despite its name
+    # Areas the 2020 file no longer has keep the codes they had
+    ('AK', 'Prince Of Wales-Outer Ketchika', False, '02201'),
+    ('AK', 'Skagway-Yakutat-Angoon', False, '02231'),
+    ('AK', 'Valdez-Cordova', False, '02261'),
+    ('AK', 'Wrangell-Petersburg', False, '02280'),
+    ('MT', 'Yellowstone National Park', False, '30113'),
+    ('VA', 'Bedford City', True, '51515'),
+    ('VA', 'Bedford', False, '51019'),
+    ('VA', 'Clifton Forge', True, '51560'),
+    ('VA', 'South Boston', True, '51780'),
     ('VA', 'Alexandria', True, '51510'),
     ('VA', 'Manassas', False, '51683'),  # No county has the name, so the unmarked name finds the city
     # The asterisk decides between a city and the county of the same name
@@ -50,12 +60,7 @@ def test_county_fips(state, county, independent_city, county_fips):
 
 
 @pytest.mark.parametrize(('state', 'county', 'independent_city'), [
-    ('AK', 'Valdez-Cordova', False),  # Split into Chugach and Copper River in 2019
-    ('AK', 'Wrangell-Petersburg', False),
-    ('VA', 'Bedford City', True),  # A town in Bedford County since 2013
-    ('VA', 'James', True),  # SAM.gov's 'James*', for James City County
-    ('MT', 'Yellowstone National Park', False),
-    ('MP', 'Mariana', False),
+    ('MP', 'Mariana', False),  # The whole territory, four municipalities
     ('TX', 'Nowhere', False),
 ])
 def test_names_without_a_single_census_code_get_none(state, county, independent_city):
@@ -80,10 +85,27 @@ def test_a_city_and_a_county_of_the_same_name_get_their_own_codes():
         ('Roanoke City', '51770'), ('Salem', '51775')}
 
 
+def richmond_document(header_counties):
+    document = (tests_path / 'counties' / 'VA20260126.1.txt').read_text()
+    return document.replace('Henrico and Richmond*', header_counties)
+
+
+def get_codes_and_flags(state, document):
+    records = serialize_wage_determinations(create_wage_determinations(f'{state}20260126', 1, True, document))
+    codes = {(record['location']['county'], record['location'].get('county_fips')) for record in records}
+    return codes, [flag for flag in check_document(state, document, records) if flag['check'] == 'county-fips']
+
+
+def test_counties_sam_gov_marks_as_cities_are_named_and_coded_as_counties():
+    assert get_codes_and_flags('VA', richmond_document('Charles*, James* and Bedford*')) == (
+        {('Charles City', '51036'), ('James City', '51095'), ('Bedford', '51515')}, [])
+
+
 def test_a_county_without_a_code_is_left_without_one_and_flagged():
-    document = (tests_path / 'counties' / 'VA20260126.1.txt').read_text().replace('Henrico and', 'Bedford and')
-    document = document.replace('Richmond*', 'Bedford*')
-    records = serialize_wage_determinations(create_wage_determinations('VA20260126', 1, True, document))
-    assert {(r['location']['county'], r['location'].get('county_fips')) for r in records} == {
-        ('Bedford', '51019'), ('Bedford City', None)}
-    assert {'check': 'county-fips', 'counties': ['Bedford City']} in check_document('VA', document, records)
+    assert get_codes_and_flags('VA', richmond_document('Henrico and Nowhere')) == (
+        {('Henrico', '51087'), ('Nowhere', None)}, [{'check': 'county-fips', 'counties': ['Nowhere']}])
+
+
+def test_a_whole_territory_has_no_code_and_no_flag():
+    document = (tests_path / 'scope' / 'CM20260002.1.txt').read_text()
+    assert get_codes_and_flags('CM', document) == ({('Mariana', None)}, [])

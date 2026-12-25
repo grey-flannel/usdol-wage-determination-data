@@ -106,7 +106,14 @@ def check_counties(counties):
     return counties
 
 
+# Counties SAM.gov cuts to a first word and marks as independent cities. Virginia has no city of James or Charles, its
+# dredging decision VA20260001 lists 'James City' in modification 0 and 'James*' in modification 2, and that list of
+# every county has 'Charles*' and no Charles City.
+MISREAD_COUNTIES = {'James*': 'James City', 'Charles*': 'Charles City'}
+
+
 def name_independent_cities(names):
+    names = [MISREAD_COUNTIES.get(name, name) for name in names]
     # An asterisk marks an independent city listed among the counties. A city that shares its name with a county in
     # the list (Virginia's Fairfax, Roanoke) is called '... City' to keep the two apart.
     return [f'{name[:-1]} City' if name.endswith('*') and name[:-1] in names else name.rstrip('*') for name in names]
@@ -156,7 +163,8 @@ def get_header_counties(state, document):
 
 def get_independent_cities(names, counties):
     """The counties, named as name_independent_cities names them, whose names as written carry an asterisk."""
-    return {county for name, county in zip(names, counties) if name.endswith('*')}
+    return {county for name, county in zip(names, counties) 
+            if name.endswith('*') and name not in MISREAD_COUNTIES}
 
 
 def get_counties(state, document):
@@ -423,6 +431,8 @@ NOTES_MARKER = '|'.join((
     r'|(?:LONG )?BOOM(?: LENGTH)?|HEIGHT|DEPTH)\s+PAY|PREMI(?:UM|MUM) RATE|HEIGHT RATES?|ZONE DIFFERENTIALS?'
     r'(?: FOR [A-Z ]+?)?|TRAVEL ZONES|BOOM LENG?THS?, INCLUDING JIBS?)\s*(?:\([^()]*\)\s*)?(?::|-(?= ))',
     r'(?<![A-Z])ZONE PAY(?=\s*(?:\(|ZONE|\$|-))',
+    # 'ZONE DIFFERENTIALS (ADD TO ZONE 1 RATES). ZONE 1: BASE RATE.', with no colon after it
+    r'(?<![A-Z])ZONE DIFFERENTIALS?(?=\s*\(ADD TO ZONE)',
     r'(?<![A-Z])(?:HOURLY|HAZARDOUS WASTE|HAZMAT) PREMIUMS?(?: FOR BOOM LENGTHS?)?\s*(?:\([^()]*\)\s*)?'
     r'(?::|-(?= )|(?=\$)|(?= (?:THE )?FOLLOWING ))',
     r'(?<![A-Z])(?:CRANE )?PREMIUMS?\s*(?:\([^()]*\)\s*)?:',

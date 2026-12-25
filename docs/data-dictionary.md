@@ -133,10 +133,14 @@ from `documents/`.
 
 `location.county` is the county name as the document gives it, or the equivalent:
 parish, borough, census area or independent city. `location.county_fips` is the five-digit
-Census code, from the 2020 national county file. It is empty for a name that maps to no
-single code, such as Alaska's `Skagway-Yakutat-Angoon` (since split) and a few Virginia
-and Montana names, and the document is flagged `county-fips`. Do not join on the FIPS
-code alone without keeping the rows that lack it.
+Census code, from the 2020 national county file. An area the Census Bureau dropped before
+then has the code it used to have, which current Census tables lack: 02201, 02231, 02261 and
+02280 in Alaska, 30113 (Yellowstone National Park) in Montana, and 51515, 51560 and 51780
+(Bedford, Clifton Forge and South Boston cities) in Virginia. Records parsed before these
+codes were added have none. The code is also empty for the Northern Mariana Islands'
+`Mariana`, the whole territory, and for a name that maps to no single code, whose document is
+flagged `county-fips`. Do not join on the FIPS code alone without keeping the rows that find
+no match.
 
 `location.area` is the part of the county the rate is limited to, in the document's
 words, such as `City of Hartford` or `Extreme Southwest corner`. When it is empty, the
