@@ -8,6 +8,7 @@ writes them and the data releases carry them). OUTPUT is emptied and filled with
     index.html, *.js, about/ ...     copied from web/, index.html with links to the states filled in
     {state}/, {state}/{county}/, decisions/{decision}/, sitemap.xml
                                      static pages for search engines and people (website_pages.py)
+    feed.xml, {state}/feed.xml       RSS feeds of new modifications (website_pages.py)
     data/active.json                 search index of the active modifications
     data/all.json                    search index of every modification
     data/documents/{ST}/{decision}.{mod}.{hash}.json
@@ -33,7 +34,7 @@ import sys
 
 import orjson
 
-from website_pages import get_state_name, write_pages
+from website_pages import get_state_name, write_feeds, write_pages
 
 
 WEB_PATH = pathlib.Path(__file__).parent.parent / 'web'
@@ -206,6 +207,7 @@ def build_website(dataset_path, output_path, compress=False, web_path=WEB_PATH):
     write_index(output_path / 'data' / 'active.json', manifest, [s for s in ordered if s['active']], downloads,
                 compress)
     write_pages(output_path, latest.values(), entries, downloads, manifest['generated'])
+    write_feeds(output_path, ordered, manifest['generated'])
     return summaries
 
 

@@ -8,13 +8,14 @@ import pathlib
 import re
 import shutil
 import subprocess  # noqa: S404 - runs node over the site's own scripts
+import xml.etree.ElementTree as ElementTree  # noqa: S405 - reads the feeds the build wrote
 
 import orjson
 import pytest
 
 from build_website import WEB_PATH, build_website
 from website_pages import (SITE_URL, fringe_text, get_county_name, get_page_path, get_standing, money, rate_text,
-                           slugify, structured_data, write_pages)
+                           slugify, structured_data, write_feeds, write_pages)
 from test_refresh import read_records
 from test_website import dataset  # noqa: F401 - a fixture
 
@@ -97,6 +98,36 @@ def test_a_decision_that_left_the_index_keeps_a_page_that_says_so(dataset, site,
     assert '<a href="/decisions/NM20270044/">NM20270044</a> replaces it' in text
     assert 'NM20260044' not in (output / 'new-mexico' / 'index.html').read_text()
     assert 'Modification 9 is newer' in get_standing(old, 9, {})
+
+
+def read_feed(path):
+    channel = ElementTree.parse(path).getroot().find('channel')  # noqa: S314
+    return [{field.tag: field.text for field in item} for item in channel.findall('item')]
+
+
+def test_feeds_list_new_modifications_by_state_and_count_them_nationally(tmp_path):
+    def summary(key, published, **others):
+        return {'key': key, 'state': key[:2], 'published': published, 'active': True, 'types': ['Building', 'Heavy'],
+                'counties': ["Prince George's", 'Kent & Co'], 'file': f'{key}.json', **others}
+
+    summaries = [summary('CT20260001.3', '2026-12-10', active=False), summary('CT20260001.4', '2026-12-17'),
+                 summary('CT20260002.1', '2026-12-17'), summary('CT20260003.0', '2026-01-02'),
+                 summary('CM20260002.1', '2026-12-17')]
+    # Missing on SAM.gov, so there is nothing to show
+    summaries.append({'key': 'CT20260009.1', 'state': 'CT', 'active': False, 'outcome': 'missing'})
+    for name in ('connecticut', 'northern-mariana-islands'):
+        (tmp_path / name).mkdir()
+    write_feeds(tmp_path, summaries, '2026-12-25T20:16:32+00:00')
+    items = read_feed(tmp_path / 'connecticut' / 'feed.xml')
+    assert [item['guid'] for item in items] == ['CT20260001.4', 'CT20260002.1', 'CT20260001.3']
+    assert items[0] == {
+        'title': 'CT20260001 modification 4: Building and Heavy', 'link': f'{SITE_URL}/?doc=CT20260001.4',
+        'description': "Counties: Prince George's, Kent & Co", 'pubDate': 'Thu, 17 Dec 2026 12:00:00 GMT',
+        'guid': 'CT20260001.4'}
+    assert [(item['title'], item['guid']) for item in read_feed(tmp_path / 'feed.xml')] == [
+        ('Connecticut: 2 modifications published 2026-12-17', 'CT-2026-12-17-2'),
+        ('Northern Mariana Islands: 1 modification published 2026-12-17', 'CM-2026-12-17-1'),
+        ('Connecticut: 1 modification published 2026-12-10', 'CT-2026-12-10-1')]
 
 
 def test_document_text_cannot_become_markup():

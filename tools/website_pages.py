@@ -6,13 +6,20 @@ build_website.py calls write_pages with the latest document of each decision, in
     connecticut/fairfield-county/index.html   a county's current rates by construction type
     decisions/CT20260001/index.html           a decision's latest modification
 
+and write_feeds with every document's summary, for the RSS feeds of newly published modifications:
+
+    feed.xml                                  how many each state had published on each date
+    connecticut/feed.xml                      each one of a state
+
 A decision's page leaves the modification out of its address so that it lasts from one to the next, and a county's
 lasts from year to year, when the decisions are renumbered. A decision that is no longer active keeps its page, which
 says so and names its replacement. The amounts are written as web/format.js writes them in the search page.
 """
 
 import collections
+import datetime
 import decimal
+import email.utils
 import html
 import re
 import unicodedata
@@ -48,6 +55,8 @@ DECISION_PREFIXES = {'CM': 'MP'}
 CENSUS_NAMES = {code: name for entries in CENSUS_COUNTIES.values() for code, name, _ in entries}
 OPEN_END_DATE = '9999-12-31'
 INLINE_LOCATIONS = 4
+FEED_FILE = 'feed.xml'
+FEED_DAYS = 60
 
 
 # Text
@@ -203,10 +212,14 @@ def get_breadcrumbs(crumbs):
         for position, (path, name) in enumerate(crumbs, 1)]}
 
 
-def render_page(path, title, description, body, crumbs, data=()):
-    """A whole page. crumbs are the (path, name) of the pages above this one, from the state down."""
+def render_page(path, title, description, body, crumbs, data=(), feed=None):
+    """A whole page. crumbs are the (path, name) of the pages above this one, from the state down, and feed the
+    (path, name) of its RSS feed."""
     trail = [('/', 'All states'), *crumbs]
     blocks = [structured_data(value) for value in (get_breadcrumbs([*trail, (path, title)]), *data)]
+    if feed:
+        blocks.insert(0, f'<link rel="alternate" type="application/rss+xml" title="{escape(feed[1])}" '
+                         f'href="{escape(feed[0])}">')
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -296,6 +309,11 @@ class Places:
 
 def state_path(code):
     return f'/{slugify(get_state_name(code))}/'
+
+
+def get_feed(state):
+    """The path and title of a state's feed."""
+    return f'{state_path(state)}{FEED_FILE}', f'{get_state_name(state)} Davis-Bacon wage determinations'
 
 
 def render_county(path, state, name, places, notes):
@@ -443,8 +461,9 @@ def render_state(state, places, documents, downloads, generated):
         if suffix in downloads.get(prefix, {})]
     files = ' · '.join(link(f'/downloads/{downloads[prefix][suffix]["file"]}', label) for suffix, label, _ in formats)
     files = f' · Download every record: {files}' if files else ''
+    feed = get_feed(state)
     body = f'''<h1>{escape(name)} prevailing wage rates</h1>
-<p>Davis-Bacon wage determinations. {link(f'/?s={prefix}', f'Search {name}')}{files}</p>
+<p>Davis-Bacon wage determinations. {link(f'/?s={prefix}', f'Search {name}')}{files} · {link(feed[0], 'RSS feed')}</p>
 <h2>Counties</h2>
 {render_links(counties)}
 <h2>Active decisions</h2>
@@ -458,7 +477,7 @@ def render_state(state, places, documents, downloads, generated):
         distribution=[{'@type': 'DataDownload', 'encodingFormat': media, 'name': label,
                        'contentUrl': f'{REPOSITORY_URL}/releases/latest/download/{prefix}.{suffix}'}
                       for suffix, label, media in formats])
-    return render_page(path, title, description, body, [], [dataset]), updated
+    return render_page(path, title, description, body, [], [dataset], feed), updated
 
 
 def fill_home(text, states, generated):
@@ -486,6 +505,70 @@ def render_sitemap(pages):
                         for path, date in pages.items())
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             f'{entries}\n</urlset>\n')
+
+
+def render_feed(path, title, description, page_path, items, generated):
+    """An RSS feed. items are (title, path, description, publication date, id), and page_path the page it belongs to."""
+    def date_text(value):
+        return email.utils.format_datetime(value, usegmt=True)
+
+    entries = []
+    for name, target, text, published, guid in items:
+        # At noon, since midnight UTC is the day before in every state
+        date = datetime.datetime.combine(datetime.date.fromisoformat(published), datetime.time(12), datetime.UTC)
+        entries.append(f'<item><title>{escape(name)}</title><link>{escape(SITE_URL + target)}</link>'
+                       f'<description>{escape(text)}</description><pubDate>{date_text(date)}</pubDate>'
+                       f'<guid isPermaLink="false">{escape(guid)}</guid></item>\n')
+    built = datetime.datetime.fromisoformat(generated).astimezone(datetime.UTC)
+    return f'''<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>{escape(title)}</title>
+<link>{SITE_URL}{page_path}</link>
+<atom:link href="{SITE_URL}{path}" rel="self" type="application/rss+xml"/>
+<description>{escape(description)}</description>
+<language>en-us</language>
+<lastBuildDate>{date_text(built)}</lastBuildDate>
+{"".join(entries)}</channel>
+</rss>
+'''
+
+
+def write_feeds(output_path, summaries, generated):
+    """Write the feeds of the modifications published in the last FEED_DAYS days, newest first.
+
+    summaries are build_website's, of every document. A state has a feed when it has a page, which takes an active
+    document. One day can bring over a thousand modifications, so the national feed only counts them, and an item's id
+    holds the count: when more turn up under the same date, readers see a new item.
+    """
+    since = (datetime.date.fromisoformat(generated[:10]) - datetime.timedelta(days=FEED_DAYS)).isoformat()
+    published = {summary['state']: [] for summary in summaries if summary['active']}
+    for summary in summaries:
+        if 'file' in summary and summary['state'] in published and summary['published'] >= since:
+            published[summary['state']].append(summary)
+    counted = []
+    for state, documents in published.items():
+        documents.sort(key=lambda summary: summary['key'])
+        documents.sort(key=lambda summary: summary['published'], reverse=True)
+        items = []
+        for summary in documents:
+            decision, modification = summary['key'].rsplit('.', 1)
+            items.append((f'{decision} modification {modification}: {join_words(summary["types"])}',
+                          f'/?doc={summary["key"]}', f'Counties: {", ".join(summary["counties"])}',
+                          summary['published'], summary['key']))
+        path, title = get_feed(state)
+        text = render_feed(path, title, f'New modifications of the wage determinations for {get_state_name(state)}.',
+                           state_path(state), items, generated)
+        (output_path / path.strip('/')).write_text(text, encoding='utf-8')
+        for date, number in collections.Counter(summary['published'] for summary in documents).items():
+            counted.append((f'{get_state_name(state)}: {count(number, "modification")} published {date}',
+                            state_path(state), 'See the state\'s feed or page for each one.', date,
+                            f'{state}-{date}-{number}'))
+    counted.sort(key=lambda item: item[0])
+    counted.sort(key=lambda item: item[3], reverse=True)
+    text = render_feed(f'/{FEED_FILE}', SITE_NAME, 'New modifications of wage determinations, counted by state and '
+                       'date. Each state page has a feed that lists them.', '/', counted, generated)
+    (output_path / FEED_FILE).write_text(text, encoding='utf-8')
 
 
 def write_pages(output_path, documents, entries, downloads, generated):

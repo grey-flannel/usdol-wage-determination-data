@@ -224,6 +224,10 @@ The output holds:
   county pages show the active decisions. A decision's page shows its latest modification at
   an address that doesn't change with the next one, and stays, marked as no longer active,
   after the decision leaves the index. `sitemap.xml` lists them all, dated by publication.
+- `feed.xml` and `{state}/feed.xml`: RSS feeds of the modifications published in the last 60
+  days, also written by `tools/website_pages.py`. A state's feed has an item for each one; the
+  national feed, since a day can bring over a thousand, has one for each state and
+  publication date, with the count.
 - `data/active.json` and `data/all.json`: each document's key, dates, verification,
   construction types, counties and classifications, the last two as positions in tables
   the index gives once. Documents with no records are listed with their outcome.
