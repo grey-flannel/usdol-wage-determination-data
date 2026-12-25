@@ -165,6 +165,11 @@ checks are:
   in `tools/county_distances.py`. Without them a county can get records for a zone it doesn't
   reach. To clear the flag, add the list it names to `POINT_LISTS` in
   `tools/write-county-distances.py` and rerun that script.
+- `lost-footnotes`: no priced row lacks holidays, or amounts per day, week or month, that every
+  row of its job had in the decision's last legacy modification. The flag names the rate blocks
+  whose footnote SAM.gov left out of a row and which have since been renewed or repriced, so the
+  old amounts may no longer apply (see Data Issues for the ones that are restored). Only a person
+  reading the union's agreement, or a later modification that prints the footnote, can settle it.
 
 `.github/workflows/refresh.yml` runs the refresh daily and on demand. It restores the data
 set (`tools/restore-dataset.bash`) from the latest release tagged `data-*`, without which it
@@ -488,7 +493,8 @@ uv run ruff check tools/ tests/
     (`VACATION: EIGHT PERCENT (8%) OF THE STRAIGHT TIME RATE`) goes to
     `wage.fringe.percentage`.
   - Nevada's `SAVINGS ACCOUNT OF $5.55 SHOULD BE ADDED TO THE BASE RATE`, paid on every
-    hour, is added to `wage.fringe.fixed`, and the footnote stays in `notes`. Amounts added
+    hour, is added to `wage.rate`, so that overtime is figured on it, and the footnote stays
+    in `notes`. Amounts added
     to the rate for some kinds of work (`$2.00 ADDED TO BASE RATE FOR ALL HAZARDOUS WASTE
     WORK`) stay in `notes` only.
   - California's operating engineers (`ENGI0003`) print only Area 1 rates, and each row
@@ -674,6 +680,17 @@ uv run ruff check tools/ tests/
   | NJ20260020.0, NJ20260024.0, .1 | ELEC0102-017, -018 | Electrician, homes and small apartments | `40.5` | 40.5% | ELEC0102-016 gives 40.5% at the same rate, and the flat modifications 5.52, 40.5% of \$13.63 |
   | TX20260216.0 | PLUM0142-004 | Plumber | `1148` | 11.48 | Modification 1 and PLUM0142-002, -003 and -005 to -007 give 11.48 |
 
+- SAM.gov's conversion to the flat layout left some footnotes out of some rows, and cut rows
+  off at about 500 characters, often inside a county list. `tools/january_rows.py` restores both
+  from the decision's last legacy modification (January to May 2026), whose records are
+  reviewed. A footnote's holidays, amounts per day, week or month and vacation percentage are
+  restored only to a row with the same rate block, survey date, rate and job; a block renewed
+  since gets a `lost-footnotes` flag instead. A county list, and the area of the county it stops
+  in, is completed for the same rate block and job, renewed or not, since it is the local's territory, and only when January's list has
+  every county that can still be read. Each restored record's `notes` say
+  `Restored from NJ20260001.1: SAM.gov cut off the county list of ELEC0351-001 before or within this county.`
+  or `Restored from AL20260001.0: SAM.gov left the footnote of SUAL1998-001 out of this row. It reads: ...`,
+  and the document's manifest entry lists them under `corrections`.
 - Flat-layout documents drop the dollar amount of a legacy `21.25%+$8.50` fringe, and
   print 0.00 for a legacy fringe SAM.gov couldn't read (`30..93`, `l.70`,
   `838.45/WK`), so the legacy modification is the better source for those rates.

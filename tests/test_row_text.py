@@ -944,7 +944,7 @@ TIME RATE, MULTIPLIED BY THE TOTAL HOURS WORKED.....$ 30.86                  14.
     assert len(rows[0].wage['fringe']['holidays']) == 9
 
 
-def test_savings_account_added_to_the_base_rate_goes_into_the_fringe():
+def test_savings_account_added_to_the_base_rate_goes_into_the_rate():
     # NV20260002.4
     rows = parse_rows('NV', 'Clark, Lincoln and Nye', '''
  LABO0872-010 10/01/2025
@@ -958,8 +958,8 @@ FORWARD AREAS & NTTR $5.00  FOOT NOTE:  SAVINGS
 ACCOUNT OF $4.22 SHOULD BE ADDED TO THE BASE RATE)..$ 46.69                  27.27
 ----------------------------------------------------------------
 ''')
-    assert [(row.wage['rate'], row.wage['fringe']['fixed']) for row in rows] == [('46.44', '31.49'),
-                                                                                  ('46.69', '31.49')]
+    assert [(row.wage['rate'], row.wage['fringe']['fixed']) for row in rows] == [('50.66', '27.27'),
+                                                                                  ('50.91', '27.27')]
     assert rows[0].notes == ('(ZONE PAY: MERCURY, FORWARD AREAS & NTTR $5.00 FOOT NOTE: SAVINGS ACCOUNT OF $4.22 '
                              'SHOULD BE ADDED TO THE BASE RATE)')
 

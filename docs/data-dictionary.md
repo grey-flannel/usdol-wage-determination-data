@@ -66,8 +66,8 @@ in the record files until it is fixed. A flagged document does have records, wit
 
 The checks that raise flags are `index-counties`, `index-construction-types`,
 `classification-rate-text`, `classification-length`, `county-without-records`,
-`construction-type-without-records` and `county-fips`. The README's Refresh Pipeline
-section describes each.
+`construction-type-without-records`, `county-fips`, `zone-base-points` and `lost-footnotes`.
+The README's Refresh Pipeline section describes each.
 
 ## Records
 
@@ -226,7 +226,8 @@ premiums for some kinds of work, area and group definitions, alternatives and co
 It is folded into every row of its rate block, so many records share the same text. A
 condition a record depends on, such as a pay premium or a holiday choice, can be only in
 `notes`. For a record with a source-typo correction, `notes` ends with a sentence
-beginning `Corrected source typo:` (see Source corrections).
+beginning `Corrected source typo:` (see Source corrections). Text beginning `Restored from`
+names an earlier modification that a footnote or county was taken from (see Restored text).
 
 `restrictions` is a limit the document's header puts on the whole decision, as written,
 such as `Navajo Indian Reservation Only`. It is the same for every record of a document.
@@ -364,6 +365,20 @@ and each document's manifest entry lists its corrections under `corrections`. To
 the corrected records, search `notes` for `Corrected source typo`. The Data Issues table
 in the [README](../README.md#data-issues) gives each correction's documents and the
 evidence for it, or says it is unconfirmed.
+
+### Restored text
+
+SAM.gov's conversion of the documents in May 2026 left some footnotes out of some rows and cut
+long rows off inside their county lists. Where the decision's last modification from before the
+conversion shows what is missing, the record has it, and its `notes` name that modification:
+
+```text
+Restored from AL20260001.0: SAM.gov left the footnote of SUAL1998-001 out of this row. It reads: ...
+Restored from NJ20260001.1: SAM.gov cut off the county list of ELEC0351-001 before or within this county.
+```
+
+These values are not in the document the record cites. To leave them out, search `notes` for
+`Restored from`. The manifest lists them per document under `corrections` too.
 
 A record found to be wrong after it was published is corrected from `corrections.json` in the
 repository. It keeps its `id`, and its document's manifest entry lists the correction under

@@ -636,14 +636,14 @@ def get_vacation_percentage(text):
     return str(decimal.Decimal(percentages.pop()) / 100)
 
 
-# Money paid on every hour that the footnote says to add to the rate, with no condition after it, like Nevada's
+# Money paid on every hour that the footnote says to add to the base rate, with no condition after it, like Nevada's
 # 'FOOT NOTE: SAVINGS ACCOUNT OF $5.55 SHOULD BE ADDED TO THE BASE RATE'. Premiums added to the base rate for some
 # kinds of work ('$2.00 ADDED TO BASE RATE FOR ALL HAZARDOUS WASTE WORK') are conditional and stay in the notes.
 UNCONDITIONAL_ADDITION = (r'(?<![A-Z])SAVINGS ACCOUNT OF \$\s*([0-9]+\.[0-9]{2}) SHOULD BE ADDED TO THE BASE RATE'
                           r'\s*(?:[.)]|$)')
 
 
-def get_fringe_addition(text):
+def get_rate_addition(text):
     """An unconditional amount the footnote adds to every hour, or None if there isn't exactly one."""
     amounts = set(re.findall(UNCONDITIONAL_ADDITION, collapse_whitespace(text).upper()))
     return amounts.pop() if len(amounts) == 1 else None
@@ -1985,9 +1985,9 @@ def get_flat_row_job_wages(state, counties, construction_types, rate_identifier,
     vacation = get_vacation_tiers(text)
     if vacation:
         wage['fringe']['vacation'] = vacation
-    addition = get_fringe_addition(notes) if notes else None
+    addition = get_rate_addition(notes) if notes else None
     if addition:
-        wage['fringe']['fixed'] = str(decimal.Decimal(fringe) + decimal.Decimal(addition))
+        wage['rate'] = str(decimal.Decimal(rate) + decimal.Decimal(addition))
     periodic = get_periodic_fringes(notes) if notes else None
     if periodic:
         wage['fringe']['periodic'] = periodic

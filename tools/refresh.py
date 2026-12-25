@@ -39,6 +39,7 @@ from usdol_wage_determination_model import TUPLE_COLUMNS, Provenance, WageDeterm
 from build_records import create_located_wage_determinations, serialize_wage_determinations
 from dataset import check_document, compare_manifests, describe_changes, document_key, get_end_dates
 from dataset import drop_duplicate_records, get_record_ids, split_document_key
+from january_rows import RESTORED_NOTE_PATTERN, find_lost_footnotes, restore_lost_text
 from parse_document import CORRECTION_NOTE_PATTERN, get_publication_date
 from record_corrections import CorrectionError, correct_records, describe_correction, get_document_key
 from sam_client import DOCUMENT_URL, SamClient, SamError
@@ -233,21 +234,25 @@ def hash_records(records):
 
 
 def get_corrections(records):
-    """The source typo corrections the parser applied to a document, as its records' notes word them."""
+    """The source typo corrections the parser applied to a document and the text it restored from the decision's last
+    legacy modification, as its records' notes word them."""
     notes = (record.get('notes') or '' for record in records)
-    return sorted({match for text in notes for match in re.findall(CORRECTION_NOTE_PATTERN, text)})
+    return sorted({match for text in notes for pattern in (CORRECTION_NOTE_PATTERN, RESTORED_NOTE_PATTERN)
+                   for match in re.findall(pattern, text)})
 
 
-def parse_document_entry(key, text, active, end_date, index_entry, parser_version=None):
+def parse_document_entry(key, text, active, end_date, index_entry, parser_version=None, january_records=()):
     """Parse one document into its manifest entry and records, each with the document's verification level (validated
     when it passes the structural checks, parsed when they flag it), its id and its provenance."""
-    return stamp_document_entry(*parse_document(key, text, active, end_date, index_entry), parser_version)
+    return stamp_document_entry(*parse_document(key, text, active, end_date, index_entry, january_records),
+                                parser_version)
 
 
-def parse_document(key, text, active, end_date, index_entry):
+def parse_document(key, text, active, end_date, index_entry, january_records=()):
     """What parse_document_entry makes before it stamps the records: the manifest entry, the records without id,
     verification or provenance, and each record's source lines. The entry's records hash is of these, so it changes
-    only when what the parser read from the document does, not with the parser's commit or the checks' verdict."""
+    only when what the parser read from the document does, not with the parser's commit or the checks' verdict.
+    january_records are the published records of the decision's last legacy modification (january_rows.py)."""
     decision_number, modification_number = split_document_key(key)
     # Only the legacy layout's documents were reviewed; the entries say so for every document
     entry = {'decision_number': decision_number, 'modification_number': modification_number, 'state': key[:2],
@@ -260,14 +265,17 @@ def parse_document(key, text, active, end_date, index_entry):
     try:
         wage_determinations, source_lines = zip(*create_located_wage_determinations(
             decision_number, modification_number, active, text, end_date), strict=True)
-        records, source_lines, duplicates = drop_duplicate_records(serialize_wage_determinations(wage_determinations),
-                                                                   source_lines)
+        records, source_lines, duplicates = drop_duplicate_records(*restore_lost_text(
+            serialize_wage_determinations(wage_determinations), source_lines, january_records))
     except Exception as error:  # noqa: BLE001 - any parse error is an outcome to record, not a crash
         entry.update(outcome='failed', error={'type': type(error).__name__, 'message': str(error)[:1000]},
                      record_count=0, duplicate_records=0, records_sha256=None, flags=[], layout=None, verification=None,
                      corrections=[])
         return entry, [], []
     flags = check_document(key[:2], text, records, index_entry)
+    lost_footnotes = find_lost_footnotes(records, january_records)
+    if lost_footnotes:
+        flags.append({'check': 'lost-footnotes', 'rate_identifiers': lost_footnotes})
     entry.update(outcome='parsed', error=None, record_count=len(records), duplicate_records=duplicates,
                  records_sha256=hash_records(records), flags=flags, layout='flat',
                  verification='parsed' if flags else 'validated', corrections=get_corrections(records))
@@ -417,6 +425,17 @@ def get_failures(documents, changes, generated):
 NEW_RECORDS = 'records.new'
 
 
+def get_january_keys(documents):
+    """The last legacy-layout modification of each decision, by decision number."""
+    keys = {}
+    for key, entry in documents.items():
+        number = entry['decision_number']
+        if entry.get('layout') == 'legacy' and (
+                number not in keys or split_document_key(key) > split_document_key(keys[number])):
+            keys[number] = key
+    return keys
+
+
 def update_state(dataset_path, state, keys, to_parse, previous_documents, decisions, end_dates, index, parser_commit,
                  corrections, validate):
     """Parse the state's documents in to_parse, carry the others forward, write its record files to
@@ -427,6 +446,7 @@ def update_state(dataset_path, state, keys, to_parse, previous_documents, decisi
     """
     documents, state_records = {}, {}
     published = read_published_records(dataset_path / 'records', state)
+    january_keys = get_january_keys(previous_documents)
     for key in sorted(keys, key=split_document_key):
         decision_number, modification_number = split_document_key(key)
         latest = decisions[decision_number]['active'] and \
@@ -437,7 +457,8 @@ def update_state(dataset_path, state, keys, to_parse, previous_documents, decisi
                                             validate)
         else:
             entry, records = parse_document_entry(key, read_document(dataset_path, key), latest, end_date,
-                                                  index.get(decision_number) if latest else None, parser_commit)
+                                                  index.get(decision_number) if latest else None, parser_commit,
+                                                  published.get(january_keys.get(decision_number), ()))
         document_corrections = [c for c in corrections if get_document_key(c['id']) == key]
         if document_corrections and entry['outcome'] == 'parsed':
             entry, records = correct_document(entry, records, document_corrections)
