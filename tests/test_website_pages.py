@@ -15,7 +15,7 @@ import pytest
 
 from build_website import WEB_PATH, build_website
 from website_pages import (SITE_URL, fringe_text, get_county_name, get_page_path, get_standing, money, rate_text,
-                           slugify, structured_data, write_feeds, write_pages)
+                           slugify, structured_data, total_text, write_feeds, write_pages)
 from test_refresh import read_records
 from test_website import dataset  # noqa: F401 - a fixture
 
@@ -48,6 +48,8 @@ def test_every_active_county_shows_its_rates_and_every_decision_has_a_page(datas
             text = pages.setdefault(path, path.read_text())
             assert html.escape(record['job']['classification']) in text
             assert f'<td>{rate_text(record.get("wage"))}</td>' in text
+            assert f'<td>{total_text(record.get("wage"))}</td>' in text
+            assert html.escape(record.get('restrictions') or '') in text
             assert f'<td>{html.escape(fringe_text(record.get("wage")))}</td>' in text
         assert pages
         state_page = (site / name / 'index.html').read_text()
@@ -144,9 +146,10 @@ def test_counties_take_their_census_names():
 
 FORMAT_SCRIPT = """
 import { readFileSync } from 'node:fs';
-import { fringeText, money, rateText } from './format.mjs';
+import { fringeText, money, rateText, totalText } from './format.mjs';
 const { wages, amounts } = JSON.parse(readFileSync(0, 'utf8'));
-process.stdout.write(JSON.stringify([wages.map((wage) => [rateText(wage), fringeText(wage)]), amounts.map(money)]));
+const shown = wages.map((wage) => [rateText(wage), fringeText(wage), totalText(wage)]);
+process.stdout.write(JSON.stringify([shown, amounts.map(money)]));
 """
 
 
@@ -159,10 +162,15 @@ def test_amounts_read_the_same_on_the_static_pages_and_the_search_page(dataset, 
              {'days': 3, 'service_months_min': 18, 'service_months_max': 24}]
     wages += [None, {'rate': '400', 'unit': 'day', 'fringe': {
         'percentage': '0.0825', 'periodic': [{'amount': '12.5', 'period': 'week'}], 'vacation': tiers}}]
+    wages += [{'rate': '0.125', 'fringe': {'fixed': '0.1', 'percentage': '0.0825'}}, {'rate': '69.43', 'fringe': {
+        'fixed': '38.435', 'percentage': '0.08', 'periodic': [{'amount': '12.5', 'period': 'week'}],
+        'vacation': tiers}}]
+    assert total_text(wages[-1]) == '$113.42 + amount per week + vacation'
+    assert total_text({'rate': '400', 'unit': 'day'}) == ''
     amounts = ['46.09', '7', '0.5', '1234.10']
     shutil.copy(WEB_PATH / 'format.js', tmp_path / 'format.mjs')
     shown, written = run_node(FORMAT_SCRIPT, tmp_path, {'wages': wages, 'amounts': amounts})
-    assert shown == [[rate_text(wage), fringe_text(wage)] for wage in wages]
+    assert shown == [[rate_text(wage), fringe_text(wage), total_text(wage)] for wage in wages]
     assert written == [money(amount) for amount in amounts]
 
 

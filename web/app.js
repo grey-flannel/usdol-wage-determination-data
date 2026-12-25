@@ -1,5 +1,6 @@
 // Search front end. All data is text from government documents: it only ever goes in through textContent.
-import { fringeText, money, rateText } from './format.js';
+import { isInEffect, matchCounties, narrowRows } from './filters.js';
+import { fringeText, money, rateText, totalText } from './format.js';
 import { expandRecords, toCsv, toJsonLines } from './records.js';
 
 const RESULT_CAP = 200;
@@ -15,7 +16,7 @@ const MODEL_REPO = 'https://github.com/grey-flannel/usdol-wage-determination-mod
 const TITLE = document.title;
 
 const $ = (id) => document.getElementById(id);
-const fields = { s: $('state'), c: $('county'), k: $('classification'), d: $('decision') };
+const fields = { s: $('state'), c: $('county'), t: $('type'), on: $('date'), k: $('classification'), d: $('decision') };
 const historyBox = $('history');
 
 const indexes = {};      // 'active' | 'all' -> prepared index
@@ -23,7 +24,6 @@ const documents = {};    // file -> document
 let current = null;      // prepared index in use
 let openKey = null;
 let showAllRows = false;
-let renderToken = 0;
 let wantedState = '';   // the URL's state, kept until the select has its options
 
 function el(tag, props, ...children) {
@@ -99,13 +99,14 @@ function stateName(state) {
 // ---- Query state and URL ----
 
 function readForm() {
-  return { s: fields.s.value || wantedState, c: fields.c.value.trim(), k: fields.k.value.trim(), d: fields.d.value.trim(), h: historyBox.checked };
+  return { s: fields.s.value || wantedState, c: fields.c.value.trim(), t: fields.t.value, on: fields.on.value,
+    k: fields.k.value.trim(), d: fields.d.value.trim(), h: historyBox.checked };
 }
 
 function buildUrl() {
   const params = new URLSearchParams();
   const query = readForm();
-  for (const name of ['s', 'c', 'k', 'd']) if (query[name]) params.set(name, query[name]);
+  for (const name of ['s', 'c', 't', 'on', 'k', 'd']) if (query[name]) params.set(name, query[name]);
   if (query.h) params.set('h', '1');
   if (openKey) params.set('doc', openKey);
   if (openKey && showAllRows) params.set('all', '1');
@@ -124,6 +125,8 @@ function applyUrl() {
   wantedState = params.get('s') || '';
   fields.s.value = wantedState;
   fields.c.value = params.get('c') || '';
+  fields.t.value = params.get('t') || '';
+  fields.on.value = params.get('on') || '';
   fields.k.value = params.get('k') || '';
   fields.d.value = params.get('d') || '';
   historyBox.checked = params.get('h') === '1';
@@ -138,8 +141,8 @@ function words(text) {
 }
 
 function search(index, query) {
-  const county = query.c.toLowerCase();
-  const countyOk = county ? index.counties.map((name) => name.startsWith(county)) : null;
+  const counties = matchCounties(countyNames(index, query.s), query.c);
+  const countyOk = counties ? index.counties.map((name) => counties.has(name)) : null;
   const terms = words(query.k);
   let classificationOk = null;
   if (terms.length) classificationOk = index.classifications.map((name) => terms.every((term) => name.includes(term)));
@@ -148,9 +151,11 @@ function search(index, query) {
   for (const doc of index.docs) {
     if (query.s && doc.state !== query.s) continue;
     if (decision && !doc.lowerKey.startsWith(decision)) continue;
+    if (query.on && !isInEffect(doc, query.on)) continue;
     let matched = 0;
-    if (countyOk || classificationOk) {
+    if (countyOk || classificationOk || query.t) {
       if (!doc.records) continue;
+      if (query.t && !doc.types.includes(query.t)) continue;
       if (countyOk && !doc.counties.some((position) => countyOk[position])) continue;
       if (classificationOk) {
         matched = doc.classifications.reduce((total, position) => total + (classificationOk[position] ? 1 : 0), 0);
@@ -177,13 +182,9 @@ function renderResults(results, query) {
   $('match-head').hidden = !showMatches;
   for (const { doc, matched } of results.slice(0, RESULT_CAP)) {
     const row = el('tr', { class: doc.active ? '' : 'superseded' });
-    const open = el('a', { href: `?doc=${encodeURIComponent(doc.key)}`, text: doc.key, on: { click: (event) => {
-      event.preventDefault();
-      openDocument(doc.key, true);
-    } } });
-    row.append(el('td', {}, open), cell(doc.state), cell(doc.published, 'nowrap'));
+    row.append(el('td', {}, documentLink(doc.key)), cell(doc.state), cell(doc.published, 'nowrap'));
     if (doc.records) {
-      row.append(cell(doc.end || 'current', 'nowrap'), el('td', {}, verificationNode(doc.verification)),
+      row.append(cell(doc.end || (doc.active ? 'current' : 'unknown'), 'nowrap'), el('td', {}, verificationNode(doc.verification)),
         cell((doc.types || []).join(', ')), cell(doc.records.toLocaleString(), 'num'));
     } else {
       const text = doc.outcome === 'failed' ? 'Could not be parsed' : 'Not available from SAM.gov';
@@ -204,8 +205,9 @@ async function runSearch() {
   const query = readForm();
   let index;
   try {
-    if (query.h && !indexes.all) setStatus('Loading all modifications...');
-    index = await loadIndex(query.h ? 'all' : 'active');
+    const name = query.h || query.on ? 'all' : 'active';
+    if (name === 'all' && !indexes.all) setStatus('Loading all modifications...');
+    index = await loadIndex(name);
   } catch (error) {
     setStatus(`Could not load the index: ${error.message}`, true);
     return;
@@ -217,9 +219,12 @@ async function runSearch() {
     fillStates();
   }
   fillCounties();
-  $('results').hidden = false;
-  renderResults(search(index, query), query);
+  $('results').hidden = !!openKey;
+  historyBox.disabled = !!query.on;
+  const results = search(index, query);
+  renderResults(results, query);
   renderDownloads(query);
+  await renderRates(results, query, token);
 }
 
 function fillStates() {
@@ -232,13 +237,18 @@ function fillStates() {
 
 let countyState = null;
 let countyIndex = null;
+// The counties of a state, or of them all, in lowercase
+function countyNames(index, state) {
+  return state ? [...(index.countiesByState[state] || [])].map((position) => index.counties[position]) : index.counties;
+}
+
 function fillCounties() {
   const state = fields.s.value;
   if (state === countyState && current === countyIndex) return;
   countyState = state;
   countyIndex = current;
   const positions = state ? [...(current.countiesByState[state] || [])] : current.raw.counties.map((_, i) => i);
-  const names = [...new Set(positions.map((position) => current.raw.counties[position]))].sort();
+  const names = positions.map((position) => current.raw.counties[position]).sort();
   $('county-list').replaceChildren(...names.map((name) => el('option', { value: name })));
 }
 
@@ -254,8 +264,14 @@ function onInput() {
 
 // ---- Document view ----
 
+// Codes from 510 up are the independent cities of Maryland, Missouri and Virginia, some of which share a county's name
+function isIndependentCity(location) {
+  return ['MD', 'MO', 'VA'].includes(location.state) && Number((location.county_fips || '').slice(2)) >= 510;
+}
+
 function locationLabel(location) {
   let text = location.county;
+  if (isIndependentCity(location)) text += ' (independent city)';
   if (location.area) text += ` (${location.area})`;
   if (location.zone) {
     const zone = location.zone;
@@ -264,11 +280,10 @@ function locationLabel(location) {
   return text;
 }
 
-function whereNode(row, countyFilter) {
+function whereNode(row) {
   const wrap = el('div', { class: 'where' });
   for (const scope of row.scopes) {
-    const places = countyFilter ? scope.locations.filter((place) => place.county.toLowerCase().startsWith(countyFilter)) : scope.locations;
-    if (!places.length) continue;
+    const places = scope.locations;
     const types = (scope.construction_types || []).join(', ');
     const fill = (list) => list.append(...places.map((place) => el('li', { text: locationLabel(place) })));
     const block = el('div');
@@ -300,11 +315,83 @@ function detailsNode(row) {
   return details;
 }
 
-function rowNode(row, countyFilter) {
-  const job = row.job.classification;
+const TOTAL_NOTE = 'Total is the hourly rate plus fringe, and names any fringe it leaves out.';
+
+// A row's cells, with its decision when the table mixes them
+function rowNode(row, key) {
+  const source = key ? el('td', { class: 'nowrap' }, documentLink(key), el('div', { class: 'where', text: row.rate_identifier || '' }))
+    : cell(row.rate_identifier || '');
   return el('tr', {},
-    cell(job), cell(row.rate_identifier || ''), cell(rateText(row.wage), 'nowrap'), cell(fringeText(row.wage)),
-    el('td', {}, whereNode(row, countyFilter)), el('td', {}, detailsNode(row)));
+    cell(row.job.classification), source, cell(rateText(row.wage), 'nowrap'), cell(fringeText(row.wage)),
+    cell(totalText(row.wage)), el('td', {}, whereNode(row)), el('td', {}, detailsNode(row)));
+}
+
+function documentLink(key) {
+  return el('a', { href: `?doc=${encodeURIComponent(key)}`, text: key, on: { click: (event) => {
+    event.preventDefault();
+    openDocument(key, true);
+  } } });
+}
+
+// A table of rows, given as [row, key], a chunk at a time
+function rowsTable(source, rows) {
+  const body = el('tbody');
+  const names = ['Classification', source, 'Rate', 'Fringe', 'Total', 'Applies to', 'More'];
+  const table = el('table', {}, el('thead', {}, el('tr', {}, ...names.map((name) => el('th', { text: name })))), body);
+  const more = el('button', { type: 'button' });
+  let shown = 0;
+  const showMore = () => {
+    body.append(...rows.slice(shown, shown + ROW_CHUNK).map(([row, key]) => rowNode(row, key)));
+    shown = Math.min(rows.length, shown + ROW_CHUNK);
+    more.hidden = shown >= rows.length;
+    more.textContent = `Show ${Math.min(ROW_CHUNK, rows.length - shown)} more rows (${(rows.length - shown).toLocaleString()} left)`;
+  };
+  more.addEventListener('click', showMore);
+  showMore();
+  return [el('div', { class: 'scroll' }, table), more];
+}
+
+// ---- Rates of one county ----
+
+// The rates of the decisions found, once the search names one county: the active ones, or those in effect on the date
+async function renderRates(results, query, token) {
+  const root = $('rates');
+  const counties = query.s ? matchCounties(countyNames(current, query.s), query.c) : null;
+  root.hidden = !!openKey || counties?.size !== 1;
+  root.replaceChildren();
+  if (root.hidden) return;
+  const found = results.map(({ doc }) => doc).filter((doc) => doc.file && (query.on || doc.active));
+  root.append(el('p', { class: 'muted', text: 'Loading rates...' }));
+  let loaded;
+  try {
+    loaded = await Promise.all(found.map((doc) => loadDocument(doc.key)));
+  } catch (error) {
+    if (token === searchToken) root.replaceChildren(el('p', { class: 'error', text: `Could not load the rates: ${error.message}` }));
+    return;
+  }
+  if (token !== searchToken) return;
+  const filter = { counties, type: query.t, terms: words(query.k) };
+  const parts = loaded.map(({ doc }) => ({ ...doc, rows: narrowRows(doc.rows, filter) }));
+  const rows = parts.flatMap((doc) => doc.rows.map((row) => [row, doc.key]));
+  const [county] = current.raw.counties.filter((name) => counties.has(name.toLowerCase()));
+  const title = `Rates for ${county}, ${stateName(query.s)}${query.on ? ` on ${query.on}` : ''}`;
+  root.replaceChildren(el('h2', { text: title }));
+  if (query.on) root.append(el('p', { text: 'These were the latest rates published by that date. The modification that applies to a contract is the one it incorporates.' }));
+  if (!rows.length) {
+    const first = current.docs.reduce((date, doc) => (doc.published && doc.published < date ? doc.published : date), '9999');
+    root.append(el('p', { text: query.on && query.on < first ? `The earliest modification here was published ${first}.` : 'No rates match.' }));
+    return;
+  }
+  const restricted = parts.filter((doc) => doc.rows.length && doc.restrictions);
+  if (restricted.length) {
+    root.append(el('p', { text: 'Some of these decisions cover only certain work or places:' }),
+      el('ul', {}, ...restricted.map((doc) => el('li', {}, documentLink(doc.key), `: ${doc.restrictions}`))));
+  }
+  const name = ['rates', query.s, county, query.t, query.on].filter(Boolean).join('-').replace(/[^\w-]+/g, '-');
+  root.append(el('p', { class: 'muted', text: TOTAL_NOTE }),
+    el('div', { class: 'toolbar' }, el('span', { class: 'muted', text: `${rows.length.toLocaleString()} ${rows.length === 1 ? 'rate' : 'rates'}` }),
+      ...downloadButtons(name, 'these rates', () => parts.flatMap(expandRecords))),
+    ...rowsTable('Decision', rows));
 }
 
 // ---- Downloads ----
@@ -341,36 +428,10 @@ function saveFile(name, text, type) {
   setTimeout(() => URL.revokeObjectURL(url), 0);
 }
 
-// The records of the rows shown, and with a county filter only those in the matching counties
-function shownRecords(doc, rows, countyFilter) {
-  const matches = (place) => place.county.toLowerCase().startsWith(countyFilter);
-  const filtered = countyFilter ? rows.map((row) => ({ ...row, scopes: row.scopes.map((scope) => (
-    { ...scope, locations: scope.locations.filter(matches) })) })) : rows;
-  return expandRecords({ ...doc, rows: filtered });
-}
-
-function downloadButtons(doc, rows, countyFilter, filtered) {
-  const suffix = filtered ? '-filtered' : '';
-  const label = filtered ? 'shown rows' : 'all records';
-  return [
-    el('button', { type: 'button', text: `Download ${label} (CSV)`, on: { click: () => {
-      saveFile(`${doc.key}${suffix}.csv`, toCsv(shownRecords(doc, rows, countyFilter)), 'text/csv');
-    } } }),
-    el('button', { type: 'button', text: `Download ${label} (JSON Lines)`, on: { click: () => {
-      saveFile(`${doc.key}${suffix}.jsonl`, toJsonLines(shownRecords(doc, rows, countyFilter)), 'application/x-ndjson');
-    } } }),
-  ];
-}
-
-function rowMatches(row, countyFilter, terms) {
-  if (terms.length) {
-    const text = `${row.job.classification} ${row.job.subclassification || ''}`.toLowerCase();
-    if (!terms.every((term) => text.includes(term))) return false;
-  }
-  if (countyFilter) {
-    return row.scopes.some((scope) => scope.locations.some((place) => place.county.toLowerCase().startsWith(countyFilter)));
-  }
-  return true;
+function downloadButtons(name, label, getRecords) {
+  return [['CSV', 'csv', toCsv, 'text/csv'], ['JSON Lines', 'jsonl', toJsonLines, 'application/x-ndjson']]
+    .map(([format, suffix, write, type]) => el('button', { type: 'button', text: `Download ${label} (${format})`,
+      on: { click: () => saveFile(`${name}.${suffix}`, write(getRecords()), type) } }));
 }
 
 function definition(list, name, value) {
@@ -380,11 +441,9 @@ function definition(list, name, value) {
 
 function renderDocument(doc, summary) {
   const root = $('document');
-  const token = ++renderToken;
   const query = readForm();
-  const countyFilter = query.c.toLowerCase();
-  const terms = words(query.k);
-  const filtering = !!(countyFilter || terms.length);
+  const filter = { counties: matchCounties(countyNames(current, summary.state), query.c), type: query.t, terms: words(query.k) };
+  const filtering = !!(filter.counties || filter.type || filter.terms.length);
 
   const back = el('button', { type: 'button', text: 'Back to results', on: { click: () => closeDocument(true) } });
   const head = el('div', { class: 'head' }, back, el('h2', { text: doc.key }),
@@ -408,8 +467,8 @@ function renderDocument(doc, summary) {
     definition(list, 'Minimum wages', minimums);
   }
 
-  const matching = doc.rows.filter((row) => rowMatches(row, countyFilter, terms));
-  const rows = filtering && !showAllRows ? matching : doc.rows;
+  const narrow = filtering && !showAllRows;
+  const rows = narrow ? narrowRows(doc.rows, filter) : doc.rows;
   const toolbar = el('div', { class: 'toolbar' });
   if (filtering) {
     const toggle = el('label', { class: 'check' });
@@ -420,23 +479,61 @@ function renderDocument(doc, summary) {
     toolbar.append(toggle);
   }
   toolbar.append(el('span', { class: 'muted', text: `${rows.length.toLocaleString()} of ${doc.rows.length.toLocaleString()} rows shown` }));
-  const rowFilter = filtering && !showAllRows;
-  toolbar.append(...downloadButtons(doc, rows, rowFilter ? countyFilter : '', rowFilter));
+  toolbar.append(...downloadButtons(`${doc.key}${narrow ? '-filtered' : ''}`, narrow ? 'shown rows' : 'all records',
+    () => expandRecords({ ...doc, rows })));
+  root.replaceChildren(head, list, ...changesNodes(doc), toolbar, el('p', { class: 'muted', text: TOTAL_NOTE }),
+    ...rowsTable('Identifier', rows.map((row) => [row])));
+}
 
-  const body = el('tbody');
-  const table = el('table', {}, el('thead', {}, el('tr', {}, ...['Classification', 'Identifier', 'Rate', 'Fringe', 'Applies to', 'More'].map((name) => el('th', { text: name })))), body);
-  const more = el('button', { type: 'button' });
-  let shown = 0;
-  const showMore = () => {
-    if (token !== renderToken) return;
-    for (const row of rows.slice(shown, shown + ROW_CHUNK)) body.append(rowNode(row, filtering && !showAllRows ? countyFilter : ''));
-    shown = Math.min(rows.length, shown + ROW_CHUNK);
-    more.hidden = shown >= rows.length;
-    more.textContent = `Show ${Math.min(ROW_CHUNK, rows.length - shown)} more rows (${(rows.length - shown).toLocaleString()} left)`;
-  };
-  more.addEventListener('click', showMore);
-  showMore();
-  root.replaceChildren(head, list, toolbar, el('div', { class: 'scroll' }, table), more);
+// What the modification changed, in the words tools/website_pages.py uses for the same thing
+function changesNodes(doc) {
+  const { changes } = doc;
+  if (!changes) return [];
+  const [decision, modification] = changes.previous.split('.');
+  const previous = documentLink(changes.previous);
+  if (decision === doc.decision_number) previous.textContent = `modification ${modification}`;
+  const heading = el('h3', {}, 'Changes since ', previous);
+  if (!changes.repriced) return [heading, el('p', { text: 'Not compared, because SAM.gov changed the document layout in between.' })];
+  const kinds = ['repriced', 'added', 'removed'].filter((kind) => changes[kind].length);
+  if (!kinds.length) return [heading, el('p', { text: 'No job, rate or fringe changed.' })];
+  const count = (kind) => `${changes[kind].length.toLocaleString()} ${changes[kind].length === 1 ? 'job' : 'jobs'} ${kind}`;
+  const rows = kinds.flatMap((kind) => changes[kind].map((change) => el('tr', {},
+    cell(kind[0].toUpperCase() + kind.slice(1)), cell(change.job), cell(change.rate_identifier),
+    cell((change.before || []).join(', ')), cell((change.after || []).join(', ')))));
+  const names = ['Change', 'Classification', 'Identifier', 'Before', 'After'];
+  return [heading, el('details', {}, el('summary', { text: kinds.map(count).join(', ') }),
+    el('p', { text: 'A job SAM.gov reworded can show as removed and added.' }),
+    el('div', { class: 'scroll' }, el('table', {},
+      el('thead', {}, el('tr', {}, ...names.map((name) => el('th', { text: name })))), el('tbody', {}, ...rows))))];
+}
+
+// A modification's document and its index entry, loading the index of every modification when the current one lacks it
+async function loadDocument(key) {
+  const find = () => current && current.docs.find((doc) => doc.key === key);
+  let summary = find();
+  if (!summary && !indexes.all) {
+    historyBox.checked = true;
+    current = await loadIndex('all');
+    summary = find();
+  }
+  if (!summary) throw new Error(`${key} is not in the index`);
+  if (!summary.file) return { summary };
+  if (!documents[summary.file]) {
+    try {
+      documents[summary.file] = await fetchJson(`data/documents/${summary.file}`);
+    } catch (error) {
+      if (error.status !== 404) throw error;
+      // A deploy can remove a file the cached index still names: refetch the index once and retry
+      const name = current === indexes.all ? 'all' : 'active';
+      indexes[name] = prepare(await fetchJson(`data/${name}.json`, { cache: 'no-store' }));
+      current = indexes[name];
+      renderFooter(current.raw);
+      summary = find();
+      if (!summary || !summary.file) throw new Error(`${key} is no longer in the index`);
+      documents[summary.file] = await fetchJson(`data/documents/${summary.file}`);
+    }
+  }
+  return { summary, doc: documents[summary.file] };
 }
 
 async function openDocument(key, push) {
@@ -444,38 +541,19 @@ async function openDocument(key, push) {
   document.title = `${key} | ${TITLE}`;
   showAllRows = push ? false : showAllRows;
   $('results').hidden = true;
+  $('rates').hidden = true;
   const root = $('document');
   root.hidden = false;
   root.replaceChildren(el('p', { text: `Loading ${key}...` }));
   syncUrl(push);
   try {
-    let summary = current && current.docs.find((doc) => doc.key === key);
-    if (!summary && !indexes.all) {
-      historyBox.checked = true;
-      current = await loadIndex('all');
-      summary = current.docs.find((doc) => doc.key === key);
-    }
-    if (!summary) throw new Error(`${key} is not in the index`);
-    if (!summary.file) {
+    const { summary, doc } = await loadDocument(key);
+    if (openKey !== key) return;
+    if (!doc) {
       root.replaceChildren(el('p', {}, `${key} has no records here. `, link('View on SAM.gov', samUrl(key))));
       return;
     }
-    if (!documents[summary.file]) {
-      try {
-        documents[summary.file] = await fetchJson(`data/documents/${summary.file}`);
-      } catch (error) {
-        if (error.status !== 404) throw error;
-        // A deploy can remove a file the cached index still names: refetch the index once and retry
-        const name = current === indexes.all ? 'all' : 'active';
-        indexes[name] = prepare(await fetchJson(`data/${name}.json`, { cache: 'no-store' }));
-        current = indexes[name];
-        renderFooter(current.raw);
-        summary = current.docs.find((doc) => doc.key === key);
-        if (!summary || !summary.file) throw new Error(`${key} is no longer in the index`);
-        documents[summary.file] = await fetchJson(`data/documents/${summary.file}`);
-      }
-    }
-    if (openKey === key) renderDocument(documents[summary.file], summary);
+    renderDocument(doc, summary);
   } catch (error) {
     root.replaceChildren(el('p', { class: 'error', text: `Could not load ${key}: ${error.message}` }));
   }
@@ -486,7 +564,6 @@ function closeDocument(push) {
   openKey = null;
   document.title = TITLE;
   showAllRows = false;
-  renderToken++;
   $('document').hidden = true;
   $('document').replaceChildren();
   syncUrl(push);
@@ -512,7 +589,7 @@ async function route() {
 function closeTimerReset() { clearTimeout(timer); }
 
 for (const input of [fields.c, fields.k, fields.d]) input.addEventListener('input', onInput);
-fields.s.addEventListener('change', onInput);
+for (const input of [fields.s, fields.t, fields.on]) input.addEventListener('change', onInput);
 historyBox.addEventListener('change', onInput);
 $('search').addEventListener('submit', (event) => event.preventDefault());
 window.addEventListener('popstate', route);

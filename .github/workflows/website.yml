@@ -9,6 +9,7 @@ on:
     paths:
       - web/**
       - tools/build_website.py
+      - tools/document_changes.py
       - tools/website_pages.py
       - .github/workflows/website.yml
   workflow_dispatch:
@@ -42,7 +43,7 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2  # setup-uv publishes no floating major tag
       - run: uv sync --locked
 
-      - name: Download the latest data release's manifest and record files
+      - name: Download the latest data release
         run: |
           tag=$(tools/latest-data-release.bash)
           if [ -z "$tag" ]; then
@@ -50,7 +51,8 @@ jobs:
             exit 1
           fi
           echo "Building from $tag"
-          gh release download "$tag" --pattern manifest.json --dir "$DATASET"
+          gh release download "$tag" --pattern manifest.json --pattern documents.tar.gz --dir "$DATASET"
+          tar -xzf "$DATASET/documents.tar.gz" -C "$DATASET" --no-same-owner documents
           gh release download "$tag" --pattern '*.jsonl.gz' --pattern '*.parquet' --dir "$DATASET/records"
 
       - name: Build

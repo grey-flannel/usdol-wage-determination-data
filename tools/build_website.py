@@ -2,8 +2,9 @@
 
 Usage: build_website.py DATASET OUTPUT [--gzip]
 
-DATASET is a refreshed data set directory (manifest.json and records/{ST}.jsonl.gz and .parquet, as refresh.py
-writes them and the data releases carry them). OUTPUT is emptied and filled with the site, ready to sync to the bucket:
+DATASET is a refreshed data set directory (manifest.json, documents/ and records/{ST}.jsonl.gz and .parquet, as
+refresh.py writes them and the data releases carry them). OUTPUT is emptied and filled with the site, ready to sync
+to the bucket:
 
     index.html, *.js, about/ ...     copied from web/, index.html with links to the states filled in
     {state}/, {state}/{county}/, decisions/{decision}/, sitemap.xml
@@ -16,7 +17,8 @@ writes them and the data releases carry them). OUTPUT is emptied and filled with
     downloads/{ST}.{hash}.parquet
 
 A document file holds the document's records folded back into its rows, which is lossless: every record is a row
-with one of the row's scopes' construction types and locations, and the document's own fields. Its name carries a
+with one of the row's scopes' construction types and locations, and the document's own fields. It also says what
+changed since the modification before it (document_changes.py), which is not part of any record. Its name carries a
 digest of its content, as a download's does, so the files never change once written and the bucket can let them be
 cached for good, while the indexes, which name the current files, are cached briefly. The page expands a document's
 rows into its records, as JSON Lines or CSV, in web/records.js.
@@ -34,7 +36,10 @@ import sys
 
 import orjson
 
-from website_pages import get_state_name, write_feeds, write_pages
+from dataset import next_year_decision_number
+from document_changes import get_changes
+from refresh import read_document
+from website_pages import amount_text, get_job_text, get_state_name, write_feeds, write_pages
 
 
 WEB_PATH = pathlib.Path(__file__).parent.parent / 'web'
@@ -119,6 +124,16 @@ def get_id_suffix(key, record_id):
     return record_id[len(prefix):]
 
 
+def compare_documents(dataset_path, entries, previous, document):
+    """What changed since the previous document, or only its key where SAM.gov changed the layout in between, since
+    the two write the same jobs differently."""
+    keys = previous['key'], document['key']
+    if len({entries[key]['layout'] for key in keys}) > 1:
+        return {'previous': previous['key']}
+    texts = [read_document(dataset_path, key).split('\n') for key in keys]
+    return get_changes(previous, document, *texts, get_job_text, amount_text)
+
+
 def summarize_document(key, entry, records, file_name):
     summary = {
         'key': key,
@@ -184,10 +199,15 @@ def build_website(dataset_path, output_path, compress=False, web_path=WEB_PATH):
     documents_path = output_path / 'data' / 'documents'
     summaries = {}
     latest = {}
+    replaced = {}
     for records_path in sorted((dataset_path / 'records').glob('*.jsonl.gz')):
         for key, records in read_documents(records_path):
             document = fold_records(key, records)
             decision = document['decision_number']
+            # The decision's last modification, or for its first one the decision of last year that it replaces
+            if previous := latest.get(decision) or replaced.get(decision):
+                document['changes'] = compare_documents(dataset_path, entries, previous, document)
+            replaced[next_year_decision_number(decision)] = document
             if decision not in latest or latest[decision]['modification_number'] < document['modification_number']:
                 latest[decision] = document
             content = orjson.dumps(document)

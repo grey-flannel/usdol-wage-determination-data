@@ -200,8 +200,10 @@ happens.
 ## Website
 
 <https://usdolwagedeterminations.com> searches the latest data release by state, county,
-classification and decision number, showing active modifications by default and every
-modification on request. It is static: `tools/build_website.py` turns a data set into the
+construction type, classification and decision number, showing active modifications by
+default, every modification on request, or the ones in effect on a date. A search that names
+one county of a state also lists the rates that apply there, across decisions, with each
+decision's restrictions. It is static: `tools/build_website.py` turns a data set into the
 pages in `web/` (plain HTML and JavaScript), two search indexes and one file per document,
 and the browser does the searching.
 
@@ -234,7 +236,10 @@ The output holds:
 - `data/documents/{ST}/{decision}.{mod}.{digest}.json`: a document's records folded back
   into its rows. The fields every record of the document shares are given once, and each
   row lists the construction types and locations it applies in, so expanding the rows
-  gives back exactly the records (`tests/test_website.py` checks this). A file's name
+  gives back exactly the records (`tests/test_website.py` checks this). `changes` lists the
+  jobs repriced, added and removed since the modification before it, or since last year's
+  decision for modification 0. The build works it out (`tools/document_changes.py`); it isn't
+  in the data set. Documents in different layouts aren't compared. A file's name
   carries a digest of its content, so it never changes once written.
 - `downloads/{ST}.{digest}.jsonl.gz` and `.parquet`: each state's record files, copied
   from the data set and listed in the indexes.

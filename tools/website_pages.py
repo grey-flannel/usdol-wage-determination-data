@@ -55,6 +55,7 @@ DECISION_PREFIXES = {'CM': 'MP'}
 CENSUS_NAMES = {code: name for entries in CENSUS_COUNTIES.values() for code, name, _ in entries}
 OPEN_END_DATE = '9999-12-31'
 INLINE_LOCATIONS = 4
+TOTAL_NOTE = 'Total is the hourly rate plus fringe, and names any fringe it leaves out.'
 FEED_FILE = 'feed.xml'
 FEED_DAYS = 60
 
@@ -157,6 +158,24 @@ def fringe_text(wage):
     if fringe.get('vacation'):
         parts.append(vacation_text(fringe['vacation']))
     return ' + '.join(parts)
+
+
+def total_text(wage):
+    """The hourly rate and fringe together, naming what an hourly amount can't hold. Empty for a rate per day."""
+    if not wage or (wage.get('unit') or 'hour') != 'hour':
+        return ''
+    rate = decimal.Decimal(str(wage['rate']))
+    fringe = wage.get('fringe') or {}
+    total = rate + decimal.Decimal(str(fringe.get('fixed') or 0)) + rate * decimal.Decimal(
+        str(fringe.get('percentage') or 0))
+    periods = dict.fromkeys(periodic['period'] for periodic in fringe.get('periodic') or [])
+    others = [f'amount per {period}' for period in periods] + (['vacation'] if fringe.get('vacation') else [])
+    return ' + '.join([money(total), *others])
+
+
+def amount_text(wage):
+    """A rate and its fringe as one amount, which is how two modifications are compared."""
+    return f'{rate_text(wage)} + {fringe_text(wage) or money(0)}'
 
 
 def get_part_text(location):
@@ -330,21 +349,24 @@ def render_county(path, state, name, places, notes):
         for construction_type in types:
             # A dict for its order: rows the page would show the same are one
             tables[construction_type][(job, escape(rate_text(row.get('wage'))), escape(fringe_text(row.get('wage'))),
-                                       decision_link(document), note)] = True
+                                       escape(total_text(row.get('wage'))), decision_link(document), note)] = True
     types = sorted(tables)
     title = f'{name}, {state} prevailing wage rates (Davis-Bacon)'
     updated = max(document['publication_date'] for document in documents)
     description = (f'Current Davis-Bacon prevailing wage and fringe rates for {join_words(types)} construction in '
                    f'{name}, {state_name}, from {count(len(documents), "wage determination")}. Updated {updated}.')
-    decisions = render_table(['Decision', 'Construction types', 'Modification', 'Published', 'Verification'], [
-        (decision_link(document), escape(', '.join(get_types(document))), document['modification_number'],
-         document['publication_date'], escape(document['verification'])) for document in documents])
+    decisions = render_table(['Decision', 'Construction types', 'Restrictions', 'Modification', 'Published',
+                              'Verification'], [
+        (decision_link(document), escape(', '.join(get_types(document))), escape(document.get('restrictions') or ''),
+         document['modification_number'], document['publication_date'], escape(document['verification']))
+        for document in documents])
     search = f'/?{urllib.parse.urlencode({"s": documents[0]["state"], "c": places.printed[path]})}'
     sections = [f'<h2 id="{slugify(kind)}">{escape(kind.capitalize())} construction</h2>\n' + render_table(
-        ['Classification', 'Rate', 'Fringe', 'Decision', 'Notes'], tables[kind]) for kind in types]
+        ['Classification', 'Rate', 'Fringe', 'Total', 'Decision', 'Notes'], tables[kind]) for kind in types]
     contents = ' · '.join(link(f'#{slugify(kind)}', f'{kind.capitalize()} ({len(tables[kind]):,})') for kind in types)
     body = f'''<h1>{escape(name)}, {escape(state_name)} prevailing wage rates</h1>
-<p>Current Davis-Bacon rates, per hour unless marked. {link(search, 'Search or download these records')}</p>
+<p>Current Davis-Bacon rates, per hour unless marked. {TOTAL_NOTE}
+{link(search, 'Search or download these records')}</p>
 {decisions}
 <p>{contents}</p>
 {chr(10).join(sections)}'''
@@ -362,6 +384,29 @@ def render_locations(locations, places, everywhere):
         return '; '.join(labels)
     return (f'<details><summary>{len(labels):,} locations</summary>'
             f'<ul>{"".join(f"<li>{label}</li>" for label in labels)}</ul></details>')
+
+
+def render_changes(document):
+    """What the modification changed, in the words web/app.js uses for the same thing."""
+    changes = document.get('changes')
+    if not changes:
+        return ''
+    decision, modification = changes['previous'].rsplit('.', 1)
+    previous = link(f'/?doc={changes["previous"]}', f'modification {modification}' if
+                    decision == document['decision_number'] else changes['previous'])
+    heading = f'<h2>Changes since {previous}</h2>'
+    if 'repriced' not in changes:
+        return f'{heading}\n<p>Not compared, because SAM.gov changed the document layout in between.</p>'
+    kinds = [(kind, changes[kind]) for kind in ('repriced', 'added', 'removed') if changes[kind]]
+    if not kinds:
+        return f'{heading}\n<p>No job, rate or fringe changed.</p>'
+    rows = [(kind.capitalize(), escape(change['job']), escape(change['rate_identifier']),
+             escape(', '.join(change.get('before', []))), escape(', '.join(change.get('after', []))))
+            for kind, items in kinds for change in items]
+    summary = ', '.join(f'{count(len(items), "job")} {kind}' for kind, items in kinds)
+    return (f'{heading}\n<details><summary>{summary}</summary>\n'
+            '<p>A job SAM.gov reworded can show as removed and added.</p>\n'
+            f'{render_table(["Change", "Classification", "Identifier", "Before", "After"], rows)}</details>')
 
 
 def get_standing(document, newest_modification, by_decision):
@@ -401,7 +446,8 @@ def render_decision(document, places, notes, history, by_decision):
         note = notes.get(get_note(row))
         rows.append((escape(get_job_text(row)), escape(row.get('rate_identifier') or ''),
                      escape(rate_text(row.get('wage'))), escape(fringe_text(row.get('wage'))),
-                     f'<div class="where">{scopes}</div>', link(f'#note-{note}', f'Note {note}') if note else ''))
+                     escape(total_text(row.get('wage'))), f'<div class="where">{scopes}</div>',
+                     link(f'#note-{note}', f'Note {note}') if note else ''))
     fields = [('Modification', str(document['modification_number'])), ('Published', document['publication_date']),
               ('Construction types', ', '.join(types)), ('Verification', document['verification']),
               ('Restrictions', document.get('restrictions'))]
@@ -426,8 +472,10 @@ def render_decision(document, places, notes, history, by_decision):
 <dl class="fields">{listed}</dl>
 <h2>Counties</h2>
 <ul class="columns">{county_list}</ul>
+{render_changes(document)}
 <h2>Rates</h2>
-{render_table(['Classification', 'Identifier', 'Rate', 'Fringe', 'Applies to', 'Notes'], rows)}
+<p>{TOTAL_NOTE}</p>
+{render_table(['Classification', 'Identifier', 'Rate', 'Fringe', 'Total', 'Applies to', 'Notes'], rows)}
 {noted}
 <h2>Modifications</h2>
 <ul>{modifications}</ul>'''

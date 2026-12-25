@@ -10,6 +10,23 @@ export function rateText(wage) {
   return money(wage.rate) + (wage.unit && wage.unit !== 'hour' ? ` / ${wage.unit}` : '');
 }
 
+// The hourly rate and fringe together, naming what an hourly amount can't hold. Empty for a rate per day.
+export function totalText(wage) {
+  if (!wage || (wage.unit && wage.unit !== 'hour')) return '';
+  const fringe = wage.fringe || {};
+  // Decimal strings as whole ten-thousandths, so that sums and halves are exact
+  const scaled = (value) => {
+    const [whole, fraction = ''] = String(value ?? 0).split('.');
+    return BigInt(whole + fraction.padEnd(4, '0').slice(0, 4));
+  };
+  const rate = scaled(wage.rate);
+  const total = (rate + scaled(fringe.fixed)) * 10000n + rate * scaled(fringe.percentage);
+  const cents = String((total + 500000n) / 1000000n).padStart(3, '0');
+  const periods = [...new Set((fringe.periodic || []).map((periodic) => periodic.period))];
+  const others = [...periods.map((period) => `amount per ${period}`), ...(fringe.vacation ? ['vacation'] : [])];
+  return [`$${cents.slice(0, -2)}.${cents.slice(-2)}`, ...others].join(' + ');
+}
+
 function percentText(fraction) {
   return `${+(Number(fraction) * 100).toFixed(4)}%`;
 }

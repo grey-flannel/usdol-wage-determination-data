@@ -111,6 +111,51 @@ def test_every_state_file_is_offered_for_download(dataset, tmp_path):
             assert files[suffix]['size'] == len(content)
 
 
+FILTER_SCRIPT = """
+import { readFileSync } from 'node:fs';
+import { isInEffect, matchCounties, narrowRows } from './filters.mjs';
+import { expandRecords } from './records.mjs';
+const document = JSON.parse(readFileSync(process.argv[2], 'utf8'));
+const filter = JSON.parse(process.argv[3]);
+const names = [...new Set(document.rows.flatMap((row) => row.scopes.flatMap((s) => s.locations.map((l) => l.county))))];
+const counties = matchCounties(names, filter.county);
+const rows = narrowRows(document.rows, { counties, type: filter.type, terms: filter.terms });
+const old = { published: '2026-05-18', end: '2026-12-10' };
+process.stdout.write(JSON.stringify({
+  records: expandRecords({ ...document, rows }),
+  counties: ['kent', 'Ken', ' ', 'x'].map((text) => matchCounties(['Kent', 'Kenton', 'York'], text))
+    .map((names) => names && [...names]),
+  effective: ['2026-05-17', '2026-05-18', '2026-12-09', '2026-12-10'].map((date) => isInEffect(old, date)),
+}));
+"""
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='needs node')
+def test_a_filtered_document_keeps_exactly_the_matching_records(dataset, tmp_path):
+    site = tmp_path / 'site'
+    build_website(dataset, site)
+    for name in ('records', 'filters'):
+        shutil.copy(WEB_PATH / f'{name}.js', tmp_path / f'{name}.mjs')
+    (tmp_path / 'filter.mjs').write_text(FILTER_SCRIPT)
+    summary = next(d for d in read_json(site / 'data' / 'active.json')['documents'] if d['state'] == 'NY')
+    records = [record for record in read_records(dataset, 'NY') if record['active']]
+    for query in ({'county': 'albany', 'type': 'heavy', 'terms': ['laborer']},
+                  {'county': 'Sara', 'type': '', 'terms': []},
+                  {'county': '', 'type': 'building', 'terms': []}):
+        output = orjson.loads(subprocess.run(  # noqa: S603
+            ['node', 'filter.mjs', str(site / 'data' / 'documents' / summary['file']), orjson.dumps(query)],  # noqa: S607
+            cwd=tmp_path, capture_output=True, check=True).stdout)
+        expected = [record for record in records
+                    if record['location']['county'].lower().startswith(query['county'].lower())
+                    and query['type'] in ('', record['construction_type'])
+                    and all(term in record['job']['classification'].lower() for term in query['terms'])]
+        assert 0 < len(expected) < len(records)
+        # Whole records, so each one still has its own id
+        assert canonical(output['records']) == canonical(expected)
+    assert output['counties'] == [['kent'], ['kent', 'kenton'], None, []]
+    assert output['effective'] == [False, True, True, False]
+
+
 # The page's records module, run under node: a document file's records as JSON Lines and as CSV
 NODE_SCRIPT = """
 import { readFileSync } from 'node:fs';
